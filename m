@@ -1,75 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001841;
-	b=orrzsPeAmm6vJd+Py6ttoonkCWM+IxsZKTMApTCOP+ciTVfCj4YzZxG57kfGMdQidBJa
-	 beI/E8mmoA7S8I4TUZU/9SPZ8f+1lz0kI5mBTkIe6/JPzNyqjq/yeLl7/idrxZjxBhdga
-	 2BLibDJRjaFX6JhZmw2S3y+dBIbYCbRWkceRvI8EPAbGRgZ+YvbfAdkcu+CAHbQ5rfg/v
-	 1ksprBM+kvCLZ7hRG/EBQ5XOF57xxOxduFtlyiHzuNz4dUO2g973Z0Vc21VG/xSHEpg5j
-	 gFmyNsTfdoOf8w+r39G7h6H0LpTAzn3olOlasLyY2lL/mzQh4D+3PtMlcbdQOjFKMfA==
+	t=1796046945;
+	b=jbyKxMmndi2/sqFEhF5KQ0/aKDakvC4DAO3+v1TzLCSn18SqBwy//obfEpr/koFqUrwF
+	 YgP9Ejs08H08vjEjtOYe+g4/VafXVS48dPbeXW05wKoJ1Kfmu5GysPECWkG2IBMNj+Rcy
+	 fqcWeuWs3YZNdlQhT7hD7kkNWYW3ymoY/xCV0u3WmFLu3WI+ybCKnhOy6DQrv4KYzvfcn
+	 SS9A3FxbPCJ37YECUDssJ0/adQPur0GAlqLMVf05ykR7u7s+qwwp5HgaZP8h+6G+jqhlE
+	 E8/p4d67OAtyVMvmYwOZoRmsVRJet4i+f3rSVZHFjBEB0l1DQTR61UcMZIObwKLOzPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001841;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=krk9h7pt6iHtpmvHA/L1FOayaEekEooRHyyg1iZ1mwg=;
-	b=Au+3IdixkNoDqkIuyEMou2EuIU+qrtpieWwg/0TaRJPyOEqyci9I6oPf63VisTw7Au/J
-	 hA7ZFxS1ESEQwYGkgyVm5G9WuYVJR35EMd1TfDLBzNQEkznrZI8Qlh2dSaV9XNFBEJI72
-	 OpMEtHjEAYn9sn9XDIktKZSKYcf8BycDnnA/M7C9bDFaSzdRUNiPPy/69Vg0+AQF1e9My
-	 yvN8YrRPXd2iiN7nm1RgFFIr3JYO9QZ8SvFYyn0y6CJVVHO910ZzWRuLeojuBrFbOaDRZ
-	 ie4Yoye0QPqF4TAjpsb/AJV9ERRZmJK1aCILX5FHeI3Ll1fmds8sgGprGQoMbQwgo9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046945;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=U+0N4AW6eY6uZbNs7eqJ35NcIlwBYdNYzpdRliIZW7noRjBLYiAojGqP6ao62tkztxl8
+	 Ypa4eX86+rvvHSwOqdaKpDHMOe6/7ecJSQzLRCqAkb6ylbokc+qMq2hFyqLiadwXoPhrA
+	 3VI37L5hTqY+QLeo6ugKphkXINK8bPk8cJD6c++TAyLhbGUi57LgJKrWAooFGgo/kYXTb
+	 C2Rhex9C4oio4ilkTsg0UELb9L3oKZvzLk21lQfAcUaD5u02gw5tU4SRwQkFYZq0eSgGo
+	 1d9pLhuJOPHYB3Abvp8HUR/v72ynmy+3TbUQ/UpAemmB9OIM8YNuPKGBshjRBVaHRtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H6cU7EQz;
-	arc=none smtp.remote-ip=209.85.210.197
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5A960A2626
-	for <nvdimm@lists.linux.dev>; Mon, 30 Nov 2026 01:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5A960A2626
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEF7606A320;
+	Mon, 30 Nov 2026 13:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEF7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H6cU7EQz
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8a0592d4539so11380615b3a.3
-        for <nvdimm@lists.linux.dev>; Sun, 29 Nov 2026 17:24:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796001841; x=1796606641; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=krk9h7pt6iHtpmvHA/L1FOayaEekEooRHyyg1iZ1mwg=;
-        b=H6cU7EQzwR6WXNzCJ6w9Ygxg18mCrHk7LYNHJjdScXnEQnk7WyFWnGGkupGRnN9zim
-         9w727KMWGf8KPAEq/DVBUltTImcnHy2xtLh8gk4fl9LdmISF+oRtfUEyWDOpUFgaUE0E
-         h+0z08exVnOh/efEZdUHC94rlv9y5/4AWV1Sk4Xry5bvaDTBlxQzlCUqIU0mhaZEahoB
-         mB65QLvD0h7m3IeFlpE2ohc70O41kzhsYP5EiHHr+/zrq5NpFCNuldwjh78KAR4Ccm+H
-         u8KkJXnkPOJp/EQcpMfOkkbXHjHQTU9np4r/2PtuuJ92Mh5zYBePqzOrQ0/IFB/XTwuZ
-         Ww9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796001841; x=1796606641;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=krk9h7pt6iHtpmvHA/L1FOayaEekEooRHyyg1iZ1mwg=;
-        b=ESkze0wSKxwHiTAaAC2M4CnrDoeP/ZfpxxCRBn+9pMlZr7taCMC70VT1UjN2ilSecf
-         wGkoe11svAIuJoB4Nf0L9N0oOG66ErTpzVkV2bpHbYpam0Abvo/pw16Ys5Zw9EufnNn2
-         FMDMax2cXuCB7/ndLo19crlf+MGqXyzn4DqtTkWrIgseGktMLHgCqL5JZ8mU6BizZuLA
-         DG9oTKCMnl8NC6g8T71b7dyJCAT9Qdksj7SshGIu/xjJtt9GUg2SdM0GrfA152g70djj
-         mQGbLOBnXVGdFtfV0GcZqBUZfBChnL+stUjggGYhPzcFEtzp8yBzkSHkh5XWwaE2iJ/O
-         o0Uw==
-X-Forwarded-Encrypted: i=1; AL+hErE/5PcyKGXK9fdpVbcUlEx3P1x/nCXvEHK1W42opv3ch7YEMHy6+bSjzLn7xJg8e95CFcmV/8E=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+8PzJt94WsLIiv7CCTlgY/nn3t4GuLfRqf9nV2u3Fx4a5v4aOu
-	6EkJF1JDHK93PemD0qAPn72tEd6uYlHypYZx1Az7bahEAoe/8nNU3NtkL1N0fGiZoSMit96kgSS
-	PkMhAP2gY+EcWINNCuQY0bdRnkA==
-X-Received: from pfei7-n1.prod.google.com ([2002:a05:6a00:c047:10b0:89f:4f8e:282d])
- (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:4d8f:b0:870:c2db:da2c with SMTP id d2e1a72fcca58-8d7141cf1d8mr2735985b3a.25.1796001840462;
- Sun, 29 Nov 2026 17:24:00 -0800 (PST)
-Date: Mon, 30 Nov 2026 01:23:54 +0000
-In-Reply-To: <20261130012354.1894611-1-souravpanda@google.com>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id D036C22856;
+	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796046943; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=j6Phc9ldfy1hHNOO3qZXkSA0XPf/KqOUvKnDcCptPNOH4m4e826WAHJofVfMPr5EtGH4ez
+	ooCC0zljzzxjoiSUl81ocJGiCoqrXNvXK+EKzr5k8VmXbsm1pM27/84UbFSq/xiBUFQUPe
+	OPg8vJ9ZMxNh8O3YkXubfvzi3NrWNP8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796046943;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=hKlKhec4udbNVrC5aryc4a6FxbULQ5aR5/rnDH1sSZk5TMeYqgdv9nosRUqfC/KyDktz9P
+	gCGyqxMw8kfZcwCQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796046941; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=ns65GQRcLFyWuX8qrEzSauh5wkBOcFu1/kJyihLPLcSQYgXG9AdcmxVbzhDIhEXu8meJzP
+	G7WYw1qTAnwC3g4rjoBJMoxFs2aiBrpIs2pVAsSOGAILjCLeOpHkOLCHdCw387U8hoEdw9
+	8+l52C2nYTTdIVlCRRbZGxIYujRhrqc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796046941;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=u4v691iwICChY2u6UAKv1tPXle8Ant4gFDhxoTFzOVyX+S2SsFsXoWF7mj2zMWEXnkTvLj
+	Zd0yu62md2RjWaAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 64FA513408;
+	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id d09UD12ADWvRbgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:55:41 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 67D345138C; Mon, 30 Nov 2026 14:55:40 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:55:40 +0100
+From: Jan Kara <jack@suse.cz>
+To: Sourav Panda <souravpanda@google.com>
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
+	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
+	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 3/5] vfs: allow fallocate() on character devices
+ implementing ->fallocate()
+Message-ID: <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
+References: <20261130012354.1894611-1-souravpanda@google.com>
+ <20261130012354.1894611-4-souravpanda@google.com>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -78,321 +115,86 @@ List-Subscribe: <mailto:nvdimm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130012354.1894611-1-souravpanda@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130012354.1894611-6-souravpanda@google.com>
-Subject: [RFC PATCH 5/5] selftests/dax: add devdax_discard tests
-From: Sourav Panda <souravpanda@google.com>
-To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org
-Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
-	shuah@kernel.org, david@kernel.org, souravpanda@google.com, 
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130012354.1894611-4-souravpanda@google.com>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_LAST(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCPT_COUNT_TWELVE(0.00)[23];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[kernel.org,intel.com,gmail.com,redhat.com,zeniv.linux.org.uk,suse.cz,linux.alibaba.com,lists.linux.dev,vger.kernel.org,kvack.org];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.30
 
-Add a kselftest for hole punching on device-dax.  It needs a device
-whose provider supports discard and skips otherwise.  DAXDEV selects the
-device and defaults to /dev/dax0.0.
+On Mon 30-11-26 01:23:52, Sourav Panda wrote:
+> vfs_fallocate() returns -ENODEV for anything that is not a regular file
+> or a block device, before it looks at f_op->fallocate.  Let a character
+> device through when its driver implements ->fallocate().  All other
+> character devices keep returning -ENODEV, and since no character device
+> in the tree implements ->fallocate() today, nothing changes for existing
+> drivers.
+> 
+> The first user is device-dax, in a later patch, where punching a hole
+> releases device memory.  An ioctl could do that too, but
+> madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
+> FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
+> through ->fallocate() lets an allocator release part of a device-dax
+> mapping with the madvise() call it already uses for shmem.
+> 
+> The permission and sanity checks in vfs_fallocate() are unchanged and
+> still run before the driver is called.
+> 
+> Signed-off-by: Sourav Panda <souravpanda@google.com>
+> ---
+>  fs/open.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/open.c b/fs/open.c
+> index bb484b07390ac..0f31caf9e7597 100644
+> --- a/fs/open.c
+> +++ b/fs/open.c
+> @@ -321,7 +321,13 @@ int vfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
+>  	if (S_ISDIR(inode->i_mode))
+>  		return -EISDIR;
+>  
+> -	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
+> +	/*
+> +	 * Character devices that implement ->fallocate() (device-dax uses it
+> +	 * for discard, see drivers/dax/device.c) are allowed through; all other
+> +	 * character devices keep -ENODEV.
+> +	 */
+> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
+> +	    !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
 
-The test checks that bad arguments are rejected (unaligned or
-out-of-range offsets and lengths, and modes other than PUNCH_HOLE |
-KEEP_SIZE), that mmap() refuses an offset that is not aligned to the
-device, that fallocate() and madvise(MADV_REMOVE) zero exactly the
-requested range and leave its neighbours alone, and that data survives
-close() and munmap().
+I think you can just add S_ISCHR() check here. If ->fallocate isn't set,
+we'll return EOPNOTSUPP a few conditions below. Yes, the error would change
+from ENODEV to EOPNOTSUPP but I don't think that really matters and if
+we're going to support fallocate() for char devices, then better keep it
+consistent with e.g. block devices.
 
-Signed-off-by: Sourav Panda <souravpanda@google.com>
----
- tools/testing/selftests/dax/.gitignore       |   2 +
- tools/testing/selftests/dax/Makefile         |   3 +-
- tools/testing/selftests/dax/devdax_discard.c | 250 +++++++++++++++++++
- 3 files changed, 254 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/dax/.gitignore
- create mode 100644 tools/testing/selftests/dax/devdax_discard.c
+								Honza
 
-diff --git a/tools/testing/selftests/dax/.gitignore b/tools/testing/selftests/dax/.gitignore
-new file mode 100644
-index 0000000000000..33e329fbff967
---- /dev/null
-+++ b/tools/testing/selftests/dax/.gitignore
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+devdax_discard
-diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
-index 25a4f3d73a5ba..e218839319319 100644
---- a/tools/testing/selftests/dax/Makefile
-+++ b/tools/testing/selftests/dax/Makefile
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
--all:
-+CFLAGS += -Wall -O2 $(KHDR_INCLUDES)
- 
- TEST_PROGS := dax-kmem-hotplug.sh
-+TEST_GEN_PROGS := devdax_discard
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/dax/devdax_discard.c b/tools/testing/selftests/dax/devdax_discard.c
-new file mode 100644
-index 0000000000000..4fae31b186d8d
---- /dev/null
-+++ b/tools/testing/selftests/dax/devdax_discard.c
-@@ -0,0 +1,250 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Selftests for device-dax fallocate() discard (drivers/dax/device.c).
-+ *
-+ * Requires a discard-capable device-dax instance (for example, a virtio-pmem
-+ * backed device-dax instance with VIRTIO_PMEM_F_DISCARD negotiated).  Select
-+ * the device via DAXDEV=/dev/daxX.Y (default /dev/dax0.0); the tests skip
-+ * when the device is absent or reports discard_granularity == 0.
-+ *
-+ * Semantics under test:
-+ *   fallocate(fd, PUNCH_HOLE|KEEP_SIZE, off, len)  discard
-+ *   madvise(MADV_REMOVE)                           discard through a mapping
-+ *   close() / munmap()                             preserves data (PMEM)
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/falloc.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/stat.h>
-+#include <sys/sysmacros.h>
-+#include <unistd.h>
-+
-+#include "../kselftest_harness.h"
-+
-+#define DEFAULT_DAXDEV	"/dev/dax0.0"
-+#define DISCARD		(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE)
-+
-+static const char *daxdev(void)
-+{
-+	const char *p = getenv("DAXDEV");
-+
-+	return p && *p ? p : DEFAULT_DAXDEV;
-+}
-+
-+static int sysfs_read(int fd, const char *attr, char *buf, size_t len)
-+{
-+	struct stat st;
-+	char path[256];
-+	ssize_t n;
-+	int sfd;
-+
-+	if (fstat(fd, &st) || !S_ISCHR(st.st_mode))
-+		return -1;
-+	snprintf(path, sizeof(path), "/sys/dev/char/%u:%u/%s",
-+		 major(st.st_rdev), minor(st.st_rdev), attr);
-+	sfd = open(path, O_RDONLY);
-+	if (sfd < 0)
-+		return -1;
-+	n = read(sfd, buf, len - 1);
-+	close(sfd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = '\0';
-+	return 0;
-+}
-+
-+static long long sysfs_num(int fd, const char *attr)
-+{
-+	char buf[64];
-+
-+	if (sysfs_read(fd, attr, buf, sizeof(buf)))
-+		return -1;
-+	return strtoll(buf, NULL, 0);
-+}
-+
-+static int open_dev(void)
-+{
-+	return open(daxdev(), O_RDWR | O_CLOEXEC);
-+}
-+
-+static int all_bytes(const unsigned char *p, size_t len, unsigned char v)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	size_t i;
-+
-+	for (i = 0; i < len; i += page)
-+		if (p[i] != v || p[i + page - 1] != v)
-+			return 0;
-+	return 1;
-+}
-+
-+FIXTURE(dax)
-+{
-+	int fd;
-+	size_t size;		/* device size */
-+	size_t align;		/* device mapping alignment */
-+	size_t granularity;	/* provider discard granularity */
-+	size_t region;		/* test window: >= align and >= 4 * granularity */
-+};
-+
-+FIXTURE_SETUP(dax)
-+{
-+	long long gran, sz, al;
-+
-+	self->fd = open_dev();
-+	if (self->fd < 0)
-+		SKIP(return, "cannot open %s: %s", daxdev(), strerror(errno));
-+	gran = sysfs_num(self->fd, "discard_granularity");
-+	if (gran <= 0)
-+		SKIP(return, "%s: discard_granularity <= 0", daxdev());
-+	sz = sysfs_num(self->fd, "size");
-+	al = sysfs_num(self->fd, "align");
-+	ASSERT_GT(sz, 0LL);
-+	ASSERT_GT(al, 0LL);
-+	self->granularity = (size_t)gran;
-+	self->size = (size_t)sz;
-+	self->align = (size_t)al;
-+	self->region = self->align > 4 * self->granularity ?
-+		       self->align : 4 * self->granularity;
-+	if (self->region % self->align)
-+		self->region = ((self->region + self->align - 1) /
-+				self->align) * self->align;
-+	ASSERT_LE(self->region, self->size);
-+}
-+
-+FIXTURE_TEARDOWN(dax)
-+{
-+	if (self->fd >= 0) {
-+		close(self->fd);
-+		self->fd = -1;
-+	}
-+}
-+
-+TEST_F(dax, invalid_arguments)
-+{
-+	size_t g = self->granularity;
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+
-+	EXPECT_EQ(fallocate(self->fd, 0, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	if (g > page) {
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, page, g), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, 0, g + page), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+	}
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size, g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size - g, 2 * g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_ZERO_RANGE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_PUNCH_HOLE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+}
-+
-+TEST_F(dax, mmap_rejects_unaligned_offset)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	void *res, *hint, *p;
-+
-+	if (self->align <= page || self->size < self->align + self->granularity)
-+		SKIP(return, "device align/size too small for unaligned offset test");
-+
-+	/* Obtain an align-aligned VA hint without relying on kernel placement. */
-+	res = mmap(NULL, 2 * self->align, PROT_NONE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(res, MAP_FAILED);
-+	hint = (void *)(((uintptr_t)res + self->align - 1) &
-+			~(self->align - 1));
-+	ASSERT_EQ(munmap(res, 2 * self->align), 0);
-+
-+	/* Page-aligned but sub-align offset must fail even with aligned VA. */
-+	p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, page);
-+	EXPECT_EQ(p, MAP_FAILED);
-+	EXPECT_EQ(errno, EINVAL);
-+	if (p != MAP_FAILED)
-+		munmap(p, self->align);
-+
-+	/*
-+	 * On align > granularity (e.g. 1 GiB align with 2 MiB discard),
-+	 * a granularity-aligned offset is still unaligned for the device's
-+	 * compound folio size and must fail.
-+	 */
-+	if (self->align > self->granularity) {
-+		p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+			 self->fd, self->granularity);
-+		EXPECT_EQ(p, MAP_FAILED);
-+		EXPECT_EQ(errno, EINVAL);
-+		if (p != MAP_FAILED)
-+			munmap(p, self->align);
-+	}
-+}
-+
-+TEST_F(dax, discard_reads_zero)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+
-+	memset(p, 0xa5, 3 * g);
-+	ASSERT_TRUE(all_bytes(p, 3 * g, 0xa5));
-+
-+	/* explicit discard of the first granularity unit */
-+	ASSERT_EQ(fallocate(self->fd, DISCARD, 0, g), 0);
-+	EXPECT_TRUE(all_bytes(p, g, 0));
-+	EXPECT_TRUE(all_bytes(p + g, 2 * g, 0xa5));
-+
-+	/* madvise(MADV_REMOVE) of the second unit goes through the same path */
-+	ASSERT_EQ(madvise(p + g, g, MADV_REMOVE), 0);
-+	EXPECT_TRUE(all_bytes(p + g, g, 0));
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xa5));
-+
-+	/* the discarded range is still usable afterwards */
-+	memset(p, 0x3c, g);
-+	EXPECT_TRUE(all_bytes(p, g, 0x3c));
-+
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+}
-+
-+TEST_F(dax, close_preserves_data)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+	int fd2;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	memset(p + 2 * g, 0xee, g);
-+
-+	ASSERT_EQ(munmap(p, self->region), 0);
-+	ASSERT_EQ(close(self->fd), 0);
-+	self->fd = -1;
-+
-+	/* Reopening must observe previously written data until discarded. */
-+	fd2 = open_dev();
-+	ASSERT_GE(fd2, 0);
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED, fd2,
-+		 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xee));
-+
-+	/* Clean up with an explicit discard. */
-+	EXPECT_EQ(fallocate(fd2, DISCARD, 2 * g, g), 0);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0));
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+	EXPECT_EQ(close(fd2), 0);
-+}
-+
-+TEST_HARNESS_MAIN
 -- 
-2.56.1.839.g22a8290db9-goog
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
