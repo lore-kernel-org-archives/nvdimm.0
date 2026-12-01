@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144112;
-	b=VA/HEjgWyKxjmmPFFhKauAlIgfeo2BUDZ/KUL5LfxXi0Q1KEDukUlVEU/f1COObIWzNl
-	 ukFq3VV8Ejg7pF0ldg6rJCM1k/VwXbg6JPQqy+TSsTPNeoeirop1aXO5xh2yLkkl6FxLb
-	 JY8Gnsvx9CvwB3WEy8aQ22dPWgWcahULiWIL5NwLYIRq/zYV76/xDnkfkcLEGbgGfO3vH
-	 hqFraliw8nmqgfyBAhqXFBkbJsMR5KcdXzbvXJlmTm/KknMhavuvm26qL9wsabFkEiKq2
-	 inXj1XiYCOh7vn7SjA28vcfcLQ/r9eFACTJ/ZMaZg6qbQGKBKrJ9UTzdd+K/qbfbDrQ==
+	t=1796144118;
+	b=KKnyCBZfxeEUFztwCdu/vtSB+qusptigWnf0KGM5/60Al7q5I1nTqhzpnhMoQS9wbAYh
+	 mT4ysdaqMWjvTG00qJETlMheuUef6Fw3IVNVSjwG4sqezGWZWiPSoNQP0h4fGPXBxviz0
+	 8eWjhrg7s6zsTJcCboplcEyDdUGn6x8GcJsQ7OHXAvRqRXH3AmM9OnlSvxInf9S4S3xZU
+	 zva6fl+XNxi//GkPJ3y86VC8ow+jrj9HUXPDJL/FmyFGFWcOG4TdmIYnlVL1WaHNumaU2
+	 hYJPZEGgqh/Y9fqiKWja3japGy9gMIdwwXb4LV3Nl/o1K1iFJu1OYE6RFLU6VRQsu2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144118;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
 	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
 	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=5wMpv/GytcUW6BQASF8z64x+qhYIGoPdLeK5GH5smdk=;
-	b=m696MhkzBXSu5+wuC7R95xqm2t3OZKaQgzZe72yEIryQxZXPBpV2JiUf8bYtsuz+0Drt
-	 Z6vHZld/toCg3bwx0MXCNwMwkRrqyoskIvvKx0CkmcsVi36pwOlTvvctx97hM1M5olAhZ
-	 wufZGOsZAqdgcZhh2I6TILgWCsMrlHnFO2A/xDW7OLo2F5RoLXjuNx2VZqEsAGToQ18yW
-	 M/TranhkdYTW5ctCyN7veiGnrLNgWc6j6a0OwVSydLLxE5e9g0y/4xFbd65E+Y0zrTuAl
-	 EtDhvPpphHj6wy2v/ay4OjuTgsy2SCygk7sHTYgUkYy5XSd2R3LJKrjThQ01bo6FKyg==
+	bh=ZjHToz9a09Md7ZuG+UAgAlhkVhqv31b759o08RfswwI=;
+	b=32phHvhK+lV0L464QqiSPCE1kdH/P7/5TIMxcPwthUnjE5yff7cptg3OWUtqHPGdhxiu
+	 E05l95z7LEhnWzzZHqda1XWQFTveIndowBoXr8GXXhlGX1Sp+c/jziCa64CUAAF0uw94O
+	 g6GifhRCrCiq9loo86nojOyjLhh3IsMxgxKW70qRm4/XeghpmUlrmYgS0hpAuPAfi5Mbf
+	 ER3jzCDQjGxYuB/Rbo3vm+yGu0vvGHybC9eudJY93GdSI77zTaCXgl4UGw4hI4snMpTBI
+	 VWw2x+7p0LX4Ortv/ElVqxEXydW+tc+ZwJIRk3jvhDACuBlS1QqmucKYpA2ZcO3BDUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=JkQ2SZKX;
-	arc=none smtp.remote-ip=203.254.224.33
-Received: from mailout3.samsung.com (mailout3.samsung.com [203.254.224.33])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=XLCML00G;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB256606A685
-	for <nvdimm@lists.linux.dev>; Tue,  1 Dec 2026 16:55:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB256606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47167606A68B
+	for <nvdimm@lists.linux.dev>; Tue,  1 Dec 2026 16:55:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47167606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=JkQ2SZKX
-Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
-	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261201165510epoutp031cf37bc965c95253739fa50eb418c74a~tL41Dblag2506325063epoutp03M;
-	Tue,  1 Dec 2026 16:55:10 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261201165510epoutp031cf37bc965c95253739fa50eb418c74a~tL41Dblag2506325063epoutp03M
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=XLCML00G
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261201165515epoutp02e4e9adc63b27dea7c8719836b30776ff~tL46CLQ0j2023420234epoutp02c;
+	Tue,  1 Dec 2026 16:55:15 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261201165515epoutp02e4e9adc63b27dea7c8719836b30776ff~tL46CLQ0j2023420234epoutp02c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796144110;
-	bh=5wMpv/GytcUW6BQASF8z64x+qhYIGoPdLeK5GH5smdk=;
+	s=mail20170921; t=1796144115;
+	bh=ZjHToz9a09Md7ZuG+UAgAlhkVhqv31b759o08RfswwI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=JkQ2SZKXPhG2wA8aAzrwjjPuUN4beNChmVi5sqMv4X28HhqZqx25e60X33kE6e4Hm
-	 fyRaWXNzohpMpj8SYV1CVJKhjqVqOatXKe6VA3vzbgdU42aITQR+RhV/tjgbxd658Q
-	 YrWT27bvIK1k4P1mpQKqQZdNQbkPIOUWsbQ7g2dc=
+	b=XLCML00GksMop1JayS62sNl32DxalZZXla/qJJHqaYJDQQCpmxRSBOe+/LUvFyVEk
+	 1MTegz43/am1q8tqws2+bBlGHAo0BvBJclQfIcC27UIE74qM6ViIX/SK65cnRwGeUS
+	 t1pyj7ywRByd2P5NIdNu3Z+k3CrlVBftH2p1xKbs=
 Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
 	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
-	20261201165509epcas5p2581fa293f3e0fd0e14f032ca3e93bbcd~tL40pmAy22576325763epcas5p2B;
-	Tue,  1 Dec 2026 16:55:09 +0000 (GMT)
-Received: from epcas5p2.samsung.com (unknown [182.195.38.92]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jf6Ss087Vz3hhT3; Tue,  1 Dec
-	2026 16:55:09 +0000 (GMT)
+	20261201165514epcas5p20003f74f042167924c704259a364ee11~tL45AVZJb0579505795epcas5p2_;
+	Tue,  1 Dec 2026 16:55:14 +0000 (GMT)
+Received: from epcas5p1.samsung.com (unknown [182.195.38.91]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jf6Sx4yH3z3hhT4; Tue,  1 Dec
+	2026 16:55:13 +0000 (GMT)
 Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
 	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160324epcas5p4b0d74d1f10500817ffd865ccd5d8044d~tLLo_EWOj1015210152epcas5p4f;
-	Tue,  1 Dec 2026 16:03:24 +0000 (GMT)
+	20261201160335epcas5p4d6a68bcbd6ac6b948793dbe0b4dfd7b1~tLLyewzwV1015210152epcas5p4q;
+	Tue,  1 Dec 2026 16:03:35 +0000 (GMT)
 Received: from green245.samsungds.net (unknown [107.99.41.245]) by
 	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160320epsmtip10fd39e657d01da9c201021f4dac4d42a~tLLkqwO2N0876108761epsmtip1P;
-	Tue,  1 Dec 2026 16:03:20 +0000 (GMT)
+	20261201160330epsmtip19c79b01d5681841f945faaa40cc945ce~tLLuYXmCh0808208082epsmtip13;
+	Tue,  1 Dec 2026 16:03:30 +0000 (GMT)
 From: Nitesh Shetty <nj.shetty@samsung.com>
 To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
 	<djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
@@ -72,18 +72,17 @@ To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
 	<libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
  Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
 	Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Mengmeng Zhao
-	<zhaomengmeng@kylinos.cn>, Li Wang <liwang@kylinos.cn>, Anuj Gupta
-	<anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
+Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Nitesh Shetty
+	<nj.shetty@samsung.com>, Anuj Gupta <anuj20.g@samsung.com>,
 	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux-block@vger.kernel.org, linux-media@vger.kernel.org,
 	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
 	nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: [RFC PATCH v3 11/13] dax: refuse dma-buf iterators in
- dax_iomap_rw()
-Date: Tue,  1 Dec 2026 21:29:31 +0530
-Message-Id: <20261201155938.3028275-12-nj.shetty@samsung.com>
+Subject: [RFC PATCH v3 12/13] xfs: support dma-buf registered buffers for
+ direct I/O
+Date: Tue,  1 Dec 2026 21:29:32 +0530
+Message-Id: <20261201155938.3028275-13-nj.shetty@samsung.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -96,46 +95,114 @@ List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261201160324epcas5p4b0d74d1f10500817ffd865ccd5d8044d
+X-CMS-MailID: 20261201160335epcas5p4d6a68bcbd6ac6b948793dbe0b4dfd7b1
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 X-Sendblock-Type: REQ_APPROVE
 CMS-TYPE: 105P
 cpgsPolicy: CPGSC10-542,Y
 X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160324epcas5p4b0d74d1f10500817ffd865ccd5d8044d
+X-CMS-RootMailID: 20261201160335epcas5p4d6a68bcbd6ac6b948793dbe0b4dfd7b1
 References: <20261201155938.3028275-1-nj.shetty@samsung.com>
-	<CGME20261201160324epcas5p4b0d74d1f10500817ffd865ccd5d8044d@epcas5p4.samsung.com>
+	<CGME20261201160335epcas5p4d6a68bcbd6ac6b948793dbe0b4dfd7b1@epcas5p4.samsung.com>
 
-From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+Implement init_dma_buf_io_ctx and dma_buf_io_tag for XFS, using the
+inode's data or realtime device.
+DAX inodes get no tag, nor do devices needing stable pages, as their
+direct writes bounce through the CPU.
+Zoned inodes are not supported yet.
 
-DAX copies data through the CPU, so it can't use a dma-buf iterator.
-XFS and ext4 give DAX inodes no tag, so this is a safety net for other
-callers.
+Refuse dma-buf iterators in the buffered and DAX paths.
 
-Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
-Signed-off-by: Li Wang <liwang@kylinos.cn>
 Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
 Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
 ---
- fs/dax.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ fs/xfs/xfs_file.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
-diff --git a/fs/dax.c b/fs/dax.c
-index 9d161d7ef3ef..feea8eae52c1 100644
---- a/fs/dax.c
-+++ b/fs/dax.c
-@@ -1753,6 +1753,10 @@ dax_iomap_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	if (!iomi.len)
- 		return 0;
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index ad1ce4f99ad8..a8440663d5e9 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -252,6 +252,9 @@ xfs_file_buffered_read(
+ 	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
+ 	ssize_t			ret;
  
-+	/* a dma-buf iterator has no CPU-visible pages to copy through */
-+	if (iov_iter_is_dmabuf_map(iter))
++	if (iov_iter_is_dmabuf_map(to))
 +		return -EOPNOTSUPP;
 +
- 	if (iov_iter_rw(iter) == WRITE) {
- 		lockdep_assert_held_write(&iomi.inode->i_rwsem);
- 		iomi.flags |= IOMAP_WRITE;
+ 	trace_xfs_file_buffered_read(iocb, to);
+ 
+ 	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
+@@ -964,6 +967,9 @@ xfs_file_dax_write(
+ 	ssize_t			ret, error = 0;
+ 	loff_t			pos;
+ 
++	if (iov_iter_is_dmabuf_map(from))
++		return -EOPNOTSUPP;
++
+ 	ret = xfs_ilock_iocb(iocb, iolock);
+ 	if (ret)
+ 		return ret;
+@@ -1005,6 +1011,9 @@ xfs_file_buffered_write(
+ 	bool			cleared_space = false;
+ 	unsigned int		iolock;
+ 
++	if (iov_iter_is_dmabuf_map(from))
++		return -EOPNOTSUPP;
++
+ write_retry:
+ 	iolock = XFS_IOLOCK_EXCL;
+ 	ret = xfs_ilock_iocb(iocb, iolock);
+@@ -1071,6 +1080,9 @@ xfs_file_buffered_write_zoned(
+ 	struct xfs_zone_alloc_ctx ac = { };
+ 	ssize_t			ret;
+ 
++	if (iov_iter_is_dmabuf_map(from))
++		return -EOPNOTSUPP;
++
+ 	ret = xfs_zoned_write_space_reserve(mp, iocb, from, XFS_ZR_GREEDY, &ac);
+ 	if (ret < 0)
+ 		return ret;
+@@ -2187,10 +2199,38 @@ xfs_file_mmap_prepare(
+ 	return 0;
+ }
+ 
++/*
++ * Direct I/O to devices that need stable pages bounces through the CPU,
++ * so they can't do dma-buf I/O. Zoned inodes are not supported yet.
++ */
++static u64
++xfs_file_dma_buf_io_tag(
++	struct file		*file)
++{
++	struct xfs_inode	*ip = XFS_I(file_inode(file));
++
++	if (IS_DAX(VFS_I(ip)) || xfs_is_zoned_inode(ip) ||
++	    mapping_stable_writes(file->f_mapping))
++		return 0;
++	return bdev_dma_buf_io_tag(xfs_inode_buftarg(ip)->bt_bdev);
++}
++
++static int
++xfs_file_init_dma_buf_io_ctx(
++	struct file		*file,
++	struct dma_buf_io_ctx	*ctx)
++{
++	struct xfs_inode	*ip = XFS_I(file_inode(file));
++
++	return bdev_init_dma_buf_io_ctx(xfs_inode_buftarg(ip)->bt_bdev, ctx);
++}
++
+ const struct file_operations xfs_file_operations = {
+ 	.llseek		= xfs_file_llseek,
+ 	.read_iter	= xfs_file_read_iter,
+ 	.write_iter	= xfs_file_write_iter,
++	.init_dma_buf_io_ctx = xfs_file_init_dma_buf_io_ctx,
++	.dma_buf_io_tag	= xfs_file_dma_buf_io_tag,
+ 	.splice_read	= xfs_file_splice_read,
+ 	.splice_write	= iter_file_splice_write,
+ 	.iopoll		= iocb_bio_iopoll,
 -- 
 2.47.3
 
