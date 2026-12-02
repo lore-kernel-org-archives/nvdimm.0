@@ -1,47 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224253;
-	b=BZ9cf3yLZqw/uHVyu8laF1BK6mp6uRJnPVyLP0zG6grx4//Ogei/Pm6vtzCyfs+/6NEk
-	 m7B0Hm0bHgFaHi9kgo57NQYVjoqcDUqF9i3HR+MWoNCMJn9qFdJaaKNn/eYBe7VeV4hfE
-	 Zbr3BNW4k7WYNwRd39ajbh9Cxdi7rp2tHZO0YiBvR+SKH9tUUClhCnksoiRpL2YPDrtnC
-	 ji9E74rlfaKZUi+tq2v9tktR9uSCY3lJYgcpEDXYZMb1FfZJUfWf00Qvfdv2UyRkw0BoN
-	 35vNw/TmqYvINCTJcrQRAhNKdDhPsVNr2e5Noq13O3spoZ8gtl9Jzz90LgEYVBcZTaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224253;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UOEyR2VE4+lh5LjQWrSGjdr1bL+Bdm8izKAA9gLsUJg=;
-	b=yXwG1JUzy/gcPWj6nXdbRG3BeeoRH0Y42okaOWr9Gu1K9yyaSiQY2JNMO7EOpkXJH8o4
-	 U01GZaRB5M6K4dInKJV0e02Wu3PVHOToK7R6j3te5ZmMK79Rjjbi5RNJQ3e3pXR5flNwK
-	 irdno+28YYUa5XdrvSU0PYpFnzNyZN6svvtE6K8Ba8ZP40PTJ0TyiyXdCAp0Nu4hkzANH
-	 REUrUivxD87f7cY2hUOx1Ub4ORuMnbt/4UOGpkaLz9An40H1/mAEdLLW8V31R9KEGJVT7
-	 NS2dErJHmWSbjjYC1W41cUhK4kLwVZX83mDOKkqHc9Wz6aRUUJDgtWkJIDtc+wgS7FA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgP4+jPY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.66
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796236036;
+	b=x4Yc+jzyiCI1HuuExW7ZhjJKLtZTRYB3QR/h9y+EL10hSIoPrwqKrbYwWdJeMX7JQLML
+	 NrbkIr/0Lh8lZs+65kX5WaCZ/xo0Qa2miTuW588wX/ljmcRAbeuMDdBwyrcd7XR7XuDHa
+	 LOsQhtYIPJfVhOr+npUNKGti04OJlDiAvudSuulNjfs+c9mOFI5qUWrOMkO6kQB9DDQiL
+	 QHvyfno8g5p40yhO4PunHwwMK3puyqZN861ml3xk3vZvUBHxnLL60mJ5h/NXfjFYxV1Bl
+	 ZZoyC38rJ6IKpAnnMpVqGUC2YEWwpVBxyNpc39tdBxZKYfo0SLGeubgWp4/92SF11IA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236036;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Qdv74NHGCgYJqPSMJ3z9ixUJz2pQNDlVnin+i5w9ALY=;
+	b=kv2/wakJFIOwFCigbDEZ3XVC8Z/Lzp3xqCUTWdvPtEZnqGZaf/X1j3VuTQ52Jmm1Cy7z
+	 OGqKw92rm/XS6gxG7pTkoIA17TEP1iNSF7blm38VHe4TZYZQ11PRV6fOQN/29MbU3HzDy
+	 YpGEByERM+BckFDQTkcXRPqDbn+eZ86pVgCP3Gon4LeaivDSh1oSsFAhVDOdBPeVHE7jK
+	 kiJJhQRfig193mWzMCzaCP4V/z+MqnJg0k/+1KCBbWkD+6rmh8Wq3gV7DDFlUGRUOr7NR
+	 j+NKidwLLDJpT1wy7CxUkpBLwWBuIfxBmo4BVO+him0/VRoITVBxDErZK5l9cq3vtZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VA5JWEfT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.66
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010066.outbound.protection.outlook.com [52.101.61.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27FE606A32D;
-	Wed,  2 Dec 2026 15:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140BB606A32C;
+	Wed,  2 Dec 2026 18:27:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 140BB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgP4+jPY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB2241F000C1;
-	Wed,  2 Dec 2026 15:10:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224253;
-	bh=UOEyR2VE4+lh5LjQWrSGjdr1bL+Bdm8izKAA9gLsUJg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mgP4+jPYd+J4+LwtWH9kW3SjqqPG+gPwKZwJfsWeeoHXGvr4hMJ9zR7sghA/g8iNO
-	 YXmvhOIGzX7fXNlbnEGI1zw0vOX3vdpgyuaPUkpdXnSbRRiv4q2do5X26ZhHQimj1r
-	 nq/CeUcuS6oWWCLvl413ElTzz191GdaSNxWdPLjtaX32Egwh/jCAmr8I7EAjZOvwol
-	 0fArR7Xr/vmy0zGi/bcTpgXy8eoklGJL1GE2i/ho4A+GRksgHXkX0sj4s0iDSO0duB
-	 SqqFEYN0Koj6G937htFJwSrKRdzpKvRq+LXpNOXA4be/cu3Z4gRehpVsijWUk3vftT
-	 DVSa+mRwJTd1Q==
-Message-ID: <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
-Date: Wed, 2 Dec 2026 16:10:37 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VA5JWEfT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=d8vzM32rrQdeRbWil/5OwO8XZE2nsCStrJFikyBDfwD0wSI09PgHUf15AaWslg/Tv6l8kJOkLF5HCxFs3mn781SiAHkiXfPz/pEylMFuIDWF6IxEyPzg426gfs31QIgA1slR4AYF6nrqvdSIFJmsK4ZwchCtXJEkTL+Q28cexjN4uZbDKZGJHMXQ80VaEeQ9X9r8nNkICsKoBecNozvoHfR/TC6y55149Ghwwv5TxgumVExNmevJPwKJskq7YfpQZKVlCBjVrHzP1/LzHWzBdETT1KGFmFh0ufqyGHL5tYogB2pzwG1DZw4uG8v49W0faTLCEbjA8ygwthqjzKWERg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Qdv74NHGCgYJqPSMJ3z9ixUJz2pQNDlVnin+i5w9ALY=;
+ b=D5qRDGWbLyNRRT35R1neJDphplq9Snss8OXqncT9X6nD+JmK6c2vx3U/+ayxDlzuuziGasVHCUQSIjhUCmPBUeAJKqTezldphUQa+E3W8BXIE2SsLOh1nKbX32PSyMA6jxldVBKEEXpIh0B3Udjwyn5XmVEAK81Gp9NDRQS7+5JUDqVADs0sVsxc2RJnGXUG1uopw4RyUAkE8OLFTz49xKr1QXUO10XPkTCWTuzqgGUU6Fe406GGCbcYQSNhibvecrGVzO6GcXWpLIEq5j5R8kIELQfxHeEDb15NyCAfiqt+UcDOH9J3CDoWJ1s1os5FrtJ9atlY7ilUBv5dKkKyxg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Qdv74NHGCgYJqPSMJ3z9ixUJz2pQNDlVnin+i5w9ALY=;
+ b=VA5JWEfT3q9cGRW2EYWh2pF47OSyNt53p4Z9q5onLNDbn/Sirig7T2/H+z+p++k+31vkUJ708Xgl7wI6D2d65e4zEbYbluUc+tsct7fs03qZqjr87EX/qIw/Cc0/A8y2CRL2iHo/HGYa1uTyCGzXsx693+M4Hi/38evkArYBkORLHityuuC4MdwsSesQAKbN04CCZ5Fvw2EFdnF0mu+z9LYSBp9aGn0l1SizVo81XhhWNov0zE6gVDk6a1hOnTNqXYiJbS1HGvbbNvzkJupG/Yq9jyBSHSH6ibAAyeG1YmfGVKBiRHsPkcF+q4xp2vZsq5GG3wgmJ3lqKi/DPc4UIw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by CH4PR12MB635819.namprd12.prod.outlook.com (2603:10b6:610:509::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 18:27:07 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
+ 18:27:07 +0000
+From: Andrea Righi <arighi@nvidia.com>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Josh Don <joshdon@google.com>,
+	Vineeth Pillai <vineethrp@google.com>,
+	Peilin Ye <yepeilin@google.com>,
+	Zhi Wang <zhiw@nvidia.com>,
+	Lee Trager <ltrager@nvidia.com>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Himadri Chhaya-Shailesh <himadrics@protonmail.com>,
+	NchangRoy <royfru44@gmail.com>,
+	bpf@vger.kernel.org,
+	sched-ext@lists.linux.dev,
+	nvdimm@lists.linux.dev,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 bpf-next 0/5] bpf: Import external pages into an arena
+Date: Wed,  2 Dec 2026 19:23:12 +0100
+Message-ID: <20261202182648.2239421-1-arighi@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MIXP293CA0009.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:290:8c::7) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -51,133 +126,229 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
-To: Mike Rapoport <rppt@kernel.org>,
- Suseendran Bhaskaran <suseendranb@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams
- <djbw@kernel.org>, Alexander Graf <graf@amazon.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Changyuan Lyu <changyuanl@google.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang
- <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>,
- Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>,
- Mark Rutland <mark.rutland@arm.com>, Michal Hocko <mhocko@suse.com>,
- Oscar Salvador <osalvador@suse.de>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Peter Zijlstra <peterz@infradead.org>, Pratyush Yadav <pratyush@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan
- <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
- Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka
- <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
- kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev,
- x86@kernel.org
-References: <20261202001946.1226273-1-suseendranb@google.com>
- <axAvBGwomUIAwRLo@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <axAvBGwomUIAwRLo@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|CH4PR12MB635819:EE_
+X-MS-Office365-Filtering-Correlation-Id: 448b83b7-46af-4989-3779-08df50a1def2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|18002099003|10067099003|56012099006|261102130727099003|261028144727099003|261021135927099003|261102123227099003|261022075727099003|261021121427099003|261022105027099003|261021123027099003|261026121527099003|261026140227099003|261009223027099003|11063799006|6133799003|4133799003;
+X-Microsoft-Antispam-Message-Info:
+	lNRUHnX+1MkiozFOR/uo64g0vFB3l2YDLogZ5dzKWnogh78S1RIVW8N7F/cmYmU30gtMlQmx55wBZsbgYPSSbVb6frOnf1mUv2/5Q9upZy6nbZgC55zOYC/1SnJKyt8aTn2Q0gbydkmlQrsE9GB4pxmfhAitsewsZy4LdM13U8K1Z7TbbkT3gD+TPqT4W8vOIBh3e0xDczyCCi2cnHclfRzJApIQVgPdRiLuHW41FWHE4kB2xyU5rGryGMjcjlpDCjFicoIzEkt822kWN+LPA84B3+ckiFs1fzk1s0wR8JAUU09Vz8ZE4IkgKwzE8//vImVtedyhXnIBJJ0qAXhPTtMcS8aFyUquq4JU4AM/P/rxBxBN9FN+SXG6SGcUXyDuWRdCZmcfE8OWsv9zZS+eIbmL4WwOSPycmL357xrsSySiSpdRjmVu4+D8j7Fos2nm4by7ZUk0G3toVF4Vdqx92P4VddkUSsd30lptjDu7D8Vz7aQCGzub3wVW5Czq+o2dds8NGw4kh+eoABJuUAAqxl6UoAejxzTfNiJN5P9ybJlAMxL2PHVyKvCLtTv299CZKv7gMBjzRDdns73trG8gAnXoIbqolBxkGaJ3Ocu3MQSBRw/VZub1Eem6IZBymqHaP9jSYX8AfezZsrkJ50RcYgvIBayftA2ZzQzxylar0+g=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(18002099003)(10067099003)(56012099006)(261102130727099003)(261028144727099003)(261021135927099003)(261102123227099003)(261022075727099003)(261021121427099003)(261022105027099003)(261021123027099003)(261026121527099003)(261026140227099003)(261009223027099003)(11063799006)(6133799003)(4133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?4Uv8NPjz5xNznpW7A+xzYc6rNY8J3nfKKP6Fa55BF9LaPOZ6R1qMBc+GMkCf?=
+ =?us-ascii?Q?VVvpO1dVczuBKCUU/T2P76JeB9BD0s8cMuHH9QAlJBOSJSj0NMMclB+p+xpS?=
+ =?us-ascii?Q?dAL78Zhp4M5Uj5K3VKbH698XhfT4XYZNc4dc8zVveFqKbjEz3m6zKE++MnRd?=
+ =?us-ascii?Q?r5zg2rdITLkAW5PhEVtBmFqYkYHWlGnu0p2D8sweanpA93lbVJAo546HYxln?=
+ =?us-ascii?Q?9zO9cLdjrqbm9Y23kSefGodK0e1SiVGhz59M/GB/iGmU3yGdK9TtLFnCc8Xh?=
+ =?us-ascii?Q?9kRUUPP/DbOm6e2UV4CSnlv/5cGtkaD7ATVbD1TkzxUzC4Qvz56rzMZK0cI1?=
+ =?us-ascii?Q?c4MtLfdmhVh+nVJJA8UohCTMdGJUAoRh5vz69MIdZDx4BAAvzcvtdBx5pwru?=
+ =?us-ascii?Q?3tSlIPZ7REPRsfx3qku8+TsyqpyII2HkzYx9QJQ8jM4KUjD2nAF/y/GdsTje?=
+ =?us-ascii?Q?HO0NzT4uZFGE/C2+mDKoRK8HHiT624C/arK8t/cKXbql6oGjPVLIVzmfMLqD?=
+ =?us-ascii?Q?+KfV4Rqif9X9JWvBmx/cmxVHhIczkCfVj/is3Y5SFd0LLFbPgN5KUjMRdEt0?=
+ =?us-ascii?Q?v2sDMZZQ1aO/yvYW1VBZbao1NFcRCLMCOr+QTx0haFVo/wvHFH1hJ80PdFEH?=
+ =?us-ascii?Q?UNXIHbw59eCBaN8gYHUeeuvuRcZfCHqCNMdacc5QjDNeDfW9IV8M9WfQqsRo?=
+ =?us-ascii?Q?h1Ob9u0n1tDeX2lQBGKdo8udRJ43UxDuI2/BvTRWqAKlaxvvVoqR/pDJPX0r?=
+ =?us-ascii?Q?ZUBJVynYjWjGuLz1Z+GAVbHVVFl07GrWbVsa77IgudBpG4zwU3yVy1tw59oC?=
+ =?us-ascii?Q?XyH7xDh7ZHAlfZSSzL29EqNcvaCaQoFepr48P+lqlPDencUFMQM1xyFityyX?=
+ =?us-ascii?Q?tmpYVcyUiNm8jWyZkFk9Cw7UTzWzsH/dSTW01VOAKggfxk09tlr8iD49Zknh?=
+ =?us-ascii?Q?CYVQI4PXnXLODhe7kW0+qVP2RsPKv6hO2rcLNfyAI3O998pXr+W7q8b7V9xf?=
+ =?us-ascii?Q?DnfS5+nLuO0WJbxwiMjob0k/Rp/BzG3rIsPBX8XwnX2ghCZhOex8dFM/HeTy?=
+ =?us-ascii?Q?gkYrzJKqZ44e/LpQp3Gx1LU33ZiT/PgFHtNPw2dJbnwLT0sxer/MrA/KcYax?=
+ =?us-ascii?Q?CBLDsDJNxc1Ap9xgcnh4BqqwKKslGrAbELRAw5dwjasKD8qg3zAmG9BiQRYz?=
+ =?us-ascii?Q?PqroMAmSPR3a80bxlyl260QPi/vxkXBYDK7EmituBVpwoypTDZv13QEegY+G?=
+ =?us-ascii?Q?Ck7b/j3ZxJXWMP9odNcP1I2Lxj+NsfQfKuBMRIwk6sXUFKGtvlyYNSe2syJa?=
+ =?us-ascii?Q?7o90LjLmiPRIP/iZZw6NXL3RYpKv8BP9izzK4Ntc9/4iLwJEmvhv1Z45DjPC?=
+ =?us-ascii?Q?txzlucSOyoWrFIWVtfCebP25H1R7kodDx7dTxVMj6F+wdtH8rnYJmFz6aPnH?=
+ =?us-ascii?Q?9e9Xlc35pIW5cfQvSIG3HudK7/oBvXW6MEuKV4AegPP0yw2aexgY9bIh/Pnp?=
+ =?us-ascii?Q?Ohm/QY5s62hf5WLqBvP+AyzwWVhi0RZKwQDhfxgHoczqODuyp5h9KkIzmzNj?=
+ =?us-ascii?Q?LTIc6HuERpsMb8AvypWzBrmCvcj9rVBHubNg/1bzVB8NbDpkvBkxVlwiFZdQ?=
+ =?us-ascii?Q?iPvsrLDaCT4GcUk5OaF+GzcFcCRDD6VW0B2Sla2TrTSVDWQ935YkeIOj9yif?=
+ =?us-ascii?Q?IXFDjwmYsdfqfD6mFFiIBOfWt+mVcnT+ojTXtScfuUgGxDw5?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 448b83b7-46af-4989-3779-08df50a1def2
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:27:07.2223
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4Khauf0rZQjzmzTkNqzLPA9FYNnElBQRXq/JQAn+ys5Kn8RG/9GVjiwjxg/JCnAcR/bKO6SUSq0iWGN7I2xbuQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR12MB635819
 
-On 12/2/26 15:45, Mike Rapoport wrote:
-> Hi Suseendran,
-> 
-> On Wed, Dec 02, 2026 at 12:19:35AM +0000, Suseendran Bhaskaran wrote:
->> Many server workloads need a portable, NUMA-aware way to carve out large
->> aligned regions of DRAM at boot -- keeping only a modest pool of System
->> RAM per NUMA node for the host kernel while handing the rest off to
->> external memory consumers outside the buddy allocator and boot vmemmap.
->> Common use cases include character DAX (/dev/daxX.Y) backing guest VMs
->> across KHO live updates, /dev/pmemX block devices backing fsdax
->> filesystems, and other driver-managed memory pools.
->>
->> Today there is no portable way to establish that split at boot across
->> x86_64 and arm64:
->>
->>  - EFI_MEMORY_SP ("Soft Reserved") requires per-host firmware setup, is
->>    absent on arm64 DeviceTree, and defaults in dax_hmem to routing via
->>    dax_kmem (where onlining overwrites backed VM memory across KHO kexec).
->>  - memmap=nn!ss is x86-only and ignores NUMA topology and firmware holes.
->>    For example, booting a 2-node x86_64 host (512 GiB total, 256 GiB per
->>    node) with memmap=448G!64G leaves NUMA node 1 with 0 kB of System RAM.
->>  - cma=, hugetlb_cma=, and reserve_mem= keep pages in System RAM, paying
->>    ~16 MiB/GiB of boot struct page arrays upfront and preventing
->>    ZONE_DEVICE or driver-managed attachment.
->>  - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
->>    after early allocations (and boot RAM cannot be offlined on arm64).
->>
->> Design
->> ------
->> This series adds CONFIG_EXTMEM and a single boot parameter:
->>   extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
->>
->>   <nid>|all    target node, every node with RAM, or any node if omitted
->>   <size|max>   bytes to carve (multiple of <align>), or "max" for all
->>                available aligned RAM above 4 GiB and keep=<size>
->>   <align>      power-of-two alignment >= section size (default: 128M on
->>                4K/16K pages, 512M on 64K pages)
->>   keep=<size>  minimum System RAM to leave uncarved on the target node(s)
-> 
-> I agree that we need a generic way to define memory carve-outs, but I doubt
-> that a command line parameter is the way to go.
+As discussed in the BPF track and the sched_ext microconference at Linux
+Plumbers 2026 [1][2], shared BPF arenas can provide a generic channel for
+bidirectional zero-copy communication between BPF programs running on a host
+and its guests, for example to exchange scheduling hints between host and
+guest sched_ext schedulers.
 
-+1
+This series teaches the arena to map pages that it didn't allocate, based on
+Alexei's prototype [3].
 
-And I am also not convinced that we want more of special+weird core-mm
-infrastructure KHO for ("mm/extmem: preserve carved regions across KHO kexec").
+Background
+==========
 
--- 
-Cheers,
+An arena can only map pages it allocated itself, so its memory can be shared
+only with the BPF programs and the user space that map the arena. A host and a
+guest have no such mapping in common: they need an arena that maps memory
+supplied by something else, such as the VMM or a paravirt device.
 
-David
+Design
+======
+
+The arena gains a single primitive, which maps pages supplied from outside at
+a free arena address. Each call creates one import, kept in an interval tree
+with its pages, which belong to their supplier, not to the arena:
+
+ - bpf_arena_free_pages() over any of them releases the whole import: the
+   pages are unmapped and given back to their supplier, and the range goes
+   back to the arena, so the arena doesn't grow as guests come and go,
+ - they are released when the arena is destroyed,
+ - they are not counted in the arena memory usage,
+ - the arena mapping raises SIGBUS on them (SIGSEGV with
+   BPF_F_SEGV_ON_FAULT): user space accesses them through their supplier.
+
+There are three ways to supply the pages. Two are sleepable kfuncs for syscall
+programs, one for each side of a host/guest shared arena, which work with
+existing VMMs:
+
+  int bpf_arena_import_memfd(void *map, void __arena *addr,
+                             u32 page_cnt, int fd, u64 off);
+
+Host side: pins the pages of a memfd, or of any file on tmpfs or hugetlbfs,
+with memfd_pin_folios() like udmabuf does. The host hands the same file to the
+VMM as a memory backend, with no change to the VMM.
+
+  int bpf_arena_import_dax(void *map, void __arena *addr,
+                           u32 page_cnt, u64 src);
+
+Guest side: the VMM exposes the file as a virtio-pmem or NVDIMM device, which
+the guest turns into a device-dax device (/dev/daxX.Y). The kfunc pins the
+device-dax pages mapped at an address of the calling task, and holds a
+reference on their dev_pagemap until it releases them. It needs CONFIG_DAX=y.
+
+Both kfuncs act on the current task, its file descriptors or its address space,
+so they fail with -EPERM in async callbacks, which may run in another task.
+
+The third one is a kernel API, for suppliers that own the pages, such as a
+paravirt transport:
+
+  int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr,
+                              struct page **pages, u32 page_cnt,
+                              void (*release)(struct page **pages,
+                                              u32 page_cnt, void *priv),
+                              void *priv);
+  int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr, void *priv);
+
+The arena calls release() once it no longer maps the pages, whatever the
+reason. bpf_arena_unmap_ext_pages() revokes them synchronously: when it
+returns, BPF programs can no longer access the pages and release() has run.
+release() is called under a mutex of the arena, so it must not take a lock
+that is held across bpf_arena_unmap_ext_pages(). The only user in this series
+is bpf_testmod: the API is meant for transports like pvsched, see the
+discussion on v2 [4][5]. Once one is available, bpf_arena_import_dax() may be
+deprecated in favor of it.
+
+Both sides then see the same pages as arena memory, at an offset known to both
+of them, so they can agree on a layout in-band, with plain BPF loads and
+stores, and keep pointers to it in the rest of their arena state.
+
+Use case: paravirt scheduling
+=============================
+
+The git tree below has an additional [DEMO] commit, not meant for upstream,
+that provides a real, tested use case of this functionality: a pair of
+sched_ext schedulers, scx_pvhost on the host and scx_pvguest in every guest,
+which share a few pages per VM through their arenas. The host publishes which
+vCPUs it has preempted, its idle CPUs and every VM's fair share of the host
+CPUs; the guests publish their demand and the state of their vCPUs. With that,
+the guests stop queueing work behind preempted vCPUs and fold onto their share
+of the host CPUs only while that pays off.
+
+On an NVIDIA Vera host (arm64), with 8-vCPU VMs on QEMU or Firecracker, at 2x
+and 6x overcommit, compared to stock VMs, the paravirt pair is 2.2-3x as fast on
+hackbench, 1.3-1.9x on a kernel build and serves 1.6-2x the requests of schbench
+and nginx; tools/sched_ext/scx-pvsched.md in the [DEMO] commit describes the
+design, the results and how to run it.
+
+Known limitations
+=================
+
+ - Imports are released whole: freeing part of an import releases all of it.
+ - Imported device-dax pages keep the device in use: unbinding it blocks until
+   the arena releases them. Revoking them would need a notification from the
+   dax core.
+ - BPF programs have no machine check recovery: on a real NVDIMM, the supplier
+   has to keep bad pages out of the arena.
+ - There is no doorbell: the sched_ext use case polls the shared pages at
+   scheduling events.
+ - Confidential VMs would need the guest to keep the shared pages shared with
+   the host, which the device-dax import doesn't handle. A paravirt transport
+   can do that before it maps the pages with bpf_arena_map_ext_pages().
+
+References
+==========
+
+[1] https://lpc.events/event/20/contributions/2429/
+[2] https://lpc.events/event/20/contributions/2482/
+[3] https://lore.kernel.org/r/DM6HVNSP3USV.AJSWS289Z3I9@gmail.com/
+[4] https://lore.kernel.org/r/CA+HDTgQ0mx0PgXDps2h2kd8TbJsFWOmJGJmDRGEHZgBZ_qSVwQ@mail.gmail.com/
+[5] https://github.com/pvsched/linux
+
+Git tree: git://git.kernel.org/pub/scm/linux/kernel/git/arighi/linux.git scx-pvsched
+
+Changes in v3:
+ - Make the import kfuncs fail in async callbacks, with bpf_in_async_cb(): from
+   a bpf_task_work callback, a program could import a memfd of another task
+   (BPF CI bot)
+ - Add bpf_arena_map_ext_pages() and bpf_arena_unmap_ext_pages(), to let
+   kernel code import its own pages and revoke them synchronously, and release
+   all the imports through a callback of their supplier (Vineeth Pillai)
+ - Protect the device-dax import from a concurrent unbind with the dax SRCU
+   and dax_alive(), instead of get_online_mems(), which could deadlock with
+   mmap_lock; this requires CONFIG_DAX=y, the kfunc returns -EOPNOTSUPP
+   otherwise (BPF CI bot)
+ - Add a preliminary patch that declares inode_dax() in linux/dax.h, needed to
+   call dax_alive() on the device of a device-dax mapping
+ - Accept tagged addresses in bpf_arena_import_dax() (BPF CI bot)
+ - Document that importing a range of a memfd with holes allocates their
+   pages, and which memory cgroup is charged for them (BPF CI bot)
+ - Link to v2: https://lore.kernel.org/r/20261117103028.4105609-1-arighi@nvidia.com/
+
+Changes in v2:
+ - Drop BPF_F_ARENA_NO_FREE, BPF_F_ARENA_EXPORT and the sized bpffs file, and
+   map pages that the arena didn't allocate instead (Alexei Starovoitov)
+ - Import the host's pages from a memfd with memfd_pin_folios(), the VMM uses
+   the same file as a memory backend (Alexei Starovoitov)
+ - Replace the guest NUMA node with a device-dax import, so the guest's pages
+   never go back to its buddy allocator (Alexei Starovoitov, Josh Don)
+ - Release an import with bpf_arena_free_pages(), instead of keeping the arena
+   at its high watermark (Alexei Starovoitov, Josh Don)
+ - Map the shared pages at an offset known to both sides, instead of
+   discovering it out of band (Josh Don)
+ - Track imports in an interval tree instead of a second range tree and a
+   list, so that a release finds its import without allocating
+ - Link to v1: https://lore.kernel.org/r/20261010224902.1232178-1-arighi@nvidia.com/
+
+Andrea Righi (5):
+      dax: Declare inode_dax() in linux/dax.h
+      bpf: Allow importing memfd pages into an arena
+      bpf: Let kernel code import pages into an arena
+      bpf: Allow importing device-dax pages into an arena
+      selftests/bpf: Test importing pages into an arena
+
+ drivers/dax/dax-private.h                             |   1 -
+ include/linux/bpf.h                                   |  21 +
+ include/linux/dax.h                                   |   1 +
+ kernel/bpf/arena.c                                    | 607 +++++++++++++++++++++-
+ tools/testing/selftests/bpf/prog_tests/arena_import.c | 553 ++++++++++++++++++++
+ tools/testing/selftests/bpf/progs/arena_import.c      | 170 ++++++
+ tools/testing/selftests/bpf/test_kmods/bpf_testmod.c  |  90 ++++
+ .../selftests/bpf/test_kmods/bpf_testmod_kfunc.h      |   3 +
+ 8 files changed, 1432 insertions(+), 14 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/arena_import.c
+ create mode 100644 tools/testing/selftests/bpf/progs/arena_import.c
