@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236958;
-	b=pLS9eWAD1Rkvz//BayZ7oQghFuPwNImRk+QdBmYKk8e02HsvF89MiNnilz8i9ivBls5+
-	 BRepQthotjEzAkJZuSPpO+is8B5TnOKTgvjsbPx7d10MAhKWThzT++Nej7F2yh7mmCvLe
-	 c2SoS6MWrwRwSpzpRdk0Eg8vTWaXzX0Pm56ejwOczBa4/8q83xqZOI/24mMweglhPfFFm
-	 9XBHzWM3e+MRxC+xWFnLSYsNitMhzjlBoS0W0FLHTL09Hrlstwmhv+kMXX8NIBy3pRyrA
-	 dehFeHrCF406AeurEjJuP5hp4U2K4sckMxd51Yx3QWoMggNgg0mgStCrYcdmNR4SVTw==
+	t=1796237498;
+	b=M7ZOiDsKrh8JnmSQIMKmczx87XGarVrxqtkaG6AsxPXQyHrGsKYUBqUpqaVmemeDPdfz
+	 BdknGJAOeBptDubM7L45665Aer10O8KxRx+bOd7YLrnaR5RFsJoW3c0MP2+p3IAEJdmB6
+	 v+WscFSQRjWo4LRmtWMPNbvJF6wdlOvrLUa5k5y2a7jOOvbLr8OWlK4TQVG0rggVmpOLN
+	 t+GPfXKH0+h8eWMIfwCwIIf3wtw5HSWYYdAH/KLvmn6EROWK8tRDxjVHy0qxLSq0dnFlT
+	 EiMox8Af6zi0pFTK9e6QagDl8wrePHhOHVGj1ShkqZAr13SKFx6kOgb6uU967gWU4bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237498;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MXUYFLZtP4ZjnUgKeUok90Qc+QFDWtDA/Mn2482Aqc4=;
-	b=nkUr50aq1KAxe968IXtu+M5UVjsNLQ3Y88ysGUWrb8Rjdy4Tfh0WmPNgzRH5a5JL/emn
-	 2lFkc5uhhOWzMjPEbbqV5TFzGErWFBB8/lb1PpZJyaHwVjcQMChqq7VH9U9seJuhq/boj
-	 QTyXC8dSdVCjJ/PQ8Y9ZZNubsXjFl97/tFZdRV6hRk5J2pe1x4oCzeGBpt7Ir6OrrUsrN
-	 /DI/RzVL1QdH4dQBa9OPhADGrAIi/ACbgYqZJngdxtSX5vedSPfY/EQz7wRu0yWxVXj/+
-	 +7N87w38ODB4NFcxHoRG8+hx7uYxkvrNZDD+zbwwmVrSXOVU6b5k4n4/ecWIcjgM8KA==
+	bh=il8w3KU1x2HlXxHsH7a/NU94eMJl4Wy+UxN2NWwUHs4=;
+	b=5ElQYO1lypUc8W5Mu9+C0SM6P6G/+ySwtZTN2KSbdwIQDt5y5QK4JHa69WdLzGUcqt9q
+	 pnziHMof8PyygXzEmPhnIvzEAaW8DyPev+Y2Uas45TG4A4gj25mynUXhGBnh92Xj0T7N0
+	 lVEpAeuZaLzWHM/80q7lNGkwY7rUGGqXoPiMMe1IPtNQDDsTRppqONGOkTZCBPNZWjYNe
+	 44Wn4h6PqKvFNOmzBnBtd/q332X3Vs2fSvHCUgXBy8ngltw8WMxvdvfqWOVgPjAnPTD0U
+	 KVFopjIqkog9n5w52dTmhiPbWJROZgxZ4cLIfxF/fn/wu3ybMoZpfdIxSSQNfL20H0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+zdH0da;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k503Jok4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BCB606A6A9;
-	Wed,  2 Dec 2026 18:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E25606A693;
+	Wed,  2 Dec 2026 18:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+zdH0da
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BF0A1F0089F;
-	Wed,  2 Dec 2026 18:42:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k503Jok4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9531F00893;
+	Wed,  2 Dec 2026 18:51:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796236957;
-	bh=MXUYFLZtP4ZjnUgKeUok90Qc+QFDWtDA/Mn2482Aqc4=;
+	s=k20260515; t=1796237497;
+	bh=il8w3KU1x2HlXxHsH7a/NU94eMJl4Wy+UxN2NWwUHs4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A+zdH0da8z+1X4gkH7gvI7LyqeRbAf7osF+56VZC7YR1lxY8HNmIFOxi8gGeB7GgX
-	 /dbXP+VfjSKJWvWMWgKGyhS25FVKgoY62eHROVBIZzL3I+Askjf+gVPME12crVmKXN
-	 /zuAc24FkdTp71oh04uDMGJb8sTypAJk0qhvyIWtSa8Tbl5yJChoaj4dgFj25A1R4s
-	 loiFpxn945OVKt8CMVJukwriEpev0L+sTe0zUjzeGfng363ODuu4evkJ5zZZ4CEZyk
-	 jULiAcrHn6nDdYRv7eJYlaPzgWqSjcTbIdrU0OdVKLtSsaqWL4YCFQT4J/isqk1FQL
-	 SNLcUy496oJLg==
-Message-ID: <sashiko-outbox-246443@kernel.org>
+	b=k503Jok4B7ILWBXOzJFSiR3Gauqfp/z/C7aqGMexEXJuxQLq97wma6zCQu704tGdX
+	 tPB4ufUUOZBqwB2P8fTEDvgguh0iCjtKP1wmRmzD0sJnxdKBk9EegedOJeHMML4yj6
+	 tICnEcbE1zQtfmmgIBiBeORpdd80XCEH4QEpeMI5VaAO5mogCy5pnxdw4uCmgzTv3U
+	 LJw/plRjjIPUWDiFpMvRzOcd3eXRYBt8MTC4C+jCsRD4Fm+tt1api/qqDlktkehJPT
+	 iQkmCgfamGvRZcQjp66cx9oJE1u55oxl9eR7WlApQhXIg1wfrKSl3XsMlFqCXxfFW0
+	 EyuhzajOQa+cg==
+Message-ID: <sashiko-outbox-246494@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] selftests/bpf: Test importing pages into an arena
+Subject: Re: [PATCH 2/5] bpf: Allow importing memfd pages into an arena
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrea Righi" <arighi@nvidia.com>
 Cc: bpf@vger.kernel.org, sched-ext@lists.linux.dev, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org
-In-Reply-To: <20261202182648.2239421-6-arighi@nvidia.com>
+In-Reply-To: <20261202182648.2239421-3-arighi@nvidia.com>
 References: <20261202182648.2239421-1-arighi@nvidia.com>
- <20261202182648.2239421-6-arighi@nvidia.com>
+ <20261202182648.2239421-3-arighi@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 18:42:36 +0000
+Date: Wed, 02 Dec 2026 18:51:37 +0000
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -60,173 +60,88 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] selftests/bpf: test_dax_invalid() fails when CONFIG_DAX is
-  not built-in
-- [Medium] selftests/bpf: unsynchronized arena_ext state in bpf_testmod
-  kfuncs
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] bpf: redundant TLB flushes, PTE walks, and VMA zaps in
+  arena_free_range()
 --
 
-commit 8cbf53ce81f32ae5f961370e9a60385a4198f27f
+commit d96cf4c4916f7758809e32ec47ce01b90e4ddf99
 Author: Andrea Righi <arighi@nvidia.com>
 
-selftests/bpf: Test importing pages into an arena
+bpf: Allow importing memfd pages into an arena
 
-This commit adds BPF selftests and bpf_testmod kfuncs to test importing
-memfd, device-dax, and external kernel pages into a BPF arena.
+This commit allows BPF arenas to map externally supplied pages and adds the
+bpf_arena_import_memfd() kfunc to pin and import pages from memfd, tmpfs,
+or hugetlbfs files into an arena.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/arena_import.c b/tool=
-s/testing/selftests/bpf/prog_tests/arena_import.c
-> new file mode 100644
-> index 0000000000000..95d7371fd8532
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/arena_import.c
+> diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
+> index ebe4ac74f2196..3721001fa1a16 100644
+> --- a/kernel/bpf/arena.c
+> +++ b/kernel/bpf/arena.c
 [ ... ]
-> +/*
-> + * Only a device-dax mapping can be imported by address. This needs no
-> + * device-dax device: it only checks that everything else is refused.
-> + */
-> +static void test_dax_invalid(void)
-> +{
-> +	char *anon =3D MAP_FAILED, *shm =3D MAP_FAILED;
-> +	struct arena_import *skel;
-> +	int fd =3D -1;
-> +
-> +	skel =3D open_skel();
-> +	if (!skel)
-> +		return;
-> +
-> +	anon =3D mmap(NULL, 2 * ps, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_A=
-NONYMOUS, -1, 0);
-> +	if (!ASSERT_NEQ(anon, MAP_FAILED, "mmap_anon"))
-> +		goto out;
-> +	anon[0] =3D 1;
-> +	ASSERT_EQ(do_import_dax(skel, anon, 0, 1), -EINVAL, "anon");
-> +	ASSERT_EQ(do_import_dax(skel, anon + 1, 0, 1), -EINVAL, "unaligned_src"=
-);
-
-[Severity: Medium]
-Does test_dax_invalid() fail instead of skipping when CONFIG_DAX is disabled
-or built as a module (including kernels built with
-tools/testing/selftests/bpf/config)?
-
-In kernel/bpf/arena.c, arena_import_dax() returns -EOPNOTSUPP before
-checking src alignment or VMA type:
-
-kernel/bpf/arena.c:arena_import_dax() {
-	/* The dax SRCU, below, can't be reached from here if the dax core is a mo=
-dule */
-	if (!IS_BUILTIN(CONFIG_DAX))
-		return -EOPNOTSUPP;
-	/* Kernel code may run the program without an address space */
-	src =3D untagged_addr(src);
-	if (!mm || (src & ~PAGE_MASK))
-		return -EINVAL;
-    ...
-}
-
-When CONFIG_DAX is not built-in, the do_import_dax() calls with page_cnt =
-=3D=3D 1
-return -EOPNOTSUPP rather than -EINVAL, failing these assertions.
-
-> diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c b/tools=
-/testing/selftests/bpf/test_kmods/bpf_testmod.c
-> index 86d25638a7278..57f56bd01bbf2 100644
-> --- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-> +++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-> @@ -1607,6 +1607,91 @@ __bpf_kfunc void bpf_kfunc_call_test_sleepable(voi=
-d)
->  {
->  }
+> @@ -1019,9 +1113,12 @@ static int arena_free_range(struct bpf_arena *aren=
+a, long uaddr, long page_cnt)
+>  	u64 full_uaddr =3D clear_lo32(arena->user_vm_start) + uaddr;
+>  	long kaddr =3D bpf_arena_get_kern_vm_start(arena) + uaddr;
+>  	long pgoff =3D compute_pgoff(arena, uaddr);
+> +	long first =3D pgoff, last =3D pgoff + page_cnt - 1;
+> +	struct arena_import *imp, *tmp;
+>  	struct clear_range_data cdata;
+>  	struct llist_node *pos, *t;
+>  	LLIST_HEAD(free_pages);
+> +	LIST_HEAD(imports);
+>  	unsigned long flags;
+>  	struct page *page;
+>  	int ret;
+> @@ -1042,6 +1139,15 @@ static int arena_free_range(struct bpf_arena *aren=
+a, long uaddr, long page_cnt)
+>  		return 0;
+>  	}
 > =20
-> +#define ARENA_EXT_MAGIC	0xa5e0a5e0ULL
-> +
-> +/* Pages that the module imports into an arena, one import at a time */
-> +static struct {
-> +	struct bpf_map *map;
-> +	u64 addr;
-> +	atomic_t released;
-> +} arena_ext;
-[ ... ]
-> +/* Like a paravirt transport: map pages that the module keeps into an ar=
-ena */
-> +__bpf_kfunc int bpf_kfunc_arena_ext_map(void *p__map, void *addr__ign, u=
-32 page_cnt)
-> +{
-> +	struct bpf_map *map =3D p__map;
-> +	struct page **pages;
-> +	u32 i;
-> +	int ret;
-> +
-> +	if (!page_cnt || page_cnt > 16)
-> +		return -EINVAL;
-> +	if (arena_ext.map)
-> +		return -EBUSY;
-> +
-> +	pages =3D kvcalloc(page_cnt, sizeof(*pages), GFP_KERNEL);
-> +	if (!pages)
-> +		return -ENOMEM;
-> +	for (i =3D 0; i < page_cnt; i++) {
-> +		pages[i] =3D alloc_page(GFP_KERNEL | __GFP_ZERO);
-> +		if (!pages[i]) {
-> +			ret =3D -ENOMEM;
-> +			goto err;
-> +		}
-> +		*(u64 *)page_address(pages[i]) =3D ARENA_EXT_MAGIC + i;
+> +	/* Imports are released whole, also the ones that are only partly in th=
+e range */
+> +	while ((imp =3D arena_import_it_iter_first(&arena->imports, pgoff, pgof=
+f + page_cnt - 1))) {
+> +		first =3D min(first, IMPORT_START(imp));
+> +		last =3D max(last, IMPORT_LAST(imp));
+> +		arena_import_it_remove(imp, &arena->imports);
+> +		arena_unmap_import(arena, imp);
+> +		list_add(&imp->head, &imports);
 > +	}
 > +
-> +	ret =3D bpf_arena_map_ext_pages(map, (u64)addr__ign, pages, page_cnt,
-> +				      bpf_testmod_arena_ext_release, &arena_ext);
-> +	if (ret)
-> +		goto err;
-> +	/* Until the pages are revoked, also when BPF frees them first */
-> +	bpf_map_inc(map);
-> +	arena_ext.map =3D map;
-> +	arena_ext.addr =3D (u64)addr__ign;
-> +	return 0;
-> +err:
-> +	while (i--)
-> +		__free_page(pages[i]);
-> +	kvfree(pages);
-> +	return ret;
-> +}
-> +
-> +__bpf_kfunc int bpf_kfunc_arena_ext_unmap(void *p__map, void *addr__ign)
-> +{
-> +	int ret;
-> +
-> +	ret =3D bpf_arena_unmap_ext_pages(p__map, (u64)addr__ign, &arena_ext);
-> +	if (p__map =3D=3D arena_ext.map && (u64)addr__ign =3D=3D arena_ext.addr=
-) {
-> +		bpf_map_put(arena_ext.map);
-> +		arena_ext.map =3D NULL;
-> +	}
-> +	return ret;
-> +}
+>  	cdata.arena =3D arena;
+>  	cdata.free_pages =3D &free_pages;
+>  	/* clear ptes and collect struct pages */
+> @@ -1059,6 +1165,8 @@ static int arena_free_range(struct bpf_arena *arena=
+, long uaddr, long page_cnt)
+> =20
+>  	/* ensure no stale TLB entries */
+>  	flush_tlb_kernel_range(kaddr, kaddr + (page_cnt * PAGE_SIZE));
+> +	list_for_each_entry(imp, &imports, head)
+> +		arena_flush_import(arena, imp);
+> =20
+>  	if (page_cnt > 1)
+>  		/* bulk zap if multiple pages being freed */
 
 [Severity: Medium]
-Can concurrent calls to bpf_kfunc_arena_ext_map() and
-bpf_kfunc_arena_ext_unmap() race on arena_ext.map and arena_ext.addr?
+Does freeing a range that overlaps imported pages issue redundant TLB
+shootdowns, duplicate PTE walks, and unnecessary VMA zaps?
 
-Both sleepable kfuncs access arena_ext without a lock.  In
-bpf_kfunc_arena_ext_unmap(), two concurrent callers passing the active map
-and addr can both pass the check and call bpf_map_put(arena_ext.map),
-causing a double bpf_map_put() and use-after-free on struct bpf_map, or a
-NULL pointer dereference in bpf_map_put(NULL) if arena_ext.map is reloaded
-after being cleared.
+Because the freed range and any overlapping imports form a single
+contiguous range [first, last], flushing [kaddr, kaddr + page_cnt *
+PAGE_SIZE) and then calling arena_flush_import() for each import issues
+overlapping cross-CPU TLB shootdowns instead of one flush across [first,
+last].  Similarly, arena_map_destroy() calls arena_flush_import() inside
+its per-import loop rather than unmapping all imports and flushing once.
 
-In bpf_kfunc_arena_ext_map(), two concurrent callers can both observe
-arena_ext.map =3D=3D NULL across the sleeping allocations and
-bpf_arena_map_ext_pages(), overwriting arena_ext.map and leaking the first
-map reference (leaving the first import active if bpf_testmod is unloaded).
-
-Also, bpf_arena_map_ext_pages() and bpf_arena_unmap_ext_pages() truncate the
-address to u32 when indexing the arena, whereas arena_ext.addr compares the
-full 64-bit value, so unmapping with different upper 32 bits revokes the
-import without dropping arena_ext.map.  Serializing these kfuncs with a
-mutex and comparing (u32)(u64)addr__ign would avoid both issues.
+In addition, calling arena_unmap_import() before
+apply_to_existing_page_range() walks and clears the overlapping import
+PTEs twice under arena->spinlock, and when page_cnt > 1, zap_pages() still
+takes arena->lock and mmap_read_lock() across all user VMAs even when
+free_pages is empty because only imported pages (which are never faulted
+into arena user VMAs) were unmapped.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202182648.2239=
-421-1-arighi@nvidia.com?part=3D5
+421-1-arighi@nvidia.com?part=3D2
