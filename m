@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170826;
-	b=DxXo1BY+KI6kZFd/HbHbUFyGS1DhBkxU3kERI3Y+tH7JNOFwJ0u4C/SnTqEjtzCw4BQf
-	 K4OHrA6nAQtAgrxFu1Vukp6XJ8gcmxkz4dTPsb+eAboNCGHHbAAhvnkEEOiPF2BXJBsg1
-	 qsXm4aA+wRbcQz+XfZwS3G+D3rhE+IXDcWDoyfRhSxybAnPnPLeTLMcGllac56euYnwdb
-	 Yrz0ux6QruYUzDi0kkUzg3fNuvoOmi8x/dcio9d3SOO1WeB0lWZZ+pyNdBdNJg5T4llaV
-	 tg2Wrp12Jy//Nzoaxd+Wq+UfGED5LCFr85uV9FuF/TIVTNK3AhTKphza89kwR/kcRiw==
+	t=1796170828;
+	b=GfPt4tK4aOcmEnr/f7HzGupMR7COaovVCWXUVi/X5tBskRNpi2lnlOEsdSwW+ULEEX7E
+	 i1wH4vRI6fi4NDnwPjhGcWz5BBz/Ywk1wHCgciCPKXmD4LGxC2hq6X9wwte76/xjpPU3c
+	 WQVvV2GeASRpUkcqHSvsNdm1WN+pu/cQQSxBNwnGLStlOeZhZiSUo7MXVGu6IrXZ5sY6q
+	 ftzlkZWO+6nVPhMyEPlWFVDEGl35rtpB2HLvkMSlgKWNx8mjePcZIDeLIAr9S9OJ0Er3t
+	 bTF8JqC+rgxODVBRkTmEnKSvX9jkanwIVKnHOUzvLjRZM3g+7m7KNH48WFouIjhrH5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170828;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=4+30iyl4mLO4DQ+DvO7qM/KmVRjgolAkbYMXOQY9MCU=;
-	b=hiGSFroYpdNvz1TA5bZeXNLplyFQTAepNk+ssBuDntBa7u5vOB2MprEOHL6/1SEZyo7G
-	 k/hV4Euh8swHHJJ3/H8/MkZ0equ7e98hpEx3OnE24UryN3OEuorea5/ySioDqEyx8fnON
-	 poqLO/09HmFNekLtSe7FjAZCOqti+5LWMu3JQoCaOq3Pz17KGs6s5dw2ipV0cbjhUAAmI
-	 GBmJx1whRLN2f9SOjSg2Iadm1WADZ4PuQPzDyLtizfKtSUrD1f/U/v4+DBkG+Nc63tG6L
-	 jxclPfEF+3PnEtE38LxxWJjyFJNmREBWzjhhXEf3CyHFUrwThl7ERkuOIIU41QSrWWQ==
+	bh=OOTR7VVik+8d3AWLEzzmeQhvJPXVL7UuzYPEGX1b5Kg=;
+	b=iJs0BLldnmsjutnMME+og71tXURZxWzq0G/VuzeRvuUHOXOM7dRKO7jKKhaIcrqptn6f
+	 f0gI3i049Qn1nbEeM++qPFpHfg1r5N2mepzYCwUo0TktE5+X+WBdDXNgnQlrQ+r2cGNR+
+	 3J03O1z29pf47XkRW3dsJdAg5qWdFsG3Oo/e9ONiOdRMhTjc693/DcbwKcyJwoiUieC/F
+	 z1rn2v/W+7Z+YFCH6DporpAOhAVopF3RVTt3PI9KS7IGktU7KJyIuQXvF/oeuT9GSlonO
+	 zTpn9u3YGZvmvicST4/z2haLQT9FXtnANbgjcHb7CsDIyxA938GvsoKFjgNrkymVfig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XXptIxe7;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YBnplhHx;
+	arc=none smtp.remote-ip=209.85.210.198
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D356B60A261A
-	for <nvdimm@lists.linux.dev>; Wed,  2 Dec 2026 00:20:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D356B60A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F5B260A260B
+	for <nvdimm@lists.linux.dev>; Wed,  2 Dec 2026 00:20:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F5B260A260B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XXptIxe7
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f053f95aadso111979585ad.2
-        for <nvdimm@lists.linux.dev>; Tue, 01 Dec 2026 16:20:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YBnplhHx
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8a08903566dso8819550b3a.0
+        for <nvdimm@lists.linux.dev>; Tue, 01 Dec 2026 16:20:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170825; x=1796775625; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796170827; x=1796775627; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4+30iyl4mLO4DQ+DvO7qM/KmVRjgolAkbYMXOQY9MCU=;
-        b=XXptIxe7mQjH/S5rzDb81EqSo9tAOFRuvlMMbp/rFqybNkHbo9+EL0g0HHvFmKIlSD
-         wp2m/KW1i5kJ7Q6Lh268qp3ipJdu30Z1/gM6gj8G9QyXcXEokzPKr32c4aKF47GRnlni
-         nD9H7YWmsnvmHYMnt+/exy73HRgt7vdxhaIFrmEv/IRhZgU1rKN8zwZxQWpMvrLlpX1T
-         H+/hzv9pGdUc9JzYnKFj6RKqW7c/zDOYpDdUlnpSV5xyUV7OO6HTkGAAlVfF8qd1rzFy
-         tXGeqkzweZHCWEZbvzXuvSHC6BxBnTth1AdR82HVtBvJhFBuXqVyJrXH1E2n0m31K3jE
-         CAVw==
+        bh=OOTR7VVik+8d3AWLEzzmeQhvJPXVL7UuzYPEGX1b5Kg=;
+        b=YBnplhHxsrW7w4BDXvszaXIhuoA8kW8Cky0zVJZDVQt5Y59rvHh24JDhhl7TXC4MfU
+         W9tM8Dr8jqHDQZ9YXgj/IQqB2EEI4WuQf8BoMX3KvVr3ALDDZRW8BWgu4guZ7qW1SsLZ
+         66VSSOCAHnS5lQMrC9Jee4z8vG87n5ghoGNnh9CU3ioK2FfecBiOhLG+hqWnj1+YNDHy
+         fAabbH18NUmy1NgJvRKbdwG+RqB8VdUXL9ADGA7vN5enVnn1Xmj64nm7D6n7A/hnQNjY
+         NMp6ofzdUFME2TcfM/8XavVPzww954VCI+xXkKdr38jD74W3Rvi1KJVNhzzb2OtLFRYI
+         1ypg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170825; x=1796775625;
+        d=1e100.net; s=20260707; t=1796170827; x=1796775627;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4+30iyl4mLO4DQ+DvO7qM/KmVRjgolAkbYMXOQY9MCU=;
-        b=V3MTHzNGaEUl4LDi9AOzQRmomhwsMWnznkOEZmJSdTcMCZTr/703gOK/AzJh1Q+WpJ
-         qvaYDzQ3UJbSeQmRvn01CYBuyRn2u/U1bkmnb3TE2OPko9kaPE6R3wwVBnb4VJrDOwQL
-         kfuquuDYZgOGFtoFq4PU1cE++Hfc+UAcFrRj4trPb3a5oegY8AJvFA/DldVhpg7wcv6l
-         G2OLf2SuAWcopL8ETyMP6Z2I7O8O5AwkKRs0LvIN5nwLu8WzF9XFQewUm51kGXtE1ecm
-         dnYZxM2P/wlMZdzP4KwML0yLiBhzVB/eT3SB3z5CCPAKjnPzpmq5cxw1QrwgH2QD7++G
-         EgsA==
-X-Forwarded-Encrypted: i=1; AL+hErFzz9Kgq64/gBMnR7hz4s4pNRSUr2fL0JjWsNUUE+pllrvuvgmUROnk3c9/iSKc/HusOznPlYU=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9zoq6Fkzj15JtCQv3yDiMYV1HOA8BGXcoNLCwCL0Vdepj7KRs4
-	Q7/TjZV+Yev20g6qeaJkTNd5MGaF2+Ra7OolaQsC/Pw+yYkMqZQN2aCY68JRMeEOUQwomLEbk4y
-	L+KlpJYRixOqJkLaarXs1KXxCyQ==
-X-Received: from pgcjt8-n2.prod.google.com ([2002:a05:6a02:8b08:20b0:cdb:4f65:709a])
+        bh=OOTR7VVik+8d3AWLEzzmeQhvJPXVL7UuzYPEGX1b5Kg=;
+        b=xAmWrI3EM4FJ6yeJU9o4RaZvWKBlf7Wt79a6j+8oMRU6xU59QMIw+PBIq+wA/M5DW/
+         etFJ7oX8Cl8JyuoKOYYzZfldUTnIcgQxBRT9F0ZvJhN8IjDYP4GR/ZMoN2dJkA81iPNS
+         LBN7KMBtFfN+RN780l51O3MmWQrfqnY1AR8xl4RdIlsZO9vgCWXj57NTMqGKlQN+ZEGx
+         TTq3b+YXs1rn/+WSdUcZ3K+k8ruNmGWe6IQ6D368U4r28GXCRFdlXv6a7cqYlFIeiHe8
+         5g7qcGzsry2iM4h/lZLPHE2LQ0mSt+4n2/5EYg+aP/UmmjQ7Z5aS3fBbtiwdlOKKSuWb
+         3Kcw==
+X-Forwarded-Encrypted: i=1; AL+hErE6Ayfpe8+9vTibVVtSp6WF24Umrz/bxARjitVvx60S8GIqqtwc0P+xUHyQegonvm4g3TgkRYk=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/WWTMQjcKw0CCMX5Rl7af46Ue1qqhI5SU4LsCuM7xkvm80mvgk
+	ZY0VgVbb8TRquVmcvcwXe2ZtieJyb/z1ix/KpCjdE8IRGthUEOTmdyKLyg+T67+k+dO1G2buL2I
+	p6CPU/f+7nRLSBl6ls11S2zFeUg==
+X-Received: from pfbld1.prod.google.com ([2002:a05:6a00:4f81:b0:88f:f68e:660b])
  (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:24b:b0:2e9:9bac:2e90 with SMTP id d9443c01a7336-2f03f1aa1d0mr344405095ad.65.1796170824809;
- Tue, 01 Dec 2026 16:20:24 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:19:44 +0000
+ 2002:a05:6a21:a4a:b0:3fa:c74c:756c with SMTP id adf61e73a8af0-4014e45e611mr30249926637.35.1796170827061;
+ Tue, 01 Dec 2026 16:20:27 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:19:45 +0000
 In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202001946.1226273-1-suseendranb@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001946.1226273-10-suseendranb@google.com>
-Subject: [RFC PATCH 09/11] nvdimm/ramdax: support binding extmem platform devices
+Message-ID: <20261202001946.1226273-11-suseendranb@google.com>
+Subject: [RFC PATCH 10/11] x86/kaslr: avoid placing kernel in carvable high
+ memory when extmem= is set
 From: Suseendran Bhaskaran <suseendranb@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
 	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
@@ -105,99 +106,83 @@ Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.c
 	Suseendran Bhaskaran <suseendranb@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Block-backed fsdax filesystems (such as XFS or ext4 mounted with -o dax)
-need /dev/pmemX block devices on the libnvdimm bus rather than character
-drivers/dax devices.
+Cold-boot extmem= switches early memblock allocations bottom-up, placing
+direct-map page tables right above the uncompressed kernel image.
+Physical KASLR scans all RAM without checking extmem=, so placing the
+kernel above 4 GiB lands the image and page tables inside carvable high
+RAM -- breaking 1 GiB contiguity, preventing a clean max carve on
+secondary nodes, or causing fixed-size carving to fail with -ENOMEM.
 
-Allow CONFIG_RAMDAX when CONFIG_EXTMEM is enabled (including x86_64
-configs without X86_PMEM_LEGACY or OF) and match "extmem" platform
-devices via driver_override alongside OF pmem-region and e820_pmem (also
-enabling ACPI arm64 hosts), registering each IORESOURCE_MEM range as a
-labeled NVDIMM DIMM.
+Prefer physical KASLR slots below SZ_4G on cold boot when CONFIG_EXTMEM
+is enabled and extmem= is set, falling back to mem_limit if no slot
+exists below 4 GiB. KHO bootmem placement and virtual KASLR are
+unchanged.
 
 Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
 ---
- Documentation/admin-guide/kernel-parameters.txt |  4 +++-
- drivers/nvdimm/Kconfig                          | 14 +++++++-------
- drivers/nvdimm/ramdax.c                         |  7 ++++---
- 3 files changed, 14 insertions(+), 11 deletions(-)
+ arch/x86/boot/compressed/kaslr.c | 30 ++++++++++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index e75b35d9a66b..d25265bb0095 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1704,7 +1704,9 @@ Kernel parameters
- 			dax_hmem matches "extmem" devices by default, exposing
- 			device_dax instances at PUD or PMD alignment (configurable
- 			via daxctl, or left idle at boot with
--			dax_hmem.region_idle=1).
-+			dax_hmem.region_idle=1). Regions can also be bound to the
-+			ramdax driver via driver_override to expose libnvdimm
-+			/dev/pmemX block devices for fsdax filesystems.
- 			<align> defaults to and must be at least the sparsemem
- 			section size (128 MiB on 4K/16K pages, 512 MiB on 64K
- 			pages), and <size> must be a multiple of <align>.
-diff --git a/drivers/nvdimm/Kconfig b/drivers/nvdimm/Kconfig
-index 33d83623bfc0..2a094ed1dba0 100644
---- a/drivers/nvdimm/Kconfig
-+++ b/drivers/nvdimm/Kconfig
-@@ -99,21 +99,21 @@ config OF_PMEM
+diff --git a/arch/x86/boot/compressed/kaslr.c b/arch/x86/boot/compressed/kaslr.c
+index 290153818d0f..73c672d6f2ae 100644
+--- a/arch/x86/boot/compressed/kaslr.c
++++ b/arch/x86/boot/compressed/kaslr.c
+@@ -33,6 +33,7 @@
+ #undef _SETUP
  
- config RAMDAX
- 	tristate "Support persistent memory interfaces on RAM carveouts"
--	depends on X86_PMEM_LEGACY || OF || COMPILE_TEST
-+	depends on X86_PMEM_LEGACY || OF || EXTMEM || COMPILE_TEST
- 	select NUMA_KEEP_MEMINFO if NUMA_MEMBLKS
- 	default LIBNVDIMM
- 	help
- 	  Allows creation of DAX devices on RAM carveouts.
+ #include <asm/kexec_handover.h>
++#include <linux/sizes.h>
  
- 	  Memory ranges that are manually specified by the
--	  'memmap=nn[KMG]!ss[KMG]' kernel command line or defined by dummy
--	  pmem-region device tree nodes would be managed by this driver as DIMM
--	  devices with support for dynamic layout of namespaces.
--	  The driver steals 128K in the end of the memmap range for the
-+	  'memmap=nn[KMG]!ss[KMG]' or 'extmem=' kernel command line or defined
-+	  by dummy pmem-region device tree nodes would be managed by this driver
-+	  as DIMM devices with support for dynamic layout of namespaces.
-+	  The driver steals 128K in the end of the range for the
- 	  namespace management. This allows supporting up to 509 namespaces
- 	  (see 'ndctl create-namespace --help').
--	  The driver should be force bound to e820_pmem or pmem-region platform
--	  devices using 'driver_override' device attribute.
-+	  The driver should be force bound to e820_pmem, extmem, or pmem-region
-+	  platform devices using 'driver_override' device attribute.
+ extern unsigned long get_cmd_line_ptr(void);
  
- 	  Select N if unsure.
+@@ -74,6 +75,7 @@ static unsigned long get_boot_seed(void)
+ #define MAX_MEMMAP_REGIONS	4
  
-diff --git a/drivers/nvdimm/ramdax.c b/drivers/nvdimm/ramdax.c
-index 4efffc3ee5a0..4fb90e8cc018 100644
---- a/drivers/nvdimm/ramdax.c
-+++ b/drivers/nvdimm/ramdax.c
-@@ -206,7 +206,8 @@ static int ramdax_probe(struct platform_device *pdev)
- 	if (np) {
- 		if (!of_match_node(ramdax_of_matches, np))
- 			return -ENODEV;
--	} else if (strcmp(pdev->name, "e820_pmem") != 0) {
-+	} else if (strcmp(pdev->name, "extmem") != 0 &&
-+		   strcmp(pdev->name, "e820_pmem") != 0) {
- 		return -ENODEV;
+ static bool memmap_too_large;
++static bool extmem_cmdline;
+ 
+ 
+ /*
+@@ -271,6 +273,9 @@ static void handle_mem_options(void)
+ 
+ 			if (mem_size < mem_limit)
+ 				mem_limit = mem_size;
++		} else if (IS_ENABLED(CONFIG_EXTMEM) &&
++			   !strcmp(param, "extmem") && val && *val) {
++			extmem_cmdline = true;
+ 		}
  	}
  
-@@ -224,7 +225,7 @@ static int ramdax_probe(struct platform_device *pdev)
+@@ -823,11 +828,28 @@ static unsigned long find_random_phys_addr(unsigned long minimum,
  
- 	platform_set_drvdata(pdev, nvdimm_bus);
+ 	/*
+ 	 * During kexec handover only process KHO bootmem areas that are known
+-	 * not to contain any data that must be preserved.
++	 * not to contain any data that must be preserved. On cold boot with
++	 * extmem=, prefer slots below 4 GiB so neither the kernel image nor
++	 * bottom-up direct-map page tables land in carvable high RAM, falling
++	 * back to mem_limit if no usable slot exists below 4 GiB.
+ 	 */
+-	if (!process_kho_entries(minimum, image_size) &&
+-	    !process_efi_entries(minimum, image_size))
+-		process_e820_entries(minimum, image_size);
++	if (!process_kho_entries(minimum, image_size)) {
++		unsigned long orig_gb_huge_pages = max_gb_huge_pages;
++		u64 orig_mem_limit = mem_limit;
++
++		if (extmem_cmdline && (u64)minimum + image_size <= SZ_4G)
++			mem_limit = min_t(u64, mem_limit, SZ_4G);
++
++		if (!process_efi_entries(minimum, image_size))
++			process_e820_entries(minimum, image_size);
++
++		if (!slot_max && mem_limit != orig_mem_limit) {
++			mem_limit = orig_mem_limit;
++			max_gb_huge_pages = orig_gb_huge_pages;
++			if (!process_efi_entries(minimum, image_size))
++				process_e820_entries(minimum, image_size);
++		}
++	}
  
--	if (np) {
-+	if (np || strcmp(pdev->name, "extmem") == 0) {
- 		for (unsigned int i = 0; i < pdev->num_resources; i++) {
- 			if (resource_type(&pdev->resource[i]) != IORESOURCE_MEM)
- 				continue;
-@@ -253,6 +254,6 @@ static struct platform_driver ramdax_driver = {
+ 	phys_addr = slots_fetch_random();
  
- module_platform_driver(ramdax_driver);
- 
--MODULE_DESCRIPTION("NVDIMM support for e820 type-12 memory and OF pmem-region");
-+MODULE_DESCRIPTION("NVDIMM support for e820 type-12, OF pmem-region, and extmem");
- MODULE_LICENSE("GPL");
- MODULE_AUTHOR("Microsoft Corporation");
