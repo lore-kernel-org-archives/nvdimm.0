@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796236065;
-	b=j+S6xKWwxleJOa5OXKG2IKEaxyXHeecmf+MFn+8m+2qsF5tkQtlktIi1qHzV7okoTUym
-	 J54FEshLqYHscY0fJzDLxnbs7P1bV2meWmJyscHt8YBLtBTOt0AufSjoUrHw8bkCfWWcS
-	 fCACgTmHVjx4/Ptk/1UehNH6YmmgYcvsUXb8TqJs6H84FDBLY80kIz1h39rnYqFIRQdzF
-	 EVKR139CXTckliAO9LA0CNAlrb265ezwn1e9q/fsaFhEJRj5hbMGGuImKj1jObw9HO8Zl
-	 901GdHMafrWawis9a5HpwwWE4pvgTv7/H2qoO4enY2logS03aguvPcxCeZ7ji99MTuw==
+	t=1796236067;
+	b=RiX5DbsB5H1OIKNyrtO5mhgGL+UGfomMmnXXUkOxfF2MKdm+PAKzNvEGGFxznMoXZOp7
+	 pcxaj2lmkaOqfvepJbD02w+YfimegCH37uaSgux68C3NXUb/2MJDP+TNzy/sFOCeYi47Z
+	 viDgx4lPZ/HnZ0PWJ5WyX2WBh4zJyFRewCv2W7wqfJqFJ44ocoRQ4Qie7Y37S15Lk4E89
+	 6tGsm2PP7MrvLV0dDN7TH128Q937DNXjH6KrIH9J7ZV6/2QyGyDswuy+nQVMDzHTGbocE
+	 nyTxwMQldT+tj+if3eXq56zrC8ye/rdK9p78t5lK3dlRQ21yGMBbgJ20H7eATUGiFIw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236067;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XD1dYdR4e81EU9LbYqKDLywK7vdfL4JzjDfrD5+44Ec=;
-	b=ptYHzbYOLhYT/aPYAyN0P023h6UY0mqhEhOAAFvhBXYuaRijR/4VQHFuuJ448IXxVDAi
-	 HyV+52II7U2SQ+UKmyrEf9EKZN6nH5ThoJCi+PediXXk9gjVEuQEUFixR8XrFRKI2s10O
-	 PXxV7CcTL8CxiqHLzccAtJ49LL2L2AuWmJLjKazRb1D3pkKZBkGitNugPk758uyY9mkCU
-	 LIhBBHfHc1pJGZEuGCb8H/VZfdYJrMe786dIEhR4Sn1SLw+kPmz1mgZ/k+o7Tvj9Hl2LX
-	 pNtEhGHd3m/nnHWiH/Ve3ZdDn9LwZLTscd3+sTG0CqeKOoiSIM1yfNU9UpFZwBIe5dQ==
+	bh=pTdouLfInZTn/FaNhAiP4HW/lqsGjnrgrppoh1LW8lA=;
+	b=Y7hqbjINkH0W+7XJGILv/e+uq8q3a3wlOOz+dls3r8UpSrmN9pS2+fexrfkLfL08ypuq
+	 JMMOfvl6pXBeu7GL546wtbhCiWzwNf8OEVsDtWH8NjiYlx2dEguijYq0GGWIPUa7TbNpB
+	 /1m+A8RIPZcDUsYUyIDcrgnv+9m8AdMXUqR9lXKJRm8IIEW/Ohm4N/0hOSEHvpCHlNDvQ
+	 eaLoPpxS331DKUg/jBtSRYvxAQU1tA0Dx0acBmsd7nUq8Y+myPKBk4yEGsCNkmKP+hM4Y
+	 Vy+IXtOFTgTo8RgUO9JHq1yHmsq9CVDnNS8uY30L3QXfl803b6wW5gXQdPsyUG64dYg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Z25sTziz;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VUGcvu8B;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.48
 Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013048.outbound.protection.outlook.com [40.93.196.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9ECF606A6B3;
-	Wed,  2 Dec 2026 18:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9ECF606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B80A606A336;
+	Wed,  2 Dec 2026 18:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B80A606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Z25sTziz
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VUGcvu8B
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GjlZpzMyvVCBJzmMWpfOfG49gJ0eTBBwjfbXAjMVdoJcDq43GOJ5hLH/wwZh6aPSI/ebZ3STJzDkEPIiINEwHzptsALmMbdqyvcD/zPyuoxX8Muy5V8XoFxR9psolH7qjO553hecSzitPQKGOVbaG/8ftHtr/otkLSkDlBJQn2rp2zc/3r4/R1rFic1AlcZn6Bk7Kj9DSiIDylgP0XCWTAXU6Sw8ZT9MbuDLIgyRws1c+SVCPzXrPCvcxXqsyX3jCcqGeuKtujmA9o2WsN8VIDrr/cikXRlRqr85LNdleyHvDmnTYbliU4j1Iz6/kzPXqs9gLCeoGNlr2GME5j7GbQ==
+ b=AAC/00a3A4oycjcyo99z6h1Wws6q7eN4/ogaalSegBRH66SQoyOJuPWKxTJIkcmy2lpIoMSH65zydwuCS3q853uzQGxFp9fsZ/KLhbRmqT8fPF2GW3wl37wP/cIFW0RM05yPS6EO5CnXIbgdvgLuVgnZudyhpjo0R38+R8oSUmrpuIYazKqxTraok0mKkjlL8P+rurBNAlsk8Oio7jFY1IXG3m+1+Sx2pb6eMRpcpX3YjI328fPFsbl3FkbinSO503FE2q5oBxwgkXbrz7kZMk4qDOYPFa5XV5kOad2BtHMttna0I/VqBpqzo0A2+qgueJeWo7FMYi+l3q9DO/dVYw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XD1dYdR4e81EU9LbYqKDLywK7vdfL4JzjDfrD5+44Ec=;
- b=ZoohWwpE39lM4sXhx4L4PQUsUNhS6n4LY3s4m3QFqk3BptHiNiGbdSMFDMDx/40pc8+697RiAyVXgASSA74hMPHMdxO5qloWmVaeAuVhZ4UansaQrZJvUP0rocb64zdjM6uisRZbXE8dhbqul5kK7lNrW/zeWfVqEKT5MBli5vsXJlKKbWA/jy5gmh/HNNZsNe1iuC1hNvCtXO0g8+BN57FC8b+XRApFIjm8FJB0Dp4+kLL38/y0PiDzJOhNNL5zBnPBF2HSlM+8nuqMRVNPyl0bOKojjys/VbQvnFxN87Z9h/+OzzQXDktATql93NRMfYlGer4y0Pyg6BpNknmsMA==
+ bh=pTdouLfInZTn/FaNhAiP4HW/lqsGjnrgrppoh1LW8lA=;
+ b=ymie6mNljw+bhof5ibfhBekTuhKsMK0kA+8lvJEMqaC60ofTh6ijpzNCG1YV0tVpiSBey5lzxCVLv1I4aZejL3T05G4wJ2ZVXvkwxSZcVo4K2lwGGdwoCQHSYqImsuSWjjAVcll2ZqZ+g+1brqnrdy0Lz6jc5Jq2C7F7xhDCZJHS0cXOnPq0PzQ7sxL65Fs2z9xGiMtqIi9A6ul825rwiktkqZWSeFL580XphQBsyG7LNDmyWblqkLRN9paTsECV3NlDMjH2fHi9F8dd/3lJCzH8eHFPo4thz7plQZM8qmmahUJGgMJNtUOI+jqBwjhwdF6ZzMkLluMEqhGNPXMa9w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XD1dYdR4e81EU9LbYqKDLywK7vdfL4JzjDfrD5+44Ec=;
- b=Z25sTzizQGxnXZ/5xOPc6aV+uELruIRb1vv0179ucCBxMtcvlf6yY0gsHPnSexONMgfk3NcA4WhI6qiC91M/wxrnZkzsrBeE6PMern7XhNb7eCsGWoT1z3r37cY9Xnt4NdH8DfmFj4huGZFvE4OaNnOEH4Io7RAdszXJDJDtpl/Y4ETQ7IFDJOrNZ0pB1xVfHW2hX7ofX6XA6ACf3VNgPzvNTss3cSDNxpYoSxvX6SSC/lXEAso7MmZZFSj+e8Gs3pVM38dDMtUd6MXCztyWw6cSYot0Xkym9GP8SLFd+RfQvceurPnyxCzo5xmIG3cChgbAqCozihwPiv1CvpzwZQ==
+ bh=pTdouLfInZTn/FaNhAiP4HW/lqsGjnrgrppoh1LW8lA=;
+ b=VUGcvu8BMSMjAIj4i9DVoa5oLWzeEKy7hRCVUGEeKaClyu0h0ZC2vgZ5l8fmVO/qoDicYAqxTT6Xm5BpcivWJEg0ltfqh+xHy49Msjba5saVmzFpf6UBghGVlgLitge5OArNThXQZqfYjvnLukjd/XKYti3y+qvjlUf2lQGD2KoVmx7KAzQmSOtZ7tcorTtJmjTG5MPqV7xdHMMJlbtZYpzjyXZvmfYF44r81o5wZRA8wQf3k8Hja8sqOUFtzDf0QZRwtNuzDtQxas9HxNS/dWMEkkrb3OnWdlSlvAXyGQGJsZMeGQqKkNNR6E6fixgevlO/r6XaE1DCplXxpPShSw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
  by DM4PR12MB6086.namprd12.prod.outlook.com (2603:10b6:8:b2::16) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 18:27:21 +0000
+ 2026 18:27:38 +0000
 Received: from BL1PR12MB5174.namprd12.prod.outlook.com
  ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
  ([fe80::58de:822b:868:96e9%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 18:27:20 +0000
+ 18:27:36 +0000
 From: Andrea Righi <arighi@nvidia.com>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -108,16 +108,16 @@ Cc: Martin KaFai Lau <martin.lau@linux.dev>,
 	linux-cxl@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/5] bpf: Allow importing memfd pages into an arena
-Date: Wed,  2 Dec 2026 19:23:14 +0100
-Message-ID: <20261202182648.2239421-3-arighi@nvidia.com>
+Subject: [PATCH 4/5] bpf: Allow importing device-dax pages into an arena
+Date: Wed,  2 Dec 2026 19:23:16 +0100
+Message-ID: <20261202182648.2239421-5-arighi@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202182648.2239421-1-arighi@nvidia.com>
 References: <20261202182648.2239421-1-arighi@nvidia.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: MI1PEPF00000D63.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::495) To BL1PR12MB5174.namprd12.prod.outlook.com
+X-ClientProxiedBy: MI0P293CA0010.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:290:44::12) To BL1PR12MB5174.namprd12.prod.outlook.com
  (2603:10b6:208:31c::19)
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
@@ -130,613 +130,246 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DM4PR12MB6086:EE_
-X-MS-Office365-Filtering-Correlation-Id: 22c74236-f4f1-4222-eba7-08df50a1e6ec
+X-MS-Office365-Filtering-Correlation-Id: 7a81552c-54e0-4e0d-b071-08df50a1f042
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|5023799004|11063799006|6133799003|261009223027099003|3023799007|22082099003|18002099003|56012099006|10067099003|261022113327099003|261022075727099003|261102123227099003|261021121427099003|261021123027099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003;
+	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|11063799006|6133799003|261009223027099003|3023799007|22082099003|18002099003|56012099006|10067099003|261022075727099003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|261026121527099003|261022115727099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	fZ7BKGkL1cujc9LguyFGcTXR7wXSvadxm3sbHgF7VaD2QaJeyTtsWrSy/YU1iq0Z74xN2f/87091Y8wsEiPcI6EeZtIhTplUyumScxPnVo0mfafPqldZTpKe4yEpMe+SB5Oh34aXfOOzwUeSG7ZqNilKWsl/oSQWaquKU6u7+oBpXBwPXBZ9aAllv79GYCvCGpmSONDk7Cat9YdGZw5wfbXgWE5EeDaaZsmui9o6ty3rM3KQ45muNU9L+cJ9wz8sTqRQ5RYByfodKTUpWvVdg8mIsNtrRF7PFEgqkfSPxpqwaWZq2aQ9GQ1kCGPvBg7cIsGxFZSl3lCymsg0owep5XEtfEKk2ZjQ29uD0musALEVqNuLYEC4b2FAIj8l0MbAE5XRxpnS/O56v2ItgCBlWNYBgZFtzD0Q4ZclZDH/laRPnSnhU5MllTjd/t6/4T3P9u8gOb4qjvttnZnEZ7qe4FF3H6E04C4wQNTegNYN1AXp69D1Xd069dlme5x4JLfH3mgMauELywnjaVzRQZ2Lmlb77EzeFh5h+GLRuRA07ihpUKzjbq3p+TX2uK/SGGCWBzcRej9JyDyA/XqZB1gbYVGK4DrDyLyJwsp2ven+tmdMLAUuPvT98Pbp6Q7ICi57UXK01NSi4Iwg1CaOMZ79nPFwi09o2rgM79Hvj03G+R8=
+	sXcldz4BfkWNi8B7Zhu+om8WtYtKxl0VuhXIbjNAEo9pFwwLFuTofIxNLr0vxuz1GxbPYQ69Ynl/NjmAwERaJIKIjkoYgZo0ip4oAkWjMsjOMCSW/2Gl1ByazuSm2lcYyt4NZAsN3KCeKdD0Dsrd32wZ/L8Ck6Pg015L6DMz/QJmzuwYIK1Ja415SHzR9WIpF2Jw/3hCw1BnTX7SRXOcawIRfzOa22GtAt9kDkmumz0P3tv93OrWM51R1ZCZ3KU0h+vkF20uF83EZXm6tZ8GalfjurQ4twuyDyFh20FNsGVG5WL1rOi4uBAc/N5ayKpqHVbX0zgBaA4IanA51HSNgcJU/ctGFeb+CW4u/rV/mrbz+qjcsrht8t2ninLcYjkcy/wNzPwuchlIWsWLW6aJHhrN5nVE7IwyA/qtL+LVfoeTene15w9aS+nZaVoZ1LJLoRq39NRuFrkMrmx02J/FJa2C1mFsvSF0sf4CuFaKgAVv1MQObXjlLapmwodVzZ5hjJhqX0/CEWYlsyM1l9w/uOIzM6dUGqIoC0q9Gyn8sv5WWeAWRVg4vsjgdJSeKmJue3JJ1NuqDt+K9KIqEKTBvVreyDvlQjGZ1LlZ87qlmmrAD3OskYTW/L8Ce+b+jLXRaQAw6q/afkatBk/n6m7MMhINcWdtnfg1Vz1nggLulq0=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(5023799004)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(10067099003)(261022113327099003)(261022075727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261026121527099003)(261022115727099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?/1EdH2QU1Y7ssZgcQokBpQUxYf96J4wANIPyMpjk8npuQikb8QomX/6FXLzA?=
- =?us-ascii?Q?1WyCQDQ+gYa4mntNtDs0ygvi/Z81zR/UqP3aBkn2QXzmjhfvFKuAFBR98x4t?=
- =?us-ascii?Q?yf30yqShHVyzZVB9Sg3dlsPDOK+Ka4oj46TrZ8S0DkITnE4F93UmQmK3ZTI/?=
- =?us-ascii?Q?2h++Ti3hnK9PfHQKhFStCh57VDrW/erGodwJj01Rw06jiiNY3QlqgbwYCYRI?=
- =?us-ascii?Q?Wqtn/MOXtywRgMvuUBW/55NdMk6E3wQik8Y/We/ej978js3TMX0LK8LiO92L?=
- =?us-ascii?Q?nYdJ7tw3TScdVSW0j12KHHSYkTaDpqHv+YTv3gDsaJSPCwY9qwbbFHCxrpp7?=
- =?us-ascii?Q?ygw0/jqHv/hmU3rhwxMNDt0QGFibgVfq/iY2UajTUvtjKOyd/u5fYgqyk3mE?=
- =?us-ascii?Q?cnUtLlKpFkq7KxIJwavglxF6qUCi0fSdlRexPTb2gFhLoiI2gSjXPUHgfCQT?=
- =?us-ascii?Q?M011urCh5FeQn60fXGScBs/I34mDvvOhb/8+38C3AAyXhtKIyNEPRsGySf7h?=
- =?us-ascii?Q?6ECftyE5h+9Ie2udYMeiWXBs4foLVhhad4nmKGCiElSNv6CrpSnZHEyP/ini?=
- =?us-ascii?Q?ENAymb0rwo/wzV0utEwpBvZclCnXtlXY69Q6khPGzVfpD5iD6NxjDLMMkZ6N?=
- =?us-ascii?Q?et+qq1fMczXlVf3to3QkdRr3Dh6PQidWZypejEPBdjo+fcb3V/LIO9JDRdiV?=
- =?us-ascii?Q?bHTeV1db9dDd+jTtYNIuUaABHJJvch+Fs8zrluR/gzopeV/s9tyj46e1wn7v?=
- =?us-ascii?Q?35vfG1gfKcVUaewkB/NZ3OYA5mKoM/hTu2UrdYbHqfpLdx203BMa9Z2Y0mVp?=
- =?us-ascii?Q?ubbbTNjm9FMisQgandgnDT/Aopf7q3LyWPVekxyN5Z/H2znMbOnQTskMhHZ7?=
- =?us-ascii?Q?UQlEpoDkELpuTxIoQg/ac/EfG49IOdYkMJp5fBv5QKwN51CD0D8ov6tYguY4?=
- =?us-ascii?Q?8KpScga5o7okxKDg6WRP/405yokxmYezX3aTUaDXwQr7dDGK4rS79m2jQnFC?=
- =?us-ascii?Q?C3TeBZUFid6DjEyRlH0eTjNZ13D5xMj84MFT9QrerNC4SpyY2SMUxk4iTAht?=
- =?us-ascii?Q?r8dr6YFs3MjYKbV0AfuhLklSRe2o/fPKcMDrOIV+BAZKCGHEW3W0m7PxycZp?=
- =?us-ascii?Q?uDoh2hcf0jXtHTv268iPL6J60EGJe2zNWxwQxHUi8IOsMbs7qMnfLjFBh+oh?=
- =?us-ascii?Q?9yYbbHGtEb2eWkibKq427wE2RXCMld2MqPkqsGAGjHVOVtiHnSnHNgthAnI/?=
- =?us-ascii?Q?RVYN7Rkef7AVoKKlU2ZYUGUUeobI/ZJNLvdnYTir22wuoQlb6bZ7lgAbFg9x?=
- =?us-ascii?Q?GUYw4qvzKJyr5Fb5FajCr7Rc1bs9azUyVwz8gVboq96Ag05h4bwyyKJmMXfz?=
- =?us-ascii?Q?mda8LAJVFdfkwHDRRBboF60uhXnitvCdaX0iv9JCogKj+212bbawzZhK2zWz?=
- =?us-ascii?Q?S//nxb8Rhs9DN7g4fNNM4Jlj2deAzj5K6so66SQyWwouawO9uvOYJNso+MTO?=
- =?us-ascii?Q?oSiH9j582XN7c2sqV8gm5jYEXo1z+dz6MzOYip181YLcXxWn0wm/kCifvq3d?=
- =?us-ascii?Q?dk4G7C2Fj2Sv3e9Ebv8K5TRaaXH8WJFePxyLI0dXjvJ/ywe7fmpn/EXwrMS8?=
- =?us-ascii?Q?bmd4hw4VtTYNiFt2aT/nGiVZfVWkJvAFu7NDn+NOqQyf7fqi1eG4HFI9UIpQ?=
- =?us-ascii?Q?uLbz8zLyRf+fFsmUzpdZcmVgm0JTaZbjxsVoh58XYcNsyIvo?=
+	=?us-ascii?Q?fpT0zs8AzSLmTfAEIlLo4JmdgGnBurbDTlWqMrC5h3Hg60qhFqEsizB5GOe9?=
+ =?us-ascii?Q?a7p1ilLlAhhEl1Nhkn8Bvfwga43jBFlSMDt/Hv8yOErtnKXsfEPXV3jgGNQt?=
+ =?us-ascii?Q?MFWCC+G5wHKWjz7ovj+27RbI/RAvbn92rSgdA2djmeiDyScHLAmfscZ72bT0?=
+ =?us-ascii?Q?ctzmb0Tap7rhJmpapOT9RbzzuBM+vm6M2frR1c4SyOz59qf6ovcZSd396rNq?=
+ =?us-ascii?Q?oScWB/xNn1czGNsd2GJOzOBKua1m4m70lk9gdFRPevBIlcq7vfB+jnHjcnCE?=
+ =?us-ascii?Q?m//orfbAuyLtiwId5QPAfz5HYmer6KBJRE7qrtl+VZojwDeM7hPGT2hDktL2?=
+ =?us-ascii?Q?VgCb+z6yWO9DvjF1s+Jah68VurpTNUnFUJ90yb/e3o7c2hqroZXuv6JDzEkG?=
+ =?us-ascii?Q?PWlEYBcoIX9EU0rklQEtD6j1EWnueREseKI/gNrcuWRCY8q+LyTwxn9N242Y?=
+ =?us-ascii?Q?ENHCLwmA/784FMFxkae/oaYzSAEqqbdFcTEUZILkI+p1Sg2cDJ3diZGI6Oa6?=
+ =?us-ascii?Q?UUMC5dKGNtwTxQzQw2PAd+F+o3gRa/ZEmgDfrFAGs9mzmM8nAkB0VI7RMs7L?=
+ =?us-ascii?Q?rflFIikSgo4/QztIyDvmXfgwujaeGO0SdRQOKZ0f7n1lKbaIh8tIx2wfOrcu?=
+ =?us-ascii?Q?p+WCZ/h8vQZaCgPIt9BPGUUGdcwX2kCAJYvPLqgTC43B2lireDrHohNDY23P?=
+ =?us-ascii?Q?ZXG9ilOKdBMQMGqJ+sbA11ZriDxB9/yKk531e0WyOkeO1jTKOm8DkNS7IPMB?=
+ =?us-ascii?Q?Y1NKRe1gNtEFNH+FtXjSyBKf5/wlLcwhXOvFG38nOKAKiNHDg4hoWU92OUyy?=
+ =?us-ascii?Q?itA4iC4ALGRTrMNg4BfIdNgImgwwrydRScknNGs6fUybwYA5fy0z947EyzVx?=
+ =?us-ascii?Q?elGtFJh2cOgHzTHzSEA1wRjGBMKIHt7V++OLajUQFgUvzes/NJwkQGMMSf2g?=
+ =?us-ascii?Q?eHEzuLVfadXTOLyuNh532FoOd+tefxu7YUqChrZu38TRsWhBibfRR9gDWruW?=
+ =?us-ascii?Q?ouIKBMECxhuzEc0vXWNYloh0wPPYs9jmnfohm2CCkk3F7s443WVJpeH6IT00?=
+ =?us-ascii?Q?ESOgEExulG62DxZy4AR3sVVjM1+iqnSr+jm+ny0ivCOQLu1WlArQYrkuWn9P?=
+ =?us-ascii?Q?MyJznJtt0acnELZNeaGLKiMewLjVu8Pr4Xr600U9NseXVJVR/wSOzWjFK9Iq?=
+ =?us-ascii?Q?bl+SiAcEPdxILEXyUL6mzM820ceBspDK2YV5smuPDOBILrPxqD4U3SpHRlmE?=
+ =?us-ascii?Q?ud+bfG1e2/u12JPglcwMGo+wGO3gvZp4jTwkN3hA10LYyd5/t+oZwAqCj9N7?=
+ =?us-ascii?Q?u1HYaslBosdGS3s3dMk/lJHxijMXU9HUdX+Sa89BDYmSqLyt1UEmWoT5MFiz?=
+ =?us-ascii?Q?8Aoh4Px92gOxFJBtljpQkpxR/F3qILVhcrjRt5xvPIdyYjOnDIgV8G8dmn9P?=
+ =?us-ascii?Q?6SHLbjkRqxw3d6UcAxkZ333adXtwZ49wrq8K0lVpaucjt2r4n34Qm+RP0LXk?=
+ =?us-ascii?Q?mKFBdWxAPgaB6dDW3u2R9pa1yG/IzhJddlvht8KonpgzDv8W0FLm+TYZ3iKf?=
+ =?us-ascii?Q?z0TKLpV7qvHasfFs51F9LX5xiO/uu+r1bCFSGjeUQhCq3LSvDFWbQLmCE3Ig?=
+ =?us-ascii?Q?4VTkJEbCz6R3bNGGPJNjKnsr4VCwDnXDmp6WJ09MiPD3Wud84QfeEaR58TK4?=
+ =?us-ascii?Q?0PyO3pmRKae/34LBpjt7Q4k6uYaBX6WFAioalXtk7Sm5Ojd/?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 22c74236-f4f1-4222-eba7-08df50a1e6ec
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7a81552c-54e0-4e0d-b071-08df50a1f042
 X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:27:20.6475
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:27:36.2029
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wsBq12YtsYwKFusQh8LKrCXaV2Wyq5KSyBPzuQPXRl6lYWN9yZzq3GJWqKzTv9alZpGcXLwZ83KqUA59nW/nwg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: V4vtiLd3ODCbE4YjVR+ADghgbkr2CaaZe5WNJqB0ot6j840072sXp5F5GU0VsSftbBr81ddwUkVjAF79qXNmew==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6086
 
-An arena can only map pages it allocated itself, so its memory can be
-shared only with the BPF programs and the user space that map the arena.
+bpf_arena_import_memfd() covers the host side of a host/guest shared
+arena: the host imports a memfd and hands the same file to the VMM. The
+guest has no such file. The host memory can be exposed to the guest as
+a virtio-pmem or NVDIMM device, which the guest turns into a device-dax
+device, /dev/daxX.Y.
 
-Teach the arena to map pages that it didn't allocate and add a sleepable
-kfunc for syscall programs that imports the pages of a memfd, or of any
-file on tmpfs or hugetlbfs:
+Add a sleepable kfunc for syscall programs that imports the device-dax
+pages mapped at an address of the calling task:
 
-  int bpf_arena_import_memfd(void *map, void __arena *addr,
-                             u32 page_cnt, int fd, u64 off);
+  int bpf_arena_import_dax(void *map, void __arena *addr,
+                           u32 page_cnt, u64 src);
 
-The folios are pinned with memfd_pin_folios(), like udmabuf does, and
-mapped at addr. Whatever maps the file then sees the same pages as the
-BPF programs, for example a VMM that maps it into a guest.
+The pages are pinned with pin_user_pages(FOLL_LONGTERM) and mapped like
+memfd imports. Only a device-dax mapping is accepted, checked under
+mmap_lock together with the pin.
 
-Each import is kept in an interval tree with its pages, which belong to
-the file, not to the arena:
- - bpf_arena_free_pages() over any of them releases the whole import:
-   the pages are unmapped and unpinned, the data stays in the file,
- - they are released when the arena is destroyed,
- - they are not counted in the arena memory usage,
- - the arena mapping raises SIGBUS on them (SIGSEGV with
-   BPF_F_SEGV_ON_FAULT): user space accesses them by mapping the file.
+A pin doesn't keep the dev_pagemap alive, so the import holds a reference
+on it until the pages are released. Unbinding the device blocks until
+then: the dax core doesn't notify its users, so the pages can't be
+revoked.
 
-The arena gives the pages back through a release callback of the
-import, which unpins them and drops the file here, so that other
-suppliers can import pages the same way.
+To not race with an unbind before it takes that reference, the import
+pins the pages under the dax SRCU and checks that the device is alive,
+like the device-dax fault path. This needs the dax core built in,
+otherwise the kfunc returns -EOPNOTSUPP.
 
-The file must be open for reading and writing and the LSMs must allow a
-shared mapping of it. It must not be append-only or sealed against
-writes.
+Like bpf_arena_import_memfd(), the kfunc fails in async callbacks and is
+marked KF_PERFMON.
 
-F_SEAL_SHRINK is not required, unlike udmabuf: a file on tmpfs, such as
-a VMM memory backend, can't be sealed. If the supplier shrinks the file
-or punches a hole in the imported range, the arena keeps the pages it
-pinned, which are no longer the file's.
+This works with QEMU and Firecracker today, without changes to the VMM.
+It may be deprecated once a paravirt transport, such as pvsched, can
+supply guest pages through bpf_arena_map_ext_pages().
 
-While its pages are imported, the file can't be executed, as when it's
-open for writing.
-
-The pins aren't charged to locked_vm: like the rest of BPF memory, the
-pages are accounted to a memory cgroup, the one of the supplier that
-allocated them (hugetlbfs pages come from the hugetlb pool). Pinning
-keeps them from being swapped out until the arena releases them. The
-pages of any holes in the range are allocated by the import, as a write
-to the file would, charged to the memory cgroup of the current task,
-and stay in the file after the release.
-
-Like the other arena kfuncs, it's marked KF_PERFMON: only a program
-with CAP_BPF and CAP_PERFMON, or a BPF token that grants them, can
-import pages.
-
-The kfunc looks up the fd in the current task, so it fails in async
-callbacks: a bpf_task_work one would look it up in another task.
-
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Andrea Righi <arighi@nvidia.com>
 ---
- kernel/bpf/arena.c | 372 +++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 361 insertions(+), 11 deletions(-)
+ kernel/bpf/arena.c | 139 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 139 insertions(+)
 
 diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
-index 1c118f3da5a4b..019261fb190d4 100644
+index 4c3a28d33546a..5faac67e54095 100644
 --- a/kernel/bpf/arena.c
 +++ b/kernel/bpf/arena.c
-@@ -4,7 +4,10 @@
- #include <linux/btf.h>
- #include <linux/cacheflush.h>
- #include <linux/err.h>
-+#include <linux/file.h>
-+#include <linux/interval_tree_generic.h>
+@@ -7,7 +7,10 @@
+ #include <linux/file.h>
+ #include <linux/interval_tree_generic.h>
  #include <linux/irq_work.h>
-+#include <linux/memfd.h>
++#include <linux/magic.h>
+ #include <linux/memfd.h>
++#include <linux/dax.h>
++#include <linux/memremap.h>
  #include "linux/filter.h"
  #include <linux/llist.h>
  #include <linux/mman.h>
-@@ -14,6 +17,7 @@
- #include <linux/printk.h>
- #include <linux/ratelimit.h>
- #include <linux/rbtree_latch.h>
-+#include <linux/security.h>
- #include <asm/tlbflush.h>
- #include "range_tree.h"
- 
-@@ -64,7 +68,9 @@ struct bpf_arena {
- 	struct vm_struct *kern_vm;
- 	struct page *scratch_page;
- 	struct range_tree rt;
--	/* protects rt and nr_pages */
-+	/* pages the arena didn't allocate, see struct arena_import */
-+	struct rb_root_cached imports;
-+	/* protects rt, imports and nr_pages */
- 	rqspinlock_t spinlock;
- 	/* number of pages currently populated in the arena */
- 	u64 nr_pages;
-@@ -114,6 +120,29 @@ struct arena_free_span {
- 	u32 page_cnt;
- };
- 
-+/*
-+ * Pages mapped by one import, which belong to its supplier. They are released
-+ * together, when the arena frees any of them or is destroyed.
-+ */
-+struct arena_import {
-+	struct rb_node rb;
-+	long subtree_last;
-+	/* on a list while being released */
-+	struct list_head head;
-+	struct page **pages;
-+	/* gives the pages back to the supplier once they are unmapped */
-+	void (*release)(struct page **pages, u32 page_cnt, void *priv);
-+	void *priv;
-+	long pgoff;
-+	long page_cnt;
-+	u32 uaddr;	/* lower 32 bits of the user address */
-+};
-+
-+#define IMPORT_START(imp)	((imp)->pgoff)
-+#define IMPORT_LAST(imp)	((imp)->pgoff + (imp)->page_cnt - 1)
-+INTERVAL_TREE_DEFINE(struct arena_import, rb, long, subtree_last, IMPORT_START, IMPORT_LAST,
-+		     static inline __maybe_unused, arena_import_it)
-+
- u64 bpf_arena_get_kern_vm_start(struct bpf_arena *arena)
- {
- 	return arena ? (u64) (long) arena->kern_vm->addr + GUARD_SZ / 2 : 0;
-@@ -210,6 +239,8 @@ static long compute_pgoff(struct bpf_arena *arena, long uaddr)
- struct apply_range_data {
- 	struct bpf_arena *arena;
- 	struct llist_head *pages;
-+	/* imported pages, they can't be linked through pcp_llist */
-+	struct page **ext_pages;
- 	int i;
- 	bool can_flush;	/* the caller can flush TLB of all cpus after it drops the lock */
- 	bool flush;
-@@ -223,17 +254,21 @@ struct clear_range_data {
- static int apply_range_set_cb(pte_t *pte, unsigned long addr, void *data)
- {
- 	struct apply_range_data *d = data;
--	struct llist_node *node;
-+	struct llist_node *node = NULL;
- 	struct page *page;
- 	pte_t pteval;
- 
- 	if (!data)
- 		return 0;
- 
--	node = READ_ONCE(d->pages->first);
--	if (WARN_ON_ONCE(!node))
--		return -EINVAL;
--	page = llist_entry(node, struct page, pcp_llist);
-+	if (d->ext_pages) {
-+		page = d->ext_pages[d->i];
-+	} else {
-+		node = READ_ONCE(d->pages->first);
-+		if (WARN_ON_ONCE(!node))
-+			return -EINVAL;
-+		page = llist_entry(node, struct page, pcp_llist);
-+	}
- 	/* paranoia, similar to vmap_pages_pte_range() */
- 	if (WARN_ON_ONCE(!pfn_valid(page_to_pfn(page))))
- 		return -EINVAL;
-@@ -272,8 +307,11 @@ static int apply_range_set_cb(pte_t *pte, unsigned long addr, void *data)
- 		return -EBUSY;
- 	set_pte_at(&init_mm, addr, pte, pteval);
- #endif
--	WARN_ON_ONCE(llist_del_first(d->pages) != node);
- 	d->i++;
-+	/* Imported pages are accounted to their supplier */
-+	if (!node)
-+		return 0;
-+	WARN_ON_ONCE(llist_del_first(d->pages) != node);
- 	WRITE_ONCE(d->arena->nr_pages, d->arena->nr_pages + 1);
- 	return 0;
- }
-@@ -332,6 +370,43 @@ static int apply_range_set_scratch_cb(pte_t *pte, unsigned long addr, void *data
- 	return 0;
- }
- 
-+static int apply_range_clear_ext_cb(pte_t *pte, unsigned long addr, void *data)
-+{
-+	ptep_get_and_clear(&init_mm, addr, pte);
-+	return 0;
-+}
-+
-+/* Under arena->spinlock, or when nothing else can use the arena anymore */
-+static struct arena_import *arena_find_import(struct bpf_arena *arena, long pgoff)
-+{
-+	return arena_import_it_iter_first(&arena->imports, pgoff, pgoff);
-+}
-+
-+static u64 arena_import_kaddr(struct bpf_arena *arena, struct arena_import *imp)
-+{
-+	return bpf_arena_get_kern_vm_start(arena) + imp->uaddr;
-+}
-+
-+/* Like arena_find_import(), the caller flushes the TLB after */
-+static void arena_unmap_import(struct bpf_arena *arena, struct arena_import *imp)
-+{
-+	apply_to_existing_page_range(&init_mm, arena_import_kaddr(arena, imp),
-+				     imp->page_cnt << PAGE_SHIFT, apply_range_clear_ext_cb, NULL);
-+}
-+
-+static void arena_flush_import(struct bpf_arena *arena, struct arena_import *imp)
-+{
-+	u64 kaddr = arena_import_kaddr(arena, imp);
-+
-+	flush_tlb_kernel_range(kaddr, kaddr + (imp->page_cnt << PAGE_SHIFT));
-+}
-+
-+static void arena_release_import(struct arena_import *imp)
-+{
-+	imp->release(imp->pages, imp->page_cnt, imp->priv);
-+	kfree(imp);
-+}
-+
- static int populate_pgtable_except_pte(struct bpf_arena *arena)
- {
- 	/* Populate intermediates for the recovery range (4 GiB + upper half-guard). */
-@@ -383,6 +458,7 @@ static struct bpf_map *arena_map_alloc(union bpf_attr *attr)
- 		arena->user_vm_end = arena->user_vm_start + vm_range;
- 
- 	INIT_LIST_HEAD(&arena->vma_list);
-+	arena->imports = RB_ROOT_CACHED;
- 	init_llist_head(&arena->free_spans);
- 	init_irq_work(&arena->free_irq, arena_free_irq);
- 	INIT_WORK(&arena->free_work, arena_free_worker);
-@@ -451,6 +527,15 @@ static void arena_map_destroy(struct work_struct *work)
- {
- 	struct bpf_arena *arena = container_of(to_rcu_work(work), struct bpf_arena,
- 					     destroy_work);
-+	struct arena_import *imp;
-+
-+	/* Imported pages go back to their supplier */
-+	while ((imp = arena_import_it_iter_first(&arena->imports, 0, LONG_MAX))) {
-+		arena_import_it_remove(imp, &arena->imports);
-+		arena_unmap_import(arena, imp);
-+		arena_flush_import(arena, imp);
-+		arena_release_import(imp);
-+	}
- 
- 	/*
- 	 * free_vm_area() calls remove_vm_area() that calls free_unmap_vmap_area().
-@@ -577,7 +662,7 @@ static vm_fault_t arena_vm_fault(struct vm_fault *vmf)
- 	struct mem_cgroup *new_memcg, *old_memcg;
- 	LLIST_HEAD(pages);
- 	struct page *page, *new_page = NULL;
--	struct apply_range_data data;
-+	struct apply_range_data data = {};
- 	vm_fault_t fault_ret;
- 	long kbase, kaddr;
- 	unsigned long flags;
-@@ -613,6 +698,15 @@ static vm_fault_t arena_vm_fault(struct vm_fault *vmf)
- 
- 	page = vmalloc_to_page((void *)kaddr);
- 	if (page) {
-+		/*
-+		 * Not the arena's: user space maps the file or the device the
-+		 * pages come from
-+		 */
-+		if (arena_find_import(arena, vmf->pgoff)) {
-+			fault_ret = (arena->map.map_flags & BPF_F_SEGV_ON_FAULT)
-+				    ? VM_FAULT_SIGSEGV : VM_FAULT_SIGBUS;
-+			goto out_err_locked;
-+		}
- 		if (page == arena->scratch_page) {
- 			/* BPF triggered scratch here; don't lazy-alloc over it */
- 			fault_ret = (arena->map.map_flags & BPF_F_SEGV_ON_FAULT)
-@@ -861,7 +955,7 @@ static long arena_alloc_pages(struct bpf_arena *arena, long uaddr, long page_cnt
- 	long page_cnt_max = (arena->user_vm_end - arena->user_vm_start) >> PAGE_SHIFT;
- 	u64 kern_vm_start = bpf_arena_get_kern_vm_start(arena);
- 	struct mem_cgroup *new_memcg, *old_memcg;
--	struct apply_range_data data;
-+	struct apply_range_data data = {};
- 	LLIST_HEAD(pages);
- 	long mapped = 0;
- 	unsigned long flags;
-@@ -1019,9 +1113,12 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
- 	u64 full_uaddr = clear_lo32(arena->user_vm_start) + uaddr;
- 	long kaddr = bpf_arena_get_kern_vm_start(arena) + uaddr;
- 	long pgoff = compute_pgoff(arena, uaddr);
-+	long first = pgoff, last = pgoff + page_cnt - 1;
-+	struct arena_import *imp, *tmp;
- 	struct clear_range_data cdata;
- 	struct llist_node *pos, *t;
- 	LLIST_HEAD(free_pages);
-+	LIST_HEAD(imports);
- 	unsigned long flags;
- 	struct page *page;
- 	int ret;
-@@ -1042,6 +1139,15 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
- 		return 0;
- 	}
- 
-+	/* Imports are released whole, also the ones that are only partly in the range */
-+	while ((imp = arena_import_it_iter_first(&arena->imports, pgoff, pgoff + page_cnt - 1))) {
-+		first = min(first, IMPORT_START(imp));
-+		last = max(last, IMPORT_LAST(imp));
-+		arena_import_it_remove(imp, &arena->imports);
-+		arena_unmap_import(arena, imp);
-+		list_add(&imp->head, &imports);
-+	}
-+
- 	cdata.arena = arena;
- 	cdata.free_pages = &free_pages;
- 	/* clear ptes and collect struct pages */
-@@ -1059,6 +1165,8 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
- 
- 	/* ensure no stale TLB entries */
- 	flush_tlb_kernel_range(kaddr, kaddr + (page_cnt * PAGE_SIZE));
-+	list_for_each_entry(imp, &imports, head)
-+		arena_flush_import(arena, imp);
- 
- 	if (page_cnt > 1)
- 		/* bulk zap if multiple pages being freed */
-@@ -1079,8 +1187,15 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
- 	/* The callers hold no other rqspinlock, so this one can only time out */
- 	while (raw_res_spin_lock_irqsave(&arena->spinlock, flags))
- 		cond_resched();
--	range_tree_set(&arena->rt, pgoff, page_cnt);
-+	/*
-+	 * The range and the imports it overlaps are contiguous: set them at once,
-+	 * so that the imports need no more range tree nodes than the range alone
-+	 */
-+	range_tree_set(&arena->rt, first, last - first + 1);
- 	raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
-+
-+	list_for_each_entry_safe(imp, tmp, &imports, head)
-+		arena_release_import(imp);
- 	return 0;
- }
- 
-@@ -1281,6 +1396,187 @@ static int arena_reserve_pages(struct bpf_arena *arena, long uaddr, u32 page_cnt
- 	return ret;
+@@ -1583,6 +1586,102 @@ static int arena_import_memfd(struct bpf_arena *arena, long uaddr, u32 page_cnt,
+ 	return arena_import_file(arena, uaddr, page_cnt, fd_file(f), off);
  }
  
 +/*
-+ * Map @page_cnt pages that the arena didn't allocate at @uaddr, which must be
-+ * free. On success the arena keeps @pages until it calls @release, from
-+ * process context, see struct arena_import.
++ * A device-dax file maps the inode of its dax_device, which lives on the dax
++ * pseudo filesystem, whatever CONFIG_FS_DAX says (S_DAX is 0 without it).
 + */
-+static int arena_map_ext_pages(struct bpf_arena *arena, long uaddr, struct page **pages,
-+			       long page_cnt,
-+			       void (*release)(struct page **pages, u32 page_cnt, void *priv),
-+			       void *priv)
++static bool vma_is_devdax(struct vm_area_struct *vma)
 +{
-+	/* The first mmap() may be setting the user range: a non-zero start is final */
-+	u64 user_vm_start = READ_ONCE(arena->user_vm_start);
-+	struct apply_range_data data = {
-+		.arena = arena,
-+		.ext_pages = pages,
-+		.can_flush = true,
-+	};
-+	struct mem_cgroup *new_memcg, *old_memcg;
-+	long page_cnt_max, pgoff, kaddr;
-+	struct arena_import *imp;
-+	unsigned long flags;
-+	int ret;
++	struct file *file = vma->vm_file;
 +
-+	if (!user_vm_start)
-+		return -EINVAL;
-+	page_cnt_max = ((long)READ_ONCE(arena->user_vm_end) - (long)user_vm_start) >> PAGE_SHIFT;
-+	if (!uaddr || (uaddr & ~PAGE_MASK) || page_cnt > page_cnt_max)
-+		return -EINVAL;
-+	pgoff = (u32)(uaddr - (u32)user_vm_start) >> PAGE_SHIFT;
-+	if (pgoff > page_cnt_max - page_cnt)
-+		return -EINVAL;
-+	kaddr = bpf_arena_get_kern_vm_start(arena) + (u32)uaddr;
-+
-+	imp = kmalloc_obj(*imp, GFP_KERNEL_ACCOUNT);
-+	if (!imp)
-+		return -ENOMEM;
-+	imp->pages = pages;
-+	imp->release = release;
-+	imp->priv = priv;
-+	imp->pgoff = pgoff;
-+	imp->page_cnt = page_cnt;
-+	imp->uaddr = (u32)uaddr;
-+
-+	bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
-+	if (raw_res_spin_lock_irqsave(&arena->spinlock, flags)) {
-+		ret = -EBUSY;
-+		goto out;
-+	}
-+	ret = is_range_tree_set(&arena->rt, pgoff, page_cnt) ? -EBUSY :
-+	      range_tree_clear(&arena->rt, pgoff, page_cnt);
-+	if (!ret) {
-+		/* The page tables are there, and a free range has at most the scratch page */
-+		WARN_ON_ONCE(apply_to_page_range(&init_mm, kaddr, page_cnt << PAGE_SHIFT,
-+						 apply_range_set_cb, &data));
-+		flush_vmap_cache(kaddr, page_cnt << PAGE_SHIFT);
-+		arena_import_it_insert(imp, &arena->imports);
-+	}
-+	raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
-+	if (data.flush)
-+		flush_tlb_kernel_range(kaddr, kaddr + (page_cnt << PAGE_SHIFT));
-+out:
-+	bpf_map_memcg_exit(old_memcg, new_memcg);
-+	if (ret)
-+		kfree(imp);
-+	return ret;
++	return file && file->f_mapping->host->i_sb->s_magic == DAXFS_MAGIC;
 +}
 +
-+static void arena_release_file_pages(struct page **pages, u32 page_cnt, void *priv)
++static void arena_release_dax_pages(struct page **pages, u32 page_cnt, void *priv)
 +{
-+	struct file *file = priv;
-+
-+	/* BPF programs write through the kernel mapping, which doesn't track dirty */
 +	unpin_user_pages_dirty_lock(pages, page_cnt, true);
++	/* After the pins: the memmap of the pages goes away with it */
++	put_dev_pagemap(priv);
 +	kvfree(pages);
-+	put_write_access(file_inode(file));
-+	fput(file);
 +}
 +
 +/*
-+ * Import the pages of a memfd or of a file on tmpfs or hugetlbfs. Every file
-+ * there has seals: one that isn't a memfd reports F_SEAL_SEAL alone. Other
-+ * files have none and can't be imported.
++ * Import the device-dax pages mapped at [src, src + page_cnt * PAGE_SIZE) in
++ * the calling task. Only device-dax is accepted: other drivers hand out
++ * MEMORY_DEVICE_GENERIC pages too (e.g. Xen grants).
 + */
-+static int arena_import_file(struct bpf_arena *arena, long uaddr, u32 page_cnt,
-+			     struct file *file, u64 off)
++static int arena_import_dax(struct bpf_arena *arena, long uaddr, u32 page_cnt, u64 src)
 +{
-+	long i, nr_folios, first, cnt = 0;
-+	struct folio **folios;
++	struct mm_struct *mm = current->mm;
++	struct dev_pagemap *pgmap = NULL;
++	struct vm_area_struct *vma;
++	long i, pinned = 0;
 +	struct page **pages;
-+	pgoff_t folio_off;
-+	int seals, ret;
++	int ret = -EINVAL;
++	int id;
 +
-+	/*
-+	 * Like a writable open: exec of the file fails with -ETXTBSY until the
-+	 * pages are released, and a file being executed can't be imported.
-+	 * Keeping the file open isn't enough, a memfd holds no write access.
-+	 */
-+	ret = get_write_access(file_inode(file));
-+	if (ret)
-+		return ret;
-+
-+	folios = kvmalloc_array(page_cnt, sizeof(*folios), GFP_KERNEL_ACCOUNT);
-+	pages = kvmalloc_array(page_cnt, sizeof(*pages), GFP_KERNEL_ACCOUNT);
-+	if (!folios || !pages) {
-+		ret = -ENOMEM;
-+		goto out;
-+	}
-+
-+	/*
-+	 * Adding F_SEAL_WRITE takes the inode lock and fails while pages are
-+	 * pinned: hold it until they are, like udmabuf
-+	 */
-+	inode_lock_shared(file_inode(file));
-+	seals = memfd_get_seals(file);
-+	if (seals < 0)
-+		nr_folios = -EINVAL;
-+	else if ((seals & (F_SEAL_WRITE | F_SEAL_FUTURE_WRITE)) || IS_APPEND(file_inode(file)))
-+		nr_folios = -EPERM;
-+	else
-+		nr_folios = memfd_pin_folios(file, off,
-+					     off + ((u64)page_cnt << PAGE_SHIFT) - 1,
-+					     folios, page_cnt, &folio_off);
-+	inode_unlock_shared(file_inode(file));
-+	if (nr_folios <= 0) {
-+		ret = nr_folios ?: -EINVAL;
-+		goto out;
-+	}
-+
-+	/* One pin per page, like pin_user_pages() */
-+	for (i = 0; i < nr_folios; i++, folio_off = 0) {
-+		first = cnt;
-+		for (; folio_off < folio_size(folios[i]) && cnt < page_cnt;
-+		     folio_off += PAGE_SIZE)
-+			pages[cnt++] = folio_page(folios[i], folio_off >> PAGE_SHIFT);
-+		if (cnt - first > 1 && folio_add_pins(folios[i], cnt - first - 1)) {
-+			unpin_folios(folios + i, nr_folios - i);
-+			cnt = first;
-+			ret = -ENOMEM;
-+			goto out;
-+		}
-+	}
-+
-+	if (cnt != page_cnt) {
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+	/* The arena can release the pages as soon as they are mapped */
-+	get_file(file);
-+	ret = arena_map_ext_pages(arena, uaddr, pages, page_cnt, arena_release_file_pages, file);
-+	if (ret)
-+		fput(file);
-+out:
-+	if (ret) {
-+		unpin_user_pages(pages, cnt);
-+		kvfree(pages);
-+		put_write_access(file_inode(file));
-+	}
-+	kvfree(folios);
-+	return ret;
-+}
-+
-+static int arena_import_memfd(struct bpf_arena *arena, long uaddr, u32 page_cnt, int fd,
-+			      u64 off)
-+{
-+	int ret;
-+
-+	if (off & ~PAGE_MASK)
++	/* The dax SRCU, below, can't be reached from here if the dax core is a module */
++	if (!IS_BUILTIN(CONFIG_DAX))
++		return -EOPNOTSUPP;
++	/* Kernel code may run the program without an address space */
++	src = untagged_addr(src);
++	if (!mm || (src & ~PAGE_MASK))
 +		return -EINVAL;
 +
-+	CLASS(fd, f)(fd);
-+	if (fd_empty(f))
-+		return -EBADF;
-+	/* BPF programs read and write it like a shared mapping, which needs the same */
-+	if ((fd_file(f)->f_mode & (FMODE_READ | FMODE_WRITE)) != (FMODE_READ | FMODE_WRITE))
-+		return -EPERM;
-+	ret = security_mmap_file(fd_file(f), PROT_READ | PROT_WRITE, MAP_SHARED);
-+	if (ret)
-+		return ret;
-+	return arena_import_file(arena, uaddr, page_cnt, fd_file(f), off);
++	pages = kvmalloc_array(page_cnt, sizeof(*pages), GFP_KERNEL_ACCOUNT);
++	if (!pages)
++		return -ENOMEM;
++
++	mmap_read_lock(mm);
++	/*
++	 * A pin doesn't keep the memmap of device pages: an unbind can free it
++	 * until a dev_pagemap reference is held. It kills the dax device first,
++	 * then waits for the readers of the dax SRCU: the memmap stays if the
++	 * device is alive here, as in the fault path. Pages that are mapped
++	 * already are pinned without a fault, so check it here too.
++	 */
++	id = dax_read_lock();
++	vma = vma_lookup(mm, src);
++	if (!vma || !vma_is_devdax(vma) ||
++	    ((unsigned long)page_cnt << PAGE_SHIFT) > vma->vm_end - src)
++		goto out_unlock;
++	if (!dax_alive(inode_dax(vma->vm_file->f_mapping->host))) {
++		ret = -ENXIO;
++		goto out_unlock;
++	}
++	pinned = pin_user_pages(src, page_cnt, FOLL_WRITE | FOLL_LONGTERM, pages);
++	if (pinned < 0)
++		ret = pinned;
++	else if (pinned == page_cnt && is_zone_device_page(pages[0]))
++		pgmap = get_dev_pagemap(page_to_pfn(pages[0]));
++	if (pgmap && pgmap->type == MEMORY_DEVICE_GENERIC) {
++		ret = 0;
++		/* All of the pages are on the device of the mapping */
++		for (i = 1; i < pinned; i++)
++			if (!is_zone_device_page(pages[i]) || page_pgmap(pages[i]) != pgmap)
++				ret = -EINVAL;
++	}
++	/* Still under the lock: there may be no dev_pagemap reference */
++	if (ret && pinned > 0) {
++		unpin_user_pages(pages, pinned);
++		pinned = 0;
++	}
++out_unlock:
++	dax_read_unlock(id);
++	mmap_read_unlock(mm);
++
++	if (!ret)
++		ret = arena_map_ext_pages(arena, uaddr, pages, page_cnt, arena_release_dax_pages,
++					  pgmap);
++	if (ret) {
++		if (pinned > 0)
++			unpin_user_pages(pages, pinned);
++		put_dev_pagemap(pgmap);
++		kvfree(pages);
++	}
++	return ret;
 +}
 +
  static void arena_free_worker(struct work_struct *work)
  {
  	struct bpf_arena *arena = container_of(work, struct bpf_arena, free_work);
-@@ -1378,6 +1674,50 @@ __bpf_kfunc int bpf_arena_reserve_pages(void *p__map, void *ptr__ign, u32 page_c
- 
- 	return arena_reserve_pages(arena, (long)ptr__ign, page_cnt);
+@@ -1810,6 +1909,45 @@ __bpf_kfunc int bpf_arena_import_memfd(void *p__map, void *addr__ign, u32 page_c
+ 		return -EINVAL;
+ 	return arena_import_memfd(arena, (long)addr__ign, page_cnt, fd, off);
  }
 +
 +/**
-+ * bpf_arena_import_memfd - map the pages of a memfd into an arena
++ * bpf_arena_import_dax - map device-dax pages of the calling task into an arena
 + * @p__map: the arena
 + * @addr__ign: page-aligned arena address where the pages are mapped
 + * @page_cnt: number of pages to import
-+ * @fd: memfd, or file on tmpfs or hugetlbfs, open for reading and writing
-+ * @off: page-aligned offset in the file
++ * @src: page-aligned address of a writable device-dax mapping in the calling task
 + *
-+ * Pin the pages of @fd at @off and map them at @addr__ign, which must be free.
-+ * They stay until bpf_arena_free_pages() frees any of them, which releases the
-+ * whole import, or until the arena is destroyed. Their content stays in the
-+ * file. User space accesses them by mapping @fd: the arena mapping raises
-+ * SIGBUS (SIGSEGV with BPF_F_SEGV_ON_FAULT) at their addresses. The first page
-+ * of an arena that starts on a 4GB boundary can't be imported: its address
-+ * reaches the kfunc as NULL.
++ * Pin the pages backing @src and map them at @addr__ign, like
++ * bpf_arena_import_memfd() does with the pages of a file. The whole range must
++ * be in one mapping of a device-dax device, e.g. the /dev/daxX.Y that a guest
++ * gets from a virtio-pmem or NVDIMM device backed by host memory, which the
++ * host imports by file. User space keeps accessing the pages through @src.
 + *
-+ * @fd is looked up in the current task, so the kfunc fails in async callbacks,
-+ * which may run in another one. The pages of any holes in the range are
-+ * allocated, as a write to the file would, and stay in the file.
++ * Imported pages keep the device in use: unbinding or removing it blocks until
++ * the arena releases them, for as long as a map fd or a bpffs pin keeps the
++ * arena alive.
 + *
-+ * F_SEAL_SHRINK is not required, a file on tmpfs can't be sealed. The supplier
-+ * must not shrink the file below the imported range or punch holes in it: the
-+ * arena would keep the pages it pinned, which are no longer the file's.
++ * BPF programs have no machine check recovery: on a real NVDIMM, the supplier
++ * has to keep bad pages out of the arena.
 + *
-+ * While its pages are imported, the file can't be executed, as when it's open
-+ * for writing, and a file being executed can't be imported.
++ * The kfunc uses the address space of the current task, so it fails in async
++ * callbacks, which may run in another one.
 + *
-+ * Return: 0 on success, -EPERM in an async callback, negative error code
-+ * otherwise.
++ * Return: 0 on success, -EPERM in an async callback, -EOPNOTSUPP if the dax core
++ * is a module, negative error code otherwise.
 + */
-+__bpf_kfunc int bpf_arena_import_memfd(void *p__map, void *addr__ign, u32 page_cnt,
-+				       int fd, u64 off)
++__bpf_kfunc int bpf_arena_import_dax(void *p__map, void *addr__ign, u32 page_cnt, u64 src)
 +{
 +	struct bpf_map *map = p__map;
 +	struct bpf_arena *arena = container_of(map, struct bpf_arena, map);
@@ -746,32 +379,19 @@ index 1c118f3da5a4b..019261fb190d4 100644
 +		return -EPERM;
 +	if (map->map_type != BPF_MAP_TYPE_ARENA || !page_cnt || page_cnt > map->max_entries)
 +		return -EINVAL;
-+	return arena_import_memfd(arena, (long)addr__ign, page_cnt, fd, off);
++	return arena_import_dax(arena, (long)addr__ign, page_cnt, src);
 +}
  __bpf_kfunc_end_defs();
  
  BTF_KFUNCS_START(arena_kfuncs)
-@@ -1392,9 +1732,19 @@ static const struct btf_kfunc_id_set common_kfunc_set = {
- 	.set   = &arena_kfuncs,
- };
+@@ -1826,6 +1964,7 @@ static const struct btf_kfunc_id_set common_kfunc_set = {
  
-+BTF_KFUNCS_START(arena_syscall_kfuncs)
-+BTF_ID_FLAGS(func, bpf_arena_import_memfd, KF_ARENA_ARG2 | KF_SLEEPABLE | KF_PERFMON)
-+BTF_KFUNCS_END(arena_syscall_kfuncs)
-+
-+static const struct btf_kfunc_id_set syscall_kfunc_set = {
-+	.owner = THIS_MODULE,
-+	.set   = &arena_syscall_kfuncs,
-+};
-+
- static int __init kfunc_init(void)
- {
--	return register_btf_kfunc_id_set(BPF_PROG_TYPE_UNSPEC, &common_kfunc_set);
-+	return register_btf_kfunc_id_set(BPF_PROG_TYPE_UNSPEC, &common_kfunc_set) ?:
-+	       register_btf_kfunc_id_set(BPF_PROG_TYPE_SYSCALL, &syscall_kfunc_set);
- }
- late_initcall(kfunc_init);
+ BTF_KFUNCS_START(arena_syscall_kfuncs)
+ BTF_ID_FLAGS(func, bpf_arena_import_memfd, KF_ARENA_ARG2 | KF_SLEEPABLE | KF_PERFMON)
++BTF_ID_FLAGS(func, bpf_arena_import_dax, KF_ARENA_ARG2 | KF_SLEEPABLE | KF_PERFMON)
+ BTF_KFUNCS_END(arena_syscall_kfuncs)
  
+ static const struct btf_kfunc_id_set syscall_kfunc_set = {
 -- 
 2.56.1
 
