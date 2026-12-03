@@ -1,92 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286532;
-	b=AM5VQMYBwy0UArFYKq7+KRgnkC0y6ir3Y4OK1KzqrQ8upVL+dIRLL9UfELHnQ24sZ1FZ
-	 Z3lxFnD4xaiXZR0aeZ95Sy33qM2S1zuSVxuvdtPb/Zba+1qP7gZGOpkXT1kiUlUnY8sKi
-	 6jfhpHqegisdqT3W88JH9hYWYythQiGg1Xb2isSpquxR6V6FfQokHPcEMZmRIpLrgjFKG
-	 Lavgvzc1mhU+mymzo+i/8VdoqBlv9UBjKFSmYlOnaTWK4cMy9rfXzwi3SDf9It3Nx+aJq
-	 ED7zDXU2T86aVcDPNVSX6X+trVoRD5BPngeFWjLFyljpJc5kVhS26zOUc0iGfOcnRHA==
+	t=1796287861;
+	b=lxzw+o4xYnaTH2HOvhGRhCKggVZglgGPidKU5ST7PXafiekk7VApNSlNi3O0geDcLQjv
+	 Rx20vx72tKnjbpu0V9NWuKjs9GEzGq3uqfOggBwf1x8f+mn6Na1Jq6rVt+9D34JsJVgsc
+	 rrEvR2ChfbNeQa/TqIjdbtLv46NDcXlvKg5rBZ51dRslenncZMQqOGuHMz2U5j6lIm4SZ
+	 l4Seb1N1LNG7AXkvarpV3DyGYAuemovGENYizsZL7SzWqrz6eyXMHD+I4U5BNpSUnIWrV
+	 0/QoDD+nQVFnMsHmxZFeuu7/p029cYitmy/xjJYurn/RgFYe274aAviVxfWhVLBf5UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287861;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5P5Lw55XCQ/Sr08xJ4A5iXrOsh4e69PWvuok+TALh0U=;
-	b=bEaWOnY8jxuhL/68/K+n4/01zs+5QhpQHhC01mvpFWsGWAbZ4E3yldozm7LWB3J5G8N2
-	 BEuexdAArIKQLxDrAeAUP/p0Qmk2VS0cIGjiPe+HAosPFXAU6sbT8C95PzVRQ8CyXJB0e
-	 ctBgQrQGdwm+0vAukPZ+uy+GbSPV4tyAu1SFrcCf/RkU+LpZqgcFaXrGWXiF7XQ6Xc9gI
-	 H46mYBhWV9kzGQzrVrH2XWh40SdLa2eDAWCwSjhqQitgLI+zThkdQyDxXOSEDw3UzKzO3
-	 u76hhU7Kzc++lTIJZi7blGzDy1Kj8XgtkXkExUpHWMU4HcQDu+vY6OoTPTWNR1x5g7Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=tOm1DROR7dehcmGQigHpam9p1j+DWX0YPGvFgFoMa1I=;
+	b=QruqFfHeKnGYOwVToSLnAqpOg+p4/o1urCuY3oz3HTxp0T6AFmYBH5ndJIO0aYiCilct
+	 LSgQAnawBf1HMg3bX4CwjwPcz6zKslbWMrWdVKQ/G7h4rbLqTGpD8Dr4UkjhNVPbQWSaW
+	 bTLEdvADdu8tAXsYS8/DinS55pTGBC0TGItLk01QoRIuWjnG06RYPFvyIDtyYNkCxralq
+	 S+KA0GVAiCbGKvzIKoDlej0to4YMTZfhwOCQIPRQe8H57hLfrSRL9C572Pzns11d9uHTh
+	 tHYVD9DhFE/rbItYRuLnOrKmxhdn16PDqyJ8ybC8rF1pc/P7uHZk4v6pYbWS5pDkUlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wos53U53;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JHG7Qpin;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB76606A322
-	for <nvdimm@lists.linux.dev>; Thu,  3 Dec 2026 08:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BB76606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4E8606A322
+	for <nvdimm@lists.linux.dev>; Thu,  3 Dec 2026 08:51:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F4E8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wos53U53
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cc758830601so10049542a12.2
-        for <nvdimm@lists.linux.dev>; Thu, 03 Dec 2026 00:28:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JHG7Qpin
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-49d05d51553so95779555e9.2
+        for <nvdimm@lists.linux.dev>; Thu, 03 Dec 2026 00:51:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796286530; x=1796891330; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5P5Lw55XCQ/Sr08xJ4A5iXrOsh4e69PWvuok+TALh0U=;
-        b=wos53U53O/c5V0Jo/r/P4THHCLrZ1qDXr6NvaGcWQsJUngaEV7p964pzOtyugJFGFG
-         amYmWYOyZVGj+HIVM2MjQlVm1HGvz+ulqpfWA4nEyCvBvMUvH/BwgUr3pf8h4MHHbSvY
-         N49WjKGXaR2yOifP6Y+tInKZh0qAZfVODJ5MYclekdmlItWW1IHSKvt7aGHxW6FZY5jr
-         btXccwffKNQXLhSCUMmgvUvsWQ2khMNT2zU5M1aHHYAKdVLMQhDG9NolFUotrInSOOZM
-         hG5DACV6M54AmtL/7Zc5C4gsYY2sBDkI+0TVEs1vcI5V7iKCRkeQh0eOGjTJou7AlkIJ
-         /qCQ==
+        d=baylibre.com; s=google; t=1796287859; x=1796892659; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tOm1DROR7dehcmGQigHpam9p1j+DWX0YPGvFgFoMa1I=;
+        b=JHG7QpinL9jvSH4nzKiwjW1biIugP47KLh15rJsOU309c1K9ntyRQdfK+AS0LWs3hA
+         rI+k+ji2sOoBYhMY7lPIr5VqN+lxMVRIZPeYFOQv7QnVgKjtLWn4/hIwrUxzqyfIvLaq
+         MC8r8ixum0ki9bS30ZERnTzSAloemkd4YjZgpqjU+xxrXuH7KNEHNcqmYIJm4nBBYq3G
+         yrBZJRHyUD9WcRV7ne4WM3wwTRxrZnUgvHLlefZZ/Vo/cyyvhD9JjI0Qe+HLBpz6P8qa
+         hJg9U74Ml8idane3uSZr2EMQFdbSYK1X0zoiXbgTRNLRBpHTD+JpN42Nx+M3xul9gu4n
+         gcOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796286530; x=1796891330;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5P5Lw55XCQ/Sr08xJ4A5iXrOsh4e69PWvuok+TALh0U=;
-        b=vt8OTI7LxfOPeNgiezqBQeCVksiAlsIJEY6rZJIMCcP0Da7tPR2NWbz35GTiyZlDU3
-         vPWuSsdGsuWO+MazNaxq1K2N1pQskzbqO439slxWmd6WDGJ6t8oOx55vH7cHutlXkKxl
-         IQF2UZI8qrJADp009I3YhdXfwPL/3F2b2/2xZf3RbqlLs6BQY7ZBal/gh5ypSAhWkvfG
-         cjP9aOJW0bQW4z5bmgBymtRZWX7bN6Cq0rSO8m0TuXdLgZz5deAaJ01n/Ji8uQsoDb28
-         2x4Jq6dEZnz88NziYb/z3dsmq+W6UJxQDvgC04ezd8vReOjW0oYBW/HHJcP4/tKruXd7
-         kVFw==
-X-Gm-Message-State: APuU4Z/GjiH/7PNJjwGClChVybqDvJ+ABbKBdj2YI/GI8wNV2ijns8O1
-	ijx5bWOVG5YzDMDX15O8irjZQtQ7FvmOkY55kdfrRaa4NMgmWolRJfE5ZELFyH2OQmUpWQ==
-X-Gm-Gg: AZFdTZeBwvhFRagDHeUwXYGhygC0BMU9hRDXKmHFPo2QPNH/HwDK3XphzNKjhR6QX/k
-	j7F8Kxe5lSzxfrsN2qD/Qr/A1GmKNnDWD433I7BygQbk3vekPTZVnnCcR42BaOfqgmAOs9cN3lL
-	Ku1yXCLRrw1QFxEEaNLSoInC1MWYFl/h7RCJhlieuRUG0rIH8mInFTP3h5GAo729sFFUKg1t3Bd
-	x7c8y1Qp6G9KSxIAIsrcrIT2EiOFG9YpKg396xvDJeNhFun0Cb8klogiK2Cjh3DnrbLi3rschEf
-	SsEY7z99NV97FQBZRaT/hCcBi1Zcw4iinoGhNpqzePUsDLsDY1ng6G31kMsyEwGhDV1hMcLz2uA
-	eVAHRg19brehA8G13xObzZ3gaKfDYfqDA6H0USzBKJT+jjX21C+DYXVDcHLmIhcuApv/D54QJQB
-	KS79AIi39UM3CyycwNg5UxJzY8VLmm25PygnOywzYxaMU92a0fxuR/Xr56LWR8jV7uWeId/0U6m
-	mluBQENxJ8B42RiUm+V1403LqPYedWwPRr0mbe1563wxur7ljr6stWXut7lODVkHFjA3QoUp20B
-	/mfGGkzRawaUF7mi4DyaBRFy6rCcVPNVXg==
-X-Received: by 2002:a17:90b:5346:b0:3b3:ab74:74f7 with SMTP id 98e67ed59e1d1-3b41c955bc5mr44401281a91.39.1796286530262;
-        Thu, 03 Dec 2026 00:28:50 -0800 (PST)
-Received: from Yee-680G4.lan ([152.175.65.134])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c731e338sm3347495a91.0.2026.12.03.00.28.47
+        d=1e100.net; s=20260707; t=1796287859; x=1796892659;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tOm1DROR7dehcmGQigHpam9p1j+DWX0YPGvFgFoMa1I=;
+        b=KWSKKSwEuJnHVdfQGJSzXmHQdunxyAIr44xIKW9k/UV6nEbwCfHpW66axfvV/6vGpv
+         F6OPgxfQ1JzCjI/ElK73r5WkF7NSdiP6KYTVRXrEjFTbmhGbqEoe5ov6ihNbM/DFcENh
+         n/ocNCmZXGzwgzcLWp1GMBBk/SPOnGA2+UwpdFz+YssfYKnxQ2pYlU+lAcZ2WtgfqkQB
+         BsAiMHgnKXR0p5hQSvjNl1Mrh/yTXkiMQYFx4Oq6ewftUaP88E22ObzFgQBkgQwUDCK3
+         /3evoZcp/0ZP2L4DK2rhvvqlcH4o/rJoUxSfj+lXeKLtRARPNZkH2vG6EomdwPUU4oar
+         F0fA==
+X-Forwarded-Encrypted: i=1; AL+hErHI+uhF8pjT3+iHFhMkSbh9QpnNj+XaTVAOxZBvH2duSXBNemkLyyR0GwtDq1FXN4LZC7BomO4=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/NKJd2wX9hAlQ4LJKSbzsxtpDuXs19c6xko/u+qFu8DwlerYKg
+	5NpkvIoJqyroYAIUmbqnjW8eO37n5b9rhoUIMxTk7AMgrVNnT3mYfW08xp/6CtpOZgY=
+X-Gm-Gg: AZFdTZexvn2uFaflIkFtf+Nf24yAdCCHC7WC9BmwAZL7dR7NnHYCGAzuG/VK8KK9nn5
+	Z8hxfpKS1HwWxn+whCuHL0NOmMB/h0yuzq25Gkm8f0duUauw33Zncp0BHDeBFmS6OUIMbDDV+Bq
+	rJZfzDtsLXFGfGcLYHBrLUvq/3oRVSzKZM9mYLdSytZIZQ6HPHW7jKs03S3lJSXq1NfQ8rA4ypt
+	TYbZcrPN5uH0bwbbb2qdBwJyelPyr2K24U8anHYO2Uxn0xrILhRWKJPshyTJUi70/gJGYkZkNXf
+	mBYW1OEjN5ufjXFN7fc8vHIEzwxxgkOOulcg3ktFeuUfAjUFdyntQU/Aq76jgIMlM7YGhlJV4H/
+	xBaGox7bIQJ2GGQghvbWN2TNPQlalH1/QR5BnTlRhsUKMu8xuMOS3TWRjfZYlmODmppgXQdf7+8
+	97Vyk5xX+y0Pjwm6Dll6Rfb3K25ZP75G5uLC/IB0r4MqHWyExUB0DVnrnII7GYnHqmHbJdkN/uG
+	lMNRasEzaucXwO9PkFyWDPRM4jMoRJYVv1OsvbJYKP+yvfTdXkhke/hGGm1Lgz3Tq1QN4fkCYB8
+	GrerIeSlU6Q3UF7y+g4irQK/gWULvoXq17HOPcxlpWEwtNoLxwWmgg4+Zb/p0nWZGKHRG9T5Xns
+	pCsXYSH0TvQvTgLcavXwrAccqwgTRDdQe3M8=
+X-Received: by 2002:a05:600c:4f4c:b0:4bb:8503:69f4 with SMTP id 5b1f17b1804b1-4bb888097a2mr1014372845e9.5.1796287858654;
+        Thu, 03 Dec 2026 00:50:58 -0800 (PST)
+Received: from localhost (p200300f65f125a0827810b02e4c0a7c9.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:2781:b02:e4c0:a7c9])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe00792dasm58876095e9.5.2026.12.03.00.50.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:28:49 -0800 (PST)
-From: YeeLi <seven.yi.lee@gmail.com>
-To: nvdimm@lists.linux.dev
-Cc: linux-cxl@vger.kernel.org,
-	yeeli <seven.yi.lee@gmail.com>
-Subject: [ndctl PATCH v2] cxl/filter: reject trailing characters in identifiers
-Date: Thu,  3 Dec 2026 16:28:37 +0800
-Message-Id: <20261203082837.238868-1-seven.yi.lee@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <CALX8JfR2cBZtMyX=KJ28mX0r6u2LLUrsiC6xzfNVgAy6811Cyw@mail.gmail.com>
-References: <CALX8JfR2cBZtMyX=KJ28mX0r6u2LLUrsiC6xzfNVgAy6811Cyw@mail.gmail.com>
+        Thu, 03 Dec 2026 00:50:57 -0800 (PST)
+Date: Thu, 3 Dec 2026 09:50:56 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Suseendran Bhaskaran <suseendranb@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Dan Williams <djbw@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Andy Lutomirski <luto@kernel.org>, 
+	Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Changyuan Lyu <changyuanl@google.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Dave Jiang <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>, 
+	Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>, 
+	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, nvdimm@lists.linux.dev, x86@kernel.org
+Subject: Re: [RFC PATCH 06/11] dax/hmem: bind extmem platform devices with
+ per-region alignment
+Message-ID: <axErzFs_riTWoR9a@monoceros>
+References: <20261202001946.1226273-1-suseendranb@google.com>
+ <20261202001946.1226273-7-suseendranb@google.com>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -96,356 +115,123 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="h4uphukzctstqz4h"
+Content-Disposition: inline
+In-Reply-To: <20261202001946.1226273-7-suseendranb@google.com>
 
-From: yeeli <seven.yi.lee@gmail.com>
 
-The CXL filter helpers parse identifiers with sscanf("%d") and
-prefixed variants such as "mem%d".  These conversions stop at the
-first non-digit, so "0abc" and "mem0abc" match object 0.
+--h4uphukzctstqz4h
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [RFC PATCH 06/11] dax/hmem: bind extmem platform devices with
+ per-region alignment
+MIME-Version: 1.0
 
-The same issue affects PCI host identifiers: "0000:0d:00.0" is
-parsed as ID 0 before the host comparison, so it selects mem0 in
-addition to mem1.  The same extra match can affect disable-memdev
-when it is given a host identifier.  A port BDF can similarly match
-root0 and pull in its descendants in ancestry mode.
+Hello,
 
-Make spaces and commas both list separators before tightening the
-match.  With "mem0, mem1", which_sep() previously chose space,
-leaving "mem0," and "mem1"; the old numeric conversion accepted the
-trailing comma.  Add cxl_list_sep() in cxl/filter.h and use it in
-cxl/filter.c and cxl/region.c, so mixed lists keep selecting both
-devices.
+On Wed, Dec 02, 2026 at 12:19:41AM +0000, Suseendran Bhaskaran wrote:
+> diff --git a/drivers/dax/Kconfig b/drivers/dax/Kconfig
+> index 602f9a0839a9..834208398f4f 100644
+> --- a/drivers/dax/Kconfig
+> +++ b/drivers/dax/Kconfig
+> @@ -29,7 +29,7 @@ config DEV_DAX_PMEM
+> =20
+>  config DEV_DAX_HMEM
+>  	tristate "HMEM DAX: direct access to 'specific purpose' memory"
+> -	depends on EFI_SOFT_RESERVE
+> +	depends on EFI_SOFT_RESERVE || EXTMEM
+>  	select NUMA_KEEP_MEMINFO if NUMA_MEMBLKS
+>  	default DEV_DAX
+>  	depends on CXL_ACPI || !CXL_ACPI
+> diff --git a/drivers/dax/hmem/hmem.c b/drivers/dax/hmem/hmem.c
+> index af21f66bf872..e82ffbadfe20 100644
+> --- a/drivers/dax/hmem/hmem.c
+> +++ b/drivers/dax/hmem/hmem.c
+> @@ -1,7 +1,9 @@
+>  // SPDX-License-Identifier: GPL-2.0
+>  #include <linux/platform_device.h>
+> +#include <linux/mod_devicetable.h>
 
-Then require the whole token to be consumed by adding a trailing %c
-and checking that the conversion returns only the expected fields.
-The intended host-name match is unchanged.
+Please don't add that header. I work on removing it and
+<linux/platform_device.h> already gives you struct platform_device_id.
 
-After the fix, cxl disable-memdev mem0abc reports "no memdev
-matches mem0abc" and leaves mem0 alone; the exit status remains 0.
+>  #include <linux/memregion.h>
+>  #include <linux/module.h>
+> +#include <linux/string.h>
+>  #include <linux/dax.h>
+>  #include "../../cxl/cxl.h"
+>  #include "../bus.h"
+> @@ -11,24 +13,25 @@ module_param_named(region_idle, region_idle, bool, 06=
+44);
+> =20
+>  static int dax_hmem_probe(struct platform_device *pdev)
+>  {
+> -	unsigned long flags =3D IORESOURCE_DAX_KMEM;
+>  	struct device *dev =3D &pdev->dev;
+> +	struct memregion_info *mri =3D dev->platform_data;
 
-Tested on a system with mem0/mem1, region0/region1, port1/port2 and
-endpoint3/endpoint4:
+IMHO this should be const, I think that needs another const for
+alloc_dax_region() so that should probably go to a separate patch.
 
-  - filters covered: memdev (0/1, mem0/mem1, host), bus (0/root0),
-    port (1/2, port1/port2), endpoint (3/4, endpoint3/4),
-    decoder (0.0, 3.0/4.0), region (0/1, region0/region1);
-  - comma-only, space-only and comma-plus-space lists select both
-    objects for memdev, port, endpoint, decoder and region;
-  - "0abc", "mem0abc", "region0abc", "0x0" and "0.0" select
-    nothing;
-  - decoder "0.0" still matches decoder0.0, "decoder0.0abc" does
-    not; "0abc" already failed to match;
-  - "0000:0d:00.0" selects mem1 only, not mem0 by ID 0;
-    "0000:0f:00.0" selects mem0 only.
+> +	bool is_hmem =3D strcmp(pdev->name, "hmem") =3D=3D 0;
+>  	struct dax_region *dax_region;
+> -	struct memregion_info *mri;
+>  	struct dev_dax_data data;
+> =20
+> +	if ((!is_hmem && strcmp(pdev->name, "extmem") !=3D 0) || !mri)
+> +		return -EINVAL;
+> +
+>  	/*
+>  	 * @region_idle =3D=3D true indicates that an administrative agent
+>  	 * wants to manipulate the range partitioning before the devices
+>  	 * are created, so do not send them to the dax_kmem driver by
+>  	 * default.
+>  	 */
+> -	if (region_idle)
+> -		flags =3D 0;
+> -
+> -	mri =3D dev->platform_data;
+>  	dax_region =3D alloc_dax_region(dev, pdev->id, &mri->range,
+> -				      mri->target_node, PMD_SIZE, flags);
+> +				      mri->target_node, mri->align ?: PMD_SIZE,
+> +				      is_hmem && !region_idle ?
+> +				      IORESOURCE_DAX_KMEM : 0);
+>  	if (!dax_region)
+>  		return -ENOMEM;
+> =20
+> @@ -42,8 +45,16 @@ static int dax_hmem_probe(struct platform_device *pdev)
+>  	return PTR_ERR_OR_ZERO(devm_create_dev_dax(&data));
+>  }
+> =20
+> +static const struct platform_device_id dax_hmem_ids[] =3D {
+> +	{ "hmem" },
+> +	{ "extmem" },
 
-AI disclosure: the analysis, reproducer and initial fix were produced
-with an AI coding assistant (DeepSeek V4.1 Flash, OpenCode).  The
-submitter reviewed and verified the change and added the sign-off.
+Please use named initializers here (i.e. `{ .name =3D "hmem" },`)
 
-Signed-off-by: yeeli <seven.yi.lee@gmail.com>
----
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(platform, dax_hmem_ids);
+> +
 
-Changes in v2:
-- Preserve mixed comma/space list separators with cxl_list_sep() in
-  cxl/filter.h, used by both cxl/filter.c and cxl/region.c; the
-  generic util which_sep() is left unchanged.
-- Update the commit log with the positional disable-memdev syntax,
-  host identifier impact and the expanded test matrix.
-- Add a before/after comparison against the pre-fix binary:
+Best regards
+Uwe
 
-    selector                  before        after
-    0abc                      mem0          none
-    mem0abc                   mem0          none
-    0000:0d:00.0              mem0, mem1    mem1
-    "mem0, mem1"              mem0, mem1    mem0, mem1
-    decoder3.0abc             decoder3.0    none
-    "decoder3.0, decoder4.0"  both          both
+--h4uphukzctstqz4h
+Content-Type: application/pgp-signature; name="signature.asc"
 
-  The mixed region, port and endpoint lists selected both objects
-  before and after.
+-----BEGIN PGP SIGNATURE-----
 
-The mixed-list verification uses cxl list.  Without the separator
-change, the stricter parser would leave "mem0," unmatched; because
-"mem1" still matched, disable-memdev would silently operate on mem1
-only.  With both separators handled, both memdevs are selected.
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRLW0ACgkQj4D7WH0S
+/k66MwgAmH9uEwNJU6DB/+qFYCKOXR8/MjdClsWmq2yAkw9xyWML9a+dxyxkyuUu
+32jzceMDw9qOKu7gfosMx/8MyJEjak2Tiqa99G5DllAJwJuRQ/IUkKC4FiGj/doa
+A/fIHcYI26Ycl/1WLYRltbEb70hliibFD/iwaD9DXmsbnO9ZjAC7uQOL2tRR2e0x
++daX9+740Bq+VRn8ArBo4NfZ8qcClBUO/BqGKRChCD/mchAi9JVEoM+xTkDMpNGJ
+7elxGRtaMi58K3cgQ+PhHMv86p3KNiQrDV0ieTrHE5fYPgRCKJ3R3EYyksgCRgqW
+xg5Yl7jyK3vqj59vqtNg6l6afZCZ1g==
+=ZpX0
+-----END PGP SIGNATURE-----
 
-Trailing-character checks per filter: memdev 0abc/mem0abc, bus
-0abc/root0abc, port 1abc/port1abc, endpoint 3abc/endpoint3abc,
-decoder decoder0.0abc, region region0abc.
- cxl/filter.c | 75 +++++++++++++++++++++++++---------------------------
- cxl/filter.h |  5 ++++
- cxl/region.c | 10 +++----
- 3 files changed, 46 insertions(+), 44 deletions(-)
-
-diff --git a/cxl/filter.c b/cxl/filter.c
-index 5d634d3..31932ea 100644
---- a/cxl/filter.c
-+++ b/cxl/filter.c
-@@ -12,15 +12,6 @@
- #include "filter.h"
- #include "json.h"
- 
--static const char *which_sep(const char *filter)
--{
--	if (strchr(filter, ' '))
--		return " ";
--	if (strchr(filter, ','))
--		return ",";
--	return " ";
--}
--
- bool cxl_filter_has(const char *__filter, const char *needle)
- {
- 	char *filter, *save;
-@@ -36,8 +27,8 @@ bool cxl_filter_has(const char *__filter, const char *needle)
- 	if (!filter)
- 		return false;
- 
--	for (arg = strtok_r(filter, which_sep(__filter), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__filter), &save))
-+	for (arg = strtok_r(filter, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save))
- 		if (strstr(arg, needle))
- 			break;
- 
-@@ -53,6 +44,7 @@ struct cxl_endpoint *util_cxl_endpoint_filter(struct cxl_endpoint *endpoint,
- 	char *ident, *save;
- 	const char *arg;
- 	int endpoint_id;
-+	char c;
- 
- 	if (!__ident)
- 		return endpoint;
-@@ -61,13 +53,13 @@ struct cxl_endpoint *util_cxl_endpoint_filter(struct cxl_endpoint *endpoint,
- 	if (!ident)
- 		return NULL;
- 
--	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(arg, "all") == 0)
- 			break;
- 
--		if ((sscanf(arg, "%d", &endpoint_id) == 1 ||
--		     sscanf(arg, "endpoint%d", &endpoint_id) == 1) &&
-+		if ((sscanf(arg, "%d%c", &endpoint_id, &c) == 1 ||
-+		     sscanf(arg, "endpoint%d%c", &endpoint_id, &c) == 1) &&
- 		    cxl_endpoint_get_id(endpoint) == endpoint_id)
- 			break;
- 
-@@ -90,6 +82,7 @@ static struct cxl_port *__util_cxl_port_filter(struct cxl_port *port,
- 	char *ident, *save;
- 	const char *arg;
- 	int port_id;
-+	char c;
- 
- 	if (!__ident)
- 		return port;
-@@ -98,8 +91,8 @@ static struct cxl_port *__util_cxl_port_filter(struct cxl_port *port,
- 	if (!ident)
- 		return NULL;
- 
--	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(arg, "all") == 0)
- 			break;
- 
-@@ -112,8 +105,8 @@ static struct cxl_port *__util_cxl_port_filter(struct cxl_port *port,
- 		if (strcmp(arg, "endpoint") == 0 && cxl_port_is_endpoint(port))
- 			break;
- 
--		if ((sscanf(arg, "%d", &port_id) == 1 ||
--		     sscanf(arg, "port%d", &port_id) == 1) &&
-+		if ((sscanf(arg, "%d%c", &port_id, &c) == 1 ||
-+		     sscanf(arg, "port%d%c", &port_id, &c) == 1) &&
- 		    cxl_port_get_id(port) == port_id)
- 			break;
- 
-@@ -185,8 +178,8 @@ struct cxl_dport *util_cxl_dport_filter(struct cxl_dport *dport,
- 	if (!ident)
- 		return NULL;
- 
--	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(arg, cxl_dport_get_devname(dport)) == 0)
- 			break;
- 	}
-@@ -213,6 +206,7 @@ struct cxl_bus *util_cxl_bus_filter(struct cxl_bus *bus, const char *__ident)
- 	char *ident, *save;
- 	const char *arg;
- 	int bus_id;
-+	char c;
- 
- 	if (!__ident)
- 		return bus;
-@@ -221,13 +215,13 @@ struct cxl_bus *util_cxl_bus_filter(struct cxl_bus *bus, const char *__ident)
- 	if (!ident)
- 		return NULL;
- 
--	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(arg, "all") == 0)
- 			break;
- 
--		if ((sscanf(arg, "%d", &bus_id) == 1 ||
--		     sscanf(arg, "root%d", &bus_id) == 1) &&
-+		if ((sscanf(arg, "%d%c", &bus_id, &c) == 1 ||
-+		     sscanf(arg, "root%d%c", &bus_id, &c) == 1) &&
- 		    cxl_bus_get_id(bus) == bus_id)
- 			break;
- 
-@@ -312,8 +306,8 @@ util_cxl_memdev_serial_filter(struct cxl_memdev *memdev, const char *__serials)
- 	if (!serials)
- 		return NULL;
- 
--	for (arg = strtok_r(serials, which_sep(__serials), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__serials), &save)) {
-+	for (arg = strtok_r(serials, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		serial = strtoull(arg, &end, 0);
- 		if (!arg[0] || end[0] != 0)
- 			continue;
-@@ -334,6 +328,7 @@ struct cxl_memdev *util_cxl_memdev_filter(struct cxl_memdev *memdev,
- 	char *ident, *save;
- 	const char *name;
- 	int memdev_id;
-+	char c;
- 
- 	if (!__ident)
- 		return util_cxl_memdev_serial_filter(memdev, serials);
-@@ -342,13 +337,13 @@ struct cxl_memdev *util_cxl_memdev_filter(struct cxl_memdev *memdev,
- 	if (!ident)
- 		return NULL;
- 
--	for (name = strtok_r(ident, which_sep(__ident), &save); name;
--	     name = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (name = strtok_r(ident, cxl_list_sep(), &save); name;
-+	     name = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(name, "all") == 0)
- 			break;
- 
--		if ((sscanf(name, "%d", &memdev_id) == 1 ||
--		     sscanf(name, "mem%d", &memdev_id) == 1) &&
-+		if ((sscanf(name, "%d%c", &memdev_id, &c) == 1 ||
-+		     sscanf(name, "mem%d%c", &memdev_id, &c) == 1) &&
- 		    cxl_memdev_get_id(memdev) == memdev_id)
- 			break;
- 
-@@ -432,6 +427,7 @@ struct cxl_decoder *util_cxl_decoder_filter(struct cxl_decoder *decoder,
- 	int pid, did;
- 	char *ident, *save;
- 	const char *name;
-+	char c;
- 
- 	if (!__ident)
- 		return decoder;
-@@ -440,8 +436,8 @@ struct cxl_decoder *util_cxl_decoder_filter(struct cxl_decoder *decoder,
- 	if (!ident)
- 		return NULL;
- 
--	for (name = strtok_r(ident, which_sep(__ident), &save); name;
--	     name = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (name = strtok_r(ident, cxl_list_sep(), &save); name;
-+	     name = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(name, "all") == 0)
- 			break;
- 
-@@ -452,8 +448,8 @@ struct cxl_decoder *util_cxl_decoder_filter(struct cxl_decoder *decoder,
- 		if (strcmp(name, "endpoint") == 0 && cxl_port_is_endpoint(port))
- 			break;
- 
--		if ((sscanf(name, "%d.%d", &pid, &did) == 2 ||
--		     sscanf(name, "decoder%d.%d", &pid, &did) == 2) &&
-+		if ((sscanf(name, "%d.%d%c", &pid, &did, &c) == 2 ||
-+		     sscanf(name, "decoder%d.%d%c", &pid, &did, &c) == 2) &&
- 		    cxl_port_get_id(port) == pid &&
- 		    cxl_decoder_get_id(decoder) == did)
- 			break;
-@@ -668,6 +664,7 @@ struct cxl_region *util_cxl_region_filter(struct cxl_region *region,
- 	char *ident, *save;
- 	const char *name;
- 	int id;
-+	char c;
- 
- 	if (!__ident)
- 		return region;
-@@ -676,13 +673,13 @@ struct cxl_region *util_cxl_region_filter(struct cxl_region *region,
- 	if (!ident)
- 		return NULL;
- 
--	for (name = strtok_r(ident, which_sep(__ident), &save); name;
--	     name = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (name = strtok_r(ident, cxl_list_sep(), &save); name;
-+	     name = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(name, "all") == 0)
- 			break;
- 
--		if ((sscanf(name, "%d", &id) == 1 ||
--		     sscanf(name, "region%d", &id) == 1) &&
-+		if ((sscanf(name, "%d%c", &id, &c) == 1 ||
-+		     sscanf(name, "region%d%c", &id, &c) == 1) &&
- 		    cxl_region_get_id(region) == id)
- 			break;
- 
-diff --git a/cxl/filter.h b/cxl/filter.h
-index 70463c4..54cd6b6 100644
---- a/cxl/filter.h
-+++ b/cxl/filter.h
-@@ -7,6 +7,11 @@
- #include <util/log.h>
- #include <util/json.h>
- 
-+static inline const char *cxl_list_sep(void)
-+{
-+	return " ,";
-+}
-+
- struct cxl_filter_params {
- 	const char *memdev_filter;
- 	const char *serial_filter;
-diff --git a/cxl/region.c b/cxl/region.c
-index 85d4d9b..03d996f 100644
---- a/cxl/region.c
-+++ b/cxl/region.c
-@@ -140,8 +140,8 @@ static const char *to_csv(int *count, const char **strings)
- 		if (!list)
- 			return NULL;
- 
--		for (arg = strtok_r(list, which_sep(list), &save); arg;
--		     arg = strtok_r(NULL, which_sep(list), &save)) {
-+		for (arg = strtok_r(list, cxl_list_sep(), &save); arg;
-+		     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 			len += strlen(arg);
- 			new_count++;
- 		}
-@@ -161,8 +161,8 @@ static const char *to_csv(int *count, const char **strings)
- 			return NULL;
- 		}
- 
--		for (arg = strtok_r(list, which_sep(list), &save); arg;
--		     arg = strtok_r(NULL, which_sep(list), &save)) {
-+		for (arg = strtok_r(list, cxl_list_sep(), &save); arg;
-+		     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 			cursor += snprintf(csv + cursor, len - cursor, "%s%s",
- 					   arg, i + 1 < new_count ? "," : "");
- 			if (cursor >= len) {
-@@ -184,7 +184,7 @@ static struct sort_context {
- static int memdev_filter_pos(struct json_object *jobj, const char *_csv)
- {
- 	struct cxl_memdev *memdev = json_object_get_userdata(jobj);
--	const char *sep = which_sep(_csv);
-+	const char *sep = cxl_list_sep();
- 	char *csv, *save;
- 	const char *arg;
- 	int pos;
--- 
-2.34.1
-
+--h4uphukzctstqz4h--
