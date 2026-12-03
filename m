@@ -1,85 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796271935;
-	b=jcJIDojsaJu/msgFOLi2KD+6U9ThG0i/kTfEJL4/h8hH52F5O9LzrfHRQOxdEi1evwXZ
-	 NSgjhXFAjd0YEgUcsUy9uxJq8+ri763AJ5xzHp3L9WWCkb4IZRj+lWZdJDwskWi1P8w+Y
-	 cRm0UpXFmcYN4cghyP8KMuc+aPUZ2b4j7+ruEmPyiL/ldVUYBc5f0DLaXggzziILL2AsN
-	 ocXpN00M4+CDeHqvYqBcXeY/wiTFqDi4HT6jdTS3IpS1ME/8cPR8Kb3n71M6J9I7mpVkK
-	 SjdOjUk2/tO+ekujvM6+Qv13sVSMnT4wgt8GjYeh8TPd9It18y9AjKjeT2mKr2FiL2A==
+	t=1796274474;
+	b=hBtdtLKmnnJkHdZFe/CPAKaIz4zMFclQfTAaeDfW93Jv+ZTgzHEunyrwdsUEIbZYn/bE
+	 O+t8D1z5hAwyiXg3aTa4OMtcflZpCRyrNBIhQNLuHI4GM8EB/egcYPX5EQA9FjYYurpkC
+	 EN6uVWoHTUuPk3Ql6dJ9SrSdNq4MCrt5PoJuuomp9G2MD4DHtT7wyA2EoRcf0u76ZIJzp
+	 e5LY+S29Qweu4Fv0TsBQD8E6pSwzhJWTIs5b4tXpWuFF8CpnAvWZC9NyRmnwKyA5hIAeS
+	 /9nJu/3eqrMqE+KsYy+QQJBFyjZrCYysbnx6P9C9ycmg/nP2MDMBse9WWv5JvYxsRgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796271935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274474;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
-	bh=2tiBGhEtzYyObLM8lw5atJDcluDceXStPZEpBW1Ee78=;
-	b=bBxgT53VLRIjJta4Cc8EdX2CTixVAipaRabd0vaT1UK1IsmAdYNsyzNywgyXVWWhTZj4
-	 7z/2oqI2nLCdkvyT+zBBdX6bdt/C0cAFWSZwv6Ifkz5G9jdQt2ZKqGfsJhUeGLXQiGzoI
-	 oBlqdwKfF2qwfCgcmRTjSthfNehDTiL9ZEZRt0m4uEZ4vGOMyunxnxxolWofzlepSF5UC
-	 2KU7rKVD4AP/kCJcjd6KOWPvnkSd7Wilw3g+B+nO6+b5M26b0b+lPDs6KSEe9SyThaokf
-	 HnQPZKUqgLVLjL1mUN3pMh47Y3M0NvJsf2mdEqipNmgTm3tGZii/714i8+MJJpGdjwA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5vQt1ISS3ZKzlf9OLYONVsKOVBR3McT4QT/i3zTiq44=;
+	b=3LNPsCbkLJjOb5eRyv9zxkl8YoaqsciT+3Awri7QcjfHRmc1EZ28c8oVANO9txPyzE93
+	 /stV3ybnVOgCdgJiGZkmbRAnYqCzMgUKnXXDPVeAhpxO2FNteqcAefFCg8C2h8gTbOza/
+	 vAYrfd7JObp5rZKdPO4WnWGAdC8AwccYjLuiXIVDgHGiXaPH4vgQtwoLHAfJbeRw83TL3
+	 jycI2Asm4bAmnjs0vncKikesLXfR9DuZb+ltBg/KSJe6Gg7kf3ngnRUC2To/49XVHwDMT
+	 NNjUwMdi/neCIiFvJ7vxL9TQC0AE/itnoFGAqjW/vXUi7+u+iVakl/dr3xF+YfeTSgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQKM0pKn;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="j938mh2/";
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E74E606A322
-	for <nvdimm@lists.linux.dev>; Thu,  3 Dec 2026 04:25:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E74E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61838606A322
+	for <nvdimm@lists.linux.dev>; Thu,  3 Dec 2026 05:07:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61838606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQKM0pKn
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8a06e79e152so6729193b3a.0
-        for <nvdimm@lists.linux.dev>; Wed, 02 Dec 2026 20:25:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j938mh2/
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-85a5455bd3cso7548647a34.3
+        for <nvdimm@lists.linux.dev>; Wed, 02 Dec 2026 21:07:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796271935; x=1796876735; darn=lists.linux.dev;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2tiBGhEtzYyObLM8lw5atJDcluDceXStPZEpBW1Ee78=;
-        b=AQKM0pKnlH0fhhCbvFdcT0olFdJSJB1EPxMBL3ojJ3NagiLcPdwXuvBf0rQVYV9BCJ
-         V9+NhzWIb5eKGcTffLc5p3nrZoWW90YDrf6auvz6iOa6FgM8O+NmIu0QTXfbChkbk7cw
-         M+ozMVPikZ5ng7Y8YzUQAVh66zn7E2KkmjqLdX0KoTvumCJQZ4EtQsSg1g/+P0RP7oLM
-         lSlnFrz5aM+gwszgedFuIcWbDvZukYCPhxLQaV3haRIMJlBgT450cuybohpfsTRLQjoB
-         uNJRyK3P0NlPMuRkqOocy1d54yMkNvVytqqba4WL5zjmgeQEKmIbZqfH0OC2I5gtxADE
-         AIOA==
+        d=gmail.com; s=20260707; t=1796274473; x=1796879273; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5vQt1ISS3ZKzlf9OLYONVsKOVBR3McT4QT/i3zTiq44=;
+        b=j938mh2/T4+ZM2/jWdiwwfW94pfFnja2U4r2Xw7VZIeBX3jANETTzoHWjscMcyfX+1
+         vwZXiv9mSSWz2IRfhK5SKNhnoCz1jQqHymhB5bOhBFa6yAh/zgICcD4d6q8UPZVD6BWu
+         gaFelydLOA3UBndsXaKXRq3ccbpteux9AZ1skLviP0i4+nKofijPN4JvlSMQ4zZcvqGW
+         N+7Rk1KQQxgVB7cbPtGjds6ypnn0sSwfRijjKn2JkIwmi9AyyIDLlOtiovjIZDyfAVPk
+         fhtMXu3Z1WAyynfyZ8dR0ErkYvqtB22dn1d9CSnWCmJ5MGQB7rG2mRK6PM7BwiwSFGnn
+         4FCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796271935; x=1796876735;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2tiBGhEtzYyObLM8lw5atJDcluDceXStPZEpBW1Ee78=;
-        b=OicUuw/Veqdlmk+x1XIovsFNzitX8hwyH6I8DTNa95avx/Gay3vqzDOVuUY9pyToBn
-         73lH6gf1EAH7qVUb/4behi3GzfAxBxYNcNPAG01bddlwnaF3zLmcxj8Is93qVfe9X5PY
-         I3oJ6uQkh3V8jVl3ywt5HU023eFNypJIuntPSUVQq34wG35weE0A3VrT9GkbQOxzI0Yt
-         3m3cvv7/l9ffqWpg45k9BOz6WAVy77t49T/6ratUIj1HQFVAoAQnSl47+Lu1J8eZ83MT
-         IhpMsBm21apBn7cDB/OXwu3IuOGzLCwPbTN4R5M0SglCN5oF7M4bW48CDpnMXtsgpHcS
-         iCqw==
-X-Forwarded-Encrypted: i=1; AL+hErEy2VGeY4tjHPE6vilsmiLsGs/4XcnFqpSdsGIWNFQHm94s5sPrvxAuJ1TOqSwBnZ9+yoiJjdE=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/cR56Ez0KYnADCMWIFRugUUAt959z14XzeHQ8qiZ2dvTuKQsWt
-	+02mtZ55HbEv06buLrurO6qEZ1hkkcfE5aYeJIn1ob1qJzj5TG5D+/G0
-X-Gm-Gg: AZFdTZe73L468DsRuznchXJmY/pIlavXcCnv3CO0XKwd1FcH9ZiMR7Z9RiEcQgbyRR/
-	tL0JVo8ZBTtyDvY84YllJYWEnTDjGOv9gN/kwhoonZA4m+OOG1mbaCXC0J6OSVajP6MiGEFf3qS
-	pAJaElbJ8KGtHxoUQbaIYtbH0aeTjRU4bceqL3hcf3BKEJ5+4zBaiaLMX8Ss9Ip734pA0x56ccV
-	z4RtIAJ2SqRUtqeye7XWN31omtLBV29jJkweFpc6aLBCJSOi0p21RQRD2oDyot6qIAnSp0NOpbh
-	uoer1MCbUyaGd5PMXzNOkghPsq3zRG9Hxg8xCyN4aX9F7vPlBNp53D3Zb0vEOsmFmeU9OTZYzto
-	RdKGTR0DAaog3P9Dnv82xlXpqOkwH8n1+CA4lF72XWQBBaKVTOBjkWHcPqfEyavfM2aq8CNAPsg
-	X8jjVnD36mS1q45gAaUi84MYdOsaZSvCThHBhlqwoKDcDib/TJeC965znRhncJAzyLyoFjgF3/L
-	Gp7zqa7OkBNwv9hYEb5rN70n966f+E8J14rhATJPTEK1sBfjdh8LKGNgDnVblIInbjafVvvbevJ
-	w8F71auo0/mtfbJCR/TSS6DeUQlbBaHnq0ZMzQJtZn24ZbzspTUduObwWtVbVEWChg941YoADK6
-	xoVqyfGfFC2Z7d8UWG8+WkZplrW4H9BwbUw==
-X-Received: by 2002:a05:6300:8811:b0:3f9:b4c0:d3bc with SMTP id adf61e73a8af0-4014c94a9dbmr43314658637.24.1796271934572;
-        Wed, 02 Dec 2026 20:25:34 -0800 (PST)
-Received: from localhost ([153.61.198.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c219sm23052944b3a.18.2026.12.02.20.25.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 20:25:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796274473; x=1796879273;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5vQt1ISS3ZKzlf9OLYONVsKOVBR3McT4QT/i3zTiq44=;
+        b=j1hggboZ8GRv8/e0nTl0qd9laoOMih+Je1/DLxpQlpoEKFYatVu0BtjK4p2sqIb7Tg
+         RKzEmmm4h7x8qqrZzljVhDgqXDCbhJIUmd2PtUxnWC0GS8c7gtiHy8US4d4tj3JwXHBR
+         co2KtJr38CsA2B966ONlRTcKP0YOVDv1UQ2x9Hkzig521Gp218Fr+7rnsX++LcKLX/IY
+         csGtKvIoOgLyQYejQXvlF/2wIrOev9auOxatD/YRrMoUFphKWyfDxWdEBO53792Dyj5z
+         dEpTakUd8ZiS8dFVir5XZP0UWWyXGoCXZ0WafdhZ4NnOeFW29EwK/WgO42TUMbnQTZqG
+         GoHw==
+X-Forwarded-Encrypted: i=1; AL+hErE+AcVXZxPY8fO3/VsTAcQsZXO6xFhUMjDHnCG9LqBXQK1B7vcPi1fWIrexSBWUJgX/bkJsq1Y=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/9hoIhvEtSrAUImzcJPG6rFexll+AAs9SLZ7pcMKUw2n3t9Xdj
+	pOUMdzl4k+h9Rjb718Q4qMlTy6+v9YSV9MsQroydn9FM0CS3uUh6aXnl
+X-Gm-Gg: AZFdTZeJw3Jh6v4YpgnMzAcdA4jVs3EfrzxFDkDBa3taLMC6SzlyazwYiUNkhvlSP32
+	9zElYNueU8IabWgXs7KbSDUDKmYq11DN5j9oUOZOSsH8aLLwKfbgSWgB33rWelWmwX6RulBkNjD
+	npJP+UanfLOz0mxnz100WsIxCvZhkXtzYOFXgk7p7lTyks1A0t1rnY2BST5gix5swoA6Ux5kU59
+	Qg8ClovJ8e66ppJ7ZtdgvD+qKM2pu+pPDMM6DznAkXk/v+NAvpggaCbK/wBulyLAC2vwKxNTB6Y
+	MeL4egFXS+cApriu7yzTTQEbuhQ0AagYzeknI3b3hYZ366vjHdifHnJw2/bTug3noYZPNCPqkmo
+	TGBNKjgbZSA+9mjA98RaZAGi7+9GJBl321IywddDwb9RkAmmuDhIO0y8yrUN4u3YrJPpMnGHLI8
+	jRG1z/cliSk5MpHFoLS78fbfSX7SQYYqEne4weP1Z8yA9RQCdIy6/S+iDCQRsHdarKBln159vFe
+	mPjYHyStR+iow5mYUJjLVMxvk63vF4VTDEGZ7cH9taG0r7scnpFJ2gf5cw6nnefbpIRvcw+HfCo
+	6ujmfi4d4zUqV0Xb4huyopW38iFtZZGlIJBAAcEMTECbkoCus6OUd7qS4Gne8uocRFjBSuox8K2
+	Tz1q3WwWjSCWF5Dkr4QC/j2sLtPPZJEQPUOj67CQEqmPGGlqHjZxSoQNlf40yIWqJ8A8=
+X-Received: by 2002:a05:6830:a8b:b0:862:a391:3257 with SMTP id 46e09a7af769-86315a2d8c7mr39519301a34.28.1796274473302;
+        Wed, 02 Dec 2026 21:07:53 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863607d0f48sm20847348a34.7.2026.12.02.21.07.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 21:07:51 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>
+Cc: Ira Weiny <iweiny@kernel.org>,
+	"Michael S . Tsirkin" <mst@redhat.com>,
+	nvdimm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] nvdimm: virtio_pmem: reset the device if nvdimm_bus_register() fails
+Date: Thu,  3 Dec 2026 05:07:44 +0000
+Message-ID: <20261203050747.1683432-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -88,67 +102,50 @@ List-Subscribe: <mailto:nvdimm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 04:25:33 +0000
-Message-Id: <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com>
-To: "Andrea Righi" <arighi@nvidia.com>, "Alexei Starovoitov"
- <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
- Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
-Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
- "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
- "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
- "Vishal Verma" <vishal.l.verma@intel.com>, "Dave Jiang"
- <dave.jiang@intel.com>, "Alison Schofield" <alison.schofield@intel.com>,
- "Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Tejun
- Heo" <tj@kernel.org>, "David Vernet" <void@manifault.com>, "Changwoo Min"
- <changwoo@igalia.com>, "Josh Don" <joshdon@google.com>, "Vineeth Pillai"
- <vineethrp@google.com>, "Peilin Ye" <yepeilin@google.com>, "Zhi Wang"
- <zhiw@nvidia.com>, "Lee Trager" <ltrager@nvidia.com>, "Balbir Singh"
- <balbirs@nvidia.com>, "Shameer Kolothum" <skolothumtho@nvidia.com>,
- "Himadri Chhaya-Shailesh" <himadrics@protonmail.com>, "NchangRoy"
- <royfru44@gmail.com>, <bpf@vger.kernel.org>, <sched-ext@lists.linux.dev>,
- <nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 3/5] bpf: Let kernel code import pages into an arena
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261202182648.2239421-1-arighi@nvidia.com>
- <20261202182648.2239421-4-arighi@nvidia.com>
-In-Reply-To: <20261202182648.2239421-4-arighi@nvidia.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed Dec 2, 2026 at 6:23 PM UTC, Andrea Righi wrote:
-> A paravirt transport, such as pvsched, can share guest memory with the
-> host without a file: the guest registers ordinary pages with a device,
-> and the host driver pins them. Such a driver needs to map the pages into
-> an arena, and to revoke them synchronously when the guest detaches or
-> the VM goes away, without waiting for BPF programs to free them.
->
-> Add a kernel API around the imports of the arena:
->
->   int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr,
->                               struct page **pages, u32 page_cnt,
->                               void (*release)(struct page **pages,
->                                               u32 page_cnt, void *priv),
->                               void *priv);
->   int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr,
->                                 void *priv);
->
-> The pages are mapped like the ones of a memfd and stay the caller's:
-> the arena calls release once it no longer maps them, whether
-> bpf_arena_unmap_ext_pages() revoked them, a BPF program freed them or
-> the arena was destroyed. bpf_arena_unmap_ext_pages() returns after the
-> release, so the caller can free the pages then. BPF accesses to revoked
-> pages fault like the ones to free arena pages.
->
-> Suggested-by: Vineeth Pillai <vineethrp@google.com>
-> Signed-off-by: Andrea Righi <arighi@nvidia.com>
+init_vq() enables the request queue on the device. If
+nvdimm_bus_register() then fails, probe deletes the queue without
+resetting the device, so the queue stays enabled and the next probe of
+the device fails in setup_vq() with -ENOENT. Reset the device before
+deleting the queue, as the later error path and remove() do.
 
-Only half of the patches reached bpf list.
-In this shape is unreviewable.
+Fixes: 6e84200c0a29 ("virtio-pmem: Add virtio pmem driver")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+I used an LLM to write and run the test below.
 
-pw-bot: cr
+Tested on d06ce6f1eb5e in a QEMU/KVM guest with a virtio-pmem-pci device
+and KASAN. A test-only module parameter made nvdimm_bus_register() fail
+in the first probe; after clearing it, binding the driver again gave
+(3 of 3 runs each):
+
+  without this patch:
+    virtio_pmem virtio0: failed to initialize virtio pmem vq's
+    virtio_pmem virtio0: probe with driver virtio_pmem failed with error -2
+  with this patch:
+    the bind succeeds and nd_pmem namespace0.0 is created
+
+No KASAN reports in any run.
+
+ drivers/nvdimm/virtio_pmem.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/nvdimm/virtio_pmem.c b/drivers/nvdimm/virtio_pmem.c
+index 3e06ff34c4af..e2b7fe50d181 100644
+--- a/drivers/nvdimm/virtio_pmem.c
++++ b/drivers/nvdimm/virtio_pmem.c
+@@ -117,6 +117,7 @@ static int virtio_pmem_probe(struct virtio_device *vdev)
+ 	if (!vpmem->nvdimm_bus) {
+ 		dev_err(&vdev->dev, "failed to register device with nvdimm_bus\n");
+ 		err = -ENXIO;
++		virtio_reset_device(vdev);
+ 		goto out_vq;
+ 	}
+ 
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+-- 
+2.56.1
 
