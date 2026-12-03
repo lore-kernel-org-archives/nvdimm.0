@@ -1,78 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267869;
-	b=SRlouB46GZc9p+b57KlX1elAokRWmZ04pXm5eBTy3MGtAMLWvgYViLVOVNXXT26OVhSU
-	 lRJ7X6BshKyjbsrjVGo1yq4Raq1AC7haoFStJSOoWUT6twiwx2v5rv9Se5n7JlJ/u27lJ
-	 74ZL8OjpDOVQpl8tIMxKofSJxODeMmkiiUWH/bc4VqtvMaWDVSV9XWAJ7KU7BuStS2efg
-	 70X3MN2EzAH9aQZDBeAMB+vxfDCV6QxmS8BqprzjohW6msgj/Y2/ItoV06yFYkZ5z4V0B
-	 R1soo+t/Q7dmAiICAmw6NJLzco/bDSyxilUAg31hxX7aO7cINg7Kp9bti9imMQMmxwA==
+	t=1796271935;
+	b=jcJIDojsaJu/msgFOLi2KD+6U9ThG0i/kTfEJL4/h8hH52F5O9LzrfHRQOxdEi1evwXZ
+	 NSgjhXFAjd0YEgUcsUy9uxJq8+ri763AJ5xzHp3L9WWCkb4IZRj+lWZdJDwskWi1P8w+Y
+	 cRm0UpXFmcYN4cghyP8KMuc+aPUZ2b4j7+ruEmPyiL/ldVUYBc5f0DLaXggzziILL2AsN
+	 ocXpN00M4+CDeHqvYqBcXeY/wiTFqDi4HT6jdTS3IpS1ME/8cPR8Kb3n71M6J9I7mpVkK
+	 SjdOjUk2/tO+ekujvM6+Qv13sVSMnT4wgt8GjYeh8TPd9It18y9AjKjeT2mKr2FiL2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267869;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Cj6XgEzg57rzKaCYJvbVy/Rp3GxBx5JVg3UBrbny9qA=;
-	b=F3kCMgiq9F27jACVSewbeDaOu8MwD92b/6srOhMr/7g0B/bT4qsGvPg3QW9BboHKjhfc
-	 /nGF5EsAz/aUagJBtKDejPPd4ZkNeZPe5O8Gix55LX1155TIs31A1Lmn0gOB/EopDKQyL
-	 kmyQKx72HHo4VQSglcIvhrkoAnrLNxArLJWBiNCz8mAr57JjJIkFZ+BNQlJbmIilUFnc8
-	 Xz9zfMbjrHhVFxBuaB2J8CEl2aO00LzWlxnHVp9Wq4d804RFgL2UAk2xwJ3jsw0baEzvn
-	 8WY4GJAWQbN6bwQ970r4dsgJQL4e9yH3dXfYWxhHgkxUuWOWS0QRJuFNzg9yBv9bGFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796271935;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
+	bh=2tiBGhEtzYyObLM8lw5atJDcluDceXStPZEpBW1Ee78=;
+	b=bBxgT53VLRIjJta4Cc8EdX2CTixVAipaRabd0vaT1UK1IsmAdYNsyzNywgyXVWWhTZj4
+	 7z/2oqI2nLCdkvyT+zBBdX6bdt/C0cAFWSZwv6Ifkz5G9jdQt2ZKqGfsJhUeGLXQiGzoI
+	 oBlqdwKfF2qwfCgcmRTjSthfNehDTiL9ZEZRt0m4uEZ4vGOMyunxnxxolWofzlepSF5UC
+	 2KU7rKVD4AP/kCJcjd6KOWPvnkSd7Wilw3g+B+nO6+b5M26b0b+lPDs6KSEe9SyThaokf
+	 HnQPZKUqgLVLjL1mUN3pMh47Y3M0NvJsf2mdEqipNmgTm3tGZii/714i8+MJJpGdjwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQ073pbi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQKM0pKn;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97777606A322
-	for <nvdimm@lists.linux.dev>; Thu,  3 Dec 2026 03:17:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E74E606A322
+	for <nvdimm@lists.linux.dev>; Thu,  3 Dec 2026 04:25:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E74E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQ073pbi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D43AA1F00896;
-	Thu,  3 Dec 2026 03:17:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267869;
-	bh=Cj6XgEzg57rzKaCYJvbVy/Rp3GxBx5JVg3UBrbny9qA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EQ073pbizt0+F9DndALFXZYCUcZRB5JOA51ixEOuPmby+z9CReHOwSq01wd/ly2Pf
-	 wGJEEe6kjJoFiM5j5mSl3U7GYCaexkgST8DdzcjscYoyqjd5NWTBKGY3p5iu5ra/qF
-	 Bkd9AvnwExbeYapovutQ1WnXlVFr5wvI6DOhATpTlTcHdEXRY0L52CvqX2LLF34o65
-	 PuhEYa189LknCrla+zwA9J3FFcACbzc8ZRP8YCQ838NPWIipbXfGySAjLHvI1Tt4wC
-	 t9lOsfdlmUHo2X/m4rBIvyS/Jp12z4/QgSrgq7N7jCo0cIT0l3bIlQso4dwOWi9P7S
-	 dtOX2G0egeiig==
-Message-ID: <sashiko-outbox-247085@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 13/13] mm: Use PAGE_SIZE_MIN/MAX where a
- compile-time constant is required
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eric Curtin" <ericcurtin17@gmail.com>
-Cc: "Ryan Roberts" <ryan.roberts@arm.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
- Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Dan
- Williams" <djbw@kernel.org>, "Vishal Verma" <vishal.l.verma@intel.com>, "Dave
- Jiang" <dave.jiang@intel.com>, "Alison Schofield" <alison.schofield@intel.com>, "Ira
- Weiny" <iweiny@kernel.org>, "David Hildenbrand" <david@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Kairui Song" <kasong@tencent.com>, "Barry
- Song" <baohua@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Axel
- Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
- Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Harry
- Yoo" <harry@kernel.org>, "Hao Li" <hao.li@linux.dev>, "Christoph Lameter" <cl@gentwo.org>, "David
- Rientjes" <rientjes@google.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Chris
- Li" <chrisl@kernel.org>, "Kemeng Shi" <shikemeng@huaweicloud.com>, "Nhat
- Pham" <nphamcs@gmail.com>, "Youngjun Park" <youngjun.park@lge.com>, "Zi Yan" <ziy@nvidia.com>, "Nico
- Pache" <nico.pache@linux.dev>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Muchun Song" <muchun.song@linux.dev>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Pedro
- Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>,
- =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Jan
- Kara" <jack@suse.cz>, "Uladzislau Rezki" <urezki@gmail.com>, linux-mtd@lists.infradead.org, nvdimm@lists.linux.dev, linux-mm@kvack.org, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261202031647.1690622-14-ericcurtin17@gmail.com>
-References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
- <20261202031647.1690622-14-ericcurtin17@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 03:17:46 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQKM0pKn
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8a06e79e152so6729193b3a.0
+        for <nvdimm@lists.linux.dev>; Wed, 02 Dec 2026 20:25:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796271935; x=1796876735; darn=lists.linux.dev;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2tiBGhEtzYyObLM8lw5atJDcluDceXStPZEpBW1Ee78=;
+        b=AQKM0pKnlH0fhhCbvFdcT0olFdJSJB1EPxMBL3ojJ3NagiLcPdwXuvBf0rQVYV9BCJ
+         V9+NhzWIb5eKGcTffLc5p3nrZoWW90YDrf6auvz6iOa6FgM8O+NmIu0QTXfbChkbk7cw
+         M+ozMVPikZ5ng7Y8YzUQAVh66zn7E2KkmjqLdX0KoTvumCJQZ4EtQsSg1g/+P0RP7oLM
+         lSlnFrz5aM+gwszgedFuIcWbDvZukYCPhxLQaV3haRIMJlBgT450cuybohpfsTRLQjoB
+         uNJRyK3P0NlPMuRkqOocy1d54yMkNvVytqqba4WL5zjmgeQEKmIbZqfH0OC2I5gtxADE
+         AIOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796271935; x=1796876735;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2tiBGhEtzYyObLM8lw5atJDcluDceXStPZEpBW1Ee78=;
+        b=OicUuw/Veqdlmk+x1XIovsFNzitX8hwyH6I8DTNa95avx/Gay3vqzDOVuUY9pyToBn
+         73lH6gf1EAH7qVUb/4behi3GzfAxBxYNcNPAG01bddlwnaF3zLmcxj8Is93qVfe9X5PY
+         I3oJ6uQkh3V8jVl3ywt5HU023eFNypJIuntPSUVQq34wG35weE0A3VrT9GkbQOxzI0Yt
+         3m3cvv7/l9ffqWpg45k9BOz6WAVy77t49T/6ratUIj1HQFVAoAQnSl47+Lu1J8eZ83MT
+         IhpMsBm21apBn7cDB/OXwu3IuOGzLCwPbTN4R5M0SglCN5oF7M4bW48CDpnMXtsgpHcS
+         iCqw==
+X-Forwarded-Encrypted: i=1; AL+hErEy2VGeY4tjHPE6vilsmiLsGs/4XcnFqpSdsGIWNFQHm94s5sPrvxAuJ1TOqSwBnZ9+yoiJjdE=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/cR56Ez0KYnADCMWIFRugUUAt959z14XzeHQ8qiZ2dvTuKQsWt
+	+02mtZ55HbEv06buLrurO6qEZ1hkkcfE5aYeJIn1ob1qJzj5TG5D+/G0
+X-Gm-Gg: AZFdTZe73L468DsRuznchXJmY/pIlavXcCnv3CO0XKwd1FcH9ZiMR7Z9RiEcQgbyRR/
+	tL0JVo8ZBTtyDvY84YllJYWEnTDjGOv9gN/kwhoonZA4m+OOG1mbaCXC0J6OSVajP6MiGEFf3qS
+	pAJaElbJ8KGtHxoUQbaIYtbH0aeTjRU4bceqL3hcf3BKEJ5+4zBaiaLMX8Ss9Ip734pA0x56ccV
+	z4RtIAJ2SqRUtqeye7XWN31omtLBV29jJkweFpc6aLBCJSOi0p21RQRD2oDyot6qIAnSp0NOpbh
+	uoer1MCbUyaGd5PMXzNOkghPsq3zRG9Hxg8xCyN4aX9F7vPlBNp53D3Zb0vEOsmFmeU9OTZYzto
+	RdKGTR0DAaog3P9Dnv82xlXpqOkwH8n1+CA4lF72XWQBBaKVTOBjkWHcPqfEyavfM2aq8CNAPsg
+	X8jjVnD36mS1q45gAaUi84MYdOsaZSvCThHBhlqwoKDcDib/TJeC965znRhncJAzyLyoFjgF3/L
+	Gp7zqa7OkBNwv9hYEb5rN70n966f+E8J14rhATJPTEK1sBfjdh8LKGNgDnVblIInbjafVvvbevJ
+	w8F71auo0/mtfbJCR/TSS6DeUQlbBaHnq0ZMzQJtZn24ZbzspTUduObwWtVbVEWChg941YoADK6
+	xoVqyfGfFC2Z7d8UWG8+WkZplrW4H9BwbUw==
+X-Received: by 2002:a05:6300:8811:b0:3f9:b4c0:d3bc with SMTP id adf61e73a8af0-4014c94a9dbmr43314658637.24.1796271934572;
+        Wed, 02 Dec 2026 20:25:34 -0800 (PST)
+Received: from localhost ([153.61.198.241])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c219sm23052944b3a.18.2026.12.02.20.25.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 20:25:34 -0800 (PST)
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -81,160 +88,67 @@ List-Subscribe: <mailto:nvdimm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 04:25:33 +0000
+Message-Id: <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com>
+To: "Andrea Righi" <arighi@nvidia.com>, "Alexei Starovoitov"
+ <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
+ "Vishal Verma" <vishal.l.verma@intel.com>, "Dave Jiang"
+ <dave.jiang@intel.com>, "Alison Schofield" <alison.schofield@intel.com>,
+ "Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Tejun
+ Heo" <tj@kernel.org>, "David Vernet" <void@manifault.com>, "Changwoo Min"
+ <changwoo@igalia.com>, "Josh Don" <joshdon@google.com>, "Vineeth Pillai"
+ <vineethrp@google.com>, "Peilin Ye" <yepeilin@google.com>, "Zhi Wang"
+ <zhiw@nvidia.com>, "Lee Trager" <ltrager@nvidia.com>, "Balbir Singh"
+ <balbirs@nvidia.com>, "Shameer Kolothum" <skolothumtho@nvidia.com>,
+ "Himadri Chhaya-Shailesh" <himadrics@protonmail.com>, "NchangRoy"
+ <royfru44@gmail.com>, <bpf@vger.kernel.org>, <sched-ext@lists.linux.dev>,
+ <nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 3/5] bpf: Let kernel code import pages into an arena
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
+References: <20261202182648.2239421-1-arighi@nvidia.com>
+ <20261202182648.2239421-4-arighi@nvidia.com>
+In-Reply-To: <20261202182648.2239421-4-arighi@nvidia.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] mm: build failure due to undefined PAGE_SIZE_MIN/MAX and global
-  var macros
-- [Medium] nvdimm: ND_MIN_NAMESPACE_SIZE remains an enum constant in
-  include/linux/ndctl.h
-- [Medium] mm: unconverted PAGE_SIZE preprocessor checks in struct
-  page_frag_cache
-- [Medium] mm: shmem: unconverted file-scope str_dup[PAGE_SIZE] in
-  setup_thp_shmem()
---
+On Wed Dec 2, 2026 at 6:23 PM UTC, Andrea Righi wrote:
+> A paravirt transport, such as pvsched, can share guest memory with the
+> host without a file: the guest registers ordinary pages with a device,
+> and the host driver pins them. Such a driver needs to map the pages into
+> an arena, and to revoke them synchronously when the guest detaches or
+> the VM goes away, without waiting for BPF programs to free them.
+>
+> Add a kernel API around the imports of the arena:
+>
+>   int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr,
+>                               struct page **pages, u32 page_cnt,
+>                               void (*release)(struct page **pages,
+>                                               u32 page_cnt, void *priv),
+>                               void *priv);
+>   int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr,
+>                                 void *priv);
+>
+> The pages are mapped like the ones of a memfd and stay the caller's:
+> the arena calls release once it no longer maps them, whether
+> bpf_arena_unmap_ext_pages() revoked them, a BPF program freed them or
+> the arena was destroyed. bpf_arena_unmap_ext_pages() returns after the
+> release, so the caller can free the pages then. BPF accesses to revoked
+> pages fault like the ones to free arena pages.
+>
+> Suggested-by: Vineeth Pillai <vineethrp@google.com>
+> Signed-off-by: Andrea Righi <arighi@nvidia.com>
 
-commit 1cac4650f751e6c541c62da4b800a07041aadd02
-Author: Ryan Roberts <ryan.roberts@arm.com>
+Only half of the patches reached bpf list.
+In this shape is unreviewable.
 
-mm: Use PAGE_SIZE_MIN/MAX where a compile-time constant is required
+pw-bot: cr
 
-This commit replaces compile-time uses of PAGE_SIZE and PAGE_SHIFT in the
-mm subsystem with PAGE_SIZE_MIN/MAX, PAGE_SHIFT_MIN/MAX, and runtime
-page-size global variable helpers to support boot-time page size
-selection.
-
-> diff --git a/drivers/nvdimm/namespace_devs.c b/drivers/nvdimm/namespace_d=
-evs.c
-> index 3aa0a9026efa8..10d5ce31eb4f1 100644
-> --- a/drivers/nvdimm/namespace_devs.c
-> +++ b/drivers/nvdimm/namespace_devs.c
-> @@ -1478,8 +1478,8 @@ struct nd_namespace_common *nvdimm_namespace_common=
-_probe(struct device *dev)
-> =20
->  	size =3D nvdimm_namespace_capacity(ndns);
->  	if (size < ND_MIN_NAMESPACE_SIZE) {
-> -		dev_dbg(&ndns->dev, "%pa, too small must be at least %#x\n",
-> -				&size, ND_MIN_NAMESPACE_SIZE);
-> +		dev_dbg(&ndns->dev, "%pa, too small must be at least %#lx\n",
-> +				&size, (unsigned long)ND_MIN_NAMESPACE_SIZE);
->  		return ERR_PTR(-ENODEV);
->  	}
-
-[Severity: Medium]
-Should ND_MIN_NAMESPACE_SIZE in include/linux/ndctl.h also be converted
-from an enum constant to a macro?
-
-include/linux/ndctl.h still defines:
-
-  enum {
-          ND_MIN_NAMESPACE_SIZE =3D PAGE_SIZE,
-  };
-
-Because C requires enumerator values to be integer constant expressions,
-compiling include/linux/ndctl.h will fail when PAGE_SIZE is not a
-compile-time constant.
-
-[ ... ]
-
-> diff --git a/include/linux/mm_types_task.h b/include/linux/mm_types_task.h
-> index 11bf319d78ecb..37fa179e8ae18 100644
-> --- a/include/linux/mm_types_task.h
-> +++ b/include/linux/mm_types_task.h
-> @@ -35,7 +35,7 @@ struct page;
-> =20
->  struct page_frag {
->  	struct page *page;
-> -#if (BITS_PER_LONG > 32) || (PAGE_SIZE >=3D 65536)
-> +#if (BITS_PER_LONG > 32) || (PAGE_SIZE_MAX >=3D 65536)
->  	__u32 offset;
->  	__u32 size;
->  #else
-
-[Severity: Medium]
-Does struct page_frag_cache just below this in include/linux/mm_types_task.h
-(along with include/linux/page_frag_cache.h and mm/page_frag_cache.c)
-also need conversion to PAGE_SIZE_MAX?
-
-include/linux/mm_types_task.h defines:
-
-  #define PAGE_FRAG_CACHE_MAX_SIZE	__ALIGN_MASK(32768, ~PAGE_MASK)
-  #define PAGE_FRAG_CACHE_MAX_ORDER	get_order(PAGE_FRAG_CACHE_MAX_SIZE)
-  struct page_frag_cache {
-  ...
-  #if (PAGE_SIZE < PAGE_FRAG_CACHE_MAX_SIZE) && (BITS_PER_LONG <=3D 32)
-
-Because (PAGE_SIZE < PAGE_FRAG_CACHE_MAX_SIZE) is evaluated first by the
-preprocessor on all architectures, non-constant PAGE_SIZE and PAGE_MASK
-will break preprocessing of include/linux/mm_types_task.h,
-include/linux/page_frag_cache.h, and the BUILD_BUG_ON() checks in
-mm/page_frag_cache.c:encoded_page_create().
-
-[ ... ]
-
-> diff --git a/include/linux/slab.h b/include/linux/slab.h
-> index cda126def67af..8078eb3eb0f5d 100644
-> --- a/include/linux/slab.h
-> +++ b/include/linux/slab.h
-> @@ -653,7 +653,7 @@ static inline unsigned int arch_slab_minalign(void)
->   */
->  #define __assume_kmalloc_alignment __assume_aligned(ARCH_KMALLOC_MINALIG=
-N)
->  #define __assume_slab_alignment __assume_aligned(ARCH_SLAB_MINALIGN)
-> -#define __assume_page_alignment __assume_aligned(PAGE_SIZE)
-> +#define __assume_page_alignment __assume_aligned(PAGE_SIZE_MIN)
-> =20
->  /*
->   * Kmalloc array related definitions
-> @@ -664,6 +664,8 @@ static inline unsigned int arch_slab_minalign(void)
->   * (PAGE_SIZE*2).  Larger requests are passed to the page allocator.
->   */
->  #define KMALLOC_SHIFT_HIGH	(PAGE_SHIFT + 1)
-> +#define KMALLOC_SHIFT_HIGH_MIN	(PAGE_SHIFT_MIN + 1)
-> +#define KMALLOC_SHIFT_HIGH_MAX	(PAGE_SHIFT_MAX + 1)
-
-[Severity: High]
-Are the prerequisite definitions for PAGE_SIZE_MIN, PAGE_SIZE_MAX,
-PAGE_SHIFT_MIN, PAGE_SHIFT_MAX, and DEFINE_GLOBAL_PAGE_SIZE_VAR*() missing
-from this tree?
-
-None of those macros are defined in the repository, so the build fails
-across include/linux/slab.h, include/linux/mm.h, include/linux/mmzone.h,
-include/linux/swapops.h, include/linux/leafops.h, mm/memcontrol.c,
-mm/memory.c, mm/mmap.c, mm/page-writeback.c, mm/slub.c, and mm/sparse.h.
-In preprocessor conditionals such as include/linux/mm_types_task.h and
-mm/memcontrol.c, undefined PAGE_SIZE_MAX and PAGE_SHIFT_MAX also evaluate
-to 0 (or fail under -Werror=3Dundef).
-
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index d065b26a94dfa..5d60c15af51f4 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -1169,7 +1169,7 @@ static int __init setup_transparent_hugepage(char *=
-str)
->  }
->  __setup("transparent_hugepage=3D", setup_transparent_hugepage);
-> =20
-> -static char str_dup[PAGE_SIZE] __initdata;
-> +static char str_dup[SZ_4K] __initdata;
->  static int __init setup_thp_anon(char *str)
->  {
->  	char *token, *range, *policy, *subtoken;
-> @@ -1178,7 +1178,7 @@ static int __init setup_thp_anon(char *str)
->  	int start, end, nr;
->  	char *p;
-> =20
-> -	if (!str || strlen(str) + 1 > PAGE_SIZE)
-> +	if (!str || strlen(str) + 1 > SZ_4K)
->  		goto err;
->  	strscpy(str_dup, str);
-
-[Severity: Medium]
-Should the identical file-scope str_dup[PAGE_SIZE] buffer in
-mm/shmem.c:setup_thp_shmem() also be converted to SZ_4K so mm/shmem.c does
-not fail to compile with a variable-length array at file scope when
-PAGE_SIZE is non-constant?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202031647.1690=
-622-1-ericcurtin17@gmail.com?part=3D13
