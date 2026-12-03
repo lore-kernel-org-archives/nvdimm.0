@@ -1,99 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796284178;
-	b=icIpZxlLY+TXxufPAvxTZ3j8/dhkzrzpTgMprM7rk3pArhZ8malSOl+dzM3RsUkrgoWq
-	 3BePxwXe9O89oAE6wHRUdxns57ELo7usn6b2fI3FfIAHTs4/BVJlptJB6IcjPyypPMzhk
-	 psLjqhBh+a28ZvQ2LkBgDueg2NvmSZAezVxIEjRsVTwkFJrw3pbwwzB9cp4PzsKiuLJQ0
-	 t/O6nSopfA6gCc2/IQwCih9YNwhFzvJQMVhq/xJT1CgrUATLS7+Ye+pIpcsh2LcFBkl3S
-	 5+5lmCmO/9czcksv4GaAb4rWUHtYB43mzXi3s2mmE3DzRUsgKEfI7GKebUAvOKE0caw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284178;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wfZX3pAumKbLNbGcyiEcGe+oRdwamba9yxNwwcKVG/U=;
-	b=Y6ZqhFmf00uxt2epIEXsj6MwbsM6HhLatLMOFe4Gfo8JXTgQl77jeZShlIsOg9+xhQgq
-	 uiG6TB/7Cv6vBlCGejpqyPWmkviBfYXgN8r/WfhS0lZZOQEwO2J2x1uwNbAcS0sEhoKKi
-	 Nl2zzwQVEWsN3hA6BK+/TQAFezzBpQHkTn2QfZ1ALIQXzpTnwf/1Rf9bPS2S38EeiHEkI
-	 2kDcwSs3fJf70HaAiBpUAKA5/ZeEeUNuKbSDYUJRUm5aFjeWF767KQ4zbib8VD4kOaG0/
-	 vIhOlSRwRIy/FCt01s/jueKfpfhZ7+k/vlQdFivzB2CmnDbBl5kA1JWT9ChSpl4rlQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=modal.com;
-	spf=pass smtp.mailfrom=modal.com;
-	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=LFvUkBQC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796284317;
+	b=tqJJLLVSI0DiVJ0pt7bxMdKFIL1MqWJIJbS+wKxlEAZ/F3vhSy63ulaUpMvpESlsY1lL
+	 9PQ7uSNczUQNB0SM5JG9FGn+T+TW2lap0sNUelYXNoLQwkV/L61c4yxrMuEeX0x2vSPtV
+	 7xSGr3CeHz+BNmePgQX/voc07jbIrX6Zm0/cxMJPVjySB23DwcD9fqkoqiEpHR5bKzpdG
+	 kFqK+DGY6DEFDCAHjyyhXVV3aBuJ7qcteN5OHzi4H74wzrALWU3oHF5vYxS+3Yljv4EeJ
+	 BExtyxoShvBdC4ZwtCKKFWkiuHHgIOM665DGgbXGwPnZb9DW/rp7KUoOLOUdrVlJYfw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284317;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nPEpHX6/0nP2owe9XZkw04ExyVwuiwW1XVkTpEU3LjA=;
+	b=5bIMy5gRa51ikwKrmf8kc3tptj1E+GtmjDUtLiGHlRt5cDgZJt+HogVMdDDZkAgZGPJZ
+	 6kAxlhxfep04uBdFc1aaAmvy4n0Jfm/Xx5v6XIHes1BQrUMz+CXqi4JOjPBFAeR4nPHlP
+	 7VXAkmYPz3FIrCRMsCUbhtqvoSs0SreMfQmJsjB8mFS5q1ubYqMD8mVmkfHgEdiF0wqQl
+	 pN+CCjdPoSyXD2G5PWF+vYjqR9o9YKrwf91tXBuMNpYOJg+EehdaGZmHAqFdfzM1HDMyu
+	 Axxm8xGLe9DCYxjhHH6HBavfmMwKVDCbJpTeFyHhfLowqtRn2NIjRtjCss7zQUAB1UA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="R5/laW4K";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E9D606A322
-	for <nvdimm@lists.linux.dev>; Thu,  3 Dec 2026 07:49:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E9D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B953606A322;
+	Thu,  3 Dec 2026 07:51:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=LFvUkBQC
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3866a784546so19360957eec.0
-        for <nvdimm@lists.linux.dev>; Wed, 02 Dec 2026 23:49:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796284177; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rgSAOm3igvAiWn0PDmTj/FHZoHlAbssWZQx2LBiLq7g0PGd2vFyQIVKG4pnQZEAfof
-         YhO+q7800MBAG4RDRE40ixmtLoUaoseGqn6TrBQOa1jvNfhIkwTHc7ZzaK/2Q4v50qup
-         cl/DnEDkmnPsqYU1cvdZEfiSohHEhgAxpvYStbulOWqbKlWhOTjft0fIhdeMY9un82Fs
-         MXQzPslU98MilhqN7nFRrdml/htOHJ79GVgit4gHkl9AOhesSQOZnE6cZ5cg2iZAlzOL
-         kDL5JenSL9/bj4iO66Jb2zmxTz/C5vzLoks5EJhfuW+oLm+8BIlUeTXi6ajJT0il+vVL
-         F78Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=wfZX3pAumKbLNbGcyiEcGe+oRdwamba9yxNwwcKVG/U=;
-        fh=zJ8jRB5H1M0gYKLaKd+Mo+3x6jjfuf794UB8etL3UI0=;
-        b=Rn/RGjhCabQNHbEi84SmjWYVs9y0RgPZkO6DNWWd3Vpfr/H53KH7VjCe5zWL/7J5ti
-         Xr90+dNwSyYXOJ8nD+diT7zbwqgpk0bKTuDnlFu3VToq+8mKQ0WoEU+NUftDxjw00Xls
-         FzWrc4wpk9FBTIxfYAGkZ8bcMxFBy4cX4nBerRnXgE5ahjJeShv4PiUz+16ZGdRCFphI
-         Ayb0o3Cwao7CJq+MoKoeWcXKnHx7a9Iqt0jDgfqSEFv8aAj7lCHTzRhm4bLY2SLjJx3e
-         /5aa2+yEs0lamhO2a3uQRaDVa9+1VmoR/VbeV/rUaUItkjHPsqAvAZrJJtpuwOM+XLD+
-         KPDQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=modal.com; s=google; t=1796284177; x=1796888977; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wfZX3pAumKbLNbGcyiEcGe+oRdwamba9yxNwwcKVG/U=;
-        b=LFvUkBQCliH4z0WxQgG93PvQvJ8lbTm7zmEDsLOCk6Nt7GBqs9aKxDdYio17Zqs9on
-         EWXuIWexrdql5G3rK26h0vYK2Q1XvU/a60kDDH2H3pIlX8xwVbije9ITNUhyhKapw0os
-         r8YbfZqm6+YpdKqoKD9qsFuiKVZMfY0z8/VBQVsSzwIVOGmS6TappzU5xPcTp+oLQh1o
-         TBDBmczxXdEFP4CNmq7FOKGLymtgPIvH895dkknkZUBhKoS2mE6qqGsgTy8PDGMdLySi
-         bAVY/VXg/N2vVr3YqclFQxitFiNYo4bzTEgMIuvky2ezI6A/+Y6xmBvGYR1WgZDFaqfg
-         5ZPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796284177; x=1796888977;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wfZX3pAumKbLNbGcyiEcGe+oRdwamba9yxNwwcKVG/U=;
-        b=g2bEbD401JQtEykEoX98FPRHqEQT7o15ksvtVgcrpig4IFWuP1THgQYGPlOvv/pscv
-         B5YydrgzuR98A9Pc9jkMI5puby2liatxYZxr2/LDBSVK90ZSxvLF9aDqFVdT8e/W6KS3
-         4IBfznf5hTEUpNUGZNkCfiSmsPRZp11DjIrtkk3RRSZPmK22XOaPFJHVl/SRv4PLn+7f
-         ytDtTjGtDHwU/pbyC6jTWisMuo/q8sOBzNWl9CNF/JLt5D/grmOmV70IrYzHyNhezn7w
-         DuaEpm8Zz3m0nbhD8jKA1/Ohwd/aWVb+bFgfsmZPAuZth14l+f5Iw0n/eokH2mVDcEQ9
-         judg==
-X-Gm-Message-State: APuU4Z+QpAZZohVgQ6/gIJkwT+QBtZwwOxB2xzka/Th/O0fPRq4jx7SR
-	KCGDNOc91cUKnKLHmDRLHLS3S2Gt40LUxGvHzVBY1trXletHudsDzqIflSRxtge/yM+X9kiY2Y1
-	2GpxPMVKcipJiHtpw9q1sVkE7gSsrlhS/H6dlt6Q0rwEv9PQn21jCNC2/4w==
-X-Gm-Gg: AZFdTZfD/6JTR/QT1HMEtcK5j+/34Bf6ZF8vp3vx4YKnDmVabEV3x916aX9xgvGAev1
-	hYjjvmYg7tGhp4oYzD+o86+a1JLLqLESz8x2pBumMWaeZTcipaiiVdeOTsvlcS1oj3jMlZ2caNU
-	G7iFx71RQHukRGvrlvFrFN1ZXm+wYUP0hU1nvPWDYfFcgCmfXnfyNXsK/bYVcW2iJ5N6Wp/RlJj
-	ITpXsPs0QZy2Bl1QALxGKBSisgUNaxff9NrzlbuKehJwpZnQq3aLvDuURqX2jI+1Fh5a8V97Rma
-	BIxKSqArs3enwz8YX+TR+3qewu1Gd7hoY06zDAtUm2r6/aDRrmIwzCMhBChICW83qZ7uGLBoZQw
-	2goiBnVQY+KtfuOZAWwml3uWucQM30Q9P33Ny/A==
-X-Received: by 2002:a05:693c:4199:10b0:387:44ca:2d6 with SMTP id
- 5a478bee46e88-38744ca04acmr1036279eec.8.1796284177390; Wed, 02 Dec 2026
- 23:49:37 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R5/laW4K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ACF51F000C1;
+	Thu,  3 Dec 2026 07:51:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796284316;
+	bh=nPEpHX6/0nP2owe9XZkw04ExyVwuiwW1XVkTpEU3LjA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R5/laW4KlTPFsnym+69XpD7HzgcMuwFrJnQCevaXs+u8o7eeDQYJQ1oB+Olm8w/iW
+	 VH0ADCoDBZpBA1xxlHMTUJncy49Fr+fUdG8yB4nLqoLm10VkqGXQghcXTI9ESYb74e
+	 3rC2MuC9vlwJogZTd9+9UFzWJXNHz/wHF2oaZUqo=
+Date: Thu, 3 Dec 2026 02:51:55 -0500
+From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
+	Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>, 
+	Vineeth Pillai <vineethrp@google.com>, Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>, 
+	Lee Trager <ltrager@nvidia.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Shameer Kolothum <skolothumtho@nvidia.com>, Himadri Chhaya-Shailesh <himadrics@protonmail.com>, 
+	NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org, sched-ext@lists.linux.dev, 
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/5] bpf: Let kernel code import pages into an arena
+Message-ID: <20261203-eccentric-industrious-zebu-603cbc@toolbx>
+References: <20261202182648.2239421-1-arighi@nvidia.com>
+ <20261202182648.2239421-4-arighi@nvidia.com>
+ <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com>
+ <axESaU7dczuVf6Jt@gpd4>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -103,89 +71,59 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203022139.1022927-1-amit@modal.com> <20261203022139.1022927-2-amit@modal.com>
- <sashiko-outbox-247022@kernel.org>
-In-Reply-To: <sashiko-outbox-247022@kernel.org>
-From: Amit Prasad <amit@modal.com>
-Date: Thu, 3 Dec 2026 02:49:26 -0500
-X-Gm-Features: Aa3M54q8mY8VzQBJ0ZoIdQRg-HGQ4xqhnRmr0VnR-hAvSvHmu7NQY5vOzjdVwi0
-Message-ID: <CAOZ=hg6csukHEbzx7y+OxJE0owuDf3eK=AAvKahjD1Yw7jE4Ww@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] fsdax: check the mapped length for all
- dax_iomap_direct_access() callers
-To: sashiko-reviews@lists.linux.dev, Alistair Popple <apopple@nvidia.com>
-Cc: nvdimm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axESaU7dczuVf6Jt@gpd4>
 
-On Wed, Dec 2, 2026 at 9:41=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
-> [Severity: High]
-> Can a PMD-sized copy-on-write fault with a short source map commit an
-> uninitialized 2MB CoW extent into the inode data fork when
-> dax_iomap_copy_around() fails?
->
-> In dax_fault_iter(), dax_insert_entry() associates the newly allocated
-> destination CoW PFN and installs it into mapping->i_pages before calling
-> dax_iomap_copy_around().  When srcmap maps less than PMD_SIZE (such as
-> across a device-mapper target boundary), dax_iomap_direct_access() now
-> returns -EINVAL, causing dax_iomap_copy_around() to fail with -EIO and
-> dax_fault_iter() to return VM_FAULT_SIGBUS without copying the source
-> data:
->
-> fs/dax.c:dax_fault_iter() {
->     ...
->         *entry =3D dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_fl=
-ags);
->
->         if (write && iomap->flags & IOMAP_F_SHARED) {
->                 err =3D dax_iomap_copy_around(pos, size, size, srcmap, ka=
-ddr);
->                 if (err)
->                         return dax_fault_return(err);
->         }
->     ...
-> }
->
-> Because dax_iomap_pmd_fault() advances the iomap iterator whenever the
-> return value is not VM_FAULT_FALLBACK, it advances iter by PMD_SIZE on
-> VM_FAULT_SIGBUS:
->
-> fs/dax.c:dax_iomap_pmd_fault() {
->     ...
->                 ret =3D dax_fault_iter(vmf, &iter, pfnp, &xas, &entry, tr=
-ue);
->                 if (ret !=3D VM_FAULT_FALLBACK)
->                         iter.status =3D iomap_iter_advance(&iter, PMD_SIZ=
-E);
->     ...
-> }
->
-> xfs_dax_write_iomap_end() then receives written =3D=3D PMD_SIZE and calls
-> xfs_reflink_end_cow() instead of xfs_reflink_cancel_cow_range(),
-> remapping the uncopied CoW extent into the file and corrupting 2MB of
-> file data (while on a failed PTE CoW fault, written is 0 so
-> xfs_reflink_cancel_cow_range() frees the CoW block that dax_insert_entry(=
-)
-> already installed into mapping->i_pages).
->
-> The follow-up commit "fsdax: iterate over short dax_direct_access()
-> ranges" updates dax_iomap_copy_around() to iterate over short srcmap
-> mappings, but this commit is tagged for stable and leaves the fault error
-> path in dax_fault_iter() and dax_iomap_pmd_fault() broken whenever
-> dax_iomap_copy_around() fails.
->
+On Thu, Dec 03, 2026 at 07:55:37AM +0100, Andrea Righi wrote:
+> On Thu, Dec 03, 2026 at 04:25:33AM +0000, Alexei Starovoitov wrote:
+> ...
+> > Only half of the patches reached bpf list.
+> > In this shape is unreviewable.
+> 
+> I'm hitting this issue quite often recently with kernel.org addresses
+> that forward to Gmail. I checked the bounces and Gmail rejected your
+> copies of the cover letter, 2/5 and 5/5 after forwarding through
+> ast@kernel.org, reporting an SPF failure for kernel.org.
+> 
+> But it looks like all five patches and the cover letter reached the BPF
+> list:
+> https://lore.kernel.org/bpf/20261202182648.2239421-1-arighi@nvidia.com
+> 
+> Konstantin, is there anything we can do on our side to avoid these
+> delivery failures?
 
-I can reproduce, though the second patch I proposed resolves this.
+Unfortunately, no. Gmail is pretty awful these days.
 
-Alistair -- any opinion on cc-ing stable on that second patch? Alternativel=
-y,
-I suppose we could add a check like this in dax_fault_iter():
+Take this particular case:
 
-+       /* Fall back if the source does not map a whole PMD. */
-+       if (pmd && write && iomap->flags & IOMAP_F_SHARED &&
-+           dax_iomap_direct_access(srcmap, pos, size, NULL, NULL))
-+               return VM_FAULT_FALLBACK;
+    Dec  2 18:27:25 ... postfix/smtp[207088]: A6DEA4540D: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[2607:f8b0:400e:c09::1a]:25, delay=0.44, delays=0.03/0/0.27/0.14, dsn=4.7.28, status=deferred (host gmail-smtp-in.l.google.com[2607:f8b0:400e:c09::1a] said: 421-4.7.28 Gmail has detected this message exceeded its quota for sending 421-4.7.28 messages with the same Message-ID. To best protect our users, the 421-4.7.28 message has been temporarily rejected. For more information, go to 421 4.7.28  https://support.google.com/mail/answer/188131 41be03b00d2f7-cde6ceca70csi69339089a12.1 - gsmtp (in reply to end of DATA command))
 
-i.e. if dax_iomap_direct_access() returns -EINVAL because of a partial PMD,
-then ask the caller to try again falling back to PTEs.
+"This message exceeded its quota for sending messages" is just chef's kiss.
+Even when worded properly, it's just a completely arbitrary metric invented by
+Gmail to stop legitimate mail from getting delivered.
 
-Amit
+    Dec  2 18:42:03 ... postfix/smtp[235252]: C0BE3455DF: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, delay=0.32, delays=0.01/0.01/0.06/0.24, dsn=2.0.0, status=sent (250 2.0.0 OK  1796236923 d9443c01a7336-2f0472a7856si957428775ad.47 - gsmtp)
+    Dec  2 18:43:15 ... postfix/smtp[235251]: A6DEA4540D: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, conn_use=7, delay=951, delays=950/0.42/0.15/0.16, dsn=5.7.27, status=bounced (host gmail-smtp-in.l.google.com[74.125.195.26] said: 550-5.7.27 Your email has been blocked because SPF authentication didn't pass 550-5.7.27 for this message. Gmail requires all bulk email senders to 550-5.7.27 authenticate Authentication results: 550-5.7.27  SPF [kernel.org] with ip: [172.234.252.31] = did not pass 550-5.7.27  550-5.7.27  To set up SPF for your sending domains, visit 550-5.7.27  https://support.google.com/a?p=setup-spf  550-5.7.27 To learn more about Gmail requirements for bulk senders, visit 550 5.7.27  https://support.google.com/a?p=sender-guidelines. d2e1a72fcca58-8c872c5153csi91938962b3a.70 - gsmtp (in reply to end of DATA command))
+
+This one is my favourite -- two back-to-back messages with one passing the SPF
+check and the other, from the exact same IP a minute later, failing the SPF
+check. I'm guessing because some lookup failed and Gmail doesn't believe in
+caching? And then immediately at that exact second:
+
+    Dec  2 18:43:15 ... postfix/smtp[230805]: 450BA441EF: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, conn_use=2, delay=923, delays=922/0.69/0.16/0.1, dsn=4.7.28, status=deferred (host gmail-smtp-in.l.google.com[74.125.195.26] said: 421-4.7.28 Gmail has detected this message exceeded its quota for sending 421-4.7.28 messages with the same Message-ID. To best protect our users, the 421-4.7.28 message has been temporarily rejected. For more information, go to 421 4.7.28  https://support.google.com/mail/answer/188131 d9443c01a7336-2f12cd525e6si301869005ad.31 - gsmtp (in reply to end of DATA command))
+
+SPF passes again! But only to trip on the same "too many messages with this
+message-id".
+
+I wish everyone could stop using Gmail as it's rapidly approaching unusable
+for any serious work. Unfortunately, I can't make this happen, and there is
+also nothing I can do to stop Gmail from arbitrarily rejecting legitimate
+mail.
+
+My best recommendation is to switch to using korgalore for mail delivery if
+you must use Gmail.
+
+https://korgalore.docs.kernel.org/
+
+-K
