@@ -1,75 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317341;
-	b=RKNlKhVDhsUWl+CY7OLIYFS+rWfH7y5PNAvLZ/iFVMRoo14Tdwvs1XaDHm8b+b8L2JPa
-	 U0bRS9PkK07zxn8NxLvRd4RHr1aRtAz1KXWlcdVn8MS6ZffRyveswjH2PRjCKja3dqjBR
-	 B9FqrC4YYjZTRdQXf83B9i10ttdmUZKXT/W+DNdBwuPpS7+wcsfApkCCDwRzMlbzLI7BL
-	 8wGrW1WOQnbwToX0bKfcAHwbQ6HMT1G+zG/ovwemrMPzNFV6CsvdRwqG5S9WEMaklDHP5
-	 VP5/x3uWc6tGfCkofsJFsfJtqkGmhLm5uyNqwacYyHFvmVdyvp2eA/Go2Y5QdcMX2lA==
+	t=1796324677;
+	b=PS/nzL711n4WkFCAuxzd3sGctNUAZ2FFl2wbo3grTh+bpiZlHKvmkKBoOpiOyQRm7u9a
+	 awZOYYIeK8RRWaRUQBQ0CCs/V0i5xO/3tGj09Ae1fwoGB1OUQ+LaOaWmAXEYU90ES8XD4
+	 7t37s3DK7h5uHrpPBoMW0BzY17gvpYCgIh/uNlti5Zmj6lALo1h/+W/mQdJ7YWJB99gmx
+	 62yZry8P+lctjEyKWXIIYh3oGQxlGTUhrrgYTXmm1voZeh9dH3yrrI850Imld3u2X/0LP
+	 VpvOGwS7eLHfp4udnOfUFvYQGrfKtZFZZmpKf8OdYSQZ9IQEgqGK5jSv5CyBS6TXHhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324677;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=D087ZCYjlYVMs+4aSwyHru0jvEINoAAdrZKjRL9oSMk=;
-	b=pRBrYcV0EYSlXqFFE/GA0fQwAuYjViHumdlqnjfywLo4Jp6Hmw0irqNgFDKiTExDYyGM
-	 lDPRDnlxrxR3j2C2AW9nh7/LiHWFYhmMZxjnSQKUKmeYgG6KtGmjz4507NHG1j+i8EoZY
-	 9NQLwDY1GMt1Gnzt3ypsBHTHW3UKGvKWXHiclu4aGwfmZF0nVKc9/BcNicB+EjetA4AX7
-	 bOGXjt/08OZdL6GTOZpqfe2Fn7RJe3qT/YOLhq76/qa7HJQAsAESK3YXS6NIPFIK2QPlP
-	 kL3R6eOKL35omlcoFgDtcVXqWlXXebnFT76+2kQcun5XP5clui4MUqgPzfCBYHg7J0g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LmX7n893CHkMr451WipDkPZFa/Or/+SXYL23vfpjvlM=;
+	b=vcWOWWU8jj8a/g1g+85+ZX4bEimwoQC6dkWiTnlLRxQGSnOOG+KbTW6aN3mPXIfW1Z4y
+	 2TGSasD+LBRIREIglVZAzj9JX1rL/+2Ppk7C94JxBiTtxI+4Ws9G/6fz6+NBjYOD69Iam
+	 xiDPlIep0c9ZCPJqRPVqvPpemDOyNYajxKfKNeDojRB60iibZ701V/x/EqLUVXt44Vzk0
+	 UefJnYxyxwK1XzxiAY0pnP6eWL0g2w0FxaZZHDe9rjAcB3Ao7CCFdbKe9rPYxU1Dn9pzW
+	 2Q59TSv/bzre1pPiOoR+3HuPiUFlWW+Hh2/+IssMdmzlydJgXFHi2DNXejhX6/1i+dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mSv2lE4M;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KU1/ApK5";
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A8A606A32C
-	for <nvdimm@lists.linux.dev>; Thu,  3 Dec 2026 17:02:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A8A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E8B606A322
+	for <nvdimm@lists.linux.dev>; Thu,  3 Dec 2026 19:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15E8B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mSv2lE4M
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4c6caa89d8dso55270fac.3
-        for <nvdimm@lists.linux.dev>; Thu, 03 Dec 2026 09:02:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KU1/ApK5
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8d2d4cdb478so100582b3a.1
+        for <nvdimm@lists.linux.dev>; Thu, 03 Dec 2026 11:04:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796317340; x=1796922140; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D087ZCYjlYVMs+4aSwyHru0jvEINoAAdrZKjRL9oSMk=;
-        b=mSv2lE4MEdZgfpO44sog2xGPhG0LJc++ooK7Apc+RFWDa4uAOp37bkvO1UVHYU2Wks
-         qBxQRY9N18Mx/SBNI2gdD9rNKNGccooUyvo5hF2Z7ANnmW2GlYlRdKQNG4o0Icozos5V
-         X+7Be22WuC6QOac34O+KPNqYZwq4Mu6ntdi+6ns84C6OYbrhLaKbuUeu9bJRxvc+hkly
-         TOrfOn2o0R73QHXCkugfbOlt8nnNE07TjxHwnOe1DVQ0bKuQ+CUQW3zTIj5xImX+qlM4
-         83GJxiOgZkmrLUT79nBudJ2xsiC4VIcNl/izxOxH+xGZPi35mXTvPp2ALKeQ9Bkmk+PK
-         zP7g==
+        d=gmail.com; s=20260707; t=1796324676; x=1796929476; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LmX7n893CHkMr451WipDkPZFa/Or/+SXYL23vfpjvlM=;
+        b=KU1/ApK5N9RS5S22teDpgAtFIRN+218o+3wy5tCcbZW3Euc5/vOgqBjMkw3KgtKgQ2
+         1zHUCWvvCesEwxmqFzGoXWUzov+u7VZ1knGlAF0WuTOvk3ebQxcFEh31m0HYYk6ORAe7
+         y7mHPBoA+vhLFe/tm2QvgjyX1WTwlIaozrgGBjeFlWnjrJBQZ3Z/kBeVCECkO87VkMzS
+         2VrAWeOLHrG+EqMsySCHEMtK7W9VljHKq7ze0kgsFqdsEzmIRkNYrdS/EB3/+5yDn4dr
+         wvc7mGc7v9dtYwUCAPKfPJSBy+2OXC2YMbBA7NX/tSPpJDSC1d6lYw3+gPgkz9T3Pslu
+         CLSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317340; x=1796922140;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D087ZCYjlYVMs+4aSwyHru0jvEINoAAdrZKjRL9oSMk=;
-        b=ewjHNItVxKNpIscCUHHsmEUL6JZstYLmCAPFe/txYW6HCP728rKVfjoF+Wb+19uN7m
-         lqX7l9VXxX68YgD95cbgupamuWIRoUQTXQMsj4KbF6O45YUHhsiAnyVAnntyh2vMr40d
-         rXs96DyX9RNqsWDofsriDULzEOIs8/cqBD0olA8VVCt6QPSc5HI7UIumHDW1HEPGm9cE
-         JxmFjWXQ63vNDV57TsRU2/YAiRTMuxGCQ7dK/+7+CDvkbnC+91HvByzcSIkKIKD57IwV
-         RfrP0V8jc4KB20H2cNEhkCKKHkIyV11cLj6OS8vgjcY8U7TS31R5IASS0g3HpQSE89PS
-         Q28w==
-X-Forwarded-Encrypted: i=1; AL+hErFoqAECa62xAiUKmclmls2jLb1dPiIcg2CmnV2n/29C5D5d8vyCEn43gNLTyl9LAasWvHHUJ8A=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+XiiSerXQ/AWLEkWAht6/lhi2XdadGggqLlfPEVLetBGkGaaEX
-	2DzGtU9VcgGVmLsfip3jEa16TZPG4ECncpz+0H0W6YbBJYztLR6wtOnw2ArJKwD7P9YDi0TQxkh
-	N2hob8kk+lR71HZ8eNKwzV0/5hQ==
-X-Received: from oobeu17.prod.google.com ([2002:a05:6820:3091:b0:716:84f6:89ba])
- (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:161f:b0:71b:8a74:fc20 with SMTP id 006d021491bc7-71b8a7501c1mr24340469eaf.39.1796317338834;
- Thu, 03 Dec 2026 09:02:18 -0800 (PST)
-Date: Thu,  3 Dec 2026 17:02:07 +0000
-In-Reply-To: <13f4b407-7020-451f-89c9-61bfa59c763c@intel.com>
+        d=1e100.net; s=20260707; t=1796324676; x=1796929476;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LmX7n893CHkMr451WipDkPZFa/Or/+SXYL23vfpjvlM=;
+        b=2PosHrUtAteX0wRLSUSqma7jWn/rW3287sx8XrCVEqqWupaBB+TtF6xpt0di1+GPoL
+         lx0Ov2NJAUUGCok4AUx5aWlq6F2bqKts8F/aTFu5N/rHW4wG3fvW2wAKAuoRjMTBDXN5
+         Te44So1TCqeSgmUBTVl2CcYj0yQZu+0QaLgprAUJfFYWdEadI2WRdO0xvb3AVw0yabfq
+         6o/gJP0un1sff+BBB2pWRzMHYmLgBUTkw7UAuFoflXLmSIgcqfHxbtKkCJK1g/sZGDxu
+         2FEaSRBpA04DsPkEYXiUEqp62CocA15kvdT7qBYdftbA2EpQc1AjEa/+cvyvd+rAOzYi
+         LgXw==
+X-Forwarded-Encrypted: i=1; AL+hErGlkLvkz+Rq6D6RH4fX8OfKX/+PGNEVgg8d+hOPG2VlS+52v3s8MAgB2y6Dj/tndo+XKWsPX/0=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/GbtjRVHcl2VuKNk9IOGHj0BR5KUCKRM3jZ9aGx+youGDdFmFc
+	SNkwbpm1Mwfo3PQrX71epc6Jk6y+aCEec7mFWHbRedlUqI8uv9W+yYP7
+X-Gm-Gg: AZFdTZdY1JIXdJ/sXHZ6Waa5NU0s2nNl2DetcGICuqeOoeo1uanU24RXQnyip5HlwBl
+	sk5lG2M4VRUgCKZHQzU6zZPLUtnJ/4tEJCDDRu/Ac81Nc2x9xJorvktky1T0Ud07ZiNjG9p3jLa
+	lNzJI9uqUmPqGp2yB2TG9knyyUJud5b6He7+CJ2uHe+Kb5aUp9gLxePU+qCLyYBG4PLnZGXM95b
+	ORZC7+fOeYzQkOU59KNEhX+WO4gCtHO0PUz0WTi9fb+A0WdCYbW0R9S62MK7UKduBY8KVbYSAsm
+	xWx8SQdqt/fstD0SG4kWolfi5W04m9skRKaBnz4jCdrIVO1V4xiZLJ0kUpDuzzVvwsthFu6gvpj
+	YPctl0TT32yKdpsu2v0Qlcz6CD4lWcZxNJqVAEp3uEq5Owu18pbtW3YmrfcxCWhT9ee8OleXMmK
+	dHOGz5PZ1wTMQaGMVZsOofjXkIBRYQZaVH+3hyiAI4hmqCFLmqc/qoa6lXSrMTWUi/9wMyAzmp9
+	kaJ1l0RjDbaYJxZ5Tyd13ToDfMMBLu/QMqTuN4mZ42pZhaC7BxI9mK851qfIeeXvJiCbYWXQ5Ij
+	0BD4kdDpbGdpptranBKurmMwxQ==
+X-Received: by 2002:a05:6a00:4fcf:b0:8a0:5d6f:8a5b with SMTP id d2e1a72fcca58-8c87d70b055mr45082483b3a.50.1796324676191;
+        Thu, 03 Dec 2026 11:04:36 -0800 (PST)
+Received: from cxlqual ([220.120.90.131])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de122e996csm45923b3a.17.2026.12.03.11.04.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 11:04:35 -0800 (PST)
+From: Anisa Su <anisa.su887@gmail.com>
+X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
+Date: Fri, 4 Dec 2026 04:06:27 +0900
+To: Alison Schofield <alison.schofield@intel.com>
+Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
+	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Dave Jiang <dave.jiang@intel.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
+	Benjamin Cheatham <benjamin.cheatham@amd.com>,
+	Gregory Price <gourry@gourry.net>,
+	Richard Cheng <icheng@nvidia.com>
+Subject: Re: [PATCH v1 01/14] cxl/core: Return endpoint decoder information
+ from region search
+Message-ID: <axG9sxqq19ZvihPw@cxlqual>
+References: <20261104230445.66625-1-anisa.su@samsung.com>
+ <20261104230445.66625-2-anisa.su@samsung.com>
+ <awXX5vNLxf2cef24@aschofie-mobl2.lan>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -78,92 +107,32 @@ List-Subscribe: <mailto:nvdimm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202001946.1226273-1-suseendranb@google.com> <13f4b407-7020-451f-89c9-61bfa59c763c@intel.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203170208.4170050-1-suseendranb@google.com>
-Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
-From: Suseendran Bhaskaran <suseendranb@google.com>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
-	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Andy Lutomirski <luto@kernel.org>, 
-	Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Changyuan Lyu <changyuanl@google.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Dave Jiang <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>, 
-	Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>, 
-	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	nvdimm@lists.linux.dev, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awXX5vNLxf2cef24@aschofie-mobl2.lan>
 
-Hi Dave,
-
-Thank you for your feedback. Agree that the cover letter jumped to the
-solution too quickly. Here is the goal and reasoning behind it.
-
-On Wed, Dec 02, 2026 at 04:34:59PM -0800, Dave Hansen wrote:
-> I think this jumps to the solution space far too quickly. What is the
-> actual goal? What does the carve-out achieve?
->
-> Do you just want to do your own memory allocation? Are you trying to
-> reduce 'struct page' overhead?
-
-The goal is to let DAX/libnvdimm consumers use normal DRAM
-without x86-only hardcoded memmap=nn!ss ranges (which break when memory
-layout changes) or per-host firmware setup (EFI_MEMORY_SP): e.g.
-/dev/daxX.Y for guest VMs persisting in place across live updates, or
-/dev/pmemX for fsdax where block-filesystem semantics are needed instead
-of tmpfs.
-
-Primary requirements (as in the other sub-thread):
- 1. Arch-agnostic across ACPI x86_64, ACPI arm64, and DT arm64 without
-    per-host firmware changes.
- 2. NUMA-aware partitioning (keeping System RAM on every node) without
-    hardcoding physical addresses or firmware holes.
- 3. Preserving the exact ranges across KHO kexec.
-
-For allocation, yes: consumers allocate out of /dev/daxX.Y (or fsdax)
-directly via existing DAX and libnvdimm drivers, not a new kernel
-allocator.
-
-Reducing 'struct page' overhead is a secondary benefit. Boot skips
-~16 MiB/GiB (4 KiB pages); post-bind, the overhead depends on how the
-region is bound (e.g. raw pmem uses none and huge-page-aligned
-device_dax on x86_64 shares tail vmemmap pages).
-
->>  - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
->>    after early allocations (and boot RAM cannot be offlined on arm64).
->
-> Could you talk a bit more about this, please? You're talking about
-> limitations of the existing implementation, right? Why, for instance, is
-> enhancing runtime memory offlining to fix this not an option?
-
-Yes, some of the problems are current implementation constraints. Even
-if lifted, I feel a few gaps remain with runtime offlining:
-
- - Across KHO kexec, live ranges must be excluded early; post-boot
-   offlining runs too late on unpreserved RAM. kho_preserve_pages() and
-   reserve_mem= are already early-boot reservations and keep the range
-   as reserved System RAM, blocking DAX bind.
- - On cold boot, 1 GiB PUD mappings in device_dax (x86_64) need
-   1 GiB-aligned chunks. One unmovable page would block offlining its
-   whole memory block.
- - Offlining leaves the range as IORESOURCE_SYSTEM_RAM, so DAX requires
-   hot-removing boot memory blocks and re-adding them as ZONE_DEVICE.
-   In-kernel helpers exist (offline_and_remove_memory()), but it still
-   initializes and tears down boot struct pages on every boot.
-
-If you'd like to suggest a better approach for the requirements,
-I'd be happy to look into it.
+On Tue, Nov 24, 2026 at 10:31:02AM -0800, Alison Schofield wrote:
+> On Thu, Nov 05, 2026 at 08:02:25AM +0900, Anisa Su wrote:
+> > From: Ira Weiny <iweiny@kernel.org>
+> > 
+> > cxl_dpa_to_region() finds the region from a <DPA, device> tuple.
+> > The search involves finding the device endpoint decoder as well.
+> > 
+> > Dynamic capacity extent processing uses the endpoint decoder HPA
+> > information to calculate the HPA offset.  In addition, well behaved
+> > extents should be contained within an endpoint decoder.
+> > 
+> > Return the endpoint decoder found to be used in subsequent DCD code.
+> > 
+> 
+> "subsequent DCD code" reads like a pointer to later patches. The previous
+> paragraph already names the user, perhaps just -
+> "Return the endpoint decoder so that DC extent processing can use it."
+> 
+> (already tagged)
+> 
+Reworded to your suggestion.
 
 Thanks,
-Suseendran
+Anisa
