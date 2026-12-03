@@ -1,78 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796337688;
-	b=EJS2YwVRAI9Dpue3VqHOIrRbP9nWJDaNj2DRXRuDPQKbOza6nhDRfSFArWE5uOIt0Oaf
-	 WlN/glS5qEfYcp0NmxZztrhz0whCavxZNtAHfQuVCzylfnVU+F/+WjFU1mQcChiiKS9Gw
-	 szNBMYZ6fQDWsj0C6HnRWrPyNSBduZh2B4swPnO8wBIrNHycXUo+3W3iCjDN3s2cNNLUq
-	 AQMS95ivcDCAI1bzq3WIFZrL7vqpTu548+cNEv3dE5BOFg7Q6du9cpXVwKUPRlrVFYb4e
-	 Uzoukv48mygNvxK0yD+FYcF/BI1a0gjKRQVWvuto+zA0xOTRc3tK2fgp0rkxR4i7SVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796337688;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cS2Ca/5BxRLAQL3/x7oo1qvDKeBzabVDHWGmCzAgQv8=;
-	b=rAp31+AV0x+xr+M08B6tv8oM22k2wMUdiGMgoPzk5YL7+ImcLc9wggfayl7/TzIgkIOn
-	 2b3B1HK/sK9enPOVoTJwywSwe0bSMDW4t5FNvkXiyH3mS0BMEdFRoSARjyLQVkDnhTHAE
-	 w5zT/BjheNKcrgBLIeeTQ3B/Ybt4Sm+f2f7B5LWdeREW14o3w64hbmu1oB7RRliTYBqWR
-	 x7TmtbLq3DqEYfqfM70KBWdusZKo3KEzwUI5uNfAH+00YHdNWWlu7RUpafXyoidaEu5Su
-	 5YXUPdAgMog75ZfPKLkC53l89v5uswTnEwPi8IxDFtTmz6V1rA+IA10Fa8n2GhiMtAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIA5E1LX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5382D606A332;
-	Thu,  3 Dec 2026 22:41:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIA5E1LX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796337688;
-	b=H1rVcLhG5oGtxMgRP9LkXC7enSYa3XYDwWci06IzR3GQuREs7VHw9cwVdATq6f0yd91v
-	 nKog+CgH4sC2Z06rHp0runlYxA6k1PKRgQVPDc8j6rssul/HGK3d8pG7CF7WenMx82Z7W
-	 tqoq6V8EFRfOD6dUM5z0gXmUcd4fByiZeI9H+VOOKxgNjLIHil5ZNxFhKPzPMpSgDsEpx
-	 FBLH5AOmh5EUJdQK4fMM+DDTW14cvHSZirIQyHw2wfnvn+okmJhuV0TbLfZaa543Xmq6w
-	 xVa+qWgCJ2zJN118bLasT7t6Z4pATxBndFkk8HfiRvu44jTqvc9yKQw/v0kVQRXbt/g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796337688;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cS2Ca/5BxRLAQL3/x7oo1qvDKeBzabVDHWGmCzAgQv8=;
-	b=nPiAmFPvJwOSLfXFOHakmrCvqT6X3YBDy3s2OcolworThoDAt18ZZiv/R8+tvHA2Pfxe
-	 Y22HR8Zo/VNuylM+8iDhfsOiCnnRweupSli6tFKJSwE09eun2Vv0DajyTLVrpQkUr2nWE
-	 +rjqhtF6V+dLLUwFOzt72ZM7hkZq+Qf5rJ36YsvSl2KHclb98FfR4K/WkRlXFhgfwUE3f
-	 E0q1SQReLsfM/0VKyZA2YsjsxFIdun3sMTrAwshT0PGrE/LmCHVDayCGZ9B3cc+Jn6Jpq
-	 EuGb/qMuUosd8AjYexxcVZqv3NDQqJwN174qSFT3oEqRAJUa/La/LBrx6Wu3bOqiBrg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796338349;
+	b=OvoWnYiPlDgvWHpLNZaa2Mq+Q/A0ngY0rL5Ibk6+vlI+NGpMm/U5IR2VcHPno2z4E8MD
+	 3OtIDmp6HDAASegM01EcqR28Swq1wYCRsfNpouChi0FPf60RSWoMF+f152HrjwOE+tAMK
+	 DXnLlVMpVTnsY6wXO+eoZ5/gAowoIPbwMDxQJi85o3oXCrn4qtwXQb28v+Fw5NAclVnM3
+	 wzazM8rB2bsREUfhnuDVwmoWvKd7nPDObbnwpFelBLHEHMMif7KROph3gow1Z8zYCken6
+	 vxDWAeeSBe+vgsbaoqHTzxVT3Td0NdyO6gxZkE4tGY6Xg65lcOA/JQ6UB+TOeXO4Xdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338349;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UPXMYjaYN2saBk+LkAW5dQIogjuXZTueFRjHb8mqFeI=;
+	b=twvSUk7f5x6RPh5gByo1ZXQw/TwLYDmwXH5NEDBDdack3nRDfJ+owXnMgVTbpcKCr/2T
+	 KF8DlLeqmuRA6q7FprnhDcxk2tXdKt8u4G4b/4PafKRqfmKKC943swR0/+tzb1Pos5J33
+	 07kcokqX/2bxnvTfbJOhQIz3Eaj7LXhkORouVoy9PNfUFcOqOpD0YUDpu3RY0TlYthTEM
+	 e/hxkaRxBOBM21yWgg9bdec2VuLlnPsj7+XMZMT/zg2Xdn7s6Z8c/GQ7LlvE/lmEzQ/86
+	 1yXbV++rPCnUDNkW8uEYJZS+UlNaMrvlVgzH1RDLv6uT8YtxTd/bk7uzDsBIf59uSTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KXjgdAu+;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 41ABC1F0092B;
-	Thu,  3 Dec 2026 22:41:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796337687;
-	bh=cS2Ca/5BxRLAQL3/x7oo1qvDKeBzabVDHWGmCzAgQv8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RIA5E1LXSLtL/H6lqH6FxPagM8b/F6eKhBMq6pOG4cD1g+yUGViauS/nhSlNal4kP
-	 3cBQtaEn5oZepgKGa3nx0rmNWtXFBNc155Z1/F+ibMKgJgV0VCbvUl8UAQ9BhDjCi2
-	 D/mi2N4L3nfysmqiD5qkWZ4oVkJnKqeSAPzK9twr0q8DMMfvCZAq2nVGfEQVYO56gt
-	 8x5V6RDtSISf8IISpXAGBi1crvDk7sk6sgH/L0m60V625HyJAjx9Kwsv0H4g9/KZE0
-	 kiUBDXW5A0H6JsoCv6smc1MFq8oSg/wkraUw7GkS4kBFQFiFH6RWkwN+x3+bmi2EKg
-	 l4tBejPGPAR5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ADABD4FB3D;
-	Thu,  3 Dec 2026 22:41:26 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 16:41:27 -0600
-Subject: [PATCH v2] libnvdimm/security: Reject malformed security commands
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7BBB606A32D
+	for <nvdimm@lists.linux.dev>; Thu,  3 Dec 2026 22:52:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7BBB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KXjgdAu+
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-843b6f8e2c7so547339a34.1
+        for <nvdimm@lists.linux.dev>; Thu, 03 Dec 2026 14:52:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796338348; x=1796943148; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UPXMYjaYN2saBk+LkAW5dQIogjuXZTueFRjHb8mqFeI=;
+        b=KXjgdAu+lhtVpwf4qXp4DziTu4IB60JblB2doVmnAgobB1ABw8ibkizC/ApBNbhnHS
+         nS8OdUMSfiE/tU1DE3fsoHcmt81oG5cFZm55jvfUZXGbNM78S7td+TQrChEeJ9dp4Bz3
+         JZcz5SAJbQhoa/yhFCIT9n7vJBBu5fc9ZGNGeYdZMIquL9RiYiRwLrUM7Y3fJfz9DoXl
+         vJ6te9sQUZWH+n94zr3PivYPyfDsC8kEHq5PGc8ZC7X0YgS25FSeRkQAeLS0tvNAXNzk
+         NwkRwq6n3JI53gnxZdOtQRmZlVVynPvj9yEUyXSfWeuy4veD/MItLzFw30p1KNt3+sP3
+         t7OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796338348; x=1796943148;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UPXMYjaYN2saBk+LkAW5dQIogjuXZTueFRjHb8mqFeI=;
+        b=aJnKZA/HVKLJSb+EcbjZimeAxXjAlUZWPJdmTdzLxbuYy42cFlFPzQclMDnAPQUT6O
+         14BNjN/pw/+X0XQoUg+qQ1rXQJPIIv8oL/RgO/tyTZXkNkzEI9xtt7ZSrL4y4iExfT+C
+         ZJUbE34yog9nDqxNRP3fMDxeVdX4VZYG7ohFxSPV8vaw00RYd7cZmJ5egf2zfc0LKv85
+         NhNEFxCxWq4t4TJu6Vi+g8cEemGLwivCdP21JKtc1lJ4pDkI5Mcc9EDoSdEwjwCAoUfj
+         i+M2p3k0kwSsNrGMYTOPRVBAgZj4EcjmWl64HP5tHZpExvMfNSe9UjAGS1ZmPcfLoud1
+         NYWQ==
+X-Forwarded-Encrypted: i=1; AL+hErFkuOLDzwnkyMtCD0DRrFlpG7YbkG6V7hzxXzU1Brvcz3Jm9ByIhtQPlQsXScee7sKfL2JMIHA=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9Fnw1pTga9aYdbqw6za/Jk/pOBR+lidMh7QZHWTmnC8kwNDNcF
+	kaWxl3YYaxdWuyKrpCK7G227rZXk7HBnWBEHxvNj60RsvpsyMOA/MJA3
+X-Gm-Gg: AZFdTZd7bxI+vYnVHTN60e0zllnQrLkzKK+F5ua2rPNG71DCryr6kFv60WErxJASBmC
+	nuajmHQkWVhLGVrbCObLA67EdKiznTNIpqnKwri7bYrekNSdxAXJAFXJ74PX1PJzbIu/smRkqqA
+	XMzZlSin3hWJsvzirztkKIH6t0BaC8MMNBFFO8VqzvnTwgs3n6cRxJqBTlewJ6laPeZn4R1oflr
+	liVFWpiLevn7vL17I6dBTY2c2sSWKZQ9bMOcmBhD2X38nHzkUpao3bEYdgNcebQK567/gT1c+1Z
+	HB4zTg7ATdn/sBIzW8RV+ZPhxW8QpZZFgBwv5AXB9NzxQ054hLhFALUMyI3vC+XxDrz2vJNUK9M
+	9/NzqwDgJ5gDpZpv7/Sk1CfPj/ml2sKvytKOp2ElQTisY+zAJnk/0mWKKKtkXvWMlVxO872VfF1
+	frc4Um4o9vuBroGYzGexuJNBc5PrPOfj1H7h1yolwumS5ItZPHdYy7geKbCINu6+Bi2HsVFZ49I
+	xZDtbLlu0LHTlBD1+5hVMvE/kC+ydjOBPQJxGfU10B7irJ3hvAk9e1whj+X2QpQPvnC6DQOsb0g
+	Y/ij+dJNG8uqfhHdeeAp6bo=
+X-Received: by 2002:a05:6820:1382:b0:71b:911c:9d67 with SMTP id 006d021491bc7-71bf2063660mr118621eaf.42.1796338347699;
+        Thu, 03 Dec 2026 14:52:27 -0800 (PST)
+Received: from ise-alpha ([2620:0:e00:550a:642:1aff:fee8:511b])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm434226a34.16.2026.12.03.14.52.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 14:52:27 -0800 (PST)
+From: Zijie Zhao <zzjas98@gmail.com>
+X-Google-Original-From: Zijie Zhao <zijie4@illinois.edu>
+To: Alison Schofield <alison.schofield@intel.com>
+Cc: Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Dan Williams <djbw@kernel.org>,
+	Ira Weiny <iweiny@kernel.org>,
+	nvdimm@lists.linux.dev,
+	linux-cxl@vger.kernel.org
+Subject: [ndctl PATCH] test/security.sh: Test that malformed security commands are rejected
+Date: Thu,  3 Dec 2026 16:52:25 -0600
+Message-ID: <20261203225225.2972551-1-zijie4@illinois.edu>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -82,163 +99,128 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-b4-l936-v2-v2-1-75186c6af4aa@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABbwEWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNj3SQT3RxLYzPdMiNdA4skozQjgzSzZAsTJaCGgqLUtMwKsGHRsRB
- +cWlSVmpyCcgEpdpaAGebTYRuAAAA
-X-Change-ID: 20261203-b4-l936-v2-08b2f20f6c84
-To: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>
-Cc: Ira Weiny <iweiny@kernel.org>, nvdimm@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796337686; l=4890;
- i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
- bh=CoMVC1UWG49AmAUDHD/+Rrn3ZuiQcD0i8dKtL/0M9NU=;
- b=v1Y/zEmkss0lN0fXWevvakZovz6pHg/ejKkiySO9TqfclMFvMGaMX9FrTYvH8/fbbbobRfLYZ
- taf0TXxjSRwACiVFDIZ5Ip1RmAHgftIYS3efgBZNhNFs0vTGL69VYtX
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
- auth_id=1645
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
 From: Zijie Zhao <zzjas98@gmail.com>
 
-nvdimm_security_store() parses writes to nmemX/security with sscanf()
-and only checks that a command word was found, so it accepts malformed
-commands:
+ndctl always writes complete commands to the nmemX/security attribute,
+so the security tests never exercise the kernel's own checking of that
+input. Add a test that writes commands with a missing key id, with a
+key id longer than 10 characters, and with extra fields directly to the
+attribute, and checks that each write fails with EINVAL and leaves the
+DIMM's security state unchanged.
 
- - A missing key id ("disable", "update <id>") leaves its buffer
-   unwritten, and kstrtouint() parses uninitialized stack.
- - A key id longer than 10 characters is split in two, so
-   "update 12345678901" is read as an update from key 1234567890 to
-   key 1.
- - Extra fields are ignored, so "disable <id> 0" disables security.
+Run it before the freeze test, which must stay the last nvdimm security
+test, and renumber the tests after it.
 
-ndctl always writes complete commands; only a root process writing the
-attribute directly can send these.
+Without the kernel fix [1], nfit-security.sh and cxl-security.sh fail
+in the new test: "update 12345678901" fails with ENOKEY instead of
+EINVAL. With it, both pass.
 
-With CONFIG_INIT_STACK_ALL_ZERO, the default where the compiler
-supports it, the missing key id buffer is zeroed and the write fails
-with -EINVAL. Without it, stale stack bytes that happen to form a
-number would be used as the key id (inferred from the code, not
-observed).
+[1] https://lore.kernel.org/all/20261203-b4-l936-v2-v2-1-75186c6af4aa@gmail.com/
 
-Observed with nfit_test under QEMU: "disable <id> 0" and "freeze 0"
-succeed and change the DIMM's security state, "update 12345678901"
-fails with -ENOKEY rather than -EINVAL, and on a KMSAN build each
-missing key id write reports "BUG: KMSAN: uninit-value in kstrtoull".
-
-Split the input with argv_split(), require exactly the number of fields
-the command takes, and parse each key id from its whole field.
-
-The missing key id case was found by an AI-powered code analysis tool
-that is still in development.
-
-Fixes: 03b65b22ada8 ("acpi/nfit, libnvdimm: Add disable passphrase support to Intel nvdimm.")
 Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
 ---
-Changes in v2:
-- Parse with argv_split() and require an exact field count. This also
-  rejects an overlong key id that sscanf() split in two, and trailing
-  extra fields (Alison).
-- Rewrite the changelog: configuration context, what was observed at
-  runtime and what is inferred, which tool found it (Alison).
-- Add an ndctl regression test, sent separately as "[ndctl PATCH]
-  test/security.sh: Test that malformed security commands are
-  rejected".
-- v1: https://lore.kernel.org/all/20261201-kbug-l936-v1-1-a2e78263625c@gmail.com/
+The test was written with the help of an AI coding assistant
+(Claude Opus 5.5). I have reviewed it.
 
-Testing (x86_64, QEMU/KVM, nfit_test and cxl_test built from this tree,
-ndctl v85 plus the new test):
-- nfit-security.sh and cxl-security.sh with the new malformed-command
-  case: both fail without this patch (at "update 12345678901": ENOKEY
-  instead of EINVAL) and pass with it.
-- Whole ndctl "ndctl" suite (54 tests): 40 pass, 4 fail, 10 skip with
-  this patch; without it the same, except nfit-security.sh and
-  cxl-security.sh fail. The 4 failures (cxl-translate, daxctl-famfs, dm,
-  firmware-update) and the skips (mostly DAX tests, with CONFIG_DAX=y
-  here) are the same with and without the patch.
-- KMSAN build (clang): the four uninit-value reports above are gone
-  with this patch.
+ test/security.sh | 58 +++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 52 insertions(+), 6 deletions(-)
 
-The fix, this changelog and the ndctl test were written with the help
-of an AI coding assistant (Claude Opus 5.5). I have reviewed all of it.
----
- drivers/nvdimm/security.c | 39 +++++++++++++++++++--------------------
- 1 file changed, 19 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/nvdimm/security.c b/drivers/nvdimm/security.c
-index e41f6951ca0f..07f9026a8371 100644
---- a/drivers/nvdimm/security.c
-+++ b/drivers/nvdimm/security.c
-@@ -511,35 +511,34 @@ static struct {
- } ops[] = { OPS };
- #undef C
+diff --git a/test/security.sh b/test/security.sh
+index d3a840c..cc172eb 100755
+--- a/test/security.sh
++++ b/test/security.sh
+@@ -158,9 +158,53 @@ test_4_security_unlock()
+ 	remove_passphrase
+ }
  
--#define SEC_CMD_SIZE 32
--#define KEY_ID_SIZE 10
--
- ssize_t nvdimm_security_store(struct device *dev, const char *buf, size_t len)
++# Write a malformed command to the security attribute and expect EINVAL.
++# ndctl only sends complete commands, so this exercises the kernel's own
++# argument checking.
++write_malformed()
++{
++	local attr="/sys/bus/nd/devices/$dev/security"
++	local out
++
++	if out="$(printf '%s\n' "$1" 2>&1 >"$attr")"; then
++		echo "'$1' was accepted, expected EINVAL"
++		err "$LINENO"
++	fi
++	if [[ "$out" != *"Invalid argument"* ]]; then
++		echo "'$1' failed with '$out', expected EINVAL"
++		err "$LINENO"
++	fi
++	sstate="$(get_security_state)"
++	if [ "$sstate" != "unlocked" ]; then
++		echo "Incorrect security state after '$1': $sstate expected: unlocked"
++		err "$LINENO"
++	fi
++}
++
++test_5_security_reject_malformed()
++{
++	local key
++
++	setup_passphrase
++	key="$(keyctl search @u encrypted nvdimm:"$id")"
++
++	# missing key ids
++	write_malformed "disable"
++	write_malformed "erase"
++	write_malformed "overwrite"
++	write_malformed "update $key"
++	# a single id longer than the old 10 character token limit
++	write_malformed "update 12345678901"
++	# extra fields
++	write_malformed "disable $key 0"
++	write_malformed "update $key $key 0"
++
++	remove_passphrase
++}
++
+ # This should always be the last nvdimm security test.
+ # with security frozen, nfit_test must be removed and is no longer usable
+-test_5_security_freeze()
++test_6_security_freeze()
  {
- 	struct nvdimm *nvdimm = to_nvdimm(dev);
--	ssize_t rc;
--	char cmd[SEC_CMD_SIZE+1], keystr[KEY_ID_SIZE+1],
--		nkeystr[KEY_ID_SIZE+1];
- 	unsigned int key, newkey;
--	int i;
-+	ssize_t rc;
-+	int argc, i;
+ 	setup_passphrase
+ 	freeze_security
+@@ -178,7 +222,7 @@ test_5_security_freeze()
+ 	fi
+ }
  
--	rc = sscanf(buf, "%"__stringify(SEC_CMD_SIZE)"s"
--			" %"__stringify(KEY_ID_SIZE)"s"
--			" %"__stringify(KEY_ID_SIZE)"s",
--			cmd, keystr, nkeystr);
--	if (rc < 1)
-+	char **argv __free(argv_free) = argv_split(GFP_KERNEL, buf, &argc);
-+	if (!argv)
-+		return -ENOMEM;
-+	if (argc < 1)
- 		return -EINVAL;
- 	for (i = 0; i < ARRAY_SIZE(ops); i++)
--		if (sysfs_streq(cmd, ops[i].name))
-+		if (strcmp(argv[0], ops[i].name) == 0)
- 			break;
--	if (i >= ARRAY_SIZE(ops))
-+	/* The command word must be followed by exactly the key ids it takes. */
-+	if (i >= ARRAY_SIZE(ops) || argc != ops[i].args)
- 		return -EINVAL;
--	if (ops[i].args > 1)
--		rc = kstrtouint(keystr, 0, &key);
--	if (rc >= 0 && ops[i].args > 2)
--		rc = kstrtouint(nkeystr, 0, &newkey);
--	if (rc < 0)
--		return rc;
-+	if (ops[i].args > 1) {
-+		rc = kstrtouint(argv[1], 0, &key);
-+		if (rc)
-+			return rc;
-+	}
-+	if (ops[i].args > 2) {
-+		rc = kstrtouint(argv[2], 0, &newkey);
-+		if (rc)
-+			return rc;
-+	}
+-test_6_load_keys()
++test_7_load_keys()
+ {
+ 	if keyctl search @u encrypted nvdimm:"$id"; then
+ 		keyctl unlink "$(keyctl search @u encrypted nvdimm:"$id")"
+@@ -242,17 +286,19 @@ echo "Test 3, security setup and erase"
+ test_3_security_setup_and_erase
+ echo "Test 4, unlock dimm"
+ test_4_security_unlock
++echo "Test 5, reject malformed security commands"
++test_5_security_reject_malformed
  
- 	if (i == OP_FREEZE) {
- 		dev_dbg(dev, "freeze\n");
+ # Freeze should always be the last nvdimm security test because it locks
+ # security state and require nfit_test module unload. However, this does
+ # not impact any key management testing via libkeyctl.
+-echo "Test 5, freeze security"
+-test_5_security_freeze
++echo "Test 6, freeze security"
++test_6_security_freeze
+ 
+ # Load-keys is independent of actual nvdimm security and is part of key
+ # mangement testing.
+-echo "Test 6, test load-keys"
+-test_6_load_keys
++echo "Test 7, test load-keys"
++test_7_load_keys
+ 
+ test_cleanup
+ post_cleanup
 
----
-base-commit: 5a277aa7eb4d4f1f05534d6c3dcb1a9fa4f6b8f2
-change-id: 20261203-b4-l936-v2-08b2f20f6c84
-
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
+base-commit: 15e932c4e1318a9608ad9b799ad83a32a8b5970d
+-- 
+2.55.0
 
