@@ -1,85 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356350;
-	b=paE48ti7ogxt9K9DPgDptfjYpA82pilOoe/doqHykhrQAU7kgOgcGVQCO/8D9fGSIHvM
-	 i1VcpnpUXKSMP3a3zRQOZDx+jPwiuE7Y1pge2gXHPUolnZLO6lotCoiVafEgP+UD5zDB0
-	 N4mdiexqSjbIyVhNflz/wifqpw/RmwwIVPttB19MOBSq3/+8YaD/SkUB62jUHHKMm+nys
-	 QeL5aNaAL/lJbnqp2wWgGupHzXamSoQ9Bk1s5QYGcH5tPaRvnNWHHEndX5ySdfwtOdhTR
-	 9rg2eqb9+7Yqav+JZsvRgdmGaMSlavuwjfmm46IuTg5rU/eeNFzmNEgXvTUbK62fRxw==
+	t=1796364855;
+	b=rTVfxqrVDIjcLduda1NWuf/niX0TTc60CQHsq4KJv0xvkcF2Nl105pSy4Eo8pynkEALS
+	 ttTxtQph5AptiT+5Cztnkzs16W+r1XnlwbZsS+CnFof3cztQ0LPTNh+eqY8g+zTfZSKo7
+	 uTdQHZOTAqwKHYY6e+peBXP97379EY3fxA8BdzChJEhTlme9aShGYx/xEZpuSF8H3cqvg
+	 oXn9fWkTiJ9gP6eKKUd0FPEqOGiiaea85pcSvcB+UKYU5ik2rVlwzHXbI8eVidB3YqSMq
+	 WrsdFq4e9iplTXxqQC1rMqnB1bTgS31jzctMITWfbKyxCEeSRM121UqaWQ10pa+hZjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356350;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=88JMq3Q/iPyiR4MaDHMA24Bhw1zq2BJtoii3lMLTOBc=;
-	b=fam69Xi6UrS7ZAVovVYDO852aC3tGPu1otGpOz8e4Jeq4KL9hrLMjElSbLTQdPJaGxmw
-	 9pEWQm3oRBFbcOnzAygmUJmVtIsGoaK9nD3dPWYjNAGwUmEdI4X+h2swCBGsrKqaUmR8Y
-	 xGvNRAMm4oeZQFKoX6Ox/qKlWZvjhPKMmPN5J5YUnXQYbLfTP/5pmd0Nxgpw/rnNYVBMG
-	 1SqwFyZDyGEGMJFkEch2ZDd6BCK6h5n3VJ3TNu4Chrj+TToeLzL+i+v1pLtjhQpAbIP6v
-	 RYQ9CwPXj9zfGmBOpVpWJqKNh5Heqy7PWZsl179eRqzb4T/Hnj/Jn9pFbT2EtzM1wQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364855;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=T2/AWRZkfd9BxDAQzTELW0l9b2RtZQZifvtoxc2zuEg=;
+	b=kqAWwb3KDlo8VCUtkAoZN0DjO2kRi/rmQ2IZAT0nEQ7mkeoeRzl3EVJxlRXVAsN3Ulcy
+	 JOXQiSkkOCm+rpscB7L0RcGtYlKeB90jDZsbbTCE3TdI09z2jFYFRk+OQPr5xXzJvaEAX
+	 cU20Kc4VMn6V6Ela2VkhgLoEab9zlhJWa8wOC0UzkFvSgOn7zeg2xSC8sEbT1fxhurX3p
+	 Xn6HQoXYbRtZB6QgDpIVjpqqwVevHAxi+SvVG663zCBBT2pnjhpDNNCj2kPi2UEGMvsQy
+	 EaBdEXTwcfB3IxHOaNqwBUyeD7x70JEXCigOK222ZnsR33hhehCVHoHHZ083Rrlrm5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vcMcWIa/";
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dgTxompA;
+	arc=none smtp.remote-ip=91.218.175.58
+Received: from mta0.migadu.com (out-58.mta0.migadu.com [91.218.175.58])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE32606A32C
-	for <nvdimm@lists.linux.dev>; Fri,  4 Dec 2026 03:52:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EE32606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5766606A322
+	for <nvdimm@lists.linux.dev>; Fri,  4 Dec 2026 06:14:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5766606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vcMcWIa/
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so273124a91.1
-        for <nvdimm@lists.linux.dev>; Thu, 03 Dec 2026 19:52:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796356350; x=1796961150; darn=lists.linux.dev;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=88JMq3Q/iPyiR4MaDHMA24Bhw1zq2BJtoii3lMLTOBc=;
-        b=vcMcWIa/Z2CBHHNTjZSnFO8IRW5B9qZEh5P0PtwKhL2Y3LmeQfyVjSKzzYROe9spi7
-         1DDg3TwL/29iZdzc39AcT4ppQUpen9ZaS5655W6vknvdJnHgV07rAlJc5a9vI9YeHxZ6
-         VGh0vyZwQWApWIo00pXTdCxwXn0rQ5Kbx3WDCYB0EXCGZtz/JT16O+3qJmElHLmT2JeW
-         fnVBJsTYcmqaYWw8pGlxj7j9XHxmVamDsoRvwYZc+xBff7td98poh8sBU/0JWmMEetXJ
-         Q/ikbj/zE0cSjdDyuo9bBC72yLsNeJKwMA7ut5+gBnxmOHDPdWIXcMGWgwK2r/DZONcm
-         +npw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796356350; x=1796961150;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=88JMq3Q/iPyiR4MaDHMA24Bhw1zq2BJtoii3lMLTOBc=;
-        b=GpHjRiAx6wz2/MjIEstNES1Btfrr23csYESqOPhAJIL93u6fUnuwxpE42JDxjgsohc
-         8ed23twu+xfhHX8N3UIp5zr1W4VEBsy0VoMJ3zq1rQXkY/gGcPpGoBXGEYc5NPEGmwlu
-         4UkliaZxFbMyp8diqL7R/Ky+MaE2/0m3AZdftDTk8tkPZq3j2n3SDalE/Na9wfr4swW5
-         8+yQazu7Z24fmbpu+Y1kq19fV8JbRteCR6780btYtkjqeoZua+PelfM/CHK/E3OIyGrv
-         Yor7vZS7v/2faU/X1A4aQq6abu+BrYdDSSV533nOFDOY+gqhIWfZo0dqk4phR847QZm1
-         ludw==
-X-Forwarded-Encrypted: i=1; AL+hErFw4R6An9hKEhDu0QvDMchZuFAdQk9iJNiaHPYfqLeuwWcoIfRWrvhrmJQCuPL4muR7MT/XYZQ=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8YZSkygQyILmLTfUy4dHG+NkOs7PSxt4aSMTSo5sHnsixXl9wg
-	gIQbk/NcXUH7I3P6eIt9qW4TFp1DVooHs6XlBMaJJWWERuCp+8BFpygN
-X-Gm-Gg: AZFdTZfS+RFpFVsLyJjpBMwEYnwS1C8vHLhgPzAvvogqAVJ1cQ7/PvasCTuRyRVGjRY
-	Hs0Uldoy6ZhxvCHHLgCeBNVvfraU27zfdYQhqJ/A+/S3VFlA3PdPxgnz9svwlK4kQ/mLTXczjO7
-	Mbh/KlbL36iKLcHRnM9E7gU1CS2vvbIdmpJXHfBOWJaG1u+2vvpjgFL/obXfX0RQ2SI6gnbklK2
-	I7WjleqWpQ3lEYeHCdXx4FYgPa6/HJt4hO39SOhV+IJ6Jb+UDnc8JEsRY5AvS6vNBxl4BAOPs+c
-	3xIOp6+YYTZCei3GI2FIux4YiyCqO96nv/BHpCjOwbG+YNwrd0rTkDSiWuT9w0DOzpQUNZULhUN
-	hBH/r97dIoz8Ptaaexbf/tgiCT2ruXb1XO9npodgB+PnqtR92W3FYzbPVSuwMfnOXhhTk5efTMJ
-	CJQXhMjsZGCBnzN/vs7XTAjTbuFzXKZRdBTrdFm9qhW4LkuhYwp3Cpbwj2NdrhNWPQsnNPY/YfY
-	OQYtEWYFr6DxK0WcQkTD9R9ACFPdSAc4uj2HsB0DwsHFbg/AaZmpHyf9QDVXhffEFU220YgkeTv
-	jpecFn2+nHUfrtJdnkX25TOm0k8ETkjVytUM3s7fMbpd3sJQdmfhVDV0l4Li3WCHCGlaBeMXu3C
-	YWbnA7ou5V2V+KD4E6nRYZuJ4jyZTmUGo8Z0=
-X-Received: by 2002:a17:90b:1650:b0:3ac:c98e:345e with SMTP id 98e67ed59e1d1-3b5e064624amr476629a91.45.1796356349592;
-        Thu, 03 Dec 2026 19:52:29 -0800 (PST)
-Received: from localhost ([153.61.198.248])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881bfsm1653687a91.1.2026.12.03.19.52.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 19:52:29 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dgTxompA
+X-Envelope-To: nvdimm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=G8aDE+RwJCmm6kGmtHENWakIwKJaDEyt8L48H1Bjd5U=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796364851; v=1; x=1796969651;
+ b=dgTxompA28W1q5cRu8Yn8USAng3j9dj2edmub0yN24wyXRSuPE5yLXHyKDPJoXSHNt91U6lS
+ hMdZYgcUXzAYaeC3rV+pZRj9x0kEKVtuArxGgMzRlPU6UwYNLxGIDfdm5iH36YuEJP7mbCl3zVI
+ nsvBAdG/Rk+oNkZNCr/P2VgM=
+X-Envelope-To: nvdimm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id e3105e3498039673;
+	Fri, 04 Dec 2026 06:14:11 +0000
+X-Mizu-Trace-ID: e3105e3498039673
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 4 Dec 2026 14:14:02 +0800
+From: Mengmeng Zhao <mengmeng.zhao@linux.dev>
+To: sashiko-bot@kernel.org
+Cc: Nitesh Shetty <nj.shetty@samsung.com>, dri-devel@lists.freedesktop.org,
+	nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, tytso@mit.edu,
+	media-ci@linuxtv.org
+Subject: Re: [RFC PATCH v3 09/13] iomap: don't ask for a buffered fallback
+ for dma-buf iterators
+Message-ID: <20261204061402.wtqovkkwozxn2ww6@zmm>
+References: <20261201155938.3028275-1-nj.shetty@samsung.com>
+ <CGME20261201160304epcas5p2520289c43ce1b624d18948f74f14a601@epcas5p2.samsung.com>
+ <20261201155938.3028275-10-nj.shetty@samsung.com>
+ <sashiko-outbox-243800@kernel.org>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -88,57 +68,94 @@ List-Subscribe: <mailto:nvdimm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 03:52:28 +0000
-Message-Id: <DNBN6HYLSK0C.2Y915DYJ40L34@gmail.com>
-Cc: "Alexei Starovoitov" <ast@kernel.org>, "Konstantin Ryabitsev"
- <konstantin@linuxfoundation.org>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
- "Vishal Verma" <vishal.l.verma@intel.com>, "Dave Jiang"
- <dave.jiang@intel.com>, "Alison Schofield" <alison.schofield@intel.com>,
- "Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Tejun
- Heo" <tj@kernel.org>, "David Vernet" <void@manifault.com>, "Changwoo Min"
- <changwoo@igalia.com>, "Josh Don" <joshdon@google.com>, "Vineeth Pillai"
- <vineethrp@google.com>, "Peilin Ye" <yepeilin@google.com>, "Zhi Wang"
- <zhiw@nvidia.com>, "Lee Trager" <ltrager@nvidia.com>, "Balbir Singh"
- <balbirs@nvidia.com>, "Shameer Kolothum" <skolothumtho@nvidia.com>,
- "Himadri Chhaya-Shailesh" <himadrics@protonmail.com>, "NchangRoy"
- <royfru44@gmail.com>, <bpf@vger.kernel.org>, <sched-ext@lists.linux.dev>,
- <nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 3/5] bpf: Let kernel code import pages into an arena
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Andrea Righi" <arighi@nvidia.com>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261202182648.2239421-1-arighi@nvidia.com>
- <20261202182648.2239421-4-arighi@nvidia.com>
- <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com> <axESaU7dczuVf6Jt@gpd4>
-In-Reply-To: <axESaU7dczuVf6Jt@gpd4>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-243800@kernel.org>
 
-On Thu Dec 3, 2026 at 6:55 AM UTC, Andrea Righi wrote:
-> Hi Alexei,
->
-> On Thu, Dec 03, 2026 at 04:25:33AM +0000, Alexei Starovoitov wrote:
-> ...
->> Only half of the patches reached bpf list.
->> In this shape is unreviewable.
->
-> I'm hitting this issue quite often recently with kernel.org addresses
-> that forward to Gmail. I checked the bounces and Gmail rejected your
-> copies of the cover letter, 2/5 and 5/5 after forwarding through
-> ast@kernel.org, reporting an SPF failure for kernel.org.
->
-> But it looks like all five patches and the cover letter reached the BPF
-> list:
-> https://lore.kernel.org/bpf/20261202182648.2239421-1-arighi@nvidia.com
+On Tue, Dec 01, 2026 at 05:16:50PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] iomap: blocking -EAGAIN on -EBUSY in __iomap_dio_rw() breaks
+>   XFS and IOPOLL
+> --
+> 
+> commit e6c38297f83152550306506a0aa0d60de11399b1
+> Author: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+> 
+> iomap: don't ask for a buffered fallback for dma-buf iterators
+> 
+> This commit updates __iomap_dio_rw() so that dma-buf iterators do not
+> return -ENOTBLK to request a buffered I/O fallback, instead mapping page
+> invalidation -EBUSY failures to -EAGAIN and zero-progress -ENOTBLK
+> callbacks to -EOPNOTSUPP.
+> 
+> > diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+> > index 1cd907204501f..be7f3ef57d8a4 100644
+> > --- a/fs/iomap/direct-io.c
+> > +++ b/fs/iomap/direct-io.c
+> [ ... ]
+> > @@ -832,6 +834,13 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+> >  					 * the caller tries again.
+> >  					 */
+> >  					ret = -EAGAIN;
+> > +				} else if (iov_iter_is_dmabuf_map(iter)) {
+> > +					/*
+> > +					 * a busy folio is transient, let the
+> > +					 * caller retry the direct write
+> > +					 */
+> > +					if (ret == -EBUSY)
+> > +						ret = -EAGAIN;
+> >  				} else {
+> >  					/* fall back to buffered write */
+> >  					ret = -ENOTBLK;
+> 
+> [Severity: High]
+> Can mapping -EBUSY to -EAGAIN when IOCB_NOWAIT is clear trigger an
+> ASSERT failure and an infinite loop in xfs_file_dio_write_unaligned()?
+> 
+> When IOCB_NOWAIT is not set, kiocb_invalidate_pages() blocks on
+> writeback and returns -EBUSY from invalidate_inode_pages2_range() if a
+> folio in the target range remains pinned or dirty.  For a sector-aligned
+> but block-unaligned blocking direct write in XFS, the exclusive retry
+> pass clears IOMAP_DIO_OVERWRITE_ONLY and assumes -EAGAIN can only come
+> from the initial overwrite-only attempt:
+> 
+> fs/xfs/xfs_file.c:xfs_file_dio_write_unaligned() {
+>     ...
+> retry_exclusive:
+> 		iolock = XFS_IOLOCK_EXCL;
+> 		flags = IOMAP_DIO_FORCE_WAIT;
+>     ...
+> 	ret = iomap_dio_rw(iocb, from, &xfs_direct_write_iomap_ops,
+> 			   &xfs_dio_write_ops, flags, NULL, 0);
+> 
+> 	/*
+> 	 * Retry unaligned I/O with exclusive blocking semantics if the
+> 	 *DIO layer rejected it for mapping or locking reasons. If we are
+> 	 * doing nonblocking user I/O, propagate the error.
+> 	 */
+> 	if (ret == -EAGAIN && !(iocb->ki_flags & IOCB_NOWAIT)) {
+> 		ASSERT(flags & IOMAP_DIO_OVERWRITE_ONLY);
+> 		xfs_iunlock(ip, iolock);
+> 		goto retry_exclusive;
+> 	}
+>     ...
+> }
+> 
+> Returning -EAGAIN on the retry_exclusive pass trips this ASSERT and
+> loops back to retry_exclusive indefinitely while the folio stays busy.
 
-Sigh. gmail oh well.
-Pls resend.
+Correct, maybe just return original error when the iter is dmabuf 
+without the EAGAIN convertion. Will send a new patch soon. 
 
+> On an io_uring ring configured with IORING_SETUP_IOPOLL, returning
+> -EAGAIN to a blocking io-wq worker similarly causes io_write() and
+> io_wq_submit_work() to spin retrying io_issue_sqe().  Leaving ret as
+> -EBUSY returns the invalidation failure directly to the caller.
+> 
+IOPOLL can't be used with dma-buf, there is check in __io_register_dmabuf
+and return -EOPNOTSUPP.
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261201155938.3028275-1-nj.shetty@samsung.com?part=9
