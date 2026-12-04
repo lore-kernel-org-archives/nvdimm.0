@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350171;
-	b=nM7S1JWvA3da6GFLF2KH92k3stLHVhDuVJGfS7RBUJNfEKuKOKjJDbNxVqc60XUIAcUN
-	 YZIZ9Cz6gtHDK02Amu9oKR79VEKlL5Bf4x0IvXuG1QM+91LdEDj6rHsE64j+Em656JxK6
-	 GDjGX3i3cpzsx87Y2CSoDb4Z2OnJJfhQ9/L02FlWn15EW5q/Sl5z9NCHY51mvFRpalZgN
-	 vFMBlk0B/2HXZCT1W77z9JuPVGnALU+OBc+CHVRd8c5+1lKF5MWgJy9HtQms00ecFoF+B
-	 +4qd3oohjmakBuTb9M0EAeQRv/jvX6E4cHyn0V5cSGG7Er2fHDxQ7YHv+BGO92yVlog==
+	t=1796351310;
+	b=MoCQ/ovH1zeojWVmnwhe1Y7+pTzQdtxB18XgyVpWMu95ZY4EbmjFT0ifACwpeY4Kw/lJ
+	 Chjon3g2VujUjdF6O6+EozoDJp+sYEffG4xlRkrmZVYTwRoojJtnBtSL682qU4SYpvlyX
+	 stIDjlP/29Hagssg1aA0ENbDFGmlFXSgSSHcyFkQrI4bIAvMeWosb6f217ZrAdR+oUfRg
+	 W+9TmBkX82Dvw2q+h7Dnp4AHCT9ND1+HebSHjBM/nI+jgS8q/M/yNleLINmL+OceuJaMF
+	 Ht4VQO6PY1H8XvfadtgPWrUAETg6GbCLkj1NRwUXpCUIkODHjOv9IE89Zy2JHU7Ha4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350171;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=nwP0Na7op3bfNoJzYsCcii3AJY8NKIMJCtT4NqDFN44=;
-	b=tBL+KhcVmBJW3XxUTIB0SFw6Bnmnf330ofzH7/rtsVRGP8jjdiictSlCgsWAho/O0QyU
-	 ERWuTZdIQTBTtCWNa1nlEPMYoZdqHvGtLpIo7wRuBX7NFRwsthCW8STOpaqZAggBgxnUh
-	 vgmKkYXFj92z+rB94CBWJ7qd387mf4dBV6Sf8vV2o2d9Fj2Vp0tA5HFyLsInO5Zb4G6HG
-	 i4oCy7O3HwHh6kcdjxoiYSp4DW8OHYegkDOpJpnwBDgYsfdlqcKkv6e5SZYUkywOz+Doh
-	 SH226nmVVlZ5gbdLtA6oonP/VcgevjXZ9qTahwzn8C6qmwwqMruhVYWNxpijkCaA8Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351310;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=WlGwHfmjPP/rOFe5OjKvZy7t4wbqFInkqVQd67VLbyw=;
+	b=s8TOHepLwYim9A0EelOFnGdNbE3xw4lagKOJS8lIef6XB4phGzzPn4qKRt+ukKUMHpxk
+	 l3rmyYA2xmi/nTimDQLZgTO2DmQ57kEKSs2DzZPHB8eH+WWT6aRLyGN/Nunv4rhzn2Mqo
+	 E/H4HEnqWvGHjhtcEWFlEposdl+BnMJLpjqWvacW1YsVF8qq2I5U9Xs478iSHz0O4BNqu
+	 Ady4wkbZCCru7Xd2IQ2HY7j+x6HqBYdQMtyx97wR0EYrx+q2YW98qd0N5gA+TZAscttvG
+	 4qOJLk5yHvPLeSFgVQDLemkS+9qQ4Yg/GEC9vSR7cjvFX+wmAsRwD/oT3aIvKchP2dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KKc4clCG;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hh9xaSOD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B15606A322
-	for <nvdimm@lists.linux.dev>; Fri,  4 Dec 2026 02:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B15606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196F5606A330
+	for <nvdimm@lists.linux.dev>; Fri,  4 Dec 2026 02:28:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KKc4clCG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=nw
-	P0Na7op3bfNoJzYsCcii3AJY8NKIMJCtT4NqDFN44=; b=KKc4clCG6m8EJwkhqW
-	VUhcb9/unjTLJZp7DhDgoNWnZp6HXh9G/4BqfncjT4Vz8pbst2YQ43tjPESkasZ0
-	I3tRJjPfZwj6g37QNE069HcSBdNPOdZTPrjM8KXNLwV/cEtN/D54Ogf3w76jzr3h
-	nDonUcWX8rBWwK12uu3Ntw1kw=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDXt8rKIBJrzx0cMQ--.14847S2;
-	Fri, 04 Dec 2026 10:09:14 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>
-Cc: Ira Weiny <iweiny@kernel.org>,
-	nvdimm@lists.linux.dev,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] nvdimm: add missing prompt for NVDIMM_KMSAN
-Date: Fri,  4 Dec 2026 10:09:11 +0800
-Message-ID: <179635015160.74470.1493242467117928008@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hh9xaSOD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4811F000C2;
+	Fri,  4 Dec 2026 02:28:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796351309;
+	bh=WlGwHfmjPP/rOFe5OjKvZy7t4wbqFInkqVQd67VLbyw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Hh9xaSODImiaINoB+AD1j+rY24CKLrn2Y9jeGEvHNo2j0p8+znFQX1vIMpGQD30q5
+	 UwKmCtCk27o3Oklrc7WUOB9Dygff8WaWMtrg6RoLpyAHcv+Wq8N2McXIyc0pzldRH1
+	 3FaW0QLIk7rOsd4uGyLh6lHifE5/3sC2nPDvSPfdtZC95INGVNVaApf1N/92UoTwUu
+	 0zgZVx4qvR7MNxXQTlQ0J4FTF1oc03dd0GCPIH5PQwPytuWRHGLnwkzj2ZRVobvmby
+	 Lles/8PagjcbQE56Zc6KzTdpINnYUx6blLuUi9nnwBtAWJxhuf0e+E1pe2e6mt+miP
+	 NK5w3/tR02Kvw==
+Message-ID: <sashiko-outbox-248972@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] nvdimm: add missing prompt for NVDIMM_KMSAN
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pengpeng Hou" <hppiscas@163.com>
+Cc: nvdimm@lists.linux.dev
+In-Reply-To: <179635015160.74470.1493242467117928008@163.com>
+References: <179635015160.74470.1493242467117928008@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 02:28:29 +0000
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -62,50 +58,59 @@ List-Subscribe: <mailto:nvdimm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXt8rKIBJrzx0cMQ--.14847S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tw1ruFWruF45Wr43Jw4DCFg_yoW8Xw45pa
-	9xta48A3srtF4rK397A3y8W3y5Gas7GFy5GFy5C34UZrn8ZayIvr4Dt342vFyxArn7A34j
-	v3yYg34YvayUA37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pMSoGrUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gqZYmsSIMpuTwAA3t
 
-NVDIMM_KMSAN has help text asking users to choose whether to allow a
-larger struct page reservation, but its boolean has no prompt, default
-enabling value or selecting user.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] nvdimm: undersized altmap reservation in nd_pfn_init() with
+  NVDIMM_KMSAN
+- [Low] nvdimm: NVDIMM_KMSAN prompt lacks depends on NVDIMM_PFN
+--
 
-Add a prompt under the existing KMSAN dependency. Keep the default off
-and retain the warning about persistent namespace capacity.
+commit 56c04a3394507617001fb5a7be4447d1a5e74f98
+Author: Pengpeng Hou <hppiscas@163.com>
 
-The issue was found by our static-analysis tool and manually reviewed.
+nvdimm: add missing prompt for NVDIMM_KMSAN
 
-Fixes: c91d71363084 ("nvdimm: Support sizeof(struct page) > MAX_STRUCT_PAGE_SIZE")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-With real Clang 18 and KMSAN and LIBNVDIMM enabled, Kconfig ignored an
-explicit NVDIMM_KMSAN=y before this change and accepted it afterwards.
-Without that request the default remained off. This was a configuration
-test; no target binary was built.
+This commit adds a Kconfig prompt string to NVDIMM_KMSAN so the option can
+be selected when KMSAN is enabled.
 
- drivers/nvdimm/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/drivers/nvdimm/Kconfig b/drivers/nvdimm/Kconfig
+> index 44ab929a1ad54..7db8fb321279c 100644
+> --- a/drivers/nvdimm/Kconfig
+> +++ b/drivers/nvdimm/Kconfig
+> @@ -122,7 +122,7 @@ config NVDIMM_KEYS
+>  	depends on (LIBNVDIMM=3DENCRYPTED_KEYS) || LIBNVDIMM=3Dm
+> =20
+>  config NVDIMM_KMSAN
+> -	bool
+> +	bool "Support KMSAN debug builds with oversized struct page"
 
-diff --git a/drivers/nvdimm/Kconfig b/drivers/nvdimm/Kconfig
-index 44ab929a1ad54dcc94b2ee1f0aa45643311440d2..7db8fb321279c81565816226737c6dd93788df20 100644
---- a/drivers/nvdimm/Kconfig
-+++ b/drivers/nvdimm/Kconfig
-@@ -122,7 +122,7 @@ config NVDIMM_KEYS
- 	depends on (LIBNVDIMM=ENCRYPTED_KEYS) || LIBNVDIMM=m
- 
- config NVDIMM_KMSAN
--	bool
-+	bool "Support KMSAN debug builds with oversized struct page"
- 	depends on KMSAN
- 	help
- 	  KMSAN, and other memory debug facilities, increase the size of
+[Severity: Medium]
+Does making NVDIMM_KMSAN selectable expose an undersized altmap reservation
+in nd_pfn_init() that fails namespace creation with -ENOMEM?
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+With KMSAN enabled on x86_64, sizeof(struct page) is 80 bytes, so a 128 MiB
+section needs 2.5 MiB of vmemmap across two 2 MiB PMDs.  For a 128 MiB
+namespace with 2 MiB alignment, nd_pfn_init() rounds offset to 4 MiB and
+__nvdimm_setup_pfn() sets altmap->free to 1022 pages after the SZ_8K reserv=
+e.
 
+When devm_memremap_pages() calls vmemmap_populate_hugepages(), the first
+2 MiB PMD in altmap_alloc_block_buf() consumes 510 pages for PMD alignment
+plus 512 pages for the PMD itself.  That exhausts altmap->free before the
+second PMD is allocated, returning -ENOMEM.
+
+Because nd_pfn_init() persists pfn_sb via nvdimm_write_bytes() before
+devm_memremap_pages() runs, the undersized dataoff remains on pmem and
+subsequent probes keep failing until the superblock is cleared.
+
+>  	depends on KMSAN
+
+[Severity: Low]
+Should NVDIMM_KMSAN also depend on NVDIMM_PFN, like NVDIMM_DAX does?  The
+only consumer is page_struct_override in drivers/nvdimm/pfn_devs.c, which
+drivers/nvdimm/Makefile only builds when CONFIG_NVDIMM_PFN is enabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179635015160.74470.=
+1493242467117928008@163.com?part=3D1
