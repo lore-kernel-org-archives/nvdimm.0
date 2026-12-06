@@ -1,64 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569369;
-	b=R1QDBG8lsXiPvIgyb2WohlVtXV6iKFzYQ6T8yT06LmdunbjT3CmcKiTIUTOneFZp8HHc
-	 4WUB2V2WWyoC1SnznNALqIiyecUQIH6qeEsbbJuFcPXxHLWnCAjYsF4D3dFjVaoy5oXAw
-	 ZNKVOrtPtjTvAigbwG9gprzI27qoKJMzVcR8FhkV3iJ55QzYN4ZHvRa3azrpGHdqda/5Z
-	 6abVtTBykHO0+Tx+2l/MwV8RbilX6xRpO8cBqRFk6OzVILgXd7vPnzqIbDtiN9NQZgRPI
-	 I38jhJqoOAKK7LwzzPesJUGzeTP8zejXDauWjFiO0FDp8WbES5bHAiJzxavzXUNSpXg==
+	t=1796600390;
+	b=5NYIPILlRY6b+/E9vpBiMPRk8L7v/v5YquhBe+p6CIbTjLk256RF+pxuVmrwpehZMurc
+	 7Ywj7ETx9fSgjYBgmNMBjeGr3zvnQZ1fNDwkmPnddYNtWC5x/0HgVzIxLmcWR9xOt+Vm8
+	 4vk1yZbyLqfEqu6Hzfgfrn5uQq4goW41ydlWsJVEvy8nRfaBQm7VMp7PF9Z+tqhFHb5hZ
+	 bmLJqiboyR/hSl7lf0i/QGomiiMWc4jy3jvpIlMQXUK+vn/ZNRcmlOCur3rLd0BNAMKZt
+	 i3CpWElSou3uI8Etr7VeIhuzE90NzSdhb+7LHWQ3pfrD1TM1EBvGd5oQC5wSL6ROEsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569369;
-	h=DMARC-Filter:DKIM-Signature:To:Subject:References:Content-Type:
-	 In-Reply-To:X-Lms-Return-Path:Content-Transfer-Encoding:Date:
-	 Message-Id:Cc:From:Mime-Version;
-	bh=ijCdWMatcCXnwXY7j72Ddd7fk+69sNeaiMHocKII3fQ=;
-	b=UZkBepAza5ufQZ+y5HUycGppws2N9VecpKLb4LtTPfuJOf4D1lQ0cPMIk8XGgc8q7M5d
-	 ojoE3EQ2gk/8Xchvh1AeJLBu/6qr+GAbCY7iY7bSuyo8m0w6CnfkHj/5/bHB3ZNV6V+I+
-	 V6C5KD1ycPUBvWqvPIPnkBNtdDtnC+UD4oU0WJiBaJAvfUS5yYLBzR/nyuMKfNazFyGKW
-	 9I4MxcxfpdVbBDGhyNV19krusuJWSBJHWDlvpZv+k+K3QJ36VkOPsPP1RcvoBCNgHcHwi
-	 nYzLi0M/dzhU4p5I2xwfSC1pw3OWj/A+NhXJ4lQeg06792Zlm4gXD+dljvRb6NoMMNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qDzqvDepmNtB13WQXm6L6mZNdb5g1nvLzQcQiNGDSf8=;
+	b=Y5sfNor50DefUcqf6+1ONcrrKtUJpu3QfhNB6h4/c8AUvm36DUSdLyOD/0GXknqayLnb
+	 Q+SqPyGQLSMXPU6qVJvwe97i0QR9MOPvINk97mB4pJW5hPWxmMToveY6nkEe+orRXH1MA
+	 nAxZEbclMG5JBYMxYJhU7kE8GEaVgvUYZH+pcEUEFqss3qYNmAulbxI+sN0QN1cIPOAjT
+	 gtVYvGnedmOwcDVs5N18d2b8npaCx9AasrKuhRevS0oTBBaiLTOHE3ESbEu63w1807nj9
+	 LQnYD0yLEIpe4Fi/UnrCIkKWzC3Je8ypyKVnrVTavNs7J7TcvUTNNYjaaTqVE2Z4YkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bT7r5wNF;
-	arc=none smtp.remote-ip=209.127.231.115
-Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=c7HV75lY;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B023606A31F
-	for <nvdimm@lists.linux.dev>; Sun,  6 Dec 2026 15:02:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B023606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74352606A31F
+	for <nvdimm@lists.linux.dev>; Sun,  6 Dec 2026 23:39:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74352606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bT7r5wNF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796569363; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=ijCdWMatcCXnwXY7j72Ddd7fk+69sNeaiMHocKII3fQ=;
- b=bT7r5wNFRCPpqk6QCIceOl0PVGOxkbU/aYbLBIJDAOUkjp/F39CeLvkgsrL3apJaCBcaZH
- 4PBahj7fFz1cZlHzKhnOCaK4wVb1lWO5Z4sLBk5fbQz1yeuwtNnkxStHcclawE+I44xTOH
- DxWa53i//MapDHxhuR9QBleRujA/K4a3BPUDzQj8fbufcqMJ9cnpn54VXP6TNFs8Q6OHfy
- GdD6wCV8Jkvbr1T/FW/2oxCyJ8kn63t0IkjE2IWDOeSrOGz69eo4t5/XK3xoWWm5Btu7dT
- kHo9MhFsUol8i8Pb/wW+iaL7dPhDBnGHNMLd/VBFcfTIy6NXaF0MqHWksqLB3A==
-To: "Alison Schofield" <alison.schofield@intel.com>
-Subject: Re: [PATCH] dax/bus: avoid deadlock when reading mapping attributes
-References: <20261030050639.3462-2-weiguixiong@bytedance.com>
-	<axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
-Content-Type: text/plain; charset=UTF-8
-In-Reply-To: <axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
-X-Lms-Return-Path: <lba+16b157911+4c20e6+lists.linux.dev+weiguixiong@bytedance.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 23:02:39 +0800
-Message-Id: <451788d5e97cba38274e663d2b7952c593e959be.e19995c7.8d63.48de.b345.af14b396801b@bytedance.com>
-Cc: "Dan Williams" <djbw@kernel.org>, 
-	"Vishal Verma" <vishal.l.verma@intel.com>, 
-	"Dave Jiang" <dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, 
-	<linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>, "Guixiong Wei" <weiguixiong@bytedance.com>
-From: "Guixiong Wei" <weiguixiong@bytedance.com>
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=c7HV75lY
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so28851205e9.3
+        for <nvdimm@lists.linux.dev>; Sun, 06 Dec 2026 15:39:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1796600388; x=1797205188; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qDzqvDepmNtB13WQXm6L6mZNdb5g1nvLzQcQiNGDSf8=;
+        b=c7HV75lY6A4NsBr3ZDy9YPQXNAcWK32Lt1wcjtB72HBK/CVHrtgF9Qbp1RiDbZYYKf
+         ibFvMlBP+SYAjsFrANNomzilWk0Y4v7AAkCA9ulLlSG8WfPeXL/v7DAW1mENo9Yq6VoX
+         qpsLDgLSE1MnOzl2U4RkZ8y0YN38+R0diJyixhc9Ca0Oblq4XiZg8czIBLd2KwE1B1uK
+         hhZgvVDVMyvj9uHJl1PrDdEfB9tuDbnGldfj4BNIr67MHI6rXNCVDIlAJSIaSBOY5/Sv
+         CWIo7VkeOsRp8gKkv4OFOdMPzoFruS6IpkY3wA4crHg13RHd+Es9KcmzmKFADZbDFWlF
+         HvSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796600388; x=1797205188;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qDzqvDepmNtB13WQXm6L6mZNdb5g1nvLzQcQiNGDSf8=;
+        b=MQmVx70fHYnK5iKYXG4g6YpqmCOb5iaAbpXQY1Wy6hO5s4bJIfbWNrD9EwatDV7VlD
+         mP2wADMahsOBAIaAk6toG0k/kq1TxpG3/3G97aD8EVW2xWKdnn/5+WQDN6dxEAUyBS33
+         dQvBD0EVvJZpbO2JxSaAUgl5wv3xevF+BF7GygAw9W6yMYlVa5Ja4yjEP3ZOzK/tD4En
+         Txq8MpBFMwIYzNF9Wra1zhhRz8JbCu0fPlNjHd4kutvsJwspDwaGbiT19Gx6mWa/uSC8
+         eWCRYQrRdHmI/YlXiuXS6Wy5h0oqEefsM5zRoIRVuVHX8vHx6cII88BmsH2vsb6tSTzN
+         6zlQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1lxZrn+RxECgdur6u1b3Gzwq6HBBj808QW9zzzgouh1LERfzDmrAdc1GLRuopu65USkp5/qY=@lists.linux.dev
+X-Gm-Message-State: APuU4Z89zpYOSkcqc/2oy3NwS5YR8eyXYW5Dc4oL+VzFZ8vc0At/Thz5
+	QdTqsmOhpWjt1FgbVs3sTfAHHzFahJ1axf/yA76ireQb4e+lZ+3Jf1NMPmJREWyWPRw=
+X-Gm-Gg: AZFdTZeAyeFDRX+XPAGtzu8bRjgoFkZ7DGCNP4Ndy1hKlkGnwcmm1DeS3ekQFIMsLlq
+	l3ahuE4U6w0IUNJjYQhLu63Bt+tsz/70/siVWQZkVvwgkbGvqOgtXILKDCdRGID7Diw6JaLJ2CR
+	bl8RGoG4BGVVBGKQFOotiZnfbj6R2+jDK6XH5F8esSlg7qAVibrfoitJeEzwhTgeGGCmdy753EX
+	zj5BAKqpkAqTawXeuMdUcYVOHhg8Dy1xe+zSEa00bwNXvpgWUB8yc0YTzSnUcF5qsytIdCPMM1e
+	iRgtahR73ca89LqPpHy7CqsoA53qO2UjFn1GNc+kBgon8MF1MEcGlsc/SzfyPrPE8j3wgGsXy1l
+	y5aPyVruLRIgSE8ccljiak690Y7jqlehRs/AWSkLM/szmv3N1KFVpyx/LeHT7l4n2h821TO5F/4
+	ShSdWOR3U/HgrRzeLR0NRZlOVZ5AhX7YglaYjZMYrAoYr+wM5KG5WDEY4omMhhfepbqNrpP84vU
+	8/8nEkEAFq1aaQNm6Y9Q8RUGnO8x5KlsibUEMfy2+IcahvH7vFPnXG32mGjR70BN07KbScMycs3
+	+EwHP0AJAE0tJ/HrAq5xB15sjPCvS7VlOwddZYXbozgMVA4a8YPMAzWKfof+Ax7z1cJ0/YAvwTU
+	=
+X-Received: by 2002:a05:600c:4f84:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bbeb84cd78mr178674805e9.7.1796600387824;
+        Sun, 06 Dec 2026 15:39:47 -0800 (PST)
+Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08a6fsm20390804f8f.56.2026.12.06.15.39.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 15:39:46 -0800 (PST)
+From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: drbd-dev@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Philipp Reisner <philipp.reisner@linbit.com>,
+	Lars Ellenberg <lars.ellenberg@linbit.com>,
+	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
+	Chuck Lever <cel@kernel.org>,
+	kernel-tls-handshake@lists.linux.dev,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	nvdimm@lists.linux.dev,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	Donald Hunter <donald.hunter@gmail.com>
+Subject: [PATCH v5 00/21] drbd: DRBD 9 rework
+Date: Mon,  7 Dec 2026 00:39:20 +0100
+Message-ID: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -67,118 +117,184 @@ List-Subscribe: <mailto:nvdimm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+As discussed in [0], this is the DRBD 9 rework series, for
+for-7.x/drbd and linux-next, and later the block tree.
 
-> From: "Alison Schofield"<alison.schofield@intel.com>
-> Date:=C2=A0 Thu, Dec 3, 2026, 10:22
-> Subject:=C2=A0 Re: [PATCH] dax/bus: avoid deadlock when reading mapping a=
-ttributes
-> To: "Guixiong Wei"<weiguixiong@bytedance.com>
-> Cc: "Dan Williams"<djbw@kernel.org>, "Vishal Verma"<vishal.l.verma@intel.=
-com>, "Dave Jiang"<dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, <linux-=
-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.o=
-rg>
-> On Fri, Oct 30, 2026 at 01:06:40PM +0800, Guixiong Wei wrote:
-> > Reading a mapping's start, end, or page_offset attribute takes
-> > dax_region_rwsem while holding a kernfs active reference. When
-> > size_store() shrinks a device, it holds the rwsem while unregistering
-> > mappings. Unregistration waits in kernfs_drain() for active references
-> > to be released, so a concurrent attribute read can deadlock:
-> >=C2=A0
-> > =C2=A0 Reader =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 size_store()
-> > =C2=A0 kernfs_get_active()
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0down_write(dax_region_rwsem=
-)
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0device_unregister(mapping)
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0kernfs_drain()
-> > =C2=A0 down_write(dax_region_rwsem)
-> >=C2=A0
-> > Setting range_id to -1 before unregistering does not break the cycle
-> > because get_dax_range() checks it only after acquiring the rwsem.
-> >=C2=A0
-> > Use down_write_trylock() and restart the read on contention. Returning
-> > from the show callback allows kernfs to drop the active reference, so
-> > mapping unregistration can finish. Keep active protection throughout
-> > the callback to preserve the existing teardown synchronization.
-> >=C2=A0
-> > The same inversion existed with the region device lock before it was
-> > replaced by dax_region_rwsem, so the problem dates back to the
-> > introduction of mapping devices.
->=C2=A0
-> Hi Guixiong,
->=C2=A0
-> Thanks for tracking this down. The change breaks the deadlock you describ=
-e,
-> but I=E2=80=99d like to see a revision before taking it. IIUC the trylock=
- and
-> syscall restart can spin whenever the global dax_region_rwsem is contende=
-d,
-> even during ordinary reads of unrelated mappings. AIO and io_uring can al=
-so
-> turn the restart into -EINTR, so contention that previously caused a read
-> to wait can now appear as an error.
+The in-tree driver is DRBD 8.4. Development has continued out of tree
+as DRBD 9 [1] for more than ten years, and the two have diverged a long
+way. This series brings the in-tree driver up to DRBD 9: multi-peer
+replication, a transport abstraction with a TCP transport, the new
+state machine and meta-data format, and an optional DRBD 8.4
+compatibility layer. The patches are grouped by topic. Some of them are
+large, because they replace most of a file.
 
-Agreed. I will drop the trylock and restart_syscall().
->=C2=A0
-> Please look at the approach in 79c61899b5ee ("net-sysfs: remove rtnl_tryl=
-ock
-> from device attributes")? It uses `sysfs_break_active_protection()` so th=
-e
-> callback can wait for the lock without blocking attribute removal. Would
-> that work here with the lifetime of the mapping device and its parent, an=
-d
-> the range_id check under the rwsem? If the callback needs to retain activ=
-e
-> protection, please explain what it protects. Does get_dax_range() need th=
-e
-> write side of the rwsem?
-Yes. get_device() on the mapping while the kernfs active reference is
-still held, then break that reference, then take dax_region_rwsem for
-read. The read side is enough. range_id is checked under the rwsem,
-and the range fields are copied out before it is dropped. range_id < 0
-returns -ENXIO, the existing error from get_dax_range().
+Existing userspace keeps working. The "drbd" generic netlink family is
+still served at version 1, with its serialization and UAPI header
+unchanged, so every released drbd-utils works with this driver. DRBD 9
+utilities use a new family, "drbd2", specified in YNL under
+Documentation/netlink/specs/. Both families map onto the same core:
+version-1 clients see single-peer semantics, and drbd2 exposes the
+multi-peer model.
 
-The extra device reference keeps the mapping, and the mapping's
-reference to its parent dev_dax, alive across put_device() in
-unregister_dax_mapping(). That reference is dropped after the rwsem.
-The callback does not need to keep the kernfs active reference.
+Most of this code has shipped in DRBD 9 releases for years, so
+automated reviews such as sashiko also report findings in it. We fix
+those out of tree first, where each fix can get a proper review instead
+of being rushed into the next revision, and they reach this series with
+a later sync. Findings in code that is new with this series are fixed
+here directly.
 
->=C2=A0
-> There also seesm to be another instance of the same lock inversion-
-> unregister_dev_dax() holds the rwsem across device_del() and that can dra=
-in
-> a size, mapping, or align store that is itself waiting for the rwsem. Cou=
-ld
-> you confirm that path and say whether it can use the same fix or should b=
-e
-> handled in a follow-up?
-Confirmed. device_del() drains those stores while dax_region_rwsem is
-held, and the stores are waiting for that rwsem. The same sequence
-applies there: pin the dev_dax, break active protection, then take
-the rwsem. I would handle that as a follow-up. Please say if you want
-it in this patch.
+The RDMA and load-balancing TCP transports will follow as separate
+series.
 
->=C2=A0
-> Please include how you reproduced the hang and tested the fix.
-
-=C2=A0 daxctl reconfigure-device --mode=3Ddevdax --force dax0.0
-=C2=A0 daxctl disable-device dax0.0
-=C2=A0 daxctl reconfigure-device dax0.0 -s 1G
-
-Readers looped on mapping0/{start,end,page_offset}, which is what
-daxctl list -M reads. size_store() returns -EBUSY while device_dax is
-bound, so the device was disabled first. This then hung:
-
-=C2=A0 daxctl reconfigure-device dax0.0 -s 0
-
-=C2=A0 daxctl:=C2=A0 size_store -> devm_release_action -> device_unregister
-=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 -> kernfs_drain
-=C2=A0 readers: start_show / end_show / pgoff_show -> device lock
+The series is based on for-7.5/block.
 
 Thanks,
-Guixiong
+Christoph
+
+[0] https://lore.kernel.org/linux-next/899e0337-9642-4ca6-9050-aeab14fa22ef@kernel.dk/
+[1] https://github.com/LINBIT/drbd
+[2] https://lore.kernel.org/linux-block/20261111083505.3998706-1-christoph.boehmwalder@linbit.com/
+[3] https://lore.kernel.org/linux-block/20261126145257.592085-1-christoph.boehmwalder@linbit.com/
+
+v4: https://lore.kernel.org/linux-block/20261125153511.3060599-1-christoph.boehmwalder@linbit.com/
+v3: https://lore.kernel.org/linux-block/20261110162646.3028472-1-christoph.boehmwalder@linbit.com/
+v2: https://lore.kernel.org/linux-block/20261006154607.3936501-1-christoph.boehmwalder@linbit.com/
+
+Changes since v4:
+- Fixed the warnings the kernel test robot reported for v4, and the
+  problems the sashiko review found in code that is new with this
+  series; sparse and smatch now report nothing for drivers/block/drbd/
+- Rebased onto the current for-7.5/block. It now has four in-tree DRBD
+  fixes [3], which this series replaces: DRBD 9 does not have the bugs
+  they fix
+- Synced with the current out-of-tree state
+
+Changes since v3:
+- Fixed the problems that the kernel test robot and the sashiko review
+  found in v3 in code that is new with this series, mostly in the
+  version-1 netlink compatibility layer and the drbd2 family: among
+  others, string attributes longer than their buffer, the 8.4 peer slot
+  and history UUIDs in 8.4 meta-data, the peer commands before the
+  first connect, the resource-name filter of the drbd2 resource dump,
+  and the notification error paths
+- Fixed the link failures with NET_HANDSHAKE=n and with BLK_DEV_DRBD=y
+  and DEV_DAX_PMEM=m: TLS for the TCP transport is now its own option,
+  BLK_DEV_DRBD_TCP_TLS, which a new patch allows to enable
+  NET_HANDSHAKE; the DAX meta-data code now depends on FS_DAX instead
+  of the device-dax driver
+- The link failure with CRYPTO=n is in the current in-tree DRBD as
+  well; it is fixed by a separate patch [2]. This series applies with
+  and without it
+- Dropped drbd_transport_template.c, which did not compile and was not
+  built
+- Removed the userspace branches of the #ifdef __KERNEL__ blocks in
+  the protocol and meta-data headers
+- Fixed kernel-doc warnings
+- Synced with the current out-of-tree state
+
+Changes since v2:
+- Rebased onto for-7.5/block; v2 no longer applied
+- Kept the in-tree DRBD changes that went into v7.4: the explicit
+  linux/umh.h include and the conversion to sk_set_nospace()
+- Synced with the current out-of-tree state
+
+
+Christoph Böhmwalder (21):
+  drbd: mark as BROKEN during DRBD 9 rework
+  drbd: extend wire protocol definitions for DRBD 9
+  drbd: introduce DRBD 9 on-disk metadata format
+  drbd: add transport layer abstraction
+  drbd: add TCP transport implementation
+  net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
+  drbd: add DAX/PMEM support for metadata access
+  drbd: add optional compatibility layer for DRBD 8.4
+  drbd: add application/resync IO synchronization documentation
+  drbd: rework sender for DRBD 9 multi-peer
+  drbd: replace per-device state model with multi-peer data structures
+  drbd: rewrite state machine for DRBD 9 multi-peer clusters
+  drbd: rework activity log and bitmap for multi-peer replication
+  drbd: rework request processing for DRBD 9 multi-peer IO
+  drbd: rework module core for DRBD 9 transport and multi-peer
+  drbd: rework receiver for DRBD 9 transport and multi-peer protocol
+  drbd: rework the netlink core for DRBD 9
+  drbd: serve the "drbd" genl family at version 1 for existing userspace
+  drbd: add the "drbd2" genl family
+  drbd: update monitoring interfaces for multi-peer topology
+  drbd: remove BROKEN for DRBD
+
+ .../application-resync-synchronization.rst    |   208 +
+ .../admin-guide/blockdev/drbd/index.rst       |     1 +
+ Documentation/netlink/specs/drbd2.yaml        |  2605 +++
+ drivers/block/drbd/Kconfig                    |    63 +
+ drivers/block/drbd/Makefile                   |     9 +-
+ drivers/block/drbd/drbd2_nl_gen.c             |   811 +
+ drivers/block/drbd/drbd2_nl_gen.h             |   113 +
+ drivers/block/drbd/drbd_actlog.c              |  1515 +-
+ drivers/block/drbd/drbd_bitmap.c              |  2144 +-
+ drivers/block/drbd/drbd_config.h              |    46 +-
+ drivers/block/drbd/drbd_dax_pmem.c            |   175 +
+ drivers/block/drbd/drbd_dax_pmem.h            |    43 +
+ drivers/block/drbd/drbd_debugfs.c             |  1767 +-
+ drivers/block/drbd/drbd_debugfs.h             |     2 +
+ drivers/block/drbd/drbd_int.h                 |  4111 +++-
+ drivers/block/drbd/drbd_interval.c            |    39 +-
+ drivers/block/drbd/drbd_interval.h            |   130 +-
+ drivers/block/drbd/drbd_legacy_84.c           |   653 +
+ drivers/block/drbd/drbd_legacy_84.h           |   129 +
+ drivers/block/drbd/drbd_main.c                |  7198 +++++--
+ drivers/block/drbd/drbd_meta_data.h           |   163 +
+ drivers/block/drbd/drbd_nl.c                  | 10435 ++++++---
+ drivers/block/drbd/drbd_nl.h                  |   416 +
+ drivers/block/drbd/drbd_nl_84.c               |  4066 ++++
+ drivers/block/drbd/drbd_nl_defaults.c         |   168 +
+ drivers/block/drbd/drbd_nl_drbd2.c            |  2675 +++
+ drivers/block/drbd/drbd_nl_types.h            |   402 +
+ drivers/block/drbd/drbd_polymorph_printk.h    |    42 +-
+ drivers/block/drbd/drbd_proc.c                |   327 +-
+ drivers/block/drbd/drbd_protocol.h            |   621 +-
+ drivers/block/drbd/drbd_receiver.c            | 17987 ++++++++++++----
+ drivers/block/drbd/drbd_req.c                 |  3248 ++-
+ drivers/block/drbd/drbd_req.h                 |   343 +-
+ drivers/block/drbd/drbd_sender.c              |  4663 ++--
+ drivers/block/drbd/drbd_state.c               |  9262 ++++++--
+ drivers/block/drbd/drbd_state.h               |   338 +-
+ drivers/block/drbd/drbd_state_change.h        |    80 +-
+ drivers/block/drbd/drbd_strings.c             |   103 +-
+ drivers/block/drbd/drbd_strings.h             |     4 +-
+ drivers/block/drbd/drbd_transport.c           |   550 +
+ drivers/block/drbd/drbd_transport.h           |   526 +
+ drivers/block/drbd/drbd_transport_tcp.c       |  1828 ++
+ drivers/block/drbd/drbd_vli.h                 |     6 +-
+ include/uapi/linux/drbd.h                     |   305 +-
+ include/uapi/linux/drbd2.h                    |  1039 +
+ include/uapi/linux/drbd_limits.h              |   138 +-
+ net/Kconfig                                   |     2 +-
+ 47 files changed, 64273 insertions(+), 17226 deletions(-)
+ create mode 100644 Documentation/admin-guide/blockdev/drbd/application-resync-synchronization.rst
+ create mode 100644 Documentation/netlink/specs/drbd2.yaml
+ create mode 100644 drivers/block/drbd/drbd2_nl_gen.c
+ create mode 100644 drivers/block/drbd/drbd2_nl_gen.h
+ create mode 100644 drivers/block/drbd/drbd_dax_pmem.c
+ create mode 100644 drivers/block/drbd/drbd_dax_pmem.h
+ create mode 100644 drivers/block/drbd/drbd_legacy_84.c
+ create mode 100644 drivers/block/drbd/drbd_legacy_84.h
+ create mode 100644 drivers/block/drbd/drbd_meta_data.h
+ create mode 100644 drivers/block/drbd/drbd_nl.h
+ create mode 100644 drivers/block/drbd/drbd_nl_84.c
+ create mode 100644 drivers/block/drbd/drbd_nl_defaults.c
+ create mode 100644 drivers/block/drbd/drbd_nl_drbd2.c
+ create mode 100644 drivers/block/drbd/drbd_nl_types.h
+ create mode 100644 drivers/block/drbd/drbd_transport.c
+ create mode 100644 drivers/block/drbd/drbd_transport.h
+ create mode 100644 drivers/block/drbd/drbd_transport_tcp.c
+ create mode 100644 include/uapi/linux/drbd2.h
+
+
+base-commit: 6a810e54342ffe3efe6c6d55c584a4c6244a087c
+-- 
+2.56.0
+
