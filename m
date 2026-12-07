@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663226;
-	b=lpLqCxuic0S1OOB4yjvOUeWc3ERRi5kqk75D0xZxnwrpp/gDWPNj+kb5GXE9J5YtBah+
-	 NL3nRoEnq6mWHZPLOE3pZ5ee798+vhYzbTNNcJeNLnbMPvtmNCsHGlC4RmVdYesmb1Nb8
-	 xgxaNIa35DOwwJ3LXfcb8+UTGEvYE2Tyc296VHWkhiHdufVO7pcpMZINrhpWQj8U6bsIe
-	 J3lB+cE8Qtl4hJzrRK5D6IDuWuM8zvaMwY8v4DsdIPa7rOIS5UA+zqz/9wq5JYSrSHd9k
-	 gAV4PVkN0fVTwbPjTn3sLxXjYlFOcgmMMDuaXho/90xjnnzjO8J7V0ZoJIKahILYNIw==
+	t=1796665788;
+	b=DRfrknuHa+zS1RrZmv/Omziuf1rS7AXCqGFYHSxHlqUYBMca6jrjaAuKLJ6f2RNJ1QVn
+	 BOu5/9EDq2WDSB4/Uu7gJmW3ssH+pnyTGVOZVvuaqqHA8I2t3z5y+5I72qpFeESQ72Fdi
+	 2MyLekMLsSV5pKAB9dxKNbu96wzVv+0qQSZuH4xS+5QQC2CN4s6OK1LZ31aeVuHFtyLHK
+	 pW3A9g6FCfASwQ+Otw52a1x7FWO9AhkXLId4wdEeI3aw48zr/zVKPIZE+OY/QXy2P8nJL
+	 5ZtmuXzlpSYiTztmDw3Pietm2A4s9StT08lKprbcjztuHtkeCdvKDi5EC2GwJfCPWUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663226;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-	b=oaDzBXUycRMB29afu5cnkMy6L0+wGPxdO1O0NU7Y4QhmY9Kw9+TdaEEI5zf4E5qK48zT
-	 stX2rSpVuj3+DXPT0eBaYYY7la9yRqC6SoXez58mX7z2GMhEfb/UGaHB6zvnNrIamPnNl
-	 M8GD7kosQVjQOcmz4L/rncii1+Z9DyoOCT3dOosZ+OqJNy2fJCUncZaktQeeqbex1+Hrz
-	 BBN1g17qHoYRMjEGv5RzzQjq9Ld2lRoir23ZNwZxdGXXUqRdcOshmQDGH+H261NGzK/7n
-	 nLrPQS6viQAfYUJ3Xuiiy5QnqpFsfs33/iLpK8pS2D4Xg1QfqxmkofrSqkPeR3a2scQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665788;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eOqVEYqKENP1XfOFlVc57HH3SDj9PMYfwDGCMstvbQo=;
+	b=XdVIrJn+5l9Kw93yARy4JUHEeIpLrSczqWe2PyH6Jbr3kxxdaDF06XF+rO3zHDDc18Ej
+	 p5lkkq7ntySA1tE7KnKR1F4k9vLw8eEfm0Hc5thoRGu1XSLVyht6UEK6Q6nPhuMV57tAd
+	 Piaa54hZvxnOu4X6tggFHKEb4dMbs0xO1ekOR5QVqEdHbZmVmZmSlgLUmV8/BKc6OtgUJ
+	 yKmi6gC+uXNZv8j3MD3Dpkt0MyPEROYB8q7GxjeOCprPTpc0c1B65BJyy9N5VNnmHIWB5
+	 ho5OKRLYSahGqmTbzSUtlgsCyismPJVZtxDoOv0BaXdxit1nuCwxyW55D/JqwDm9iQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MSpf+vYo;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPdSZ9m6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572CF606A324
-	for <nvdimm@lists.linux.dev>; Mon,  7 Dec 2026 17:07:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572CF606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9FA606A692;
+	Mon,  7 Dec 2026 17:49:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MSpf+vYo
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386d1859e1cso45770eec.0
-        for <nvdimm@lists.linux.dev>; Mon, 07 Dec 2026 09:07:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796663224; x=1797268024; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-        b=MSpf+vYoWFpjWajj+tYCQht/k+WGyCeAZEPuWzv3Mk7o2hJiLwz12f0EDdTT/xRzeL
-         KLBaKmyD5Ypt8/joA7/bQciUoCu06jdLx/2U0zbDCzq702/w5efkae8ALyETDJwhOxzm
-         ZMHSjOVFvvZAn8vy8Y24W0DldphaOeWJ17Sz/fiRJ6A3RNoB/AO/D6/DFqhms+i3agsz
-         sMbxTVQTc9iTQ4rrcnzpOnJ1pj+VZHkIB8vEc1/IROocaG9IlUk8qK6b5IUlESy9KTRI
-         3WXoQVhMxEpGO3omANpfT+1rzouMte31YzHP3iWA6H+ZTuStn3xlsMHK8TXqE5F4iRMR
-         7wSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663224; x=1797268024;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-        b=xwvxXevnLgwfnzrdtogrZj5W+u35xBGcE6U8JpzEWV4f5QgMFwXlknT921ZuMtseah
-         69gdeGvW0IPG0E3Ik7skUDKto4sX2hy2ZH17dMj2+QqWUrbOuF5GEY3hsg42JbTgdEaI
-         4eN9Bcnc64WCai66766qP2nZBGuVjURL0Anes1qQjJ2VYMvq20/pwZWFncka+Z18MBTj
-         0+IRjxij0FW5v5Kk38wDLMI8QFIo6yOVSgMHLWmqOuP3AcAUVkEkjjS8r+uihkXw+oFj
-         TSFtCbu4+46fBcNcM7pWkrK5mHrdQAJv5JAlfXPrIRyexXIrDfXaXgXXKqY7bSd+5DRo
-         13Sw==
-X-Forwarded-Encrypted: i=1; AL+hErFMEItp4LG9FlwqurqMa0w5yvyv3oqeOi09HIUWirRpR7gQFfGan422yOc15bCgdMvOka09dgM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEK14afMbmuorOcJZjQjvh3McLMj4PBmxWxkrnJmWwjHefmncdc
-	6GMQosviTFH149OjjilETSFHRUSMwngGKCRjPAYkn0Bfwmq4o2A+V56DLBN5HRgOnBs=
-X-Gm-Gg: AZFdTZfozZJac/nj6paDZCqpCqpAnevPNo20ZKsI8D+L8BjYeNJ8kg8xIwC5pkdiIC+
-	gJMG2wWhDUqP4jlqSq6cpTF2EbQ+L4KxSIV1bCZiuqJXB6gw9VP0ZY8o8nKfWxiL4nC7eoVvnDe
-	28VXVCFQ0YFVDJX6HwzX81m6vA+oRZaeSeWTzNjDOOtWCKJLadLlOU2f6hqNkdJ08jQS8gmSKmY
-	17BzQBHl0uce1S37uAWwVx52LO3ED51dqIPYD+Tn0B1a0b++cq2eyaHJTJ3ouA/ST1eRrG0B5bl
-	aqECjpKANKbL73RKsgAirncjnrfr1a6mFRyqhn/gmCc+411uDeDujXMMJeQZuaZg5faiNNDvmtW
-	8gSMNzbAImEcz7k8SKaOJ3+IVegpkDbhQOMI22SI3hLQ6r4asGgJpjwCQhGVbENNNuqlTL5mbaj
-	No3B6vM1fu/v6cw9qm0hIsZNeQt9Y6Jnx/aVYKqJH6kAEPko8FT31tgJIxRg4vsiQaVjtEoi+lv
-	w1wfkjHUg0tjMku909zLYpAABv6w8xg/4AqTIauVGI9PUHZWLODjjUAU8s2oYri98FqAYBZT8sO
-	//VMLHDJhzwEEuYHpsC5K7Cvbo2p9WgSKbD5G4FWiEJ5S0ggM/4XkP7TMXUlg8TIxmeqrudmRAX
-	GyqfzvwFpyfAzyTlVQEtNGbYqnTscpPekzoRQx72pQSe+LVyA
-X-Received: by 2002:a05:693c:220a:10b0:386:bd8:7abb with SMTP id 5a478bee46e88-389abf1c684mr71733eec.11.1796663224201;
-        Mon, 07 Dec 2026 09:07:04 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm43660754eec.12.2026.12.07.09.07.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:07:03 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
- Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
- kernel-tls-handshake@lists.linux.dev, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
- Donald Hunter <donald.hunter@gmail.com>
-In-Reply-To: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
-References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
-Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
-Message-Id: <179666322281.13885.3137418719651229732.b4-ty@b4>
-Date: Mon, 07 Dec 2026 10:07:02 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPdSZ9m6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6ACE1F00A1B;
+	Mon,  7 Dec 2026 17:49:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796665787;
+	bh=eOqVEYqKENP1XfOFlVc57HH3SDj9PMYfwDGCMstvbQo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NPdSZ9m6JfY1W7kZeiWdc/PjJV0vPg81v9wS0O2ac4w1ncfJesZZDKgoXU8za/hD8
+	 RMl6sAgndFAn/v7m7rx2ydatKWy+ardss/4FkQJ+OCH/hxIpg7Q1gBPiNEizd/IxNp
+	 t8qK9fKcVxQAfT36Gcp7dOK6BrQMZYOMMRoYJY7Fbb9vyNlbw6ykaq2bsqSpb3/YPV
+	 uP+APbqdE7R0We6wS2hIigF/oB6k8y4ctMpOIRUmK50Qfu9+ybQjaN9VsZHE5b/iaz
+	 rReNNlBVUHs53lqEbsxAWh6DM/nmMoZ/YI1TGMdpCd17OwugHQjsbXe2XPumlk9xtT
+	 xmcQRqTBgOhmg==
+Message-ID: <e2fce073-d972-45bb-8377-3552b07a6dce@kernel.org>
+Date: Mon, 7 Dec 2026 18:49:33 +0100
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -109,73 +51,143 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.15.2
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+To: Suseendran Bhaskaran <suseendranb@google.com>,
+ Mike Rapoport <rppt@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams
+ <djbw@kernel.org>, Alexander Graf <graf@amazon.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Changyuan Lyu <changyuanl@google.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang
+ <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>,
+ Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>,
+ Mark Rutland <mark.rutland@arm.com>, Michal Hocko <mhocko@suse.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Peter Zijlstra <peterz@infradead.org>, Pratyush Yadav <pratyush@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan
+ <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka
+ <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+ kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev,
+ x86@kernel.org
+References: <20261202001946.1226273-1-suseendranb@google.com>
+ <axAvBGwomUIAwRLo@kernel.org>
+ <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
+ <20261203002447.1164611-1-suseendranb@google.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261203002447.1164611-1-suseendranb@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-
-On Mon, 07 Dec 2026 00:39:20 +0100, Christoph Böhmwalder wrote:
-> As discussed in [0], this is the DRBD 9 rework series, for
-> for-7.x/drbd and linux-next, and later the block tree.
+On 12/3/26 01:24, Suseendran Bhaskaran wrote:
+> Hi Mike, David,
 > 
-> The in-tree driver is DRBD 8.4. Development has continued out of tree
-> as DRBD 9 [1] for more than ten years, and the two have diverged a long
-> way. This series brings the in-tree driver up to DRBD 9: multi-peer
-> replication, a transport abstraction with a TCP transport, the new
-> state machine and meta-data format, and an optional DRBD 8.4
-> compatibility layer. The patches are grouped by topic. Some of them are
-> large, because they replace most of a file.
+> Thanks for taking a look and sharing your feedback.
 > 
-> [...]
+> On Wed, Dec 02, 2026 at 04:45:24PM +0200, Mike Rapoport wrote:
+>> I agree that we need a generic way to define memory carve-outs, but I
+>> doubt that a command line parameter is the way to go.
+> 
+> The primary requirements I am trying to address are:
+>  1. An arch-agnostic way to carve out memory across ACPI x86_64,
+>     ACPI arm64, and DT arm64 without per-host firmware changes.
+>  2. NUMA-aware carving without hardcoding machine-specific physical
+>     addresses or firmware holes.
+>  3. Preserving the exact carved ranges across KHO kexec.
+> 
+> Specifying the carveout via the kernel command line was the most
+> straightforward way I could see to satisfy those across both ACPI and
+> DT platforms. If you have a different mechanism in mind, I would be
+> glad to hear it and explore that direction.
+> 
+>> That sounds backwards to me. These ranges should not be mapped from
+>> the start.
+> 
+> Agree that not mapping them in the first place would be much cleaner.
+> Because init_mem_mapping() (x86_64) and paging_init() (arm64) currently
+> run before NUMA discovery (ACPI SRAT / DT), carving per-node in the
+> kernel meant RAM was already mapped and had to be unmapped pre-SMP.
+> 
+> Please let me know if there is a cleaner way to avoid mapping them from
+> the start (for example, parsing NUMA topology before setting up the
+> direct map, if that's an option).
+> 
+> On Wed, Dec 02, 2026 at 04:10:37PM +0100, David Hildenbrand (Arm) wrote:
+>> And I am also not convinced that we want more of special+weird core-mm
+>> infrastructure KHO for ("mm/extmem: preserve carved regions across KHO
+>> kexec").
+> 
+> The motivation here is live-updating hosts where carved regions back
+> running VMs and the exact same physical ranges and contents must survive
+> KHO kexec.
+> 
+> Existing KHO preservation mechanisms (reserve_mem= and
+> kho_preserve_pages()) operate on System RAM tracked in memblock.memory
+> with boot struct page arrays, whereas carved external regions are
+> removed from memblock.memory before struct page allocation. Because cold
+> boot specifies sizes rather than fixed physical addresses, Patch 11
+> saves the resolved region descriptors in a KHO subtree so the next
+> kernel revives the exact same ranges.
 
-Applied, thanks!
+Maybe you'd want a way to represent them in memblock. mm/extmem.c sounds like
+the wrong approach.
 
-[01/21] drbd: mark as BROKEN during DRBD 9 rework
-        commit: 5b6194036b4e9459eeecfe21137ff251ce3c7bbf
-[02/21] drbd: extend wire protocol definitions for DRBD 9
-        commit: 4b86158126635d9e3725329ddc46d57ccd0c9c77
-[03/21] drbd: introduce DRBD 9 on-disk metadata format
-        commit: 8f0ae37b13b07f5767236dd2182bcc98396bc1db
-[04/21] drbd: add transport layer abstraction
-        commit: 0139097a98379a060163d3a27ff3f850cc7b41ac
-[05/21] drbd: add TCP transport implementation
-        commit: bac1fe2627f9ecd33556ff0622594029361fe7f6
-[06/21] net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
-        commit: 34a8aa47247a2283bc3b7a4ae5ece0b9c7fd3ffc
-[07/21] drbd: add DAX/PMEM support for metadata access
-        commit: e83a94a7252c96ef7e8145462b09b9fe41eb1274
-[08/21] drbd: add optional compatibility layer for DRBD 8.4
-        commit: 882fe6a23262085a4e65a41762c68684f14d6ef8
-[09/21] drbd: add application/resync IO synchronization documentation
-        commit: ff40bfa1ebc98661b115b5dd72f22be8c3f66818
-[10/21] drbd: rework sender for DRBD 9 multi-peer
-        commit: 7ed52b81a2205c5649ef528ed3cb03b42d351182
-[11/21] drbd: replace per-device state model with multi-peer data structures
-        commit: 3bd4578c151f4d8d2cb03192b5923f5c8d6bc565
-[12/21] drbd: rewrite state machine for DRBD 9 multi-peer clusters
-        commit: da45a90e19e1569dee9d7ae43b559d0695922bb2
-[13/21] drbd: rework activity log and bitmap for multi-peer replication
-        commit: c84a736fd1c02c80e83d54e1072162898681d43d
-[14/21] drbd: rework request processing for DRBD 9 multi-peer IO
-        commit: 222d51c74a1df0e3c767705dca0846b5dda07a10
-[15/21] drbd: rework module core for DRBD 9 transport and multi-peer
-        commit: 3bc02ff5d2cc7f8d0bc0c6690a6b28a18372fbf1
-[16/21] drbd: rework receiver for DRBD 9 transport and multi-peer protocol
-        commit: 7fa9349f172b510a16cbb472ab1b85750eef94f4
-[17/21] drbd: rework the netlink core for DRBD 9
-        commit: 5861e91284b4e28cba572707ceb132fca7cf18be
-[18/21] drbd: serve the "drbd" genl family at version 1 for existing userspace
-        commit: 5f17ae095c63a3dcb3e5572ea9f7e9f6c3c2e24e
-[19/21] drbd: add the "drbd2" genl family
-        commit: db6f079164c8ac5179267ef5e864a5be14fb8eb1
-[20/21] drbd: update monitoring interfaces for multi-peer topology
-        commit: f39093771cec27f9e0bfd9e258a7ac86f586c4ed
-[21/21] drbd: remove BROKEN for DRBD
-        commit: 0f9f9b83b2f99c9db645485f40ea0a56301a379a
+I don't want any further KHO special-infrastructure in core-mm.
 
-Best regards,
 -- 
-Jens Axboe
+Cheers,
 
-
-
+David
