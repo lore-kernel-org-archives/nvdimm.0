@@ -1,99 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796655363;
-	b=notGx4mtofjr/3Bl2y31/3ws5z3utiIFZ6xkYkbhW5SX53pT6n7NOvCd/DE3SQaC+Stx
-	 i2VrlQON/h10NAdY44etXeoYAafZer45zCTxeQIrPThckYbAAE20cWdz2Cq0hnO0Z6XLB
-	 /G86QNZSxBh4wxnxJlwNRlYr6TB+reaNOtB9/QP44xgh31O3He5CtOurHECAMmSLnQ2xW
-	 dKZrGsnVproJIPtoRrhe9HszFmOJbcMxQcgbgeXfw1VCvzuDzK0Yhu7ajxIbfZ6R4SjVU
-	 ZrbwI0+TcQ4eczeu0aE1M8jEelgxAw+PZeOC/9KCXwS+Yaz9zny379hhjNqUUc211ag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655363;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796663226;
+	b=lpLqCxuic0S1OOB4yjvOUeWc3ERRi5kqk75D0xZxnwrpp/gDWPNj+kb5GXE9J5YtBah+
+	 NL3nRoEnq6mWHZPLOE3pZ5ee798+vhYzbTNNcJeNLnbMPvtmNCsHGlC4RmVdYesmb1Nb8
+	 xgxaNIa35DOwwJ3LXfcb8+UTGEvYE2Tyc296VHWkhiHdufVO7pcpMZINrhpWQj8U6bsIe
+	 J3lB+cE8Qtl4hJzrRK5D6IDuWuM8zvaMwY8v4DsdIPa7rOIS5UA+zqz/9wq5JYSrSHd9k
+	 gAV4PVkN0fVTwbPjTn3sLxXjYlFOcgmMMDuaXho/90xjnnzjO8J7V0ZoJIKahILYNIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663226;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
-	b=bDliOZkdkcUyjSTo1wFDx58z/by8AwYPfQ+2QUj0QkZ9OgcHcrovYtnY0oZu8LC9p9qi
-	 rvTzQjKEvfvyR6rHZyRnjZynWVrAAZp+StfTUhQO44GavqyJnz8oZus7fg3QB30sgqy9o
-	 cLTO/srT+hF9Hzo7JTFoOr+sok2Xzw63SLzQr4BPF2cOIzqMTHxlneC2u+ZdNliMtxXDE
-	 2pRv90aIsSrTLe0mJDByDXg/pl0TrO+99bK6KxYTJ1qkjL4pmR4+HVdnsyF0W6E0/pi7E
-	 Ix6wKnPknkwg2lcv6HqQH0wRFkwiuBd64csB2OPSfGieztMnIJEmz3eP6HEE8A4PldQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eApnrAHl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
+	b=oaDzBXUycRMB29afu5cnkMy6L0+wGPxdO1O0NU7Y4QhmY9Kw9+TdaEEI5zf4E5qK48zT
+	 stX2rSpVuj3+DXPT0eBaYYY7la9yRqC6SoXez58mX7z2GMhEfb/UGaHB6zvnNrIamPnNl
+	 M8GD7kosQVjQOcmz4L/rncii1+Z9DyoOCT3dOosZ+OqJNy2fJCUncZaktQeeqbex1+Hrz
+	 BBN1g17qHoYRMjEGv5RzzQjq9Ld2lRoir23ZNwZxdGXXUqRdcOshmQDGH+H261NGzK/7n
+	 nLrPQS6viQAfYUJ3Xuiiy5QnqpFsfs33/iLpK8pS2D4Xg1QfqxmkofrSqkPeR3a2scQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MSpf+vYo;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B261C606A6A4
-	for <nvdimm@lists.linux.dev>; Mon,  7 Dec 2026 14:56:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B261C606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572CF606A324
+	for <nvdimm@lists.linux.dev>; Mon,  7 Dec 2026 17:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572CF606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eApnrAHl
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-54492d8a988so433941cf.0
-        for <nvdimm@lists.linux.dev>; Mon, 07 Dec 2026 06:56:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796655361; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xdbk65Ov3HTc7Gga4VN5FUQd2WIXe2oozLophomUJsBAkFkxbEfMf3Uq8FxoS73J3j
-         M9FoGV6j2qzxTPeHNf77gcH5Mabkshen/1wS/YZ8xdcFumM4RBXI0jaP51y6oEMmorvE
-         5LJeXcRBnIxmk/rfXazQFDayawNpRlvKilRLtprt7lSxtI2ynFuF/cpSetpNf5V3+QU3
-         ySBr+5CFOBZxffT+aS6nQoR1yLpXRGqDg6du0EYR/ZczczIFZTI1vaMfqNBj3cqshg0l
-         /QxMsf8dX6QfhxTYBy+Ofo1LzV5G8BdeBxCB8a1Q9MErWAYSeqnkh1cDVX/5nyMhakiM
-         xbow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
-        fh=UnKkU9dmCHM8QwrbDClcuY1yWkUlBG9fuwQ4shuNMB4=;
-        b=A2vW/QI7CDQwx0PqLKkxkW4FqK397BCsEmg6BehkLtPsDi90t91FIthZcPIpa/DgMQ
-         A0XkLjdMpt2oecc/feNFr3Qlt0GTBU8aNCO0VKGICEkjeWlkf3ncMu+GFj2Dpem0qYt6
-         bW1zKQ/B4vRu+cdJpjwiHZu4UizXpLpqp2/FPD0cYxRCtAmjbbRUdsV24Ft7CoiXGsxS
-         Sm/y/SIPhPH3M3G+LdnnIp1ov1N52ME7zl5ouhyEhAFADtkfBwtlW40KIxfg64dKM4AQ
-         8XgRsmdriorO3SrlkY36fI7N43UolZ6knDhKus2XzozZJM2y/jnQ1BkvA4dPcZ2Bb0OF
-         +uSA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MSpf+vYo
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386d1859e1cso45770eec.0
+        for <nvdimm@lists.linux.dev>; Mon, 07 Dec 2026 09:07:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796655361; x=1797260161; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
-        b=eApnrAHlkpXtgSGZ4xIxYoZKEykabKFnSG0HzgJagHXbZcka2mc6jUGQJ7GvobN8x5
-         RglxHMgUXE22Hy/d4cNiS/X7I1hzg+hicrQ6XBtOPOZ3KrtxWdhr7zjtzIg/le3ka8UY
-         ESqwA+tnBO5jTBRHE/d6HfQu5c93Te+dzpdaWPKQJAokG571SrpPACSqRyXfMtLtNX/P
-         niMXSn0g9nVk2IbANsilndbpFvqQkzkv3lyKFMROYt90290hJzNydipaSavK6IQMlsFg
-         ZL2PTS6K6NF1RYMs+ih0Egg0bJoypVVbyQt6ElwUkBj2qdi1cuvPw1t+z095krKO+tdY
-         Nw5A==
+        d=kernel.dk; s=google; t=1796663224; x=1797268024; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
+        b=MSpf+vYoWFpjWajj+tYCQht/k+WGyCeAZEPuWzv3Mk7o2hJiLwz12f0EDdTT/xRzeL
+         KLBaKmyD5Ypt8/joA7/bQciUoCu06jdLx/2U0zbDCzq702/w5efkae8ALyETDJwhOxzm
+         ZMHSjOVFvvZAn8vy8Y24W0DldphaOeWJ17Sz/fiRJ6A3RNoB/AO/D6/DFqhms+i3agsz
+         sMbxTVQTc9iTQ4rrcnzpOnJ1pj+VZHkIB8vEc1/IROocaG9IlUk8qK6b5IUlESy9KTRI
+         3WXoQVhMxEpGO3omANpfT+1rzouMte31YzHP3iWA6H+ZTuStn3xlsMHK8TXqE5F4iRMR
+         7wSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796655361; x=1797260161;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
-        b=XcMeozrUzwCRlLYcPolwdZV1ZeEMHkj4pqUwrYiqW9XkW9PgwFD5Mz2bimO3vqwFSF
-         z1qOnlohqHZbHUYi/b3p/AaGKtZJMdLPyU21jqMl1CyFNDWun+MLhWQFj+IZ2abOApz/
-         0yFyGyXAfVFVa27iAFbuvWXpZR61HwiltU3d7B1BnqI/MZCJyoXQ2wm3grBtlb297IHx
-         yZOW0Tk66a0HMHBdlDwgTV81nuOMxb17pC0PonzZpFenmWFJ3KrnXg/vuXvs2o66/nXF
-         gBTbYciSK/+9k2mvvOd+ezCiKxc+wAY7XRV1q4egqv9tLfwllroxWCDWq2jot30SfnDy
-         9LFQ==
-X-Forwarded-Encrypted: i=1; AL+hErGZMm0lCb1G/TS9Z9cQjAdM1+t6kRNTg66ecL0VcYhTryUhj46YDy89RPDxRXJD669oQz82fjg=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9Mpab5FrE67ZcVSRHZ56JkcEh/DBrsmbfgztHK9fm7P51/P/cA
-	gteHHYIJItAKc8+EZhUt6IIfTzx/BuUo91XLb/8gBRW58+bWCi0+bNpa8XArhf+xXNqzhDmlAT/
-	TAPjczaGRghWA47t7Ez2HLLdNmfbkdQnsZX2mcPwT
-X-Gm-Gg: AZFdTZeokq4X/aIzVh65zk6GdtF1jRCb3QFlmOqyVcmtcpa9l2iFlOvy7TVOdVzLVqQ
-	rTg6tmzQzdA4hj55/aU0E0ZYD2A0g47Sum685iEaXmaqlr+8XrqLVIHso7S/3URJHtshmC3acTo
-	0dJKDASKD6cAjKET3XIT5JuwPueD/7faG7ynOGbHdMqKRHwNds538BWPw+C28uyo9VzXdjvHC+c
-	FfgRzTnRD/rTYmHHjXtW1og+Vgr5bnx/fSwpL8C3RcSV8nsBnAEndu7SbE6kQ1FHlJWNZQ2+UIz
-	nu5Th1TOCXwBgIYYWEatyAsoQvgeN+1Z59i4Rv3CsyWM88X6QPF+YTnRYttdUP9vvvdIVZVbgrX
-	ZtlC5BCg3I+M2v671sOcqB28i78yvHgHEA4rdkqlMYzXWj1ZCuSTcuY4NVlMWUSXylyZjSBON
-X-Received: by 2002:a05:622a:2512:b0:55e:36f7:edc3 with SMTP id
- d75a77b69052e-55e4879699emr18714411cf.30.1796655360715; Mon, 07 Dec 2026
- 06:56:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796663224; x=1797268024;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
+        b=xwvxXevnLgwfnzrdtogrZj5W+u35xBGcE6U8JpzEWV4f5QgMFwXlknT921ZuMtseah
+         69gdeGvW0IPG0E3Ik7skUDKto4sX2hy2ZH17dMj2+QqWUrbOuF5GEY3hsg42JbTgdEaI
+         4eN9Bcnc64WCai66766qP2nZBGuVjURL0Anes1qQjJ2VYMvq20/pwZWFncka+Z18MBTj
+         0+IRjxij0FW5v5Kk38wDLMI8QFIo6yOVSgMHLWmqOuP3AcAUVkEkjjS8r+uihkXw+oFj
+         TSFtCbu4+46fBcNcM7pWkrK5mHrdQAJv5JAlfXPrIRyexXIrDfXaXgXXKqY7bSd+5DRo
+         13Sw==
+X-Forwarded-Encrypted: i=1; AL+hErFMEItp4LG9FlwqurqMa0w5yvyv3oqeOi09HIUWirRpR7gQFfGan422yOc15bCgdMvOka09dgM=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEK14afMbmuorOcJZjQjvh3McLMj4PBmxWxkrnJmWwjHefmncdc
+	6GMQosviTFH149OjjilETSFHRUSMwngGKCRjPAYkn0Bfwmq4o2A+V56DLBN5HRgOnBs=
+X-Gm-Gg: AZFdTZfozZJac/nj6paDZCqpCqpAnevPNo20ZKsI8D+L8BjYeNJ8kg8xIwC5pkdiIC+
+	gJMG2wWhDUqP4jlqSq6cpTF2EbQ+L4KxSIV1bCZiuqJXB6gw9VP0ZY8o8nKfWxiL4nC7eoVvnDe
+	28VXVCFQ0YFVDJX6HwzX81m6vA+oRZaeSeWTzNjDOOtWCKJLadLlOU2f6hqNkdJ08jQS8gmSKmY
+	17BzQBHl0uce1S37uAWwVx52LO3ED51dqIPYD+Tn0B1a0b++cq2eyaHJTJ3ouA/ST1eRrG0B5bl
+	aqECjpKANKbL73RKsgAirncjnrfr1a6mFRyqhn/gmCc+411uDeDujXMMJeQZuaZg5faiNNDvmtW
+	8gSMNzbAImEcz7k8SKaOJ3+IVegpkDbhQOMI22SI3hLQ6r4asGgJpjwCQhGVbENNNuqlTL5mbaj
+	No3B6vM1fu/v6cw9qm0hIsZNeQt9Y6Jnx/aVYKqJH6kAEPko8FT31tgJIxRg4vsiQaVjtEoi+lv
+	w1wfkjHUg0tjMku909zLYpAABv6w8xg/4AqTIauVGI9PUHZWLODjjUAU8s2oYri98FqAYBZT8sO
+	//VMLHDJhzwEEuYHpsC5K7Cvbo2p9WgSKbD5G4FWiEJ5S0ggM/4XkP7TMXUlg8TIxmeqrudmRAX
+	GyqfzvwFpyfAzyTlVQEtNGbYqnTscpPekzoRQx72pQSe+LVyA
+X-Received: by 2002:a05:693c:220a:10b0:386:bd8:7abb with SMTP id 5a478bee46e88-389abf1c684mr71733eec.11.1796663224201;
+        Mon, 07 Dec 2026 09:07:04 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm43660754eec.12.2026.12.07.09.07.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:07:03 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
+ kernel-tls-handshake@lists.linux.dev, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+ Donald Hunter <donald.hunter@gmail.com>
+In-Reply-To: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
+Message-Id: <179666322281.13885.3137418719651229732.b4-ty@b4>
+Date: Mon, 07 Dec 2026 10:07:02 -0700
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -103,124 +109,73 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205100518.687948-1-arighi@nvidia.com>
-In-Reply-To: <20261205100518.687948-1-arighi@nvidia.com>
-From: Vineeth Pillai <vineethrp@google.com>
-Date: Mon, 7 Dec 2026 09:55:49 -0500
-X-Gm-Features: Aa3M54p_UXV-Vaz7pJjuNAoo_c2ZOuK3gjcQ7NElnwenGr1ep5kDYPXMPDpX1d0
-Message-ID: <CA+HDTgT=oVU41n17bZtP0ksB-0e4-tJ6CPm3PqN=qTRLyym=pg@mail.gmail.com>
-Subject: Re: [PATCH v4 bpf-next 0/5] bpf: Import external pages into an arena
-To: Andrea Righi <arighi@nvidia.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	John Fastabend <john.fastabend@gmail.com>, Vishal Verma <vishal.l.verma@intel.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>, 
-	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, Tejun Heo <tj@kernel.org>, 
-	David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>, 
-	Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>, Lee Trager <ltrager@nvidia.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Shameer Kolothum <skolothumtho@nvidia.com>, 
-	Himadri Chhaya-Shailesh <himadrics@protonmail.com>, NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org, 
-	sched-ext@lists.linux.dev, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.15.2
 
-Hi Andrea,
 
-Apologies for the delayed reply to your v2 response [6]. Replying here
-on v4 so we don't reopen the v2 thread, and pulling in your v2
-questions alongside feedback on v4.
+On Mon, 07 Dec 2026 00:39:20 +0100, Christoph Böhmwalder wrote:
+> As discussed in [0], this is the DRBD 9 rework series, for
+> for-7.x/drbd and linux-next, and later the block tree.
+> 
+> The in-tree driver is DRBD 8.4. Development has continued out of tree
+> as DRBD 9 [1] for more than ten years, and the two have diverged a long
+> way. This series brings the in-tree driver up to DRBD 9: multi-peer
+> replication, a transport abstraction with a TCP transport, the new
+> state machine and meta-data format, and an optional DRBD 8.4
+> compatibility layer. The patches are grouped by topic. Some of them are
+> large, because they replace most of a file.
+> 
+> [...]
 
-Thanks for adding Patch 3 (bpf_arena_map_ext_pages() /
-bpf_arena_unmap_ext_pages()).
+Applied, thanks!
 
-From your v2 reply [6]:
-> I'd still like to keep the device-dax import as an optional supplier,
-> since it works with existing VMMs and lets people experiment with shared
-> arenas right now. It may be deprecated in the future in favor of a
-> paravirt transport like pvsched/pvshm once that is available. Does that
-> sound reasonable?
+[01/21] drbd: mark as BROKEN during DRBD 9 rework
+        commit: 5b6194036b4e9459eeecfe21137ff251ce3c7bbf
+[02/21] drbd: extend wire protocol definitions for DRBD 9
+        commit: 4b86158126635d9e3725329ddc46d57ccd0c9c77
+[03/21] drbd: introduce DRBD 9 on-disk metadata format
+        commit: 8f0ae37b13b07f5767236dd2182bcc98396bc1db
+[04/21] drbd: add transport layer abstraction
+        commit: 0139097a98379a060163d3a27ff3f850cc7b41ac
+[05/21] drbd: add TCP transport implementation
+        commit: bac1fe2627f9ecd33556ff0622594029361fe7f6
+[06/21] net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
+        commit: 34a8aa47247a2283bc3b7a4ae5ece0b9c7fd3ffc
+[07/21] drbd: add DAX/PMEM support for metadata access
+        commit: e83a94a7252c96ef7e8145462b09b9fe41eb1274
+[08/21] drbd: add optional compatibility layer for DRBD 8.4
+        commit: 882fe6a23262085a4e65a41762c68684f14d6ef8
+[09/21] drbd: add application/resync IO synchronization documentation
+        commit: ff40bfa1ebc98661b115b5dd72f22be8c3f66818
+[10/21] drbd: rework sender for DRBD 9 multi-peer
+        commit: 7ed52b81a2205c5649ef528ed3cb03b42d351182
+[11/21] drbd: replace per-device state model with multi-peer data structures
+        commit: 3bd4578c151f4d8d2cb03192b5923f5c8d6bc565
+[12/21] drbd: rewrite state machine for DRBD 9 multi-peer clusters
+        commit: da45a90e19e1569dee9d7ae43b559d0695922bb2
+[13/21] drbd: rework activity log and bitmap for multi-peer replication
+        commit: c84a736fd1c02c80e83d54e1072162898681d43d
+[14/21] drbd: rework request processing for DRBD 9 multi-peer IO
+        commit: 222d51c74a1df0e3c767705dca0846b5dda07a10
+[15/21] drbd: rework module core for DRBD 9 transport and multi-peer
+        commit: 3bc02ff5d2cc7f8d0bc0c6690a6b28a18372fbf1
+[16/21] drbd: rework receiver for DRBD 9 transport and multi-peer protocol
+        commit: 7fa9349f172b510a16cbb472ab1b85750eef94f4
+[17/21] drbd: rework the netlink core for DRBD 9
+        commit: 5861e91284b4e28cba572707ceb132fca7cf18be
+[18/21] drbd: serve the "drbd" genl family at version 1 for existing userspace
+        commit: 5f17ae095c63a3dcb3e5572ea9f7e9f6c3c2e24e
+[19/21] drbd: add the "drbd2" genl family
+        commit: db6f079164c8ac5179267ef5e864a5be14fb8eb1
+[20/21] drbd: update monitoring interfaces for multi-peer topology
+        commit: f39093771cec27f9e0bfd9e258a7ac86f586c4ed
+[21/21] drbd: remove BROKEN for DRBD
+        commit: 0f9f9b83b2f99c9db645485f40ea0a56301a379a
 
-Yes, that sounds completely reasonable. Keeping bpf_arena_import_dax()
-as an optional supplier lets people use shared arenas on stock VMMs
-today while pvshm/pvsched matures.
+Best regards,
+-- 
+Jens Axboe
 
-On Sat, Dec 05, 2026 at 11:03:56AM +0100, Andrea Righi wrote:
-> The third one is a kernel API, for suppliers that own the pages, such as a
-> paravirt transport:
->
->   int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr,
->                               struct page **pages, u32 page_cnt,
->                               void (*release)(struct page **pages,
->                                               u32 page_cnt, void *priv),
->                               void *priv);
->   int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr, void *priv);
->
-> The arena calls release() once it no longer maps the pages, whatever the
-> reason. bpf_arena_unmap_ext_pages() revokes them synchronously: when it
-> returns, BPF programs can no longer access the pages and release() has run.
-> release() is called under a mutex of the arena, so it must not take a lock
-> that is held across bpf_arena_unmap_ext_pages(). The only user in this series
-> is bpf_testmod: the API is meant for transports like pvsched, see the
-> discussion on v2 [4][5]. Once one is available, bpf_arena_import_dax() may be
-> deprecated in favor of it.
 
-To answer your v2 question: yes, this API and release() model fit our
-/dev/pvsched (and future pvshm) detach path well. We can invoke
-bpf_arena_unmap_ext_pages() from our sleepable teardown path right
-before unpinning the guest pages, without taking any transport lock
-inside release().
 
-Two small observations while looking at Patch 3 and Patch 5 (no API
-changes needed based on my observation below):
-
-1. Map refcount cycle if a supplier holds bpf_map_inc(map):
-   Patch 3's kernel-doc notes "@map: the arena, which the caller holds a
-   reference to", and bpf_testmod.c takes bpf_map_inc(map) on map and
-   drops it only on explicit unmap (or module exit). For a real
-   transport, holding bpf_map_inc(map) across the lifetime of an import
-   would prevent map->refcnt from reaching 0 if the BPF scheduler exits
-   or reloads while VMs are still attached. So arena_map_destroy()
-   and release() would never run and the old arena would stay pinned
-   until every VM detaches.
-
-   I am thinking of an option like:
-   Without changing the API, a supplier can avoid this by storing a weak
-   pointer priv->map protected by a leaf spinlock (never held across
-   unmap) plus a completion: release() (which arena_map_destroy() runs
-   before freeing the arena) clears priv->map under the spinlock and
-   signals the completion, while detach grabs rcu_read_lock() + the
-   spinlock, tries bpf_map_inc_not_zero(priv->map), drops both locks,
-   and either calls bpf_arena_unmap_ext_pages() + bpf_map_put() or waits
-   on the completion if refcnt already hit 0. If you spin a v5, it might
-   be worth clarifying this in the kernel-doc and adding an "arena
-   destroyed before unmap" case to test_kernel() in Patch 5.
-
-2. @pages array lifetime in Patch 3 kernel-doc:
-   arena_map_ext_pages() stores the caller's struct page **pages pointer
-   directly (without copying it) and hands it back to release(), so it
-   may help to note that the pages array itself (not only the
-   underlying struct pages) must remain valid until release().
-
->  - On x86 and arm64, a BPF program that accesses pages after their release is
->    cancelled, as with any free page of the arena, and sched_ext disables the
->    scheduler. Whoever releases them has to stop the programs from using them
->    and wait for the ones that are running first, e.g. for an RCU grace period.
-
-Good catch documenting this after the bpf-next rebase (in v2 I had
-assumed zero-on-fault). This works cleanly for pvshm: on VM detach, the
-transport can stop exposing the VM's arena pointer / notify consumers
-and wait an RCU grace period (synchronize_rcu()) before calling
-bpf_arena_unmap_ext_pages(). Cancelling a consumer that ignores that
-contract and dereferences a detached slot seems like the right
-behavior.
-
-I haven't had a chance to finish the pvsched/arena PoC yet, but I plan
-to build it on top of v4's Patch 3 API and share it early next year.
-
-[6] https://lore.kernel.org/bpf/awIR5y9x9sK8j7dB@gpd4/
-
-Thanks,
-Vineeth
