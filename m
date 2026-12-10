@@ -1,100 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892771;
-	b=vncGt1+4jzLQJcZqIGeJG1dxYarLuFhVDcdbb7QKXkcqrApeLjFtOWYVwTfrKonP4+0s
-	 cBXzmIlveh67uR3A+85l0O2cWAuEj8UsHEvDbvpIW/vnXrSPSqMeM0rB2d7Tszy1U+qH1
-	 fVX9zlDAZwYjIMRIC+ETeuNT5d3THy1ZsD6w+JVF/Xk7kL9Csd8vxNw4CxjlRbNKPwBvJ
-	 ulYigxqjdHAHPQO3eclSyJt8Xvw/CBbiFxgWtF+t1K909xB4Tv4H/zTRM3rrlmtta3MLE
-	 2WyqnhGtCN3uZzNx1OgK9mQQr/3SdbYmgN1MmN+fyVili4RGhIMa3VZCDH5YVw77/4g==
+	t=1796893538;
+	b=stGkNNHD72D2tE5lm1ED36EqN4/0lw4fjNaU6TGLk6D8LPWKdSwxyZ4UABXUIe2zvC1K
+	 QTQsasNPHNvSsDseEdU7AjFFj7F5aVglulYcLtmKTmbFPoi4QfD4dBM4d6MtPIj7OvPXy
+	 Gg+EUgmKgeyrqVXGawtQ8K+k6omFmNc9aHwEhw/dg/fnN7Vq+clMgmPOWamxouUqwbPKf
+	 8CCcdi+Wprm1G0cIJMo0nrWy1nxNCQSJIix82mh434Wq1bFk+ftiZyJnL6cFD1B2TDqYQ
+	 Yx5osYt75gb0UQUFRtDdjPPkQ8Fhy3ODWjVLBTVc0v17sFul2bqL+S3elHmhC6oeRXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893538;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
-	b=vpOfWupwk0biJCW2ebr7oOQZH328QeW1gV3NVXUrm956hfkKoqu8CnBdHD4clUqia/m5
-	 7wuV5xiEpuiiqPN2JA2jJRpOcDofqdOV2QRiZG+APKo30uboLaTt/PKcSwG7rIpk41Bnr
-	 FP8H3/meUbQwwR7TZVJ+NjzMTg6OgO9/bGbQFcD5riiPYXG9zADIdHByX8idl1NN8K61X
-	 4+vw5H4yfR4zQ5Ea2rKEoegcl/e8d1+X73TBTQpTQl3yp039G2bOhT1xNikOGfNBMWrpm
-	 8nmFdzxqAdcbXCXakpazI4bkwoBmMp/S9RdGKh9I3siqzWY+PbwMe3M7IWfmvEtZB4g==
+	bh=i+mozc+swPeKRb4yvmdfF9rgxeFei+txowHjhjyXfHc=;
+	b=AwYbdS7kkYUeh3y54UeCZ8Vq+I8hiUk5iAg3p9dxsKtLGlXlBX7ECfREtCvtmu4RZHzQ
+	 7wQ3q1mXfwxFIFenjVA/cSIt088EyiJPrhwhWKw47LcKJm6dxD+pJm1zswzN06IbcDh7C
+	 sCpkGHQA9sjbBpHOLtK0EEUJldmXF35mm8gCZez90azZhlvivdD0ySk7e4z8j3WWiEuZR
+	 ad6ykN+mHmGdbc4gmH/6WD1RtRwu5f6ew8DFJ2zWkBVAdAOo4BFbhnFQDZmbNMUvF2sA/
+	 XOqYx8pkWUqY+09Ibq395jOLuwK6xngvm+5jmXiIuNQdlgRkfJInRCQjnaf7RSiGctw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLkOljIS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEE8606A325;
-	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD95606A327;
+	Thu, 10 Dec 2026 09:05:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
-	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLkOljIS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1651F0092B;
+	Thu, 10 Dec 2026 09:05:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892771;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	s=k20260515; t=1796893537;
+	bh=i+mozc+swPeKRb4yvmdfF9rgxeFei+txowHjhjyXfHc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
-	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
-	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
-	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
-	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
-	 AJEk0Gp0vtb9A==
-Date: Thu, 10 Dec 2026 09:52:27 +0100
+	b=dLkOljISXMda79BiUGu1SNxj99uEICj/K7bfpNdD3HYJFMV3qYE9f1pLljVrLBmn9
+	 xwy1I/fO/Xz8jXEQdxAab1lNViq2aE2fWti9NRFZESN78pIvCNu7CrIi3IjaURZJr4
+	 setKXSzv/awL8sklrdvS1zjAXa8QidDZhXs6GfNC4uaRYG9HV1LS9MQ6KyQcubCNct
+	 rJ8Xpbi/DlcGjXGTdnAL3gaBT1WqJAgRCZ2qUPeh0NCfwa5WlToSiM9exPdD9cFYyS
+	 97QnHLh+n+F+ou6Njg2CdSxCheb/b/Z8kJ7bdmgxOBoMs+TJypp+i8QRRsOZIyToq0
+	 U673qQMbbucqQ==
+Date: Thu, 10 Dec 2026 10:05:32 +0100
 From: Christian Brauner <brauner@kernel.org>
-To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
+To: Ramon Nogueira <ramon@echophase.com>, Dan Williams <djbw@kernel.org>, 
+	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>
 Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
-	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
-	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
-	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
-	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
-	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
-	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
-	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
-	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
-	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
-	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
-	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
-	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
-	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
-	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
-	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
-	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
-	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
-	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
-	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
-	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
-	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
-	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
-	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
-	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
-Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
-Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
-References: <cover.1796132090.git.info@massivetech.ru>
- <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
- <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+	Shiyang Ruan <ruansy.fnst@fujitsu.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	linux-fsdevel@vger.kernel.org, nvdimm@lists.linux.dev, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] fs/dax: do not replace existing shared DAX entry on read
+ faults
+Message-ID: <20261210-halfen-siedeln-sturheit-d91d98754a83@brauner>
+References: <CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -106,23 +62,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+In-Reply-To: <CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com>
 
-On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
-> Thanks for the patch! How did you generate it? I'm just slightly worried
-> that merging this is error prone - if this patch races with anybody adding
-> new user of these converted functions, we'll get mostly silent breakage.
-> More robust would be to add a newly named function like iget5_locked_err()
-> and iget_locked_err(), convert everybody and remove old functions, and then
-> in the next release rename iget5_locked_err() and iget_locked_err() back.
-> But I'm not sure if it's really worth the hassle - we don't get that many
-> new iget users. I guess up to Christian how he feels about merging this.
+On Fri, Nov 27, 2026 at 08:32:51AM -0800, Ramon Nogueira wrote:
+> Commit c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent is
+> shared") replaced the write-only cow check in dax_insert_entry() with
+> shared = iter->iomap.flags & IOMAP_F_SHARED so that
+> dax_associate_entry() receives shared=true on read faults of shared
+> extents as well as CoW write faults.
 
-That is an insane Cc/To list...
+Your patch is mangled af. Neither git am nor Sashiko could apply it. I
+fixed it up by hand this time but I will automatically ask for resends
+when that happens again until this is done right.
 
-Whenever feasible we won't do incremental conversions anymore. Part is
-LLMs now and the other part is that the actual conversion never happens
-and we sit around with gazillion helpers. Let's just convert everyone in
-one go. We don't get many new iget users. A new caller that still checks
-for NULL is easy enough to catch in -next. I'd rather not carry *_err()
-variants and then have the pinky-promise to fix it later.
+-- 
