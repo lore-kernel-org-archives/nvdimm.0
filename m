@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015929;
-	b=4ImAIc8a1QtaxQmOON/3ItIovaQwtRjyTDsq4F+afrN/BReITYG9cEIHyWOYyw8o3Gre
-	 vDshuvCin093w0rEdrk+rA0MgnIC38lm/8Y28yh3JN+NCJox/ZOc1SRnVkCekXGYnmAyy
-	 CYDTvmxhnSTCV9OWCjV+bW08G+HqymaSsnWs89KiGZdrji+VOIXK1dqlQ+bVBfkZLywqn
-	 m5soSL5ATqoLBBFFS7KPRJNnuv54V+wg0AK0GoE3/ORHBM9o+qgm4NaZVN1y1bdMnsOfF
-	 ELFPIqu3K/85vwQu+RdfOQNObFDcJuSlIYnngWrMFymRpgzrtBBxtRmYo7Ml06J5MNw==
+	t=1797016649;
+	b=bW7LBjT7kEWJQ67sIB4lX7bmrASUzUzBLlXdNEJ8AIYphyyXr/u1WuopM4v+cVF4dDzo
+	 H9+Dggr8EQ2sbTC7oXshT6U9OpALqi0k1ehB0/dN8UTql7oDwsSBoAYr9qi66UhoFhOb3
+	 vTFlgcOfma8UH6j8kV32xyE9DBO+JQZd8UMRrXzyHIgGj2P6COwks7B/1IGXjWv8iuT89
+	 ShJ0SDFIa75+imoqDTz7m0P05nDufj78J7cS+/Mk67urSl+X1gA86khdHoamO7qkDa6GZ
+	 lmz6kMriMZJljyKvxsaEDEbrysR8Gd7SRXbczeH2HReSvJYf5awc1of3lTOXDg+L08A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016649;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pEO8DrXUVOkjFaPgVl9vJtDHSk87gXkpJkFQJXdWFO4=;
-	b=GKQJtR8GxRKXI4W3jLjG4NKK4Vc7mFAKKFJ4GCc1zt2PTOHAScFbs+QnfHHSLJrB/L9X
-	 Q/3w4D3wZU/riwq+xUHBEvhxf0QBwFnz1YR5KpW6oyFWRYg/mNJoaXslMWRMtUWLeEXAu
-	 rhJt4oml6JfZtQOXvc26A9GVAtsoP8Qe/N3MV0A9V5QB6HwVYE9r15OxqMvE9tk68+HHG
-	 zY/F9TkI1LWTAm453/gvgtoTquQEdI/BaUBFiqA6eIrgsfrJJlQOxDQwEYVUONJVOVUcr
-	 PjIqc0DqfwTfkuRgafz4PYRsMFKfvnGxrvKAWLi7Ii98Iv1dvYASZgtd3DyGFoiLJug==
+	bh=IS29dEaSXnsXJoYY92bgbrO64siPy5WJFOmFkcNPpgU=;
+	b=JAku3MkIjNxJVMpXhlev2uk/KxZmsDVcM6O9ylgR1ie4e4KSPg9q5E6zBFuaFtjCrQty
+	 DQAeq9IWflPu6HYxXKrYljmdpA502Ksht/bAxWNK3trDMdpF8IZo0sakk1h6FGLe4kxvI
+	 D0eCetPpFkFNbzQETyRwRxrx48WxJMQTc+lkYL8gJIKeOB8VOJkaa3hOsXbHDVyJAHxfk
+	 tpVOSRNObQ+RCF2Zmw6j2QCfaHHMEm/dSfMCSLbOQ4fuH4eoM0O5Eslk17y4hjLbeLQ/G
+	 R/qQRanXi8NHl/mX0FMUED9hGr3YVHr7nsjoWLn5tpxoZQVLl8nV58msp6tA30SwrvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EY0BwwVs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxrqAVQM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486E3606A31D;
-	Fri, 11 Dec 2026 19:05:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F15606A31A;
+	Fri, 11 Dec 2026 19:17:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EY0BwwVs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 602911F01562;
-	Fri, 11 Dec 2026 19:05:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxrqAVQM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 612701F01562;
+	Fri, 11 Dec 2026 19:17:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015928;
-	bh=pEO8DrXUVOkjFaPgVl9vJtDHSk87gXkpJkFQJXdWFO4=;
+	s=k20260515; t=1797016648;
+	bh=IS29dEaSXnsXJoYY92bgbrO64siPy5WJFOmFkcNPpgU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EY0BwwVsx88ew9ldE6l5+PZq6PX8FGHpWkYBkPlO3rZen3SfDdyf6EEIO2jwmGey2
-	 qg+/5AKYECG328Fvm9Kx4QSrspdc0gWqN7ZzKoTAg52n30MXlOxtmg0K/gHZffcrdH
-	 197Rc4RtiEuYvGdIBEDwIR+MfEqx67xhDqLrmxH98gzUtQN6UJbcZZWwXnvBGgNPvu
-	 KDCpjIqTVHKe0jX1221XD9lol6xemF+TAhjbhURiNY8MnpAxOuTuQPOj9XK8qABZtn
-	 3XZk0VBYk5GAdlX6SL2QIVCtIUsKhMpoY8IpVluBLMdVmwVLfORjJ2vLshYZ5955q6
-	 Ffm+ISDvTELRw==
-Message-ID: <sashiko-outbox-264364@kernel.org>
+	b=fxrqAVQM+zooQ2yqSiYNSqIs0lGbt0WgKlOxCEA2cSrL41adlpCn64/2fpa0a7mBO
+	 7gAfl5mEu8qT84u6/GhM5YUAouoSbyyCrbLb99nBQoKlmdsTpS8Es+nLGzNxkFLnEu
+	 EqRcv3FVkM1hXFWpIoJtu3IqmCtakISUtZnoRRN0R3uiElk+M3WZU7p6JXh+Gv/PYc
+	 QV8Nan4xcTppYdqvMSnsxUUfNXrqgVnealANx8+YdK0nu84Oy3ta5vJa2YQOA+UL9X
+	 air2sEdl+CDo+ueUdG6KaghU+/KR7+DtckJe1iqyH19e6ip/civjuKr2wX71H4Z19l
+	 Aj6xtCxYy19Tg==
+Message-ID: <sashiko-outbox-264388@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 59/65] mm/migrate: route explicit NUMA migration to
- private nodes
+Subject: Re: [PATCH v7 60/65] mm/memory_hotplug: online and offline private
+ memory nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-59-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-60-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-59-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-60-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,150 +98,64 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:05:23 +0000
+Date: Fri, 11 Dec 2026 19:17:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: explicit migration can target non-mempolicy private nodes
-  via TOCTOU
-- [Medium] mm: migrate_to_node() lets cpuset migration place pages on
-  private nodes
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: redundant memory_subsys bus scan in try_remove_memory()
 --
 
-commit 9da42a90c5e3913975420c95b1dedd5f51c458a2
+commit 5db72c3e9cb614bda9ca45f533f9b330fd215807
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/migrate: route explicit NUMA migration to private nodes
+mm/memory_hotplug: online and offline private memory nodes
 
-This commit adds an alloc_flags field to struct migration_target_control
-and updates migrate_to_node(), do_move_pages_to_node(), and
-alloc_migration_target() to route explicit migration allocations to
-private nodes in N_MEMORY_MEMPOLICY via ALLOC_ZONELIST_PRIVATE.
+This commit adds a node memory feature mask to driver-managed memory
+hotplug so drivers can hotplug memory onto private nodes and resets a
+node's features back to NODE_MEMORY_FEAT_ALL once its last System RAM
+block is removed.
 
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 36a86404c3198..63f464618393f 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -1344,7 +1344,7 @@ static bool migrate_folio_add(struct folio *folio, =
-struct list_head *foliolist,
->  static long migrate_to_node(struct mm_struct *mm, int source, int dest,
->  			    int flags)
->  {
-> -	nodemask_t nmask;
-> +	nodemask_t nmask, dest_mask;
->  	struct vm_area_struct *vma;
->  	LIST_HEAD(pagelist);
->  	long nr_failed;
-> @@ -1355,6 +1355,14 @@ static long migrate_to_node(struct mm_struct *mm, =
-int source, int dest,
->  		.reason =3D MR_SYSCALL,
->  	};
-> =20
-> +	/* Private placement is reachable only through the private zonelist. */
-> +	if (node_state(dest, N_MEMORY_MEMPOLICY) &&
-> +	    node_state(dest, N_MEMORY_PRIVATE)) {
-> +		init_nodemask_of_node(&dest_mask, dest);
-> +		mtc.nmask =3D &dest_mask;
-> +		mtc.alloc_flags =3D ALLOC_ZONELIST_PRIVATE;
-> +	}
-> +
->  	nodes_clear(nmask);
->  	node_set(source, nmask);
-
-[Severity: Medium]
-Can this allow asynchronous cpuset migration to place common pages on a
-private node?
-
-do_migrate_pages() is also called by cpuset_migrate_mm_workfn().
-cpuset_migrate_mm() strips N_MEMORY_PRIVATE from mwork->to when queuing
-the work item, not when the worker runs:
-
-cpuset / kworker                  memory hotplug
-cpuset_migrate_mm()
-  nodes_andnot(mwork->to, ...,
-               N_MEMORY_PRIVATE)
-  queue_work(mwork)
-                                  offline node N (common)
-                                  online node N (private, MEMPOLICY)
-cpuset_migrate_mm_workfn()
-  do_migrate_pages()
-    migrate_to_node(..., N, ...)
-      mtc.alloc_flags =3D ALLOC_ZONELIST_PRIVATE
-      migrate_pages()             <-- places common pages on private node
-
-Because migrate_to_node() enables ALLOC_ZONELIST_PRIVATE for all callers,
-cpuset migration can silently move common memory onto a private node,
-breaking cpuset's rule that private nodes are never cpuset migration
-destinations.  Gating private zonelist routing on a flag set only by the
-migrate_pages(2) syscall path would avoid this.
+> diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+> index 3bed04b5f1de0..ba6ad6ff3d923 100644
+> --- a/mm/memory_hotplug.c
+> +++ b/mm/memory_hotplug.c
 
 [ ... ]
 
-> diff --git a/mm/migrate.c b/mm/migrate.c
-> index 64c8245dbb3d0..1d3fd1bbbee47 100644
-> --- a/mm/migrate.c
-> +++ b/mm/migrate.c
-
-[ ... ]
-
-> @@ -2326,6 +2329,7 @@ static int store_status(int __user *status, int sta=
-rt, int value, int nr)
+> @@ -2352,8 +2391,13 @@ static int try_remove_memory(u64 start, u64 size)
 > =20
->  static int do_move_pages_to_node(struct list_head *pagelist, int node)
->  {
-> +	nodemask_t nmask;
->  	int err;
->  	struct migration_target_control mtc =3D {
->  		.nid =3D node,
-> @@ -2333,6 +2337,13 @@ static int do_move_pages_to_node(struct list_head =
-*pagelist, int node)
->  		.reason =3D MR_SYSCALL,
->  	};
+>  	release_mem_region_adjustable(start, size);
 > =20
-> +	/* A private node is reachable only through its private zonelist. */
-> +	if (node_state(node, N_MEMORY_PRIVATE)) {
-> +		init_nodemask_of_node(&nmask, node);
-> +		mtc.nmask =3D &nmask;
-> +		mtc.alloc_flags =3D ALLOC_ZONELIST_PRIVATE;
+> -	if (nid !=3D NUMA_NO_NODE)
+> +	if (nid !=3D NUMA_NO_NODE) {
+> +		/* No System RAM left: reset the node's features. */
+> +		if (!node_has_system_ram(nid))
+> +			WRITE_ONCE(NODE_DATA(nid)->memory_features,
+> +				   NODE_MEMORY_FEAT_ALL);
+>  		try_offline_node(nid);
 > +	}
-> +
->  	err =3D migrate_pages(pagelist, alloc_migration_target, NULL,
->  		(unsigned long)&mtc, MIGRATE_SYNC, MR_SYSCALL, NULL);
->  	if (err)
+> =20
+>  	mem_hotplug_done();
+>  	return 0;
 
-[Severity: Medium]
-Can do_move_pages_to_node() migrate userspace pages onto a private node
-that does not have N_MEMORY_MEMPOLICY set?
+[Severity: Low]
+Does try_remove_memory() scan memory_subsys unnecessarily here when
+N_MEMORY is already clear on the node?
 
-do_pages_move() checks node_state(node, N_MEMORY_MEMPOLICY) without
-memory hotplug synchronization and queues folios onto pagelist across
-loop iterations.  If the node is offlined and re-onlined as a private
-node without N_MEMORY_MEMPOLICY before the batch is flushed, even
-jumping to out_flush still calls do_move_pages_to_node():
+node_has_system_ram() calls for_each_memory_block() under mem_hotplug_lock
+even when NODE_DATA(nid)->memory_features is already NODE_MEMORY_FEAT_ALL.
+When node_spanned_pages(nid) is zero, try_offline_node() ->
+node_is_memoryless() immediately runs the same bus walk a second time.
 
-CPU0 (move_pages)                CPU1 (memory hotplug)
-do_pages_move()
-  node_state(N, N_MEMORY_MEMPOLICY)
-  add_page_for_migration(...)
-                                 offline node N
-                                 online node N (private, no MEMPOLICY)
-  out_flush:
-    do_move_pages_to_node(..., N)
-      node_state(N, N_MEMORY_PRIVATE)
-      mtc.alloc_flags =3D ALLOC_ZONELIST_PRIVATE
-      migrate_pages()            <-- lands on non-mempolicy private node
+In offline_and_remove_memory_ranges(), all ranges are offlined first
+(clearing N_MEMORY) before try_remove_memory() runs in a loop, repeating
+the extra scan on every range.  On common-memory nodes that still span
+ZONE_DEVICE pages, this also turns a previously O(1) check into a bus scan.
 
-Since build_zonelists() populates ZONELIST_PRIVATE for all
-N_MEMORY_PRIVATE nodes, the allocation succeeds on the non-mempolicy
-private node.  Once placed there, folio_allows_mempolicy() returns false
-so move_pages(2), migrate_pages(2), and mbind(2) cannot migrate those
-folios back off, stranding userspace memory on a driver-exclusive node.
-
-Both do_move_pages_to_node() and migrate_to_node() also latch
-ALLOC_ZONELIST_PRIVATE once for the entire batch without revalidating
-N_MEMORY_MEMPOLICY in alloc_migration_target(), leaving the same window
-open mid-scan or mid-batch.
+Checking memory_features !=3D NODE_MEMORY_FEAT_ALL avoids the scan on
+common-memory nodes, and sharing the node_has_memory_blocks() result with
+try_offline_node() avoids walking memory_subsys twice on private nodes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D59
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D60
