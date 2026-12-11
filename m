@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990315;
-	b=zmWqBfdKwFDXvSjneKAYc4rZWfmiGA0WeT29iqZtC6CbiQNVUf1Xh35TLfRwXUPt/0Kt
-	 WknolqnIQHhO7ipM2KKS/mB8br/KM8xc8am4hN7xuIS/87sQmsRDBX5MpNM68Q9xoEhdp
-	 6oqe1SY0ekmMeb0gkdr8MGf4xrGw8MTF43cG1P+toJXeNVpuH2+o5rF3oA2+uXlCfgtRm
-	 x9EH8giyfWH113fFmip2QGDbFcIEytvFE+NlJr6SBvzjEH0RrfuO3gzxETxXKVMBcCa9r
-	 bifszOABo2PlgT/JvFJu3F5AYAMHX5ZvnPtOWoZZ8Wf9O5gS2M7D+cY4hrp2c1VFkNg==
+	t=1796991989;
+	b=J+2aqw9fISOgneZSqUuMzTg7zXNwn6J/9PGH4oBY5vOmAJ0w1fkc3VtX78CZawsdx+47
+	 R6MjMbg31+W/TU4jTi36qL7QWpbLHB4Y7EyPWmNNOCB95Zm7ihqieImT8zNQFwUy3iR8F
+	 E+1e6NlSn3OOQgDFEfFomsr7CCImijjlc4cspgIF0FpmZmsLjpUOiPc6pDJBwOCTbYNxc
+	 fJjTZxk1fbAW8wPqvTfSBzZ8MOjJaXWoMyBTQiKCjSsQ49Y+r5qYPIbxtz/E9gX2SgWW/
+	 S5Xp4jgTuI5EyEOdMjhE40vruSTUbsWQZW5iRhNP9BW+PBGDfA4POqPL8lWDf5Q9SgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991989;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fxuY7hsZbC4HRIaemdmy4m7moBfCXudxre63U6aW1gw=;
-	b=HSgFE88zkEwl16zs4wY89gL0vf1MzMcZLUxIe6dGQWkIClXE2SE2DEK03mtL38IuT2yx
-	 fA9T5G8oniqqVbDwivQFiezhgYMIohTtjz4ouxXedk8leN28irbrTTxuURQM5IGD65qOb
-	 /HtwK4HJ3I08YsIHuQZZ28rIZJDIJ2iOBqOct6m6Rx8H9GLEGkpPay0xoFB9Z9Be9j5Aw
-	 /Y+c2fOvGHcKw5NO2Ly+EyMFQd8OM+O7Rz3go1Y2POc8jEF1k/gL2daRuMK/eBzvLci7d
-	 sLumjehqYtQKcInzRhHVrVRsqcJs7CzbJMbBESgQtOs4m6LFSMofMCqZ/WlU/YyKOng==
+	bh=c0kwZyiZo33EvbsakJFa1CZzu7UseXeWwohsGqHhvFY=;
+	b=bSItv0XrqT5NgMeCiOUU/1p+jHMtFNygfDbTS77cyRzMqcCzO8FFYFynsq7tOPzQ1Ju1
+	 gdI5x32ktUzvbhKSpuRecCUb0E3Tcmd9UDMK44N3WfuNRu+L12jp3gFGEjqd5Kp8boxtQ
+	 RgDP3owmawo8p0EMtkuZfLcWwLJ3SakVzeO0d2MkohUf7AYWyI1BEMWIdJD15zPbAp08x
+	 AkC1e6UcWMcW8P9fWBNoHRgP269Eqy+hq6tDUgMgS5k5Rpl0DJ69mU9Quusee/8N3csGD
+	 0+jzz4G1BShY26yV/ZgjE+1ztm9oIf4iq9W/7QMfldPoMxdMbzuysPs0EbBfDN7eg5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PbSqe5/l";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OB+V6Idj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3513606A31A;
-	Fri, 11 Dec 2026 11:58:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E31606A31A;
+	Fri, 11 Dec 2026 12:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbSqe5/l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9356C1F00A04;
-	Fri, 11 Dec 2026 11:58:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OB+V6Idj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F02E1F0092B;
+	Fri, 11 Dec 2026 12:26:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796990315;
-	bh=fxuY7hsZbC4HRIaemdmy4m7moBfCXudxre63U6aW1gw=;
+	s=k20260515; t=1796991989;
+	bh=c0kwZyiZo33EvbsakJFa1CZzu7UseXeWwohsGqHhvFY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PbSqe5/ledjhIV50lumNLXWiPCDfYhXGfYl8c+Wqoy28N8ai/4me9tkqAkUpcKAfT
-	 2f0kTygF4/Ad5Vk61GZmD4nbt0niT2uIcaA6ty+pOSRK2iUDeslK8npP1GfuW9bMFo
-	 f5iXYn+mUaLfBQR1H7eufzBUcNOO1CcIcWwPPx47dZkobpuLfXMhciZMTStwCSVl1n
-	 0FBvSTT3ndM7MyYGUbTuF+KjBRnOP5ibS5sF7W3l8D77Mn7IkL7JcwdCEYs4Gtx2if
-	 lVYRV+jQE9rG4kKrGb9sXglCd8KsGPpcolXf3azEHKRZ1RzaJkfnj9hl4C1mIzoR6Z
-	 66LgiXGqUknEw==
-Message-ID: <sashiko-outbox-263320@kernel.org>
+	b=OB+V6IdjMrEyLiKUGP3a3MCz7vyAtxib38cjAMRRBBbE3C96F6wG4Azo24OnJK1e9
+	 qopV4aYkUKqpN6DEmjJ3qJedly6EJCJX2YuFBEZxGy0ttL+BMY7ZSRbIgQjNbzPOc/
+	 RJhyfnVYWe5WeyxhjDfTAcghjiY2kqU1WvmgRSXSn9Z1UBXF4aAaWy90/K6nYqF5HC
+	 eyrFJ+ivqNfio9Uh6ogYtZ2li4KGcDEEn17rdT9+3ieOl4VQq0DU/oMGsO0SafBijb
+	 EW6oE6wMnDq7o8ugcKqxYt4cblF+VNfFXFBjrUUfBevMw75AaQH++32c7Qk9De0lve
+	 Xi/1+D/usEdhg==
+Message-ID: <sashiko-outbox-263383@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 27/65] mm/page_reporting: report only free common
- memory
+Subject: Re: [PATCH v7 30/65] mm: keep private memory out of the system
+ memory totals
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-27-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-30-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-27-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-30-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,86 +98,93 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:58:29 +0000
+Date: Fri, 11 Dec 2026 12:26:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm/page_reporting: non-common frees still trigger
-  page_reporting_notify_free()
-- [Medium] mm: TOCTOU race on N_MEMORY_COMMON check in
-  page_reporting_process_zone()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: nr_free_pages() and common_file_pages() scan all NUMA
+  zones unconditionally
 --
 
-commit 2e180260f637f77b15021bbb8ae0f319dcaf7ba2
+commit 5db96cc3ccf78fa939fe69cd1a75ad9ecd26b4c7
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/page_reporting: report only free common memory
+mm: keep private memory out of the system memory totals
 
-This commit skips zones belonging to nodes outside N_MEMORY_COMMON in
-page_reporting_process_zone(), so free page reporting only processes
-common memory.
+This commit excludes private memory nodes from totalram_pages(),
+nr_free_pages(), and MemAvailable's file pagecache count, and switches
+several direct NR_FREE_PAGES readers over to nr_free_pages().
 
-> diff --git a/mm/page_reporting.c b/mm/page_reporting.c
-> index de587be178010..1f4d46294647b 100644
-> --- a/mm/page_reporting.c
-> +++ b/mm/page_reporting.c
-> @@ -272,6 +272,10 @@ page_reporting_process_zone(struct page_reporting_de=
-v_info *prdev,
->  	unsigned long watermark;
->  	int err =3D 0;
+> diff --git a/mm/show_mem.c b/mm/show_mem.c
+> index b938cbcd774a1..1ff750df3df35 100644
+> --- a/mm/show_mem.c
+> +++ b/mm/show_mem.c
+> @@ -30,6 +30,24 @@ static inline void show_node(struct zone *zone)
+>  		printk("Node %d ", zone_to_nid(zone));
+>  }
 > =20
-> +	/* Free memory outside common memory is left to its owner. */
-> +	if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON))
-> +		return err;
+> +/* File LRU pages on common nodes, whose reclaim frees common memory. */
+> +static unsigned long common_file_pages(void)
+> +{
+> +	unsigned long nr =3D 0;
+> +	int nid;
 > +
->  	/* Generate minimum watermark to be able to guarantee progress */
->  	watermark =3D low_wmark_pages(zone) +
->  		    (prdev->capacity << page_reporting_order);
+> +	if (!IS_ENABLED(CONFIG_NUMA))
+> +		return global_node_page_state(NR_ACTIVE_FILE) +
+> +		       global_node_page_state(NR_INACTIVE_FILE);
+> +
+> +	for_each_online_node(nid) {
+> +		if (!node_memory_is_private(nid))
+> +			nr +=3D node_page_state(NODE_DATA(nid), NR_ACTIVE_FILE) +
+> +			      node_page_state(NODE_DATA(nid), NR_INACTIVE_FILE);
+> +	}
+> +	return nr;
+> +}
+> +
+
+[ ... ]
+
+> @@ -73,11 +90,27 @@ long si_mem_available(void)
+>  }
+>  EXPORT_SYMBOL_GPL(si_mem_available);
+> =20
+> +/* Free pages of common memory, the memory totalram_pages() counts. */
+> +unsigned long nr_free_pages(void)
+> +{
+> +	unsigned long nr =3D 0;
+> +	int nid;
+> +
+> +	if (!IS_ENABLED(CONFIG_NUMA))
+> +		return global_zone_page_state(NR_FREE_PAGES);
+> +
+> +	for_each_online_node(nid) {
+> +		if (!node_memory_is_private(nid))
+> +			nr +=3D sum_zone_node_page_state(nid, NR_FREE_PAGES);
+> +	}
+> +	return nr;
+> +}
 
 [Severity: Medium]
-Should __free_one_page() also skip page_reporting_notify_free() for zones
-outside N_MEMORY_COMMON?
+Can nr_free_pages() and common_file_pages() keep an O(1) fast path when no
+private memory nodes exist?
 
-When high-order pages are freed on a private node while page reporting is
-enabled, __free_one_page() still calls page_reporting_notify_free(order) ->
-__page_reporting_notify() -> __page_reporting_request(), scheduling
-page_reporting_process().
+Previously, nr_free_pages() was an inline read of
+global_zone_page_state(NR_FREE_PAGES), and si_mem_available() read the glob=
+al
+file LRU counters directly.  On every CONFIG_NUMA kernel, nr_free_pages() n=
+ow
+walks all online nodes and MAX_NR_ZONES zones via sum_zone_node_page_state(=
+).
 
-Each spurious run skips the private zone, then acquires
-spin_lock_irq(&zone->lock) and walks every non-empty high-order freelist on
-all N_MEMORY_COMMON zones above watermark even though no common pages were
-freed.  Passing zone into page_reporting_notify_free() and checking
-node_state(zone_to_nid(zone), N_MEMORY_COMMON) after the enabled and order
-checks would avoid these wakeups and lock contention.
+Because global_dirtyable_memory() now calls nr_free_pages(), buffered-write
+dirty throttling hits this O(nodes * MAX_NR_ZONES) scan via
+balance_dirty_pages() -> balance_domain_limits() -> domain_dirty_avail() ->
+global_dirtyable_memory(), adding cross-node overhead on large NUMA systems.
 
-[Severity: Medium]
-Can this N_MEMORY_COMMON check race with a node transitioning from common
-memory to private memory?
-
-page_reporting_process() walks zones without get_online_mems(), and
-page_reporting_process_zone() checks node_state() once without zone->lock.
-Because NODE_DATA(nid) persists across hot-remove, a dax/kmem node can be
-offlined and re-onlined as private memory while CPU0 holds no locks:
-
-CPU0                                 CPU1
-page_reporting_process_zone()
-  node_state(nid, N_MEMORY_COMMON)
-  (preempted, no locks held)
-                                     offline_pages()
-                                       node_clear_memory_state(nid)
-                                     online_pages() (private mode)
-                                       node_set_memory_state(nid, ...)
-                                       undo_isolate_page_range()
-  page_reporting_cycle()
-    spin_lock_irq(&zone->lock)
-    __isolate_free_page()
-    prdev->report()  <-- reports private memory
-
-When CPU0 resumes, page_reporting_cycle() isolates free private pages and
-hands them to prdev->report(), which may discard their backing and mark them
-PageReported.  Re-checking node_state(zone_to_nid(zone), N_MEMORY_COMMON)
-under zone->lock in page_reporting_cycle() would close this race.
+common_file_pages() similarly walks all online nodes in si_mem_available().
+A static branch enabled only when a private memory node is online would keep
+the O(1) global vmstat reads in the common case.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D27
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D30
