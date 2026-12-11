@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796972735;
-	b=deanth+SG655K5Dw5D1MRE01EdMmrFSvhKJgegn1wPOJh/MpA4yLJ99F2QOrjKTPk2HU
-	 h5t+Z1pgTfP9x4coT0Va14kuueinkyI7vTMEQS6JXKHU1Y3z9pOyFu/lKK65bfxwYNNhO
-	 lQJJfDSbrA9aniu5anFLvZQtx/feo5vlojYT0PzQDnsriQML13yEKC2EosaiyQrahfE9N
-	 HE83TetNp3/Y3iRjFvEXJhzfmoY3NPvp0+YtxUDVS7dHY7oq3FWHX+XmuVqYAB3HFMuy6
-	 P8UOlMQrUv0j1gVSQJfyguD9oPJAORAZoQJSGSNT6W3MDsSEIGObJNNqW6eGlY0xFcg==
+	b=wAbgPG414xdMov4ZtoFTo4/nsGj9EH86q4jmA/tT1UDv8x/T0hVMHAN3wJFjD7PSIWES
+	 hR5ZJGHl6OYjneG7N0cyVDIM63Qirnl9j4sCyRskwB1V9B+XPJ1j07FvvBp9ML+rHdU7b
+	 oOgyr4muNuYxuE9ek8ieorOlgbqK2naaZtHDQFrQLAiNsiUeYThh3JyeJTKizomeO7hxv
+	 6HW4WMoq6U7zWoP8WAKThmTV4ddqct/bkeUZljIIbAIypV1FJZ2Y3KcIYN9CLlwn1vxJe
+	 vbd16gdWPsaukD1bQfuqZJSImLs1dS/foccLSfO7jcjK0kf7sIeMhoT5qQcSRuvG3Ag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796972735;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qeZ1TvsRlR/CyUtIbdZWVDYkQ6HPud7qb67iAYFzraE=;
-	b=zupjgo83N/28Rsm0Q90kI0yZEjs1HsR0OI5AIJpIB7pZrsa0XfgDVaInsdkMpvDMToK+
-	 d80r8zvsD8VMGIBktHYCabjtiih2zjobbaF2ZL9hc0NS1I8Fl2QboBKPEccyD0yyygf/M
-	 aBDYAnHZCSqVM/qCDZXS0d4MbMoUDDoS85NZo+nkVkZAgIyB5UAuE12Kui3gs8YxVRShc
-	 qVcZ0AS/LqZwZxvBtST2HHmhP5hQ1lAwFhQS9JoQ07mE7FCRYn7JjF78to6lZaN1+fEM8
-	 8UukE5apANsRA0pfvaxSypiD4NdAKCLa2Fe0ENEOtjx+e7zuWvqQGhu0HKmqOVdkk2Q==
+	bh=pGe1ECcIdI0guoy+IKfJA4lXaACLX8gSkpPFA2rBv6Q=;
+	b=rKDETEedVHj6mdopoCX258i6LrFL+ztFnDaIFVKYEfHbmtgmuqB7NwHNudvn+xHI5Lj2
+	 0MNBYoCyPFIPQEBcRklNqQN1TZHvxhPWI8XOjA5Kt6i9Sq5OP0yDBeyKQFdSMCYx1PN5z
+	 D7Ha11UoKT3wGwKUgfu5BsB10vphbK4Z+d4GG+hcUcePKdAqpwB1UxR4kw4Ud/+dO6QDf
+	 kJHZJxbmctPVC6JKfYBwxnMv0juS9pZioBHsmBChZz15DunHd0uR146nm085yywzE4jrK
+	 798FGlg6U3G7F2XdD8EEPyK6P6ivxxlM7es/FDSyMKOMenHnWdssA7VgwM1dREIsIcQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IkpU7Mh/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/FUnmd8";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9D160A2608;
-	Fri, 11 Dec 2026 07:05:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FAE060A5BFD;
+	Fri, 11 Dec 2026 07:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkpU7Mh/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/FUnmd8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972734;
-	b=bUIfYv62dLZBgQC9+mSJqBHb7rJxv8dLGPBoUP/DUAp0f+q+Tr77c9hHpiEGxaoLjUln
-	 9A73FTs34SELbV6Yaih4SOmGHYtbKfqiQbLQAMJx397cPlqDTQk4qQgnoVSGrfTBk4RFO
-	 Y/Ps8kIbqH7oUCEgRNa8GR7tZK0QcQEmOWXY8MoopEodifimM9qVY5hb5tEz9Jw9yKbHC
-	 M3k6PiSxVcD7VPQfo/AicV1YdoshhzR3gMZOe5A3IPgr9QExtPrGo5x3EOCBD+WoyJ0i+
-	 /r6+YuDr+cT8FpIPrQmXNZENEZPkAW16em4r7ac5Eg8vBV8tmNtq2CCfZTV6hbkP7zQ==
+	t=1796972735;
+	b=QJDblOHZQ5EIS9G9ywEiZ/MBljsOlMB18+k0Uj/LDhJuHpmb0dMTpMS9ihPTTkypRt4e
+	 8bED7yeM5puvLQ+b8+yrFarDDZS3QOU1/jOXsXH1uF/yWRGYMP3MKLcl2oiI6AT+NK0DI
+	 k1CVyKMlYkzXOc9X8HofQGnIdFUTtGwR67C8Y/Fw1MfnFZnyT5CkzKCZHoPQ+Gh//kxg7
+	 diIZbTjos6byOcbyCZvZ26HgYxBGG0Kprs49hzGa2Ionhs4rObJyYNm37MCgRNpuCRlA3
+	 SvZ76/Uj4JeHB1SbaG73Rkf8KXbzrjFjheD42uPneaG/6bmBLuZcySkzEkK1Mjzgalw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972734;
+	c=relaxed/relaxed; t=1796972735;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qeZ1TvsRlR/CyUtIbdZWVDYkQ6HPud7qb67iAYFzraE=;
-	b=U0equQmAXETuTSExaW/BTLQMTz8VkdI1svrf/JfC+J+pBBEikFX97J/ID3JzbI259EeZ
-	 InTRJ9a7QA1wkPV9LCY4gMttp6Da7cw2VBAEDB45GKipRXzrLOCtgrqMKAu7TXcoUXSgW
-	 G7a7ntE9W6c9it4yo65NmLLsuopqhokcZokbUgKqGTPyY0/Ib0IrtfjeIJsVctoLygMYO
-	 ArRR3gsgJHXZ85XwXSCFthvkcCQVPgrEhtzDq+XJ/6t0Jm784BLMku9byq+XVrgOKykQK
-	 hRUOMWtC1pPxLMSUIKHYvNqo1zjXfeCrzPeWfE+vXckPXPk5s6sST/2tWetCQe0cf7g==
+	bh=pGe1ECcIdI0guoy+IKfJA4lXaACLX8gSkpPFA2rBv6Q=;
+	b=oXFpmN1W76SHNd1oJVw1TKp6OZAfmZ7T06SYaSLf8Zs+2vXQvI8P5eT6Fqm27umh+Yob
+	 fIa/2OWsTjpiWJweCYe5njYa57ECjDemfTmzzidmUsCDwUJ23+I9vT2MzRLn3Ik9wQFkV
+	 RXDRTq0Y0DMh/mANdZZHNLLXf/midRlTv7kC/aAAUG1yf2vxnmQVTRNoipLlo4iYz+hMM
+	 70ACsItyfSgtR8gU3RIWpbjPDn1cgR+ilVKrOPqsB4w4//FAv6eyIef9kysXeQrWx3YK9
+	 GqGSZA/Ew0wGw319g0yqi6BK0+JNFUodOF/LOQLqGYqjo7KYolpiySBwpLglcn+ot+g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6C4791F00AC6;
-	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 984791F00A04;
+	Fri, 11 Dec 2026 07:05:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972734;
-	bh=qeZ1TvsRlR/CyUtIbdZWVDYkQ6HPud7qb67iAYFzraE=;
+	s=k20260515; t=1796972735;
+	bh=pGe1ECcIdI0guoy+IKfJA4lXaACLX8gSkpPFA2rBv6Q=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IkpU7Mh/yQYCRLlFZc0oh9SVM9AwTQDMQP/rw7oycLjxAiFsnn/7ybApUgA+XNFWg
-	 rSUPm2XBIKYLuA+pORIDaV6fs7sxTKamtrigLFEx4FByWK139vhIAUahRY9Ouclggj
-	 Y+uj366jeD+Q1BwyIvEWV06juyGe8hiScRr+uom7Q1GIuufunIllBy3J59MW0IdO28
-	 rgD9u08chIlHYkyQCn9+4oWZ4HELm4OVRK6sBskyOZGg9g9De/ZmqHWFMe1aNNwt9M
-	 hTf+uTVVepjruZPviQ+M9o9rJO7L97su/s1nrFLdDW2l6yMENA01rn0djUI8ZYP8Ec
-	 n0jZesFhJG5Kg==
+	b=W/FUnmd8g8wOL4qHxw9SoKjd9LfmET2BLBjSrgz+XUIdnP2pxIPGiT0MeZ68ouzG6
+	 310wYF7hdvORWfnPcDhJCNPqal+govEFpclI16/jMyFS72yubA/wTVwbMUy+qfKLAZ
+	 sFbZ2nFjwHBrGXxFDq+hlQM3gYTVSC7IV3dwbMecZt2CCgVsfEHt22eaAJiLvBo+1R
+	 ORbS5hYp+0bMmxF0PAk+HayinyhJ41mBWM+EfTsHXMSGJYvoGyGhAkjHKf3gwTj1bY
+	 g82ugndYltrOdgG7CAGFkhvCRlPfXnPSND5i8/U5OWMbMBZGcnXSjRqUHF0n65Vl/E
+	 oYsupvmFpkHnA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5EF5852603;
+	by lkml.kernel.org (Postfix) with ESMTP id 2C419525FF;
 	Fri, 11 Dec 2026 07:05:23 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:04:57 -0500
-Subject: [PATCH v7 11/65] fork: check cached stack locality only on common
- memory nodes
+Date: Fri, 11 Dec 2026 02:04:56 -0500
+Subject: [PATCH v7 10/65] sched/numa: restrict NUMA migration targets to
+ common memory
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-11-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-10-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=1024;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=1044;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=85HHvjnyPIH49dmzYKU40TS078xrVeGlzSFwudcy21I=;
- b=wAUxEYQ5RJuTL7MaInO3qxF2PJJoDJ4/lHURF4r2BRtcxk8EvnEhGRDOw0HG50JxEklPcfFYI
- 19jgawsmgvPCDyfQwN8TlILeSKoc/ALFf0Tr4VAlz7eFlJGX5zicfpo
+ bh=9Z6Lf4blvN+MhTfgkTsgSh46IbP7f9DdJWoSv5FmwUY=;
+ b=hxSRoSUqPsJAyLnTSqH66ZCeE0WvTdgIzpifnnRlEPuzaRt0hVL6T331gDKAEzvzWAR4B1akM
+ ciFqHIftDzDD/RXyL6/G2C94m006cTdLPLOzOMKwDE9wewoo6RdQIFU
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,33 +160,36 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-try_release_thread_stack_to_cache() caches a freed stack only if all of
-its pages are on the local node, unless the local node has no memory.
+should_numa_migrate_memory() refuses to migrate folios towards a
+memoryless node, since the migration can only fail; see
+commit 3fb43636876d ("sched/numa, mm: do not try to migrate memory to
+memoryless nodes").
 
-A CPU on a node outside N_MEMORY_COMMON gets its stacks from other
-nodes, as a CPU on a memoryless node does, so the locality check would
-keep it from ever caching a stack.
+A node outside N_MEMORY_COMMON can have CPUs but has an empty
+__GFP_THISNODE zonelist, so a NUMA hinting fault from one of its CPUs
+would isolate the folio, fail to allocate the destination and put the
+folio back.
 
-Skip the check when the local node has no common memory.
+Check N_MEMORY_COMMON instead.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- kernel/fork.c | 2 +-
+ kernel/sched/fair.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 6d7ca36f2611..9334fcb4a269 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -254,7 +254,7 @@ static bool try_release_thread_stack_to_cache(struct vm_struct *vm_area)
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 8a55571b9719..bb01b6602411 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -2878,7 +2878,7 @@ bool should_numa_migrate_memory(struct task_struct *p, struct folio *folio,
+ 	/*
+ 	 * Cannot migrate to memoryless nodes.
  	 */
- 	scoped_guard(preempt) {
- 		nid = numa_node_id();
--		if (node_state(nid, N_MEMORY)) {
-+		if (node_state(nid, N_MEMORY_COMMON)) {
- 			for (i = 0; i < vm_area->nr_pages; i++) {
- 				struct page *page = vm_area->pages[i];
- 				if (page_to_nid(page) != nid)
+-	if (!node_state(dst_nid, N_MEMORY))
++	if (!node_state(dst_nid, N_MEMORY_COMMON))
+ 		return false;
+ 
+ 	/*
 
 -- 
 2.56.1
