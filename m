@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017329;
-	b=gV3g8Dy06lCV3b2OFTRIn1aZvRttZ92h6OGbWqF+T+ll5hdmnFs2+4J+jX5H0cLAtGlC
-	 mDy4HsloXuw9w8LRHzHkriI0cGlSTTwzF0PCWpVfgJiccrEgKB9onOnQS+byzmuoMb+k/
-	 hvDCtFcfw2crN+x1h4hsRT2CfZiTfLUG3pELsVx4jaHEYASxj87cSRSphpIHrDNfE+0Xh
-	 KS1LhhWkIDiyksAMv0V3cvL+fIuKj5j7d6PnyBhSDFzAMMsKiqquvg+7rbP8wcsiniQAO
-	 QPEy3GlwlTYZifjWxbEfyntNXDCXueC/Eg4ZDYktXNxgC1pJHQFoAsU+44SUIn48cfw==
+	t=1797018032;
+	b=PgBjR8u0iP7LqG9uKRl4t9KWQZivZush1pC3JOFojglf0DSw9Q/uYRR6QFIwqsJGMWgd
+	 2Gts0XDvqKJg+AojimDvOgplngOtHtA2d93xYdHzrS9oUGDVUekvZEUjGYj5hNh1gE5v4
+	 eRflSVZ1+z8fUL5An08bQXvYFk8F2co2evk7AFVUxNUveoJMtkbNXbTzHLxEq7CthLmUR
+	 EjYuoHDMrUAIQw3qo6a6AbNoQNC5Zov54/kDdDsahom0UknNyO/P+D4N2dd60f6AqxWK7
+	 d/9sLBxeb55Rz+w8bPsWoKdzkqc72B8+K6Zpdv3cJUv7taukHb3WiPjUpHUIlQaw6Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018032;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+kpEhbSrQE3H92t3vV5V6ElCuZlvLZxI9wHM14KM54A=;
-	b=5O8l+G7WAxgHpgk2IJzYsg381YEqPD/4q2UTPcZbOkzMxT+YG8QdaIUDlZFN8zzwrOeF
-	 q7hFvXfyDKpRKNFbFqN0m3rpeCTCeICBqi7yTEDvsoXurqHq1IYadUPjwkdaKi+/giBLR
-	 08r4/wvoumV/q1fh/EANp87oD3mEO1bIngAn7/PjGMDGfDBf7x7vx2bkESxa0VId25bVQ
-	 UgDEciGNgJ+/+TkE5F5HzuVL05V09T/+oO4xkVaaJys+EJdwqf22rQ51mIuINvkRs74n+
-	 O+m36kz760JGyYXt44+U7R4D1Jf8RJWwxlyih0pGFtI8wDpFiNfBqwvDkxQbtDW9F8Q==
+	bh=jUKf45pjk4qrn3K1wasPmn4KOPpGywE5gJlnLM3mCns=;
+	b=WrJpZcHhsIzbbUAGaB8fBleSML/atv/8xM+iMFm9utVw0OcAS3tXuf6Ak8XOdggs0kYs
+	 9SbkkYL/ZMvZFyKxq4d1hoeEcFnBxILMM741ad68QN5zTF1tHd3uVieyFBFpwnda0+2Kc
+	 Pr80X5y3okaeAwIeU0nCRlyMn5/5lMn09KyQdkOmI2bt3ehOA2JcY+U4ZPG8Y0yAE75kv
+	 CbnCrECK+nar/dWtwBanNyWLgcUGt5NMghofImy2wdgzcNRzdMjJ5UA9iF52iRitbNU1F
+	 ewpett/nGBmKCAlFRua64+OfZ6XHzCgtYP3YrfZ6MTlfUy6Ms1ib2dkHes2RtpE0CQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/gAjmuj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="baXWs/PM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5F0606A31D;
-	Fri, 11 Dec 2026 19:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7E9606A32E;
+	Fri, 11 Dec 2026 19:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/gAjmuj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF7F1F01562;
-	Fri, 11 Dec 2026 19:28:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baXWs/PM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898621F01563;
+	Fri, 11 Dec 2026 19:40:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797017329;
-	bh=+kpEhbSrQE3H92t3vV5V6ElCuZlvLZxI9wHM14KM54A=;
+	s=k20260515; t=1797018032;
+	bh=jUKf45pjk4qrn3K1wasPmn4KOPpGywE5gJlnLM3mCns=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i/gAjmuj6isX0FLKsVnv3OHSFTH/ClR4ooiy2RbkMq/WjXWO+n9ROTu7C3c2O7qyx
-	 yD1o4p0AFaDG3JMskfAA4cQ/hZ8kNdLSFpx5uKuHRU+UjOyuzIVGmL87g0ndqBoBff
-	 96MY7gHfYPq5EyyI/0a6ZXqBMx2Khg86FmpkHVqnVPLqzdHs7O4JqEks5kQwa47vtf
-	 DZtrmlu7bvTAMRXCV2vgCujUzuCNJEM0yyeWhNhe9ug6XpG868c79fBGczs/Rwabpf
-	 wM9yJkfPxHuH+GydnY1TRdA+FJJNv5qe3fvyTpGVsgQXe4mxEC+ovanrnz3dzlH6is
-	 l2qFKTSbCRL5A==
-Message-ID: <sashiko-outbox-264407@kernel.org>
+	b=baXWs/PMJl7n3Dvx+wJpkHIuXUPuCzRb4hud4xMphaa7wNfWgbuYSpMtiMpYfKpVm
+	 gVgwpnfL6+TwRI0h8wa8g5cfIHon3vwZPBC2S49cv+xfXgPu4AKVISYrsU320p5O0I
+	 oqWIlEfk7us5/RS3VJdQxnTYDCHHQjuM/2cPGEHol5Xtpares8Ub3mOXLr8xNVMhW+
+	 Ze6ys6HRHjhDIV/vHu7qusjj4mo2XVWP5hBjKqTEwIGTescSfXGSxKl6R4UPK9rvVh
+	 lc2xPffQrajLrty40NtSkC3Ia/7C8Uw8KwEXLHnZKlEyBB4JbjELwd0G/7YK/L/z5c
+	 hYVEC4FNHqQAA==
+Message-ID: <sashiko-outbox-264446@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 61/65] dax/kmem: add a private memory mode
+Subject: Re: [PATCH v7 62/65] selftests/dax: test private kmem devices and
+ services
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -83,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-61-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-62-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-61-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-62-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -97,78 +98,167 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:28:42 +0000
+Date: Fri, 11 Dec 2026 19:40:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dax/kmem: unlocked node_memory_is_private() check in
-  dev_dax_kmem_probe()
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] selftests/dax: pn_cleanup() uses return in EXIT trap, hiding
+  restore failures
+- [Low] selftests/dax: pn_unbind_kmem_private() unplugs unchanged kmem
+  devices
+- [Low] selftests/dax: pn_kmem_bind() deletes pre-existing dax_id on
+  probe failure
+- [Low] selftests/dax: config omits CONFIG_HUGETLBFS=3Dy needed for
+  HugeTLB tests
 --
 
-commit c74169ae5760711943a800f4262d91d108929846
+commit 610f4c1d3df198137962a5a5f4511df2ad3e19a7
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-dax/kmem: add a private memory mode
+selftests/dax: test private kmem devices and services
 
-This commit adds a writable private sysfs attribute to dax/kmem devices so
-memory can be onlined as private memory with mempolicy, reclaim, and
-compaction features, and initializes private from the target NUMA node's
-existing memory state during probe.
+This commit adds kselftest scripts and shared helpers to test dax/kmem
+private mode across memory hotplug and verify per-node MM services
+(HugeTLB, kswapd, kcompactd, compaction, and reclaim) on a private node.
 
-> diff --git a/drivers/dax/kmem.c b/drivers/dax/kmem.c
-> index 5ec653bc88f07..237d5bbc2aed3 100644
-> --- a/drivers/dax/kmem.c
-> +++ b/drivers/dax/kmem.c
+> diff --git a/tools/testing/selftests/dax/config b/tools/testing/selftests=
+/dax/config
+> index 4c9aaeb6ceb41..42853ed9e99f5 100644
+> --- a/tools/testing/selftests/dax/config
+> +++ b/tools/testing/selftests/dax/config
+> @@ -2,3 +2,5 @@ CONFIG_DEV_DAX=3Dm
+>  CONFIG_DEV_DAX_KMEM=3Dm
+>  CONFIG_MEMORY_HOTPLUG=3Dy
+>  CONFIG_MEMORY_HOTREMOVE=3Dy
+> +CONFIG_NUMA=3Dy
+> +CONFIG_COMPACTION=3Dy
+
+[Severity: Low]
+Should this also enable CONFIG_HUGETLBFS=3Dy?
+
+Two of the five tests in kmem_private_services.sh exercise per-node and
+global HugeTLB pool sysfs files, which require CONFIG_HUGETLBFS=3Dy.
+Without it in tools/testing/selftests/dax/config, minimal kernels built
+with make kselftest-merge leave HugeTLB disabled and skip both tests.
 
 [ ... ]
 
-> @@ -457,6 +491,12 @@ static int dev_dax_kmem_probe(struct dev_dax *dev_da=
-x)
->  	if (rc < 0)
->  		goto err_resources;
-> =20
-> +	/*
-> +	 * All System RAM on a node is of one kind, so a device whose node
-> +	 * already holds private memory starts out private.
-> +	 */
-> +	data->private =3D node_memory_is_private(numa_node);
+> diff --git a/tools/testing/selftests/dax/private_node_common.sh b/tools/t=
+esting/selftests/dax/private_node_common.sh
+> new file mode 100644
+> index 0000000000000..b30ad9684872c
+> --- /dev/null
+> +++ b/tools/testing/selftests/dax/private_node_common.sh
+
+[ ... ]
+
+> +# Bind device $1 to kmem, adding an ID only if kmem does not match it ye=
+t.
+> +# The probe adds the device's memory offline, as pn_setup() turned
+> +# auto-onlining off: memory onlined as common may not unplug again to se=
+lect
+> +# private mode.
+> +pn_kmem_bind()
+> +{
+> +	local name=3D$1
 > +
->  	rc =3D dax_kmem_do_hotplug(dev_dax, data, online_type);
->  	if (rc < 0)
->  		goto err_hotplug;
+> +	echo "$name" > /sys/bus/dax/drivers/kmem/bind 2>/dev/null && return 0
+> +	echo "$name" > /sys/bus/dax/drivers/kmem/new_id || return 1
+> +	PN_NEW_ID=3D1
+> +}
+
+[Severity: Low]
+Can pn_kmem_bind() delete a pre-existing kmem dynamic ID when probe fails?
+
+If a named device already has a dynamic dax_id on kmem and
+dev_dax_kmem_probe() fails, writing to bind fails with the probe error
+rather than -ENODEV.
+
+The fallback write to new_id then finds the existing dax_id in
+drivers/dax/bus.c:do_id_store() and still succeeds because
+__driver_attach() drops probe errors and returns 0, so pn_kmem_bind()
+sets PN_NEW_ID=3D1 and returns 0 without binding.
+
+When pn_online_private() later fails on $dev/state,
+pn_unbind_kmem_private() writes the device name to remove_id and deletes
+the pre-existing dynamic ID.
+
+[ ... ]
+
+> +# Restore the device recorded by pn_bind_kmem_private(), if any. Every s=
+tep
+> +# must succeed before the record is dropped; otherwise keep it, so that a
+> +# later call can retry, and fail.
+> +pn_unbind_kmem_private()
+> +{
+> +	local dev=3D${PN_DEV:-} name driver
+> +
+> +	[ -n "$dev" ] || return 0
+> +	name=3D$(basename "$dev")
+> +	driver=3D$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null)
+> +	if [ "$driver" =3D kmem ]; then
+> +		echo unplugged > "$dev/state" 2>/dev/null || return 1
+> +		if [ -n "$PN_ORIG_PRIVATE" ] &&
+> +		   [ "$(cat "$dev/private" 2>/dev/null)" !=3D "$PN_ORIG_PRIVATE" ]; th=
+en
+> +			echo "$PN_ORIG_PRIVATE" > "$dev/private" 2>/dev/null ||
+> +				return 1
+> +		fi
+> +	fi
+
+[Severity: Low]
+Should pn_unbind_kmem_private() skip unplugging when the kmem device is
+already in its original state?
+
+When DAX_KMEM_TEST_DEV selects a kmem device whose memory cannot be
+offlined, pn_online_private() fails on its first write of unplugged to
+$dev/state without changing the device.
+
+pn_bind_kmem_private() then calls pn_unbind_kmem_private(), which tries
+the same unplug again, fails, and leaves PN_DEV set.  pn_setup() then
+bails out with a spurious "cannot restore" error (or aborts auto
+discovery instead of trying later devices).
+
+Checking early whether driver, state, and private already match
+PN_ORIG_DRIVER, PN_ORIG_STATE, and PN_ORIG_PRIVATE and clearing PN_DEV
+would avoid unplugging unchanged devices.
+
+[ ... ]
+
+> +# Restore the device and memory auto-onlining, for the EXIT trap.
+> +pn_cleanup()
+> +{
+> +	local rc=3D0
+> +
+> +	if ! pn_unbind_kmem_private; then
+> +		ktap_print_msg "cannot restore ${PN_DEV:-the device}"
+> +		rc=3D1
+> +	fi
+> +	pn_auto_online_restore || rc=3D1
+> +	return "$rc"
+> +}
 
 [Severity: Medium]
-Can node_memory_is_private() race with a concurrent hotplug on the same
-NUMA node?
+Does returning rc from pn_cleanup() hide restore failures in the EXIT
+trap?
 
-Multiple dev_dax devices can share target_node and run probe or
-state_store() concurrently under separate locks.  dev_dax_kmem_probe()
-reads NODE_DATA(numa_node)->memory_features outside device_hotplug_lock
-and mem_hotplug_lock before dax_kmem_do_hotplug() acquires them.
+Both kmem_private.sh and kmem_private_services.sh register cleanup on
+EXIT and terminate via ktap_finished() or pn_skip(), which call exit
+explicitly.
 
-CPU0 (dev_A)                  CPU1 (dev_B)
-state_store()
-  ...
-  __add_memory_resource()
-    mem_hotplug_begin()
-    memory_features =3D private
-                              dev_dax_kmem_probe()
-                                node_memory_is_private(N) <-- uncommitted
-    arch_add_memory() fails
-    memory_features =3D old
-    mem_hotplug_done()
-                                dax_kmem_do_hotplug()
-                                  __add_memory_resource() <-- onlines priva=
-te
+In bash, returning non-zero from a function inside an EXIT trap does not
+override the status already passed to exit, so a failed restore still
+exits with KSFT_PASS or KSFT_SKIP while leaving the device or
+auto_online_blocks unrestored.
 
-Because __add_memory_resource() writes tentative memory_features before
-arch_add_memory() succeeds and restores old_features on error under
-mem_hotplug_lock, CPU1 can observe the uncommitted private state and
-silently online dev_B and the empty node as private memory.
+Calling exit "$KSFT_FAIL" when rc is non-zero would report the restore
+failure without masking an earlier non-zero exit status when cleanup
+succeeds.
 
-Conversely, if dev_A finishes onlining as private after CPU1 reads false,
-dev_B's probe fails with -EBUSY instead of inheriting private mode.
+Also, pn_auto_online_restore() failure emits no ktap_print_msg
+diagnostic, and cleanup() in kmem_private_services.sh does not check the
+sysfs writes restoring pool_before and global_before.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D61
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D62
