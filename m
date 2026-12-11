@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008079;
-	b=0yF0MVIQaY6BBOWTW5fHB0PbI9ULeuZjdvRVkOkKLWDytxm3ksljePVzoCkrnmQXYItd
-	 3pVb0qRtrfm1XwV8WZR3A7Ph76xoCOtoLtouEwS7q/2hXLQi78wUt4+mgnKo9MHnWPuCD
-	 PlrUYGrPFklloxk52hVbElA8Yd3UZa5G4BVNbRb2t/kn7bz+hHCZrP4E519tLyuo8/WtB
-	 JKvW2w2imB7fe9zXSMeR31yIzTskewY5g+Zq5FS7RSfHMOmYy7w70rF+N+YMym+4fn22/
-	 NZESRn1dfyc2xzP8F3lFg9GHnY4FI8ZhFWiIFjXJJJ0ixrtIUA3BDegS4ufQpDn72rw==
+	t=1797008944;
+	b=lEi6Vyi/9b+bRn7CFzSPh670l7yui4YHs2uJJTp8icAxf/PG+al/02skSnK0dm2gmORB
+	 L9H/1d/jGfQJSoHKteDAKk8zgqWqPqm+6xP7Le5FZ/f90ycJk8DZdyGamDh0WrE4y6jry
+	 cPwxD4JWq9tC5gFBTLgdu6Y9LWDAIK88MYWYo0PVA5Ws3QUa/ECVfehYA2mNuwlX1vrSG
+	 vN5wgP6o+VtHMhk21QiWTTyUTC1+FFZRx5EvoD8OfTTVlvdf+OxtLNs6T5Bl072Ak8qQF
+	 HVVBR2mbUiJo1e/ktlDlHL2MYo/hHYJ5K9DUBVxofjApc77njPYIObchrzBEe52QpGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008944;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=R6hhYE3eYP7drLsEo93njebR+fSehGcUXouRrw36seU=;
-	b=yrYo+eDXD316TnTVhabG8KNNUIIaHw882uRJAnZRW10mHRKXjjo9zCkKRxYAA4n1ugws
-	 pO54maQ0+/wmjcAUFjzaTXtcMoz60TlnRV8njGaSPvOSOOBKDPUjYssw+mkyWuUF8kTDe
-	 jl/fgoIQK04ay1Il9/ZGZk4l58FpkY10MZWMcTkSvEpRA8RO/AdsZ+mCgZYkXV95tjBPX
-	 hnhip3iCja5jdOt3DJay7UMy3LO5W5BO6wgpgnK3we3/wZSyTL3OLK9xfOvsBfuhLqqHC
-	 XWV2qrFH71h2LLYnZYp6l0tFwt+s9gKIxesouGcSrHVL8RYslmYasSUwnu3Fo98tfhg==
+	bh=iEC/egP/gLK/QlptinaNIknhE1gwQ+JM/8kKwfIubHM=;
+	b=1GtD1DK+7R3FFm3XCZFBcT+PrUE5G0zwIGSkgVaWPJwUqX/COjLdSDDUGC+Jmn2kORRx
+	 33XLCzkkMev9nG0ZO2jzuYgDScvxUExlB4D/hXpMQeKW9hbdJmPnUObNxvtTBiPtumFHv
+	 4YdxEvUudH3Hy4zmIcuuPYEjxyPhaLCB5UnpGKQBht9eA0a+g490U4PaZCJJzsk+kyyLG
+	 vXW1xr12ibvk1hxgdMv+yFqi3K2vIeq3QUrE4qHx5CNyyEFiCCpIJtYC2gHOVxunad9a4
+	 +MLzCxBHODNshaw9uAwS5Es8IqB4eu1Uy75I9nz68mvL6FRB+XF68U5v8fhv1QeTBGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhfgOCJl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXGtk5AP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2319606A331;
-	Fri, 11 Dec 2026 16:54:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7B2D606A31D;
+	Fri, 11 Dec 2026 17:09:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhfgOCJl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A2D1F01562;
-	Fri, 11 Dec 2026 16:54:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXGtk5AP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76121F01562;
+	Fri, 11 Dec 2026 17:09:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008079;
-	bh=R6hhYE3eYP7drLsEo93njebR+fSehGcUXouRrw36seU=;
+	s=k20260515; t=1797008944;
+	bh=iEC/egP/gLK/QlptinaNIknhE1gwQ+JM/8kKwfIubHM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HhfgOCJloqwamfviJH3RvF8At9xF9OWHwnoTejoSZ6wYbIuUpI48B3c7rOYmgh2cg
-	 WuLX4DuY0MeNLFAl503urPd0QcBHr04d8ZgDdNcA6p1jMwPEC5sErwj3htJvGtYuRu
-	 wxOsXuyPZi6+llqGN/GJGShCs+w0CypKUedZLuOXN6WPnH1cnvvfkxeehuBTzm1arj
-	 q6SVbYC0hKFNZ0RgPUt5L8DlxfuyJT6pf4dM6HUEvF60u4yPfWfIF8YLes+xysHDwr
-	 oUzrDaqqvbXfD6KZLHEReG7JLjPSgZDQc08e5dRvxL+aMPB2zvcz61E4wozUySh2Zh
-	 zATt3LTaOD5yg==
-Message-ID: <sashiko-outbox-264019@kernel.org>
+	b=gXGtk5APsiiBaBmC/nHm/McVj1k8pZ5LLLoUo237eRNn6P2XZGdAblXq3Q2PEg5kE
+	 GlzgFSfNBffVJhSYTlwJSM1O7Oc7OG+uCQpukwOYy2EAVFroCP983eqCVyc4VHcV4i
+	 OggUr3eKrkqQYwfXivTWBF1nh2lTZOZKyXtIuFWjgk0u9ITJjA6PiRU06z1YtfonSj
+	 u2eP99RX1rqedEKHX7w+LPnuHJBoe7Cvguj6uwnNE8F9AEQtl1bpN4kxgCD5Eovm3s
+	 DsGb+J3DA2RyNZkX8LZfuJafrIcpGt9dL6P1NeqjWvi/eJb3LkM0lubrPSexLRxRKA
+	 Jvx28XfBKx3EA==
+Message-ID: <sashiko-outbox-264067@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 49/65] mm/vmscan: keep kswapd's MGLRU OOM kill on
- common nodes
+Subject: Re: [PATCH v7 50/65] mm/shrinker: skip global non-NUMA-aware
+ shrinkers on private nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-49-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-50-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-49-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-50-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,55 +98,90 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:54:35 +0000
+Date: Fri, 11 Dec 2026 17:09:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/vmscan: dead per-memcg reclaimability scan in
-  lru_gen_age_node()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: shrink_slab() still runs non-NUMA XFS/Btrfs superblock
+  cache shrinkers
+- [Low] mm/shrinker: data race reading shrinker->flags before
+  shrinker_try_get()
 --
 
-commit 9dedcabb0f4a7a793181bbf4c55fcb5cbe9c0072
+commit a043dd042654feefe5a8440cd522ad1757c0df05
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/vmscan: keep kswapd's MGLRU OOM kill on common nodes
+mm/shrinker: skip global non-NUMA-aware shrinkers on private nodes
 
-This patch restricts kswapd's MGLRU min_ttl OOM kill in
-lru_gen_age_node() to nodes in N_MEMORY_COMMON so private memory nodes do
-not trigger global OOM kills.
+This commit skips shrinkers without SHRINKER_NUMA_AWARE during the global
+shrink_slab() walk when reclaiming on a node that is not in N_MEMORY_COMMON.
 
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 16e09b04e34f5..86c9589fa08f4 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -4578,8 +4578,13 @@ static void lru_gen_age_node(struct pglist_data *p=
-gdat, struct scan_control *sc)
->  	 * The main goal is to OOM kill if every generation from all memcgs is
->  	 * younger than min_ttl. However, another possibility is all memcgs are
->  	 * either too small or below min.
-> +	 *
-> +	 * The kill is global: the victim need not have any memory on this node.
-> +	 * A private node is a fixed pool whose exhaustion fails its own
-> +	 * allocations instead, so only a common node may OOM kill here.
->  	 */
-> -	if (!reclaimable && mutex_trylock(&oom_lock)) {
-> +	if (!reclaimable && node_state(pgdat->node_id, N_MEMORY_COMMON) &&
-> +	    mutex_trylock(&oom_lock)) {
+> diff --git a/mm/shrinker.c b/mm/shrinker.c
+> index 4fbdade6d2f6d..aa1377be999e0 100644
+> --- a/mm/shrinker.c
+> +++ b/mm/shrinker.c
+> @@ -633,6 +633,7 @@ static unsigned long shrink_slab_memcg(gfp_t gfp_mask=
+, int nid,
+>  unsigned long shrink_slab(gfp_t gfp_mask, int nid, struct mem_cgroup *me=
+mcg,
+>  			  int priority)
+>  {
+> +	bool common_node =3D node_state(nid, N_MEMORY_COMMON);
+>  	unsigned long ret, freed =3D 0;
+>  	struct shrinker *shrinker;
+> =20
+> @@ -675,6 +676,9 @@ unsigned long shrink_slab(gfp_t gfp_mask, int nid, st=
+ruct mem_cgroup *memcg,
+>  			.memcg =3D memcg,
+>  		};
+> =20
+> +		if (!common_node && !(shrinker->flags & SHRINKER_NUMA_AWARE))
+> +			continue;
+> +
+>  		if (!shrinker_try_get(shrinker))
+>  			continue;
+
+[Severity: Medium]
+Does filtering only on SHRINKER_NUMA_AWARE still allow non-NUMA filesystem
+caches such as XFS and Btrfs to be reclaimed from a private node?
+
+alloc_super() sets SHRINKER_NUMA_AWARE on every superblock shrinker.
+Although s_dentry_lru and s_inode_lru are empty on private nodes,
+super_cache_count() and super_cache_scan() also invoke
+sb->s_op->nr_cached_objects() and sb->s_op->free_cached_objects().
+
+xfs_fs_nr_cached_objects() and btrfs_nr_cached_objects() ignore sc->nid and
+report global objects on common nodes.  Private-node reclaim then evicts
+common-node XFS inodes and Btrfs extent maps, pushes the XFS AIL via
+xfs_ail_push_all(), and builds nr_deferred debt while freeing no local page=
+s.
+
+Checking node_state(sc->nid, N_MEMORY_COMMON) in xfs_fs_nr_cached_objects()
+and btrfs_nr_cached_objects() would avoid thrashing common-node caches while
+leaving shmem's NUMA-aware superblock shrinker active.
 
 [Severity: Low]
-Should the N_MEMORY_COMMON check also be folded into the initialization of
-reclaimable before the mem_cgroup_iter() loop?
+Can reading shrinker->flags before shrinker_try_get() cause a data race with
+shrinker_register() and shrinker_free()?
 
-Right now reclaimable starts as !min_ttl, so on a private node with
-min_ttl_ms set, the loop still calls lruvec_is_reclaimable() on every
-memcg while reclaimable stays false, only to discard the result here.
+CPU0                                    CPU1
+shrinker_register()                     shrink_slab()
+  list_add_tail_rcu(&shrinker->list)      rcu_read_lock()
+                                          list_for_each_entry_rcu(...)
+  shrinker->flags |=3D SHRINKER_REGISTERED
+                                            shrinker->flags  <-- data race
 
-lruvec_is_reclaimable() has no side effects and walks memcg swap margins
-and lrugen->nr_pages via lruvec_evictable_size() -> lruvec_gen_size() on
-each balance_pgdat() priority pass.  Initializing reclaimable =3D !min_ttl =
-||
-!node_state(pgdat->node_id, N_MEMORY_COMMON) skips those dead scans.
+shrinker_free() similarly clears SHRINKER_REGISTERED after list_del_rcu()
+and before call_rcu() waits for an RCU grace period.  Because all previous
+reclaim-path reads of shrinker->flags ran after shrinker_try_get() succeede=
+d,
+they were serialized with both writers.
+
+Although SHRINKER_NUMA_AWARE is immutable and writers only toggle
+SHRINKER_REGISTERED, this unmarked load triggers KCSAN warnings.  Checking
+after shrinker_try_get() (putting the reference when skipped) or using
+READ_ONCE()/WRITE_ONCE() on shrinker->flags would avoid the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D49
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D50
