@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972733;
-	b=5DOYa/S0OG9yD7asnWxWsNRO8ODSC0kkjVqRKesy1knnx5V91fCdhWIxgapwiYVVYf3X
-	 x3+EOBvVEarV83lstGnJ95Ar8BwQYHyxJzwIa7wryu2YmShxBS6J+iRLQS4h8mL+mILeZ
-	 t4Z+raOF0fJNwIILax1+G/q3G9u3xL2VLa1UBskpu1BwtsNzEETDVTf+J39/opM7NrF7A
-	 Wf+PSsvp9BSGLa8r39iLgjDVZ0kFILIbVaC03c66GtaraxeIm7FzARKTHx5Q3UzVipvHO
-	 8lo35T/6sbHrU2cs5a79vjJkkvKe1Fk27H8Iy6cgsrV6e/4ydigFdBw9+/Qj9FpVkEQ==
+	t=1796972735;
+	b=KaguyDQctgEUYjL4QmdGVoJEvfgpWG6O2HNwYXdpBh9TIT011d/ht1hL2ZscC8aT3nXN
+	 5ayPg8B+zRFYnWwA8wox4Tdzyj8qBKZpdlujAQ7N0CCatg0W9oAFFANXWvWiPEA9E//Fr
+	 xXYL9nMpkmStu1Qip5IAxd8HsUV3x3273vhujpRA8MBlYhB308XlWHPUHVu2tQ3gRjdX5
+	 2Og1yXASbU9O+3St5ZIe90qvD9T0cOw8wUHwg0OkfkXOmwF5WxF8Wvonnd2K2hzTmvhVe
+	 uG5zIau+NGkw+f+ShSURj1+rFMkXQ6Zri1qF9XtE/D7iVkHEaTO3xqAmxguwtCq/+Vg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972735;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EduEehlvgYCl3otyLDSpnZ3cU+3j5t4Mw03MYL9xhj4=;
-	b=XtC4nPcblJ/9xarGWSgXJ55JTN37PPwJCRfZbk3YbigpuMNvNm0Ll0LuNtBJXDkbZDWY
-	 NF+YLKvua0Y8XFqfD/+ebk184rJlKRfA8ZWr1jY5snkwNRLVKY/9VU/gdf/R63R20XT/w
-	 X/JeHOR3CRhYSRi1GfnlDj29VY2q9uNbqwP7tLB7ya2Cjpj2g1XH1Nv9QD9mmI2MzgLup
-	 mdCh9GvYurr5XjXWwlLcXiXjMDop87KJIF/hYq/nFYMAZbPJrEt+bnnxPDIJQA9UVebTp
-	 NanbDICrOEKOZM62gJAH7+VLvWDssI106C3NCVgCaSn1bhAqfbG9gN72xqKU7cwyWRA==
+	bh=gDsNzDaZ8cuYaVFdBNYO5iSffv4qOcDIiWrAAL1matk=;
+	b=zxIlLaL+ydF18ZEYjpR12/PEOdL1xdNXSfighYk5ctmH9Dddx1XnuYclUB0gbWVzomJm
+	 p2eYGso8sKlVZ6DoAQNfCilJaEdXLmd6T2NWSPx3Kr48xusSS1toJiAB3GX9EgL+iN6xH
+	 EQZ24WLeWteThzKTodh+vWi4pEa+eyrxxEmAxo9I3HC+NuQPYU5BDdlPzXdQGy8mLeGMk
+	 Z/xi1vgQwAOLGC44GIrkF3rqyLE/g4gwl2u8f231Wb61B+8qLmn66fzymSV+iu0Nh1iCu
+	 HAFPdUm2LGsfqEn0Rj9p/GDJ1HUZ0GjlqOSdlN/lDf+Hn5UxOa81P0ln8cYPRNfiMOg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqVBPf5P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGDP0KLE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3E9606A689;
-	Fri, 11 Dec 2026 07:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C9E260A3836;
+	Fri, 11 Dec 2026 07:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqVBPf5P
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGDP0KLE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972733;
-	b=sFmMxI84hd9wgxiUrAuRnysWe6vlVliwedujOfX9fNnDHfH+xeqvzDlbP1LgvM3l1Lw0
-	 n71+JxMR8NEKZa/V2DzxYiVQ1NuQqfrni3VEbwwDeEd7Yt5dji1LWPi0L0CiWxNrB1VAp
-	 xTXP/dKKkMjNoCuMgAiTXLNgVCUQ4oxhStqgJtGB8c9goNdLBfC0IW0GCejermZL09Ooa
-	 bqxqU81Qk1l72hR/hTfRNGVCyM3r3Iol5UzdDAbUgY8ad5tIdE5dXikvJCFe8mlqp1tcP
-	 GdRPTYZDdHfb0vun8EDX+e2CHVDwjfd3+V1ytezn7nkHMrrapSQt3xnk1X9VLpmO1nw==
+	t=1796972735;
+	b=JpT5AXQq1gJej63jfWd+86G1hKKVRwVYsh/meCshv/95pGT1B0z7bfRTyyZUGhg7IHbw
+	 9mgUphyS0KzGfONI/GufSZm+Hh/8YCxRB/+EUVin6cksSkJ9/AiIjSEq5ORlLhipvX21Q
+	 SE/5Dhl75LZB6ATUMmYKp687b5qwGSJdNyx/hJdC3SRmWOaak33twThovw6LbGYEc1x9G
+	 EiX6KWDvekXklbQJGpF63Pz4hbldUcUU3eeuD4yThrRvMu60IFEC/IIL/usE/wUpPjQWB
+	 lEc5bUoSC9cM3lDJUXrcYkphZrZH8Jnx/I0ZBT2/GcP/8S3VEJ+d6/P8EIEBiA/ANog==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972733;
+	c=relaxed/relaxed; t=1796972735;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EduEehlvgYCl3otyLDSpnZ3cU+3j5t4Mw03MYL9xhj4=;
-	b=M/3UDDcy0AL/lLQNXSHfBdEL8W/2irlr1Q4aSWsAKcQmQKqBWQHqEY7XOcf9rC1qUvAB
-	 AZezp3W6ptRlr2nS6bXkr9TYQYp7dRghXffJo/AjLkx8GL55v5e2MZavlYicS2tq2FsIe
-	 73mjfko9kMid1q8SVwgp85wK3dBzjhrRqtIEeZgd63Pp+XOiphHRhEtxYzzya+4Q6nPG9
-	 ZXRhN4+vX2/3U1onnRdhQLbRJDXo32cl26aUSmV7JnE5Ue3oKWOFjZwk+SVXL2WK9poGC
-	 E98v6eb9pLv1MwP3jy1C2K8xjrGkR9q/KmUUVFN4hq8lvEIDmt76pHslhqQvFBuCEEA==
+	bh=gDsNzDaZ8cuYaVFdBNYO5iSffv4qOcDIiWrAAL1matk=;
+	b=AtxCbW1pg5ygkkU0IKZkSrLOg3zlGbDCXvRjjkP9d+mH7Kmo7m9+8rG8oTlIWTtD1cuA
+	 LdbmMIMt9fdsHHzRb/ZuB1e4WXkCf6cJifEahAIJ2rqvv5NVK+UiE7IBcI+xNqOst3RTG
+	 6BJU8ia72q9h57XojK9TF9u438Mex/ypOEjVsOjl76/vXAsypD+P3jzUoIDsSuiam2Gli
+	 AMs60oMzF4MQybntja1bR94sy5/n74TvqcZwO8KZo5dh59kUKnUz2/4Fa6qLoTvTZjSXn
+	 C98yuErbWVYhkNfHONQWH+V8VCN1btnf5AVmCVFyCvGtxybzaxfoNgxF3X9sTZ8I7nw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D85C41F01559;
-	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 222D71F00AC3;
+	Fri, 11 Dec 2026 07:05:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972733;
-	bh=EduEehlvgYCl3otyLDSpnZ3cU+3j5t4Mw03MYL9xhj4=;
+	s=k20260515; t=1796972735;
+	bh=gDsNzDaZ8cuYaVFdBNYO5iSffv4qOcDIiWrAAL1matk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lqVBPf5PqM24G/64a4poS9gI4YUTt0UoBmf0Skq0u705ZQTanASYGlsZFKvNFJ6LK
-	 mTHRZfmHgi20f/LA5WQlEl2814AFKDArWtdJglFtFUkQSfQF72h2keELcTlnK71A9T
-	 es01m8PsUFzvVIXOKlTCqKUrWAlANM5GofNNLwsYNGBZqnAowOLxCnqU9vLli8c7Kk
-	 M6yT1OAPqIR/bLLYlcgy+nhFPCOQ03XXB+1yKnl9Ia/IvBA+FvgJPMLHInn4+w/PiU
-	 cPJi3ytlBMkgcdlJdpxQRyW4zG09gnrt7x0uIvI/8oeYaf++0CfXsjDLxtXhSXEipF
-	 zsJ3VU3BKwelQ==
+	b=iGDP0KLEqdOEKIbnGyZ3rwRW6rNdrun5J2J3MvDIRnH7+wU7kE6ajEdFicmXfj2zj
+	 EAMfbClBtsZJADkV29H/79Ir1n1Ne1nyxvqsTqshAj4ape1SQepkmZwCgCyxYnvewX
+	 M2+P5zzCRkg4K/G/4yCiegINxiZ9uGUQMTfv2I68ygItXuqOIcyb84NycS/3tyKuHW
+	 r+X73xyx5xX3Vq6hTxo787joaT7zflaoF9wAsQLk2Hg7CY0tWQfjuhHNsRSU4j/cnY
+	 ap9g84+4mhI6GpGje/QLHR2Gzuw+7tRgInGzGwUcTs0hB+g+B1v7KqXVHF1wXP77cr
+	 0BYqupB5TRlLg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8F61252607;
-	Fri, 11 Dec 2026 07:05:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8BB10525F3;
+	Fri, 11 Dec 2026 07:05:22 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:04:58 -0500
-Subject: [PATCH v7 12/65] mm/vmscan: restrict reclaim to common memory
+Date: Fri, 11 Dec 2026 02:04:53 -0500
+Subject: [PATCH v7 07/65] mm/memory-tiers: restrict demotion topology to
+ common memory
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -83,7 +84,7 @@ List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-12-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-7-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=2825;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=4041;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=u4Hz6BgokTqZoJ6lb8Ok8AzPWklpxZlr8s2zisPvVks=;
- b=o36j5YNjSSgw5tX91JDvag5CsmizaAnBX/kiAcnp3FjZb2WhQpuqDxMmjoXT0RyMwdUjr/pI2
- eyXIHoS0S/cDBK8d57ggavRoH+KZ3RKUyVRoVdRK/6MlkcXwq8DlQ19
+ bh=Kawcf9tu6ghvhkYGW/Umh8oJnKzIhBKNp2oPp0G5Hao=;
+ b=AyP641iUIqeZHrIRieZfcVbXGNOgSqgCSXXxfgZS2ubOS8j3I/3WBv5k9W6w7HQ29wcIEtTmP
+ JrSp5uy/My0B6xViqMJSZa+DCYjtJ19EcX30uRxTMUQqX6vsJlhxeSL
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -159,93 +160,111 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Reclaim serves the ordinary allocation domain.
+Memory outside N_MEMORY_COMMON is outside the ordinary allocation pool
+and cannot be a generic demotion source or destination.
 
-Restrict it to N_MEMORY_COMMON:
-  - start kswapd only on common nodes, at boot or hotplug.
-  - walk common nodes when MGLRU's debugfs interface iterates or
-    validates nodes, using first_node_state() and next_node_state() in
-    place of first_memory_node and next_memory_node.
+Build demotion paths and the default DRAM performance reference from
+N_MEMORY_COMMON rather than every node that has memory, and do not
+assign other nodes to a memory tier through the generic hotplug path.
 
-Direct reclaim serves an allocation from its own zonelist, so it is left
-alone.
+Removing a node's memory already resets its demotion targets, so a node
+that unplugs and returns outside N_MEMORY_COMMON keeps none.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/memory_hotplug.c |  3 ++-
- mm/vmscan.c         | 12 ++++++------
- 2 files changed, 8 insertions(+), 7 deletions(-)
+ mm/memory-tiers.c | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index 1d3d1792074c..a599fcad65d3 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -1222,7 +1222,8 @@ int online_pages(unsigned long pfn, unsigned long nr_pages,
- 	/* reinitialise watermarks and update pcp limits */
- 	init_per_zone_wmark_min();
+diff --git a/mm/memory-tiers.c b/mm/memory-tiers.c
+index 8eda313cf619..2bf156cb617b 100644
+--- a/mm/memory-tiers.c
++++ b/mm/memory-tiers.c
+@@ -370,7 +370,8 @@ int next_demotion_node(int node, const nodemask_t *allowed_mask)
+ 	 * closest demotion target.
+ 	 */
+ 	nodes_complement(mask, *allowed_mask);
+-	return find_next_best_node_in(node, &mask, &node_states[N_MEMORY]);
++	return find_next_best_node_in(node, &mask,
++				      &node_states[N_MEMORY_COMMON]);
+ }
  
--	kswapd_run(nid);
-+	if (node_state(nid, N_MEMORY_COMMON))
-+		kswapd_run(nid);
- 	kcompactd_run(nid);
- 
- 	if (node_arg.nid >= 0)
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 5f95176f7969..f39a465b4cca 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -6096,7 +6096,7 @@ static void *lru_gen_seq_start(struct seq_file *m, loff_t *pos)
- 	do {
- 		int nid;
- 
--		for_each_node_state(nid, N_MEMORY) {
-+		for_each_node_state(nid, N_MEMORY_COMMON) {
- 			if (!nr_to_skip--)
- 				return mem_cgroup_lruvec(memcg, NODE_DATA(nid));
- 		}
-@@ -6121,13 +6121,13 @@ static void *lru_gen_seq_next(struct seq_file *m, void *v, loff_t *pos)
- 
- 	++*pos;
- 
--	nid = next_memory_node(nid);
-+	nid = next_node_state(nid, N_MEMORY_COMMON);
- 	if (nid == MAX_NUMNODES) {
- 		memcg = mem_cgroup_iter(NULL, memcg, NULL);
- 		if (!memcg)
- 			return NULL;
- 
--		nid = first_memory_node;
-+		nid = first_node_state(N_MEMORY_COMMON);
- 	}
- 
- 	return mem_cgroup_lruvec(memcg, NODE_DATA(nid));
-@@ -6199,7 +6199,7 @@ static int lru_gen_seq_show(struct seq_file *m, void *v)
- 	DEFINE_MAX_SEQ(lruvec);
- 	DEFINE_MIN_SEQ(lruvec);
- 
--	if (nid == first_memory_node) {
-+	if (nid == first_node_state(N_MEMORY_COMMON)) {
- 		const char *path = memcg ? m->private : "";
- 
- #ifdef CONFIG_MEMCG
-@@ -6302,7 +6302,7 @@ static int run_cmd(char cmd, u64 memcg_id, int nid, unsigned long seq,
- 	int err = -EINVAL;
- 	struct mem_cgroup *memcg = NULL;
- 
--	if (nid < 0 || nid >= MAX_NUMNODES || !node_state(nid, N_MEMORY))
-+	if (nid < 0 || nid >= MAX_NUMNODES || !node_state(nid, N_MEMORY_COMMON))
- 		return -EINVAL;
- 
- 	if (!mem_cgroup_disabled()) {
-@@ -8277,7 +8277,7 @@ static int __init kswapd_init(void)
+ static void disable_all_demotion_targets(void)
+@@ -401,7 +402,7 @@ static void dump_demotion_targets(void)
  {
- 	int nid;
+ 	int node;
  
--	for_each_node_state(nid, N_MEMORY)
-+	for_each_node_state(nid, N_MEMORY_COMMON)
-  		kswapd_run(nid);
- 	register_sysctl_init("vm", vmscan_sysctl_table);
- 	return 0;
+-	for_each_node_state(node, N_MEMORY) {
++	for_each_node_state(node, N_MEMORY_COMMON) {
+ 		struct memory_tier *memtier = __node_get_memory_tier(node);
+ 		nodemask_t preferred = node_demotion[node].preferred;
+ 
+@@ -437,7 +438,7 @@ static void establish_demotion_targets(void)
+ 
+ 	disable_all_demotion_targets();
+ 
+-	for_each_node_state(node, N_MEMORY) {
++	for_each_node_state(node, N_MEMORY_COMMON) {
+ 		best_distance = -1;
+ 		nd = &node_demotion[node];
+ 
+@@ -455,7 +456,7 @@ static void establish_demotion_targets(void)
+ 		 * nodelist to skip list so that we find the best node from the
+ 		 * memtier nodelist.
+ 		 */
+-		nodes_andnot(tier_nodes, node_states[N_MEMORY], tier_nodes);
++		nodes_andnot(tier_nodes, node_states[N_MEMORY_COMMON], tier_nodes);
+ 
+ 		/*
+ 		 * Find all the nodes in the memory tier node list of same best distance.
+@@ -464,7 +465,7 @@ static void establish_demotion_targets(void)
+ 		 */
+ 		do {
+ 			target = find_next_best_node_in(node, &tier_nodes,
+-							&node_states[N_MEMORY]);
++							&node_states[N_MEMORY_COMMON]);
+ 			if (target == NUMA_NO_NODE)
+ 				break;
+ 
+@@ -503,7 +504,7 @@ static void establish_demotion_targets(void)
+ 	 * allocation to a set of nodes that is closer the above selected
+ 	 * preferred node.
+ 	 */
+-	lower_tier = node_states[N_MEMORY];
++	lower_tier = node_states[N_MEMORY_COMMON];
+ 	list_for_each_entry(memtier, &memory_tiers, list) {
+ 		/*
+ 		 * Keep removing current tier from lower_tier nodes,
+@@ -550,7 +551,7 @@ static struct memory_tier *set_node_memory_tier(int node)
+ 
+ 	lockdep_assert_held_once(&memory_tier_lock);
+ 
+-	if (!node_state(node, N_MEMORY))
++	if (!node_state(node, N_MEMORY_COMMON))
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	mt_calc_adistance(node, &adist);
+@@ -702,8 +703,8 @@ static int __init memory_tier_late_init(void)
+ 	get_online_mems();
+ 	guard(mutex)(&memory_tier_lock);
+ 
+-	/* Assign each uninitialized N_MEMORY node to a memory tier. */
+-	for_each_node_state(nid, N_MEMORY) {
++	/* Assign each uninitialized common memory node to a memory tier. */
++	for_each_node_state(nid, N_MEMORY_COMMON) {
+ 		/*
+ 		 * Some device drivers may have initialized
+ 		 * memory tiers, potentially bringing memory nodes
+@@ -925,8 +926,8 @@ static int __init memory_tier_init(void)
+ 	if (IS_ERR(default_dram_type))
+ 		panic("%s() failed to allocate default DRAM tier\n", __func__);
+ 
+-	/* Record nodes with memory and CPU to set default DRAM performance. */
+-	nodes_and(default_dram_nodes, node_states[N_MEMORY],
++	/* Record common-memory nodes with CPUs for default DRAM performance. */
++	nodes_and(default_dram_nodes, node_states[N_MEMORY_COMMON],
+ 		  node_states[N_CPU]);
+ 
+ 	hotplug_node_notifier(memtier_hotplug_callback, MEMTIER_HOTPLUG_PRI);
 
 -- 
 2.56.1
