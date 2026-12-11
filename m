@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796972770;
-	b=YeuBvThU9cuMdXWCA7LySM5fIrFESh32pzaIMLDRNs6uKYyhk0lBnV/xK4zzjyoORa4p
-	 XD1hgTGBMsuyOezPFu/N95oqwK9/p0RtbsXJAu3qv2IrlptTbpS4s0ffYj1ksLInJbVRZ
-	 K3wWO/V7YmgrYcpDhrblFz4zTvQl2zrAblCqxNurgstC91MPF1AbCWO9ZsBZtebY40qxK
-	 d2kUYbN1qEtE90M7ixZB11acolhvQA7ovseUZVQcQChrNc2yvQvVB+QE3vWtJeqMf+KJi
-	 qHsSpsuJY9reO9FgPtTE0J0s9DGTMPfHOhd1v9QVxjg/hSPuSrejlUNp/C9kOZpH3ig==
+	b=udvMpXopuWRHiSR5Z/cU3nlTpzaNG4yZRHkj/0f/MH3xmT8IYe9nlAJpsPzwzSlAYnPJ
+	 JaxSbJiLb9MCwNsb/+5MDyEbOfW66v2AhYDaHtzqYaSwplfiqLBetL3KGJbR0OmaQu/dG
+	 hTeKm7oyJyLdtCwK/8gFMtIrM6pFbuzSCFxka33Sd47VFrDfckN6Egb0FABhIeBBIUtuP
+	 n4RZ7VBs0C+Asf2qMAn+4ufUOQmcowNVYvBJbxoCxxDOMnjW0jRczcEgkh7T32AsvOeZ2
+	 V6vkh4qOzwX+g+GdRoAbYbaINKuhYUnmMi4EotEdWo/0KvPlIb6hxasooRVwEO2ZASw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796972770;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=T7ubgBEVggdReNDkQmL8kyW+ykhbqzfRElxNb0RTVLo=;
-	b=cXtHQ6Af7MjfszbwFLw3rikkbzayJVhuysjn0fmXgYHuUj5iEyzNtyBU1owE7Vsx3xoi
-	 fcq27OufxbiUfiyuBl7aI3PvN6G83GOr2u4R/lnKQd8NIetj5VKMWo5pArQSl2yLVq62j
-	 txWlHCnc0XairBQWTE/6xYoF/SaCmXxPmSbmHH+egB9f4sjSLctFouuJR2As0imkQ+OQ3
-	 oqSCyMasFO2mFa/QZRT9eSW/hQBNcM5c63TpnUQBvzV6Arsi0yyMMgqSStFOWzkbnqCV8
-	 +Lqs+MLFtJ7YLXOVnKc0tosfYoTnU3k2iT2CXu1kr9mZ/zYDRYulLsV2R/L9VQBYu1w==
+	bh=VL6VqpeV/zy3vyMZPuHwml8MUqkYBzM05BCrVUylBDw=;
+	b=la/bRSZBRpZdd+VhGDrlsIi9sZqOCqC76q3stxkbpcMhXd50z4MBFaF0muymnTnAcxqE
+	 aTRax9skp1L/e3JHpGIWE4niQLSUHFAzgIyWJ2HOW6Bxb5Fvte91AOMklCMuhhoSwhY+U
+	 BPTIl0fexdLXvW/b9nb8OnWXGUj06GvPSpP9o5XZ7SpB269cQv4Axcswvy/oFxQ3LbuNo
+	 QrdWQr+uoTzyAhi4B4W77bmKs6XdvxEaOopu5jA28QVBr+OlIcQvcw+QF/zvrPjwbdywX
+	 awuFRaxNay9saiyNhYEVOhpQB1IIAaRosY8DY7xWAPEJzIsXqBikhqMaW/dlhuOvNkw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McZeMtP1;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sjo1LyIt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25166606BB66;
-	Fri, 11 Dec 2026 07:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510A160A261A;
+	Fri, 11 Dec 2026 07:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McZeMtP1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sjo1LyIt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972769;
-	b=2Xm3hJSulpzf780uBOh/JXESRefrAWosPj4opkogS+gmDHRtRwJevSeGQqCboZ0ytmAc
-	 u8ZUfkCwHvKxzJA647O/mvPoLzCpQcaSl2tQLiQdVe/2y5z6FwuOnQkAtqw/FRJHllvte
-	 D9QISVoZRZo9v+iN+m2KUYM6UbDQVTfO/dDX5nvloHulvpq9zB7Rs1OPI7D2qOJObdgVC
-	 AFxgc8ism81SXsSuDqdOkNLTkKLB32gvUmCrbWnzF7Ii8N2qUBJDJxzuTGEKgW6SdYWTj
-	 nKVGeC3+MbkAc5OPgdMvbgOHS6w6GzSou+EOmbjTqBwMpyiEw8Get7Aiv5XVQL15Ixg==
+	t=1796972770;
+	b=NcWaqpi4/dIbN4KP2GaFwOpyL7iSwjDwwK7KWJlcr/EkVvpq25oeozwkAhi8kQCEVM+7
+	 SChGSlxcxfycU3bxhEmCPj8PzToBvbx/Wb1xfSbOcMATq1UUSunbTsDzx1XORBqWNUWdW
+	 9w4en8wn3nwKLb8P5Bo22eIvIm6iG/yy3VaAShGUUrAFdn+1wajTN4+imxvzx2+NQjMPk
+	 zeHCpC7ZkDTet6QmWbrXEvVd917DUZ9O8rh2IRtX4L51L2WFVT5nPJfHU4Kw8Jp4GHypg
+	 YXVH63z0jSclh5vgQd7D36fR0MlHV3cIVD1SnB1A5NYFoISGA8cG+xj7HCiZGnBONhQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972769;
+	c=relaxed/relaxed; t=1796972770;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=T7ubgBEVggdReNDkQmL8kyW+ykhbqzfRElxNb0RTVLo=;
-	b=aOBBLwjHuXp5vyEp2FuBbU+96psr/RNafOtYFAVGmPXjVtu7SiUPgtZ/pdimfyFI/udm
-	 CG7Sq1qWPUiIa9oZOVxt8VG427ihOatW3lhE6gtUQG2jl+AeZznUyapsA6IhqrwDRolAh
-	 eyu0+q/TA7/+TP1SyoSZ04Fm01wKqz1x1Ftm2wmMJQDIwmgRoV48654riMC9+L1uM17bD
-	 HmJkfvQrmFBuMsel41Azl+Z2rinhOVHOeaZe/JLLqYWwgiCAA0zJiQ4ASbR574HtKyLSF
-	 3/fgqNe5R9lX9JYNyJE4z10hPjZPrSb9+QUbmqUnPN+kOBWpF4SQIsUsDmN1fIcVb1A==
+	bh=VL6VqpeV/zy3vyMZPuHwml8MUqkYBzM05BCrVUylBDw=;
+	b=1YLcH9+Hb5doLijJbktOfjgOAyVhxe6EcmV6pBOn6msDujaPNu23JZ/wl67PnrudnHw3
+	 PqPTD87Qa4AmuinZOCmL5TGatR16nS3SDn1iQdQBzzTaP098V+ODT8wK5muTceiTjiVhF
+	 OJLLMoLfQqaKt8qHNP0x3HNUJEOj7WPKXd0cb5Mn2FO1EFUKpA/CC4svNpiEfu3CIAg62
+	 bYRcaSvxC8NulyuvEvcck41YZjNTYRnAuk9ZYVMrwjIICaMFI7qhq1D+Pbyaas6V8MJhH
+	 DIfInhYwIPg1ZPqwKf7SH5wfERniQMKDFsDCysQESsQo/0C9tfQJvIbii57BseECzyA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 142AF1F00A22;
-	Fri, 11 Dec 2026 07:05:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 443781F0093B;
+	Fri, 11 Dec 2026 07:06:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972769;
-	bh=T7ubgBEVggdReNDkQmL8kyW+ykhbqzfRElxNb0RTVLo=;
+	s=k20260515; t=1796972770;
+	bh=VL6VqpeV/zy3vyMZPuHwml8MUqkYBzM05BCrVUylBDw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=McZeMtP1EObSOwXu+cKQUqu0AQN4REFnE8sbHrsxq0Z5c7IaLprdvUDiJZHJzycak
-	 K9ST93F9aobUCb0fRwQX/mXFCtVnjsaIz9G7vTe+WhOg5aMKZBVj99gCRdg637IZ8v
-	 Y1hQM1YxOXkrEXNw1HkS2ussqqaP89ctUokzKGvaYTqjNtrF9f3amkoueNrvOpWoDP
-	 HxSkU3HtA/LvnQObk2WUpqw8v1z2UWltZUnxyrseAAa1iivTgTmwJpgaG8GhKT8+91
-	 C6IsfN01FYbIp2BAbtSnLmioNM2Ys9kkfFoc/TifHjzYfV/Q2akgQbbZwAn+zQ/cFG
-	 LLWyEC9MKdL2A==
+	b=Sjo1LyIttpwn1f0FHMT1spglVTlLTq36vj5aw5PPRplpoL2L2JlPDALCPIqBW36ck
+	 kaGAFcS3tcpA7Z4hOt8R4WbRYn34s1Nn21d2IiSrQZdQ+kJREPliqHXwH4Xbx+siPf
+	 zy5Di3fuyx/+wVhzmXD++rUUx1SjBDy6uYmGk0xDMoWTvx+bnwkQKtlPKKaA6ymrnd
+	 KiawqkvX+v1s9EWzoLy8i8CWynNiy+UXnVadE+F2ygP9FFGXrjQVUVT/hOetckpJSm
+	 XUT/V91C1qDrAoMh/pSiILRQ+td6Gs1hoO2V25Ntyjr+zRZuH6Rp59vMLAa3W4SQqy
+	 OgVMWArmD41sw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 471CC5266E;
-	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 68B4B52693;
+	Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:25 -0500
-Subject: [PATCH v7 39/65] mm/page_alloc: refuse contiguous allocation from
- private memory
+Date: Fri, 11 Dec 2026 02:05:35 -0500
+Subject: [PATCH v7 49/65] mm/vmscan: keep kswapd's MGLRU OOM kill on common
+ nodes
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-39-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-49-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=1528;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=1491;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=BXMoa5frRXE+1laBJAmKhA+OCZ46ObGBADfm5IePftQ=;
- b=MqVHDhNRS9FsAzpkxCb+ziWEjwWfFErzOIQ2hc6u+a4mJwd47HLUAFDFSGJV/CTCu6lWrnAw/
- zTJ++ixbcnwA2X0d1j8e8mlEazpJTVgZmuPKiFcdbI1ONPoph2uzxXI
+ bh=9b8o+dUo8zVRQemvojlJpCebCkfD6z5CJ/jvi0SUf7k=;
+ b=I1pbT0voxKEXCOsxCnha3bs+XZYBa46vlRDl/cLWWr3NFHywadcoLHunWErREedE2zvyxpGh8
+ Pc7m9OR1+NmA8aPDv6SE4Q+aN3/umFARwO4A9/TaNPBcV/d6fUQ8HEw
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,44 +160,41 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Exact-PFN contiguous allocation bypasses the zonelists and can invoke
-compaction and reclaim.
+Private nodes that permit reclaim are about to run kswapd.
 
-Reject a range on a private node with -EPERM before isolating any pages,
-and document the error.
+With MGLRU and min_ttl_ms set, kswapd invokes the OOM killer when every
+generation on its node is younger than the TTL. Its oom_control names
+no zonelist, nodemask or memcg, so the kill is global and the victim
+need not hold any memory on the node.
 
-If a user of private ranges shows up, alloc_contig_range() can grow an
-ACR flag or an exported api for private allocations.
+Exhaustion of a private pool fails its own allocations instead. Gate
+the OOM call on N_MEMORY_COMMON without changing aging, reclaim or
+memcg OOM handling.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/page_alloc.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ mm/vmscan.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index b7ab5bb7591d..c6dea4756ac6 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -7379,7 +7379,8 @@ static void __free_contig_frozen_range(unsigned long pfn, unsigned long nr_pages
-  * free_frozen_pages() also could be used to free compound frozen pages
-  * directly.
-  *
-- * Return: zero on success or negative error code.
-+ * Return: zero on success or negative error code
-+ *         -EPERM if the range is on a private memory node.
-  */
- int alloc_contig_frozen_range_noprof(unsigned long start, unsigned long end,
- 		acr_flags_t alloc_flags, gfp_t gfp_mask)
-@@ -7410,6 +7411,9 @@ int alloc_contig_frozen_range_noprof(unsigned long start, unsigned long end,
- 	if (WARN_ON_ONCE((gfp_mask & __GFP_COMP) && order > MAX_FOLIO_ORDER))
- 		return -EINVAL;
- 
-+	if (node_state(zone_to_nid(cc.zone), N_MEMORY_PRIVATE))
-+		return -EPERM;
-+
- 	gfp_mask = current_gfp_context(gfp_mask);
- 	if (__alloc_contig_verify_gfp_mask(gfp_mask, (gfp_t *)&cc.gfp_mask))
- 		return -EINVAL;
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 16e09b04e34f..86c9589fa08f 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4578,8 +4578,13 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+ 	 * The main goal is to OOM kill if every generation from all memcgs is
+ 	 * younger than min_ttl. However, another possibility is all memcgs are
+ 	 * either too small or below min.
++	 *
++	 * The kill is global: the victim need not have any memory on this node.
++	 * A private node is a fixed pool whose exhaustion fails its own
++	 * allocations instead, so only a common node may OOM kill here.
+ 	 */
+-	if (!reclaimable && mutex_trylock(&oom_lock)) {
++	if (!reclaimable && node_state(pgdat->node_id, N_MEMORY_COMMON) &&
++	    mutex_trylock(&oom_lock)) {
+ 		struct oom_control oc = {
+ 			.gfp_mask = sc->gfp_mask,
+ 		};
 
 -- 
 2.56.1
