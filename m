@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986944;
-	b=tNWgiZpteXUzpeyOL0qPcrmkn+ZjPdrNJF4ybyV+DfS9x/tggivSt4sMPB9nOKhdZQH8
-	 Duo/01C/WEVd6k9JLL38/z/bUavSftRxQpVEBA/sr2UKgmCXd9urbAUrM8j2c60Hs47XW
-	 nLcWqTjd4VtiVBOvfMylTTk9XubzQBethivVeWbx9jRIQXoNa0qw9F+vE5BryPvNrlM10
-	 1xhZAw/i8OSR6xdZ+W5YZKjaG9yfWLF1Ne5z+LE5vMvbHPtjC81n0tDdUBjtNmTEKTPza
-	 0xhm7Ok/ixInBhfJuPCbroRJrZAA2Axm5zC/fgY43QYL8qRvCa2FTudvSb1sA9Hv1Sw==
+	t=1796988131;
+	b=XLgjydPOQHBgYpaG1VLFQo0xXKD9wZN+zy/XsteMWjg6lOldpYQ2VWdT5M7h6qMs99O+
+	 K8SAqdCQbQBWPOSWHPyjzNwW6jTkjasQTbCN5PUxfULghLiEHhSHJxukxjUmlzN9qKejw
+	 nTC3IBtJS3Bu4XBvGc+PDlEmk+PaGhh0nk5UGyq/G8U69kEI3IGoDG5hNtRDRF+v8CSdf
+	 dJ/TtF2Pfnb4aavSsPmQBVkp5PMhm6hGNTDN2PzOzwSWt6YUA7ms/qq8UXCJBJprbOOLS
+	 PwpyUTckcc06HSrckx14WzMMqClaEt9S818bgpCusNk5A+WWHNEglo0/VMR9+dyIYiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988131;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VeR4HbzbdYaH+rFNxodG89E4HyPC2VBmg5ZxQGl3v3A=;
-	b=wRxrlDTbUyV57vYcYmUIVmMCuCwWnwoTkEiS6hKpKkF52bJcYIP3q/6rexKI1GuYHACI
-	 yBXJUym1PK+N+1NBuef1aYsPlaHsdC3r4Znv19oWnEUPotes3CPQuqxd1x2LvSbPTdDo+
-	 1+/l3N06WCtB3qGP0s/QwGUUWPPCDHtac5mT8Ln/AI+KSdNiiIMnBuA9HuMpTToq+K7/A
-	 69EWxX38m9XLZePwGeUdEkZ9snyOrX72M1g2QCNHdr6MFAPVv6YTNOmiVwthdNqgVSPYU
-	 AQCz4v5cBGTEvSkHS9ph93CKntzYqkUjKrQaWYpkW1HW+XBq99dK2fWlygFu1FoE79A==
+	bh=Kdq5CjfZbnIz3PRPjo4yuZpNA65qJ5E93MItdeBjW7w=;
+	b=145gS67kcIowfDZ8JGgEoSFEgyGHf6EEJn5AmGr2Vm+3ltsIo0WGb4QnkqUseyFbbxAY
+	 qyeXzVQEWONt7ko2m/iKXXzZmOKGlMtVB8rplONaZpMrUk3LTF4BE0wd633FYPb4QJXZT
+	 p1VwqkHQO7FZgPJQxLMaglOaLce+kSkgwKR1+0wu8MT9uagJgI2gBuu+bxh2JwWycCX+2
+	 Pb2o/cfw3ClsbFa5iUW2OAWHKejd5NbDR5fymJo2NTAJeD5BQjWiwMx+niR8Rxx5xv+Hv
+	 XuT8bmuns/YBTfMzjXOk7/VMJiT4DYU+IRmmSyI/VHNS1NywxsnzWdiBpKubGG6ggaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2ywM4P1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyZ4s0le;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EB1606A31A;
-	Fri, 11 Dec 2026 11:02:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F14C606A31D;
+	Fri, 11 Dec 2026 11:22:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2ywM4P1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77C981F0092B;
-	Fri, 11 Dec 2026 11:02:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyZ4s0le
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 219C41F0092B;
+	Fri, 11 Dec 2026 11:22:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796986944;
-	bh=VeR4HbzbdYaH+rFNxodG89E4HyPC2VBmg5ZxQGl3v3A=;
+	s=k20260515; t=1796988130;
+	bh=Kdq5CjfZbnIz3PRPjo4yuZpNA65qJ5E93MItdeBjW7w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E2ywM4P1VlpXcehrp8iXKmCh9bH6/ovWg7JNfbiJZ7OGwJeMglJDxz5IQ/P2OUdNe
-	 7fcy+4t/v95b/BvA0HChjNVjVDZFTD1zjtV1aOQjX9Jl3bVkuZNJwG12oHeCY/iESH
-	 vj3X9bpOD9SA/0cvCMIO6EQEBYmryl4Rlc9hOS2trrV5nj5XgcVU9bQnCgzj9zezu7
-	 Rqm1XpuuJVWU9nGqWiFvFFs/6oqdG7BSDNjaNMmEagNbFsfpvpQEU04BOEa1ZJ/MOh
-	 gEt5dOAABvFXiBaD32c3LXGZGghzkMIOaksQOz1fc9kcVL0wU+SjyivYbe+1wZHRLE
-	 kRX31f6fS+76w==
-Message-ID: <sashiko-outbox-263200@kernel.org>
+	b=TyZ4s0leXi661FU9GtxYiMkI/qIEwTG4MRvoTMf3eEnWcsXEo+G+iE8SozKt+wRJ5
+	 wg+Bfd1qoRh1bjCVF4WDhJU+LqLNQe1lNR5ziXp3aoNRL5sSNcQi4EwSa9e1YklnsO
+	 EfbZQuhH3EjGbOm3xILoiVhqCQ/NU7F0VV+C+5tLmoPF64ZD01DLp0aabRsurrXKhR
+	 3UQNsv2ZIhoGr+l6uN0F0dXM3xl+eIwdKvBc8bBcyyNTdZSwXkBXaVhgpCAinv4DFE
+	 czC90E4C+vhHsCqW7NUz7wVji2XUrOz1z2MAl00YokVzd4l0WX7c/jIs/nbz92Jy04
+	 /OrRRFzh8zsiA==
+Message-ID: <sashiko-outbox-263253@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 21/65] mm/khugepaged: restrict collapse to common
- memory
+Subject: Re: [PATCH v7 23/65] mm/damon: restrict DAMON-native folio
+ operations to common memory
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-21-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-23-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-21-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-23-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,64 +98,60 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:02:19 +0000
+Date: Fri, 11 Dec 2026 11:22:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/khugepaged: PMD file folios bypass
-  folio_is_common_memory() check
+- [Medium] mm/damon: check N_MEMORY_COMMON after folio_try_get() in
+  __damon_get_folio()
 --
 
-commit 0a08ff5c567f123e7baaa9939e35a6f8c40f861b
+commit 27a04510e6f5814cb0fa00c77afb06df1364c99f
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/khugepaged: restrict collapse to common memory
+mm/damon: restrict DAMON-native folio operations to common memory
 
-This commit restricts khugepaged collapse to common memory by replacing
-the zone device checks with page_is_common_memory() on anonymous paths
-and adding folio_is_common_memory() checks in collapse_scan_file() and
-collapse_file().
+This commit restricts DAMON folio acquisition in damon_folio_acceptable()
+and DAMOS virtual-address migration isolation in
+damos_va_migrate_dests_add() to folios on N_MEMORY_COMMON nodes.
 
-> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-> index cad9cb7b39ad9..f9cc855e46660 100644
-> --- a/mm/khugepaged.c
-> +++ b/mm/khugepaged.c
-
-[ ... ]
-
-> @@ -2397,6 +2397,12 @@ static enum scan_result collapse_file(struct mm_st=
-ruct *mm, unsigned long addr,
->  			goto out_unlock;
->  		}
-> =20
-> +		/* A folio may have been added or migrated since the scan. */
-> +		if (unlikely(!folio_is_common_memory(folio))) {
-> +			result =3D SCAN_PAGE_NULL;
-> +			goto out_unlock;
-> +		}
+> diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
+> index c20b69658a38d..29bccc1415356 100644
+> --- a/mm/damon/ops-common.c
+> +++ b/mm/damon/ops-common.c
+> @@ -17,6 +17,9 @@
+>
+>  static bool damon_folio_acceptable(struct folio *folio, bool monitor)
+>  {
+> +	if (!folio_is_common_memory(folio))
+> +		return false;
 > +
->  		if (!is_shmem && (folio_test_dirty(folio) ||
->  				  folio_test_writeback(folio))) {
->  			/*
+>  	return folio_test_lru(folio) ||
+>  		(monitor && folio_test_hugetlb(folio));
+>  }
 
 [Severity: Medium]
-Can a PMD-order file or shmem folio on a non-common memory node still
-bypass this check?
+Should the N_MEMORY_COMMON check happen in __damon_get_folio() before
+folio_try_get() rather than in damon_folio_acceptable()?
 
-Earlier in collapse_file(), is_pmd_order(folio_order(folio)) returns
-SCAN_PTE_MAPPED_HUGEPAGE before reaching this check.  collapse_pmd()
-then calls try_collapse_pte_mapped_thp(), which never checks
-folio_is_common_memory() after locking the folio.
+Unlike ZONE_DEVICE, online private memory returns a valid struct page from
+pfn_to_online_page(), so rejecting it here makes __damon_get_folio() run
+folio_try_get() and folio_put() on every private-node PFN lookup.  That
+speculative refcount churn can also race with folio_ref_freeze().
 
-If a PMD-order folio is inserted or migrated onto a non-common node
-after collapse_scan_file() ran under RCU, or if uprobe_write_opcode()
-calls collapse_pte_mapped_thp() directly, the PTE table can still be
-retracted and a huge PMD installed.
+In physical-address walkers such as damon_pa_pageout(), a NULL return also
+falls back to PAGE_SIZE stepping instead of folio_size(folio), turning a
+2 MiB THP into 512 iterations and 1,024 atomic refcount updates without
+cond_resched().
 
-Moving the folio_is_common_memory() check before is_pmd_order() in
-collapse_file() and checking it after filemap_lock_folio() in
-try_collapse_pte_mapped_thp() would close these paths.
+Because private nodes are registered as System RAM and damon_pa_young()
+reports them as not accessed, cold-memory DAMOS schemes repeatedly
+prioritize and scan them.
+
+Checking node_state(page_to_nid(page), N_MEMORY_COMMON) on the online page
+in __damon_get_folio() before folio_try_get() would avoid the refcount
+churn.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D21
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D23
