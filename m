@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995141;
-	b=KK4WU2CNKDttddEFPRyl+wuYoBJfqnIzAi4OnTuXg9qOeZzrDh0Pz2d4UKEwSITP0pEX
-	 yN8yIUFr/2LLsAA4wArNIbAx49GpvjoWGcFWzEedVf+4aloJvgC4rs616kNldrUdP3icM
-	 FfNwOa89Pk71D+/blbP14GByp6l7uMjOi9Zpn+5NENfuA3lp7dTdofT2fvmwjEqjV4gTT
-	 8i2Y+DDCN/k6X/LHd1pRVxgSCUgVcrbvMwvMtrmwoZpx85LjJoTTCxFToPeUZ04Jz0KAr
-	 HuP+7c+5GPtmkA4goYu748sHfH+Mn+Y0FwDytsDnPSViuFLgaiK5pgv90LdhVv6eMgA==
+	t=1796996221;
+	b=tuOaocOiMMBTYwtlYzzu+EHdzmF272rexddFKhznsY+JUXwDCSs2mhXUSmtQyU/rSg0e
+	 rOAA3Rg/QEeIktD6xj5ucC/1zFDmTMY26gV3r2QCwSwSDHZsxuv99v/096Pi10S86VaWR
+	 KuQD2Sx3Z1AWX5w3I/8SLOIUmnvhURc8+wZSiWCXFpUttXNYhUxR5ipvxIcKvVVf+nYX5
+	 W0h4Qfm+Q+JQPKMKu/joz63H3T4EBFrz2ghEsgcWjBcVGo5BBxfIj0EG6LIAIfeSAYT3S
+	 EPf8K5weBHBRikDfp4j1pVbsprEO7xC8FUZKxqa1UEY3CMFVgyWJ/rc8siDUw5fz4Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996221;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=w6ryxGndIu1HreN7MpZA4oAHwxKTRjeoSsPmMWgEq+Q=;
-	b=E7+28ZPxEgBZZlbr2Z1imXaLqpw8aZ+GJAERdf3ltl9ekeAhLDqLa/lefrl8jWYQdDRT
-	 tcD81CBL6+nhai7BSfEtW933B482+J4//ME9NVZ9QKDQbhfYpQ6+LwDMV5SyyyouksikH
-	 kA40YKlVY5Nuqi97N5bxqEEaVquHECOu8wgI/F60daKDZNIcYUGPT1rAU91yR/0eWoChL
-	 7+V9WKhyQsBwg/txDGw8cRODfM0a8oeby28P6Vs6xmNhp7d7q0Z8gKYxrjDKN6qGBG8NM
-	 zEZfDkjJgUV3zKRzqegzQHSxy1LPHZZusTmSm4POSSFq1QlaI5Lu7ona7QHMQZE+YNg==
+	bh=iCWZOoVWOGX2QArRuWEIg0iWuEd9fM/Z5wRhtlszQ8o=;
+	b=X0z9hxylUGoanz8MJmCRAFcls+Y5zgWR+7Qfkxb2paWmj4+HBHUUl2ylyX7PbmykQarV
+	 fu+6LvDFCRgeuRferCCxM/fmn2axwZO9Oa7OqWCUrmBCcsc6r061OIfCyc3mnMRSTwXYJ
+	 7T740pUtyOHnOWxbhEaVZdaoTuFqyVfqYlPlgZkxaiDM2ya07OD4f4i7g8JjiNFYhaZ70
+	 NH1effbsgYkNFLIsdWJDRSavTI+CyFfuep0MJJAo9D1MNZ1oakaDXSanjxl/w6JYqIfZU
+	 MxPXuCEh3oUErS/eA+oJBnIE6WiX0RRNPwbHsLe7dcpw6TS+vv8w8Q6M7A2O1XIumng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="duXJk/h/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYu4S9Iu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA1D606A31D;
-	Fri, 11 Dec 2026 13:19:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3908F606A682;
+	Fri, 11 Dec 2026 13:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=duXJk/h/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3BC71F0093B;
-	Fri, 11 Dec 2026 13:18:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYu4S9Iu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98ACD1F0092B;
+	Fri, 11 Dec 2026 13:36:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995141;
-	bh=w6ryxGndIu1HreN7MpZA4oAHwxKTRjeoSsPmMWgEq+Q=;
+	s=k20260515; t=1796996220;
+	bh=iCWZOoVWOGX2QArRuWEIg0iWuEd9fM/Z5wRhtlszQ8o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=duXJk/h/Q5Yl0FSg8qN1MMYZ1afaLaTjup5g3en5XhYZxamxBBe1wx4UbmqLx5AZi
-	 Xjo8DNoNhPUJnKGZ6ucNXEfuZng88o901XknzYMp1/4YlGUzn4s4q99pxSqTzqOkYj
-	 0onNeVC25SlD7aVWJjnPvMZIiEf2U4WZFQnIPzxNpeD5Y3QK1EKchFDzuzc522jmMs
-	 a3qNG482+LwaEvPqoxnl2pekrTp1UeKjvVVW0o+VB3DQHrOgg9lMpxFE34qw9UCGAZ
-	 7ngaA9+Uqc/F4pRgaEwLvqanDekXX5a47NNmSXOIKBE0cndLzSoiEcCr1H8frAgV8U
-	 bkBuMY1MHQo3w==
-Message-ID: <sashiko-outbox-263488@kernel.org>
+	b=fYu4S9Iu7B8IRS1Y67vL8TI+hHSla82c+Kx+jsmP+VvvhaJRNYlwzHuGe5k1upfjF
+	 eplvPIJDo3P7XdOVO/srXuqjwp2SbqAJRKqCL9jQUuUwIhcy0zp7ueM5QgHwNt8jxV
+	 1TCcJ6cHQV/hLbbEd8NiEHrVPADbjlcDQzg+qTZtkutY5LionK/d5t+nCy9WuPRE41
+	 Ovch7wz2H/Z7avRvkEqwdGDIrplWYta8pskDu9/+G/iB/xyAuaisWZTt/UvULmZ6qC
+	 951cVG3ldCPasXolBgXQrzus7LVPK5HNYMOMiWX73eKJGD5RLDIC331b7iUD7atmH+
+	 PoKNHq9iG31wA==
+Message-ID: <sashiko-outbox-263530@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 34/65] cgroup/cpuset: ignore private nodes when
- matching OOM victims
+Subject: Re: [PATCH v7 35/65] mm/mempolicy: don't rebind policies onto
+ private nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-34-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-35-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-34-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-35-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,87 +98,83 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:18:57 +0000
+Date: Fri, 11 Dec 2026 13:36:46 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] cgroup/cpuset: OOM panic on hot-unplug in
-  cpuset_mems_allowed_intersects()
+- [Medium] mm/mempolicy: mpol_rebindable_mems() misses offlining private
+  nodes
 --
 
-commit b7733aeaabd7cb7d94773cf01abeff26581dd09b
+commit 6625d4e410249a3cbe91b5887aaccfd78a53f18d
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-cgroup/cpuset: ignore private nodes when matching OOM victims
+mm/mempolicy: don't rebind policies onto private nodes
 
-This commit restricts cpuset_mems_allowed_intersects() to common memory
-nodes so that private nodes shared between cpusets do not make unrelated
-tasks eligible as OOM victims.
+This commit excludes private nodes from the nodemask used when recording
+the remap base in mpol_set_nodemask() and when rebinding policies in
+mpol_rebind_policy().
 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 8be1a555d16bb..8811ded41f490 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -4647,15 +4647,18 @@ int cpuset_mem_spread_node(void)
->   * @tsk2: pointer to task_struct of some other task.
->   *
->   * Description: Return true if @tsk1's mems_allowed intersects the
-> - * mems_allowed of @tsk2.  Used by the OOM killer to determine if
-> - * one of the task's memory usage might impact the memory available
-> - * to the other.
-> + * mems_allowed of @tsk2 on common memory nodes.  Used by the OOM
-> + * killer to determine if one of the task's memory usage might impact the
-> + * memory available to the other.
->   **/
-> =20
->  int cpuset_mems_allowed_intersects(const struct task_struct *tsk1,
->  				   const struct task_struct *tsk2)
->  {
-> -	return nodes_intersects(tsk1->mems_allowed, tsk2->mems_allowed);
-> +	nodemask_t shared;
-> +
-> +	nodes_and(shared, tsk1->mems_allowed, tsk2->mems_allowed);
-> +	return nodes_intersects(shared, node_states[N_MEMORY_COMMON]);
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 0e06273efd80b..bc8c07bf540ce 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
+> @@ -418,6 +418,18 @@ static int mpol_new_preferred(struct mempolicy *pol,=
+ const nodemask_t *nodes)
+>  	return 0;
 >  }
+> =20
+> +/*
+> + * Policies are rebound over the cpuset's nodes other than private ones.=
+ A node
+> + * removed since the remap base was recorded keeps its position.
+> + */
+> +static void mpol_rebindable_mems(nodemask_t *dst, const nodemask_t *node=
+s)
+> +{
+> +	nodes_andnot(*dst, *nodes, node_states[N_MEMORY_PRIVATE]);
+> +	/* Cpusets keep common memory in every effective mask. */
+> +	if (WARN_ON_ONCE(nodes_empty(*dst)))
+> +		*dst =3D *nodes;
+> +}
 
-[Severity: High]
-Can intersecting with node_states[N_MEMORY_COMMON] cause an OOM panic
-during memory hot-unplug?
+[Severity: Medium]
+Can mpol_rebindable_mems() fail to strip a private node that is being
+offlined?
 
-When a cpuset's last common memory node is offlined, offline_pages()
-clears it from node_states[N_MEMORY_COMMON] and rebuilds zonelists before
-updating tasks' mems_allowed (and cpuset v1 defers migrating tasks out of
-an emptied cpuset to a workqueue via cpuset1_hotplug_update_tasks()).
+In offline_pages(), node_clear_memory_state() clears N_MEMORY_PRIVATE
+before build_all_zonelists(), kcompactd_stop(), kswapd_stop(), and
+node_notify(NODE_REMOVED_LAST_MEMORY) update cpusets.  Until cpusets catch
+up, nodes_andnot() against N_MEMORY_PRIVATE leaves the private node set.
 
-CPU0                              CPU1
-offline_pages()
-  node_clear_memory_state(node)
-  build_all_zonelists(NULL)
-  kcompactd_stop() / kswapd_stop()
-                                  __alloc_pages_slowpath()
-                                    __alloc_pages_may_oom()
-                                      out_of_memory()
-                                        select_bad_process()
-                                          cpuset_mems_allowed_intersects()
-                                            <-- returns 0 for every task
-                                        panic("System is deadlocked...")
-  node_notify(NODE_REMOVED_LAST_MEMORY)
-    cpuset_handle_hotplug()
+With common nodes 0 and 2 and private node 1 being offlined:
 
-In that window, a __GFP_HARDWALL allocation started after
-build_all_zonelists() passes check_retry_cpuset() and
-check_retry_zonelist() and enters out_of_memory() with only the offlined
-node (and any private nodes) in current->mems_allowed.
+CPU0 (offline_pages)              CPU1 (set_mempolicy(MPOL_BIND, {2}))
+node_clear_memory_state(1)
+  clear N_MEMORY_PRIVATE bit 1
+  clear N_MEMORY_COMMON bit 1
+build_all_zonelists()
+kcompactd_stop() / kswapd_stop()
+                                  mpol_set_nodemask()
+                                    nsc->mask1 =3D {0, 2}
+                                    mpol_rebindable_mems()
+                                      cpuset_mems_allowed =3D {0, 1, 2}
+                                        <-- keeps offlining private node 1
+node_notify(NODE_REMOVED_LAST_MEMORY)
+  cpuset_handle_hotplug()
+    cpuset_hotplug_update_tasks()
+      mpol_rebind_policy(pol, {0, 2})
+        nodes_remap({2}, {0,1,2}, {0,2})
+          pol->nodes =3D {0}  <-- policy shifted from node 2 to node 0
 
-Because current->mems_allowed has no bits in node_states[N_MEMORY_COMMON],
-cpuset_mems_allowed_intersects() returns 0 for every task including
-current.  select_bad_process() then finds no victim and out_of_memory()
-panics the system, even on systems with no private nodes.
+Because mpol_set_nodemask() records node 1 in pol->w.cpuset_mems_allowed,
+the subsequent hotplug rebind sees {0, 1, 2} !=3D {0, 2} and permanently
+remaps the policy from common node 2 to common node 0.
 
-Would masking out node_states[N_MEMORY_PRIVATE] with nodes_andnot() and
-returning !nodes_empty(shared) avoid rejecting just-offlined common nodes
-while still ignoring online private nodes?
+In the same window, a concurrent cpuset_attach_task() or update_nodemask()
+can also pass a stale effective_mems mask to mpol_rebind_policy() and
+rebind a policy onto the offlining private node.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D34
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D35
