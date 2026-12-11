@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010164;
-	b=gAJHmz+6fYSZw300WEYjbQQH5Xs0oZtFCJT3LSJYMm0DYkWRW10C4iFA94I0vdfGBOQt
-	 wUGb3jfjIdNzB+t05IFoDcrhvVY6B6VX8dVgQmcJ/yOXTwqHrTcwyOBCfu8xrE/+iaOAj
-	 sWJrGF6K5VsJipeDoeZXCPpWbC0jANDATCcgVD9MVX9cDwgYdIWOr9NZyQ+50RFRFZRbt
-	 m+WsImb1pGDAb2p2NRwSvUpt8rq7JzYQUhZ+458tt/el5U22rOvtDy0Nzs/wYchjhPygk
-	 16kEuwLnI9Br4OeLsrVZeOSvjOrCfDHvRGmr6+5ECoUaPbnkpR0NC60G8u0k1v1CSDg==
+	t=1797011093;
+	b=0koAklMKSz4FzkUiHaX8vhTfg6J/oKuElmh05Q3aBR1jCgHSwwJ90DwzUyCszUTxBeMP
+	 cYLPjd72RtnYipHIobCHLIps2xLv2v1DEVS249EPM4sJT7BslQc2wnAcCvQoyc8xfWqCt
+	 tK0w/vdzEtEuH6NHjyboqnUKAmc/3JIP8LbHGKj5yxpkex7QJlbrTFq2QBmyFqxMtoG4k
+	 NhbhHdHVs95nPtvCXszlEnrzFPPOOhYRS3rH3397Sr3tyWFHQMIwZhLPBdGCJQsMRlX+h
+	 5Y4hbiAbrGCNX6DyaKRKHXTl8k6tE8b5GM2fTkT70U9MR6aBN364d+dOHSYaVPPcr8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011093;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9S2qLCmqf5Y7P9I8/vnKxE/S+FS5IP5PY2ogz5TTCLg=;
-	b=A2jUHs9RVtgOwcxp4wXXrDXVzlKmDtT1H4dSe6CRLeCp772n5PjC5GkQjKVFnn5+noPw
-	 7O4xEe0png8ovbcf8Su6JwUZvWQYwEkPGFYaCv1+nxWkGGXMK8gEzX3jQvj/j64zyTdKz
-	 PcVphFWqe5DOEFC1DYWQxkj1lHhElByoK4Z/2N75amT7Z86HcOXaK6O/fgzVRlNaU4eYP
-	 woqGKcc6E2LhutMDQ42wvICtR1yKIiPaVsS5Y4+dzZPYM0AuJSPJxADooctHsjsgEUVDO
-	 CTbvb11Veds/EqdCt0TKTLILisSUP0B8y6uTuw1vycSmxlgglUUKdv0HdQkCNqCmmmw==
+	bh=Vh8hYxBfDpSdKJoDpoAVedW0hFlITipAkOMMuNfls+s=;
+	b=Ms+yyFtf8TzUY0BgDQb6ksa7CMJ+6c5oOoSAuo3KHEIQsTlyZ2/2LhKy2Xj9NILSlo4K
+	 G+4qkYE4NKAWzgxRELehAfWwxqxiTmBTf0icbj0zjO8gkzEjnv4OI237TWnuOvPCBoRuk
+	 pA3WfmFJpkgkwpIEcH16HB04xUeGW+VqMUX1s6VVHNYZwvhxqgk4NNMZLkvDvW2NaCEV5
+	 M+fOxDZaFaisVktsMJvsb05TKz4W7SI7GaxhE0Lz0CqZZ2IVDxZbWbQR6RwQkUfoQ9t/F
+	 GZBeP1W/wZngOLOSFc0eH9P7buDMl2nwSJblW8jBR7iozsPy2mzfIMbebGcXZyj2eCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZuX5zj5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaxdwI9J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8A7606A31D;
-	Fri, 11 Dec 2026 17:29:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C68606A681;
+	Fri, 11 Dec 2026 17:44:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZuX5zj5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269041F01563;
-	Fri, 11 Dec 2026 17:29:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaxdwI9J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5D451F01564;
+	Fri, 11 Dec 2026 17:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010163;
-	bh=9S2qLCmqf5Y7P9I8/vnKxE/S+FS5IP5PY2ogz5TTCLg=;
+	s=k20260515; t=1797011093;
+	bh=Vh8hYxBfDpSdKJoDpoAVedW0hFlITipAkOMMuNfls+s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gZuX5zj5eAhSMAFmYbMaaMQto71ATq9FE17aGa0VLPz+O6IMK4w4m8EQPoOo1upJI
-	 b75gdZRQd8oiXuXdWvqk25TK0PrV2Ql5i4B/LrzcU2hd3GNfsbNozRyy+nAXcx/cv4
-	 BqPppXO+MegIUP9qqXLyuUVxBXeySr9eHeRl7W/Fp1joZ81iKk9vFxWeGlCHR7JEVM
-	 zRu6XySHT7jsTIlbmrFjHoLp25rS8paHTVLtoEPhcPOY+gx0Msv5mAYoqn+7jMRTul
-	 M7wFmB//j/xhgxRgo46zvY8jzbZDokZEb/eXJlEbrsL7o7n7cZ7mAbOSvvc2r439YC
-	 Xo4HBDi/n2eHg==
-Message-ID: <sashiko-outbox-264126@kernel.org>
+	b=jaxdwI9JlgM6RlzwTHJ3NQaV2FJ860TpNacME/9zeKen6v0PVrNyqKbcZMtiIY2SU
+	 Jye6Vk44YNr38qDwAkzoIyC7FA1uedroIY/woX6VaZefD2Jg6U3vMUiNoS/ZbCvr9o
+	 U/JkqlBdGj1xsFKkCh40hkbcUWWkTpRu3f38k8QXY+VN41KPHwqtmplKf7Z9VsSqN+
+	 Aw4ecb1x/T8a9dzX/xZ/wtE9BrNkiWdGAnpfPyMDdbk6Ksgt8XZYlYx8c7MwFW9ped
+	 YqRIobZYa7bsRRlZy+64iZWkg5s3NytkuOju+Q1YCX2ulYXEjPgnBgnw5MQ3lqhFz5
+	 NFJtsamDgGR1A==
+Message-ID: <sashiko-outbox-264162@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 52/65] mm/page_alloc: give reclaim-capable private
- nodes watermarks
+Subject: Re: [PATCH v7 53/65] mm/vmscan: allow explicit reclaim of
+ N_MEMORY_RECLAIM nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-52-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-53-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-52-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-53-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,85 +98,69 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:29:19 +0000
+Date: Fri, 11 Dec 2026 17:44:47 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/page_alloc: private reclaim nodes get stuck in hopeless
-  kswapd state
+- [Low] mm/vmscan: lockless node_state() check in reclaim_store() races
+  with hotplug
 --
 
-commit db4d383e0fbbd8c381931a6c06e084b92ac16a4b
+commit 9a5952e8b4eef032d6216340595c7b3a584a22de
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/page_alloc: give reclaim-capable private nodes watermarks
+mm/vmscan: allow explicit reclaim of N_MEMORY_RECLAIM nodes
 
-This commit restores non-zero low and high watermarks for reclaim-capable
-private memory nodes while keeping their minimum watermark at zero, and
-excludes private zones from si_mem_available()'s low watermark sum.
+This commit switches MGLRU's debugfs interface from N_MEMORY_COMMON to
+N_MEMORY_RECLAIM and updates nodeN/reclaim to reject nodes that have
+N_MEMORY set without N_MEMORY_RECLAIM.
 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index a70fe2961d211..a092b719bb705 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 857d6a66a5d10..d244e51e4fdd2 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
 
 [ ... ]
 
-> @@ -6817,8 +6817,8 @@ static void __setup_per_zone_wmarks(void)
->  		u64 tmp;
+> @@ -8643,7 +8643,7 @@ static ssize_t reclaim_store(struct device *dev,
+>  {
+>  	int ret, nid =3D dev->id;
 > =20
->  		spin_lock_irqsave(&zone->lock, flags);
-> -		/* No kswapd runs for a private node to restore watermarks. */
-> -		if (node_state(zone_to_nid(zone), N_MEMORY_PRIVATE)) {
-> +		/* Nodes that reclaim does not serve carry no watermarks. */
-> +		if (!node_state(zone_to_nid(zone), N_MEMORY_RECLAIM)) {
->  			zone->_watermark[WMARK_MIN] =3D 0;
->  			zone->_watermark[WMARK_LOW] =3D 0;
->  			zone->_watermark[WMARK_HIGH] =3D 0;
-> @@ -6829,7 +6829,14 @@ static void __setup_per_zone_wmarks(void)
->  		}
->  		tmp =3D (u64)pages_min * zone_managed_pages(zone);
->  		tmp =3D div64_ul(tmp, lowmem_pages);
-> -		if (is_highmem(zone) || zone_idx(zone) =3D=3D ZONE_MOVABLE) {
-> +		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON)) {
-> +			/*
-> +			 * Private memory holds no emergency reserve: only
-> +			 * private requests reach it, and they are denied
-> +			 * reserves. LOW and HIGH remain as kswapd thresholds.
-> +			 */
-> +			zone->_watermark[WMARK_MIN] =3D 0;
-> +		} else if (is_highmem(zone) || zone_idx(zone) =3D=3D ZONE_MOVABLE) {
+> -	if (node_state(nid, N_MEMORY_PRIVATE))
+> +	if (node_state(nid, N_MEMORY) && !node_state(nid, N_MEMORY_RECLAIM))
+>  		return -EOPNOTSUPP;
+> =20
+>  	ret =3D user_proactive_reclaim((char *)buf, NULL, NODE_DATA(nid));
 
-[Severity: Medium]
-Can a reclaim-capable private node get stuck in the hopeless kswapd state on
-a host with only one common memory node?
+[Severity: Low]
+Can this two-bit node_state() check race with memory hotplug and spuriously
+return -EOPNOTSUPP?
 
-With non-zero low and high watermarks, a private N_MEMORY_RECLAIM zone now
-tracks ZONE_BELOW_HIGH and hopeless-node state.  If unreclaimable pages fill
-the node until kswapd hits MAX_RECLAIM_RETRIES, it becomes hopeless, and
-__alloc_pages_may_oom() skips OOM kill until the workload frees its pages.
+reclaim_store() reads N_MEMORY and N_MEMORY_RECLAIM without holding
+mem_hotplug_lock.  During first-memory online, node_set_memory_state() sets
+N_MEMORY before N_MEMORY_RECLAIM, leaving a window where both conditions
+hold on a common or reclaim-capable private node:
 
-When freed pages bring the private zone back above high_wmark_pages(zone),
-free_frozen_page_commit() skips kswapd_clear_hopeless() whenever
-num_node_state(N_MEMORY_COMMON) is 1:
+CPU0                                 CPU1
+online_pages()
+  node_set_memory_state()
+    node_set_state(nid, N_MEMORY)
+                                     reclaim_store()
+                                       node_state(nid, N_MEMORY) =3D=3D 1
+                                       !node_state(nid, N_MEMORY_RECLAIM)
+                                         <-- returns -EOPNOTSUPP
+    node_set_state(nid,
+                   N_MEMORY_RECLAIM)
 
-mm/page_alloc.c:free_frozen_page_commit() {
-    ...
-	if (kswapd_test_hopeless(pgdat) &&
-	    num_node_state(N_MEMORY_COMMON) > 1)
-		kswapd_clear_hopeless(pgdat, KSWAPD_CLEAR_HOPELESS_PCP);
-}
+The same window occurs during last-memory offline, because
+node_clear_memory_state() clears N_MEMORY_RECLAIM before N_MEMORY.  A
+concurrent write to nodeN/reclaim can then fail with -EOPNOTSUPP and cause
+userspace tooling to treat a reclaim-capable node as unsupported.
 
-After that, wakeup_kswapd() skips the hopeless node, and direct reclaim at
-WMARK_MIN =3D=3D 0 does not reclaim enough to satisfy pgdat_balanced() in
-kswapd_try_clear_hopeless().  Background kswapd reclaim stays disabled on
-that private node, forcing later workloads to drain to zero and stall in
-direct reclaim.
-
-Should free_frozen_page_commit() also clear the hopeless state for private
-nodes (for example, when num_node_state(N_MEMORY_COMMON) > 1 ||
-node_state(pgdat->node_id, N_MEMORY_PRIVATE))?
+Checking !(READ_ONCE(NODE_DATA(nid)->memory_features) &
+NODE_MEMORY_FEAT_RECLAIM), as node_memory_is_private() does, would avoid
+this multi-bit race without taking get_online_mems().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D52
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D53
