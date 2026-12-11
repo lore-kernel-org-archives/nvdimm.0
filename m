@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016649;
-	b=bW7LBjT7kEWJQ67sIB4lX7bmrASUzUzBLlXdNEJ8AIYphyyXr/u1WuopM4v+cVF4dDzo
-	 H9+Dggr8EQ2sbTC7oXshT6U9OpALqi0k1ehB0/dN8UTql7oDwsSBoAYr9qi66UhoFhOb3
-	 vTFlgcOfma8UH6j8kV32xyE9DBO+JQZd8UMRrXzyHIgGj2P6COwks7B/1IGXjWv8iuT89
-	 ShJ0SDFIa75+imoqDTz7m0P05nDufj78J7cS+/Mk67urSl+X1gA86khdHoamO7qkDa6GZ
-	 lmz6kMriMZJljyKvxsaEDEbrysR8Gd7SRXbczeH2HReSvJYf5awc1of3lTOXDg+L08A==
+	t=1797017329;
+	b=gV3g8Dy06lCV3b2OFTRIn1aZvRttZ92h6OGbWqF+T+ll5hdmnFs2+4J+jX5H0cLAtGlC
+	 mDy4HsloXuw9w8LRHzHkriI0cGlSTTwzF0PCWpVfgJiccrEgKB9onOnQS+byzmuoMb+k/
+	 hvDCtFcfw2crN+x1h4hsRT2CfZiTfLUG3pELsVx4jaHEYASxj87cSRSphpIHrDNfE+0Xh
+	 KS1LhhWkIDiyksAMv0V3cvL+fIuKj5j7d6PnyBhSDFzAMMsKiqquvg+7rbP8wcsiniQAO
+	 QPEy3GlwlTYZifjWxbEfyntNXDCXueC/Eg4ZDYktXNxgC1pJHQFoAsU+44SUIn48cfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017329;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IS29dEaSXnsXJoYY92bgbrO64siPy5WJFOmFkcNPpgU=;
-	b=JAku3MkIjNxJVMpXhlev2uk/KxZmsDVcM6O9ylgR1ie4e4KSPg9q5E6zBFuaFtjCrQty
-	 DQAeq9IWflPu6HYxXKrYljmdpA502Ksht/bAxWNK3trDMdpF8IZo0sakk1h6FGLe4kxvI
-	 D0eCetPpFkFNbzQETyRwRxrx48WxJMQTc+lkYL8gJIKeOB8VOJkaa3hOsXbHDVyJAHxfk
-	 tpVOSRNObQ+RCF2Zmw6j2QCfaHHMEm/dSfMCSLbOQ4fuH4eoM0O5Eslk17y4hjLbeLQ/G
-	 R/qQRanXi8NHl/mX0FMUED9hGr3YVHr7nsjoWLn5tpxoZQVLl8nV58msp6tA30SwrvQ==
+	bh=+kpEhbSrQE3H92t3vV5V6ElCuZlvLZxI9wHM14KM54A=;
+	b=5O8l+G7WAxgHpgk2IJzYsg381YEqPD/4q2UTPcZbOkzMxT+YG8QdaIUDlZFN8zzwrOeF
+	 q7hFvXfyDKpRKNFbFqN0m3rpeCTCeICBqi7yTEDvsoXurqHq1IYadUPjwkdaKi+/giBLR
+	 08r4/wvoumV/q1fh/EANp87oD3mEO1bIngAn7/PjGMDGfDBf7x7vx2bkESxa0VId25bVQ
+	 UgDEciGNgJ+/+TkE5F5HzuVL05V09T/+oO4xkVaaJys+EJdwqf22rQ51mIuINvkRs74n+
+	 O+m36kz760JGyYXt44+U7R4D1Jf8RJWwxlyih0pGFtI8wDpFiNfBqwvDkxQbtDW9F8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxrqAVQM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/gAjmuj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F15606A31A;
-	Fri, 11 Dec 2026 19:17:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5F0606A31D;
+	Fri, 11 Dec 2026 19:28:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxrqAVQM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 612701F01562;
-	Fri, 11 Dec 2026 19:17:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/gAjmuj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF7F1F01562;
+	Fri, 11 Dec 2026 19:28:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797016648;
-	bh=IS29dEaSXnsXJoYY92bgbrO64siPy5WJFOmFkcNPpgU=;
+	s=k20260515; t=1797017329;
+	bh=+kpEhbSrQE3H92t3vV5V6ElCuZlvLZxI9wHM14KM54A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fxrqAVQM+zooQ2yqSiYNSqIs0lGbt0WgKlOxCEA2cSrL41adlpCn64/2fpa0a7mBO
-	 7gAfl5mEu8qT84u6/GhM5YUAouoSbyyCrbLb99nBQoKlmdsTpS8Es+nLGzNxkFLnEu
-	 EqRcv3FVkM1hXFWpIoJtu3IqmCtakISUtZnoRRN0R3uiElk+M3WZU7p6JXh+Gv/PYc
-	 QV8Nan4xcTppYdqvMSnsxUUfNXrqgVnealANx8+YdK0nu84Oy3ta5vJa2YQOA+UL9X
-	 air2sEdl+CDo+ueUdG6KaghU+/KR7+DtckJe1iqyH19e6ip/civjuKr2wX71H4Z19l
-	 Aj6xtCxYy19Tg==
-Message-ID: <sashiko-outbox-264388@kernel.org>
+	b=i/gAjmuj6isX0FLKsVnv3OHSFTH/ClR4ooiy2RbkMq/WjXWO+n9ROTu7C3c2O7qyx
+	 yD1o4p0AFaDG3JMskfAA4cQ/hZ8kNdLSFpx5uKuHRU+UjOyuzIVGmL87g0ndqBoBff
+	 96MY7gHfYPq5EyyI/0a6ZXqBMx2Khg86FmpkHVqnVPLqzdHs7O4JqEks5kQwa47vtf
+	 DZtrmlu7bvTAMRXCV2vgCujUzuCNJEM0yyeWhNhe9ug6XpG868c79fBGczs/Rwabpf
+	 wM9yJkfPxHuH+GydnY1TRdA+FJJNv5qe3fvyTpGVsgQXe4mxEC+ovanrnz3dzlH6is
+	 l2qFKTSbCRL5A==
+Message-ID: <sashiko-outbox-264407@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 60/65] mm/memory_hotplug: online and offline private
- memory nodes
+Subject: Re: [PATCH v7 61/65] dax/kmem: add a private memory mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +83,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-60-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-61-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-60-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-61-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,64 +97,78 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:17:24 +0000
+Date: Fri, 11 Dec 2026 19:28:42 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm: redundant memory_subsys bus scan in try_remove_memory()
+- [Medium] dax/kmem: unlocked node_memory_is_private() check in
+  dev_dax_kmem_probe()
 --
 
-commit 5db72c3e9cb614bda9ca45f533f9b330fd215807
+commit c74169ae5760711943a800f4262d91d108929846
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/memory_hotplug: online and offline private memory nodes
+dax/kmem: add a private memory mode
 
-This commit adds a node memory feature mask to driver-managed memory
-hotplug so drivers can hotplug memory onto private nodes and resets a
-node's features back to NODE_MEMORY_FEAT_ALL once its last System RAM
-block is removed.
+This commit adds a writable private sysfs attribute to dax/kmem devices so
+memory can be onlined as private memory with mempolicy, reclaim, and
+compaction features, and initializes private from the target NUMA node's
+existing memory state during probe.
 
-> diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-> index 3bed04b5f1de0..ba6ad6ff3d923 100644
-> --- a/mm/memory_hotplug.c
-> +++ b/mm/memory_hotplug.c
+> diff --git a/drivers/dax/kmem.c b/drivers/dax/kmem.c
+> index 5ec653bc88f07..237d5bbc2aed3 100644
+> --- a/drivers/dax/kmem.c
+> +++ b/drivers/dax/kmem.c
 
 [ ... ]
 
-> @@ -2352,8 +2391,13 @@ static int try_remove_memory(u64 start, u64 size)
+> @@ -457,6 +491,12 @@ static int dev_dax_kmem_probe(struct dev_dax *dev_da=
+x)
+>  	if (rc < 0)
+>  		goto err_resources;
 > =20
->  	release_mem_region_adjustable(start, size);
-> =20
-> -	if (nid !=3D NUMA_NO_NODE)
-> +	if (nid !=3D NUMA_NO_NODE) {
-> +		/* No System RAM left: reset the node's features. */
-> +		if (!node_has_system_ram(nid))
-> +			WRITE_ONCE(NODE_DATA(nid)->memory_features,
-> +				   NODE_MEMORY_FEAT_ALL);
->  		try_offline_node(nid);
-> +	}
-> =20
->  	mem_hotplug_done();
->  	return 0;
+> +	/*
+> +	 * All System RAM on a node is of one kind, so a device whose node
+> +	 * already holds private memory starts out private.
+> +	 */
+> +	data->private =3D node_memory_is_private(numa_node);
+> +
+>  	rc =3D dax_kmem_do_hotplug(dev_dax, data, online_type);
+>  	if (rc < 0)
+>  		goto err_hotplug;
 
-[Severity: Low]
-Does try_remove_memory() scan memory_subsys unnecessarily here when
-N_MEMORY is already clear on the node?
+[Severity: Medium]
+Can node_memory_is_private() race with a concurrent hotplug on the same
+NUMA node?
 
-node_has_system_ram() calls for_each_memory_block() under mem_hotplug_lock
-even when NODE_DATA(nid)->memory_features is already NODE_MEMORY_FEAT_ALL.
-When node_spanned_pages(nid) is zero, try_offline_node() ->
-node_is_memoryless() immediately runs the same bus walk a second time.
+Multiple dev_dax devices can share target_node and run probe or
+state_store() concurrently under separate locks.  dev_dax_kmem_probe()
+reads NODE_DATA(numa_node)->memory_features outside device_hotplug_lock
+and mem_hotplug_lock before dax_kmem_do_hotplug() acquires them.
 
-In offline_and_remove_memory_ranges(), all ranges are offlined first
-(clearing N_MEMORY) before try_remove_memory() runs in a loop, repeating
-the extra scan on every range.  On common-memory nodes that still span
-ZONE_DEVICE pages, this also turns a previously O(1) check into a bus scan.
+CPU0 (dev_A)                  CPU1 (dev_B)
+state_store()
+  ...
+  __add_memory_resource()
+    mem_hotplug_begin()
+    memory_features =3D private
+                              dev_dax_kmem_probe()
+                                node_memory_is_private(N) <-- uncommitted
+    arch_add_memory() fails
+    memory_features =3D old
+    mem_hotplug_done()
+                                dax_kmem_do_hotplug()
+                                  __add_memory_resource() <-- onlines priva=
+te
 
-Checking memory_features !=3D NODE_MEMORY_FEAT_ALL avoids the scan on
-common-memory nodes, and sharing the node_has_memory_blocks() result with
-try_offline_node() avoids walking memory_subsys twice on private nodes.
+Because __add_memory_resource() writes tentative memory_features before
+arch_add_memory() succeeds and restores old_features on error under
+mem_hotplug_lock, CPU1 can observe the uncommitted private state and
+silently online dev_B and the empty node as private memory.
+
+Conversely, if dev_A finishes onlining as private after CPU1 reads false,
+dev_B's probe fails with -EBUSY instead of inheriting private mode.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D60
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D61
