@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011518;
-	b=HJZZECewhrXJT1z9+NAfDRCDD8VBZZC0ms1fWauelTBH6E2hEOcQ+U3yFW2oPUEECWmt
-	 5EHJcMaOkeAOtzkJU9nbnDTCEMvbW9wlPsRbl6shRoemUOyhe1RVd5jfQIIKBdJ2sB3MT
-	 Po803fWp48aCxqN30okBN2gr2ZiVQH8GqB0b5Y5gAj1taXBpw+d4EZH6z28yCu12MG1Bk
-	 O8fwi/zvmMM17fSHCdG8Qj56/OhJFVHAGx17xjpOCPqCHL2EcDbHpHE+OD4266Mzu6yhk
-	 CIyOsmZJ+hsk24iqHBRiNmO8B2ywhU4/nt74nFyTq6N9myhWchUolb3YM3C5fkdHkxw==
+	t=1797011530;
+	b=McdTcj8/O0i34U4HyFoY7JNUdC2b0Evwh7fMT6ScZttgN6Kf/w/wxtUJBHkfyq5njBxR
+	 ZG31c7PcYDrTPzq8gQQlC8dhDvlIFbDz8mzxF646I16MTnTSSx5q1psS+7Er68uKTjJgN
+	 HZcRJlhIlGFj5DzrRM8M2MyVeYUNmJjYhIAZKV46mkiSVYsF0j5f0N0MR1DaeSsEQafPq
+	 P8cIuSx/7a2553zwEK+1wlSxtkRpez1cD0NWfioTfEtfjtE44OccQWV0A2KyCtU7OxGui
+	 5At7doxUwVy+3fGgnB4sl6Lnjec/MPHAneeEgaOwq1kiNpRc8RIKu5H+Ys2RKWeFcsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011530;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4O+u31eVBBEH/d3HXVsr/GwGGwZb0GOlgyhZfO4oZEc=;
-	b=kfcvtiBJfLfQmBeUwTKv5etNRLEJ9+dfDPvNIjAie8XbeTxVWQ4B/6opCD5GXy3VyMEM
-	 fn0mkyXDiqkW0YLRSUbffVUZAawhZm61PEYEnwtNBs4WbqKgyFBl2M5PC1X7+r7QmlE6Z
-	 r+VLVLadTk21DCnCNpJp62DElNI8Ldz3Nvnlvg+VOkNEEokZWsU0Dpqb6XhpjS6S/DdTi
-	 1ime/hGMKATKzCDmZTrtyM6a+U5X8EJsVq/aI1jySvREP4Dbvayeett2NKf/VxNLQYEHs
-	 eRGTxPhn0vJM65LAKq/lWUikxMWJt5uyMOoqJnz0bqknJVEpi1W3cw8ECBHAz0ERxHg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=67xWGEN/J7qC1j3Crld3JjiETb7Be7vA9Bx57M5qk0o=;
+	b=lIvmFErtyAd0ViWFGRuubLzePT3/MUX1c4s4w3oYFZ4qjUc3U5ySkcEnpQBpJvMUC+F+
+	 vkWexT0b6JvsGwOuQ3b/VEs+0/w65qMUQ94AcPkWvSaKzchWknH4ueCxHAInpoweC/S4m
+	 OjHZS3f1Cx/cpnG5XKcf4/OONUnVe9JaGG9qza3NB+3a8wpXNFUqT37W4ZAo49RuiEQse
+	 rvMYwSJlr+WUCWkku4eymYTlH7rrKlYdc3e8k9aAWwkZbUU7b5s0BBr76PP8nhSLkr28y
+	 tQ2K1zZuGCsQRCxbsvy3AXkD294slffGz15GtM/p1jh3rEwgrhkOJztvZM8lQpDUzdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=PaxV8Bqq;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Gr4NuuR7;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA7E606A68E
-	for <nvdimm@lists.linux.dev>; Fri, 11 Dec 2026 17:51:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DA7E606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D2560A260E
+	for <nvdimm@lists.linux.dev>; Fri, 11 Dec 2026 17:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7D2560A260E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=PaxV8Bqq
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc309cb7afso2337935e9.2
-        for <nvdimm@lists.linux.dev>; Fri, 11 Dec 2026 09:51:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Gr4NuuR7
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so631276f8f.2
+        for <nvdimm@lists.linux.dev>; Fri, 11 Dec 2026 09:52:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1797011515; x=1797616315; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4O+u31eVBBEH/d3HXVsr/GwGGwZb0GOlgyhZfO4oZEc=;
-        b=PaxV8BqqQlJSfd9H7mhnYpkQg0DoOGZT12ajG0LL190OnjItnzHcr1yx/bivk2pSFO
-         b1kBBN7HmThcUnqFNr5COPIpRvSb7gZ/LEYhqlRZit5VTl4rolNxayG2v2xIj4yrJffU
-         ugk0RP2dq5tueQqtBMkL8iXd6HumuhufntzkZ/YKd2JR6mfLVHkU/12Yt4i2B0mOZ7HQ
-         TyHzsaIuifEEA9WYn9ZHUUbl6IAzojNJRm/vCPbyeWCHGiKjDJitO7/RNUjMw7KrSRye
-         B30plFSaDzD9nP9NjljJleSHzdzC7gXest8sKz/XL+vrZf07Ti1LqEFpWQyABfHV6h7x
-         3FRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011515; x=1797616315;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=linbit.com; s=google; t=1797011528; x=1797616328; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4O+u31eVBBEH/d3HXVsr/GwGGwZb0GOlgyhZfO4oZEc=;
-        b=D/lyTe/7KIXUEL5/bHIyOdMLUmuqXLEOGNh7zwLnn4vqoD9zsGX5Vtvrmaq5ouZ5RI
-         7yux6+8DRdWKb293z340xdxSc5+ZmT+zF/io1PFbtjFjRBGKjjO8veunP63jzKxjmwiD
-         G7hke3QlpiTyj59Bbk8GwZjyQux6AJq19LID7IVFg/I5/LXG10ma5DCAIGpV14R5P0bA
-         9mjF8LchT7iLL/Rz5menElpKvq9kaoNhAYOv+gElWcwg/V6VgOFQgWql6p/BEHejd/ij
-         DtfR+ktJbRolB7YIcZqoDGtjrp81uw9+rS0jHdYF1qk7K5fuH780i4aiNvvVVK1Joj3r
-         MvPw==
-X-Forwarded-Encrypted: i=1; AL+hErFBYxQ8YI5HM95ofxQxofsRrcB4X90EXYhNnExuZzBT9Xm5Ecc23q6ud/A3YmdGPxbnCcGdBus=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8A7aQ+ceV7MJpI0u6Z9T6PmZf0gia5ovKqgxZ6Pl9hFHEfOjae
-	3OaM0gfWgt8vHrqr1TCVcU8FTc/F987DS1qCQB8gfVuhbnJfu9DmxT/8tYUWqbFGisE=
-X-Gm-Gg: AZFdTZehJ2HRUAR4rQlNJw5vzHtntzkutv/UwohL0HRLhGyEYfZ/77XhazGTKooLOeo
-	JYPDlcoGgsOHxrXgzESsCT3jFQUeTwuQmXj/HE6YEf31GbymxfeYYRM+8UJqfZ4pAXveUZa5Jja
-	2M3PQiCxPPAyOBXB+ZOXtP07q9BO7DXhHqRF2zzHGrfKdRNmTvoLT2m2jhobUlYgBu3TvLjKsMm
-	efP7ZfduPWLZGqy1mjS12Mp1+gI392qAIw+HTdNwQbUlWicAZPEklVzrrsscb1cHaMr4kWKiot5
-	HhluPt4AecIsVjFO+LjqgiobUaa+NVViz/xOxxXGmCuCXv3rHPoW0kcX/FMrQ5SBKnHPmXTiOrQ
-	W4xd8MSACIdwTwo/dwCvKAz4B0dnVf65bNPYfKk1xd2klaCx6YMP/vdcy8Pw0l5+C9zJaTwypoA
-	v8zQ2DqrB02kCGQfuhE+t7Xv6Z+NXNUnP5cFNcxuqWbyOn6yTM9YK7RlVwUfjjfLxLaEW34vdyd
-	y21DVjeSLdznvpm/7dfmDL8n3nSPK7FDWxTA6NQ7K2As6WR5eukm9mPFnIPr5Mhi1lVtPgHCpDz
-	sgIfCkEqg0pronZ0vW6jJFeNBzWm2ti9sH3QMCQt0zz9e2P086n8L55Sag8DasEHX2JFo1hV/w=
+        bh=67xWGEN/J7qC1j3Crld3JjiETb7Be7vA9Bx57M5qk0o=;
+        b=Gr4NuuR7xaWCUjXI9Z8SRlyg1JQpdWb21AVp8MfnU8pAnJFBja0+OQu+rO73bxAw+B
+         fHahW2Czo/Pb7Mo7bUMl0qYNCvKt5SN42baiie+xAwAzhkoEfWF8BghpmE8+gvCtm7Ob
+         NH80SMIDqM2sELnXDUMF0/DH84t7L5tq2SOeg4rh1k6sPdH3NMcQeZ1C6J/b+ghkRksc
+         p0QHX7sI7K0NksveSRo1Oy2EH0c7D+RorWREWNCl6YWoc6PA0EqFJ1PqpElOCdlaiYH4
+         xdk1a/DAwlkbIgbwqX5k2uw28d1Qj2lP68lWyy3OLGiQVidBMchMbuV7bUugwDgqhzOm
+         +vMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797011528; x=1797616328;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=67xWGEN/J7qC1j3Crld3JjiETb7Be7vA9Bx57M5qk0o=;
+        b=vlc6FMZKS9LXgxm5cBkjrFaVEGouCa5/hT2gbBh8q0Xn7B1/N98tmtRAxsnCVQj1eg
+         1/y99ZLvt8CnYgyZ6idesl2CILGec3yCPGZa7tdK/Xk3Gt3vd4ONs9RUeBrQJs/bH9mq
+         qSt4ofyEpuoZkWCC9+awOd0+S+y1UJflR06y7cr3mbqASzbkaq+JbQrkIjmOSivmRwuX
+         UkNJiBhXeGhfgUs9Y6lMdXqOQwrUznjAwa71W4O7LnPEu/o5cDL+QCzPjDhcOOzmpSuB
+         CJvR6gftar/3JaaJ+S6c5qU65UrruK4RNRWqcNwX+YjowvD6EQPZk29vopXUkznsKClm
+         nLEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFQPjbsYha5Ch0w1tuJkhhLaD5EAeHqqNWxZTlVmdPeqh4zLpWFldRqqVVqXHE+NdP4qei8hGU=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/edwqeLv06fJVyJCd0yawEb9ducAy9cKMWTr7oDf+ACBHvGpQ1
+	ANrmr4kcMrrj9n8ibFLVIYybQ40+2ODpNVFZjzaW9lDH/4k31HJ/diJTAuCUL6tUDAw=
+X-Gm-Gg: AZFdTZdTILTkS1OUo5/17ZmGq9kl4A9bhLIk9wMHKNzlqm9XyevcKJHSTYLW+J1jB5H
+	BzCFZas3rDt4lWMCVWa6Dt8QYBHAiCbZA2BRotk2NS4z9BxwLpWzqVBv+7gZG+91FT19/zjMzQ8
+	qSnZMJ8QUDeNk1OVUgaxuWhu25UrETaqaXUBA54jR8akMxoL7rtraPiVbaPQqk8js5HdHj1QPCm
+	rfbh9NwssipUOZSxfBjK7Dq8zOHzo3PFtqLy+IM3mTrENJSaIOYnwWER85HLVEO+4e7YwHIsqTb
+	DPObb1Lgqx08gAztv7Aswv2f5LEvmnrKYINJ5D56uY1nQ39YjndJN0cT8T3bT4eMRACjV28JMMn
+	dXBCLTu/u8XjTu/XnLslvw6K9MNI11PWCeZSbt391m57i7S/DuKOd9Blfx8JMw1XmUek2ToO7RM
+	gxirFS+SrFG6hWXhcUPgedEE8lRX8QxNkQEAuxVk2IugUXo8FU1ZJiU9dxLnVUVBRO7d4oeTLjZ
+	zp1LhfK+YuHAfVhGSd9GuqM/n9Y0iDINhNHzahBaC/uRdedyIEOrtI3dKQ80kYgoNGnKwtBzHzS
+	kDfyuKHMkspvpQO3LaLNDFZq6NtMxzHY7tiN53QKGtlHfameY3kpIvA+HyDJPc5MtwD2p7hM9OE
 	=
-X-Received: by 2002:a05:600c:1da2:b0:4bc:19d3:778a with SMTP id 5b1f17b1804b1-4bc277f0498mr76406465e9.0.1797011515321;
-        Fri, 11 Dec 2026 09:51:55 -0800 (PST)
+X-Received: by 2002:a05:600c:64c7:b0:4bc:2730:fb3d with SMTP id 5b1f17b1804b1-4bc27a061c7mr64902265e9.5.1797011528363;
+        Fri, 11 Dec 2026 09:52:08 -0800 (PST)
 Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm64871345e9.6.2026.12.11.09.51.53
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm64871345e9.6.2026.12.11.09.52.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:51:54 -0800 (PST)
+        Fri, 11 Dec 2026 09:52:07 -0800 (PST)
 From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: drbd-dev@lists.linux.dev,
@@ -87,28 +88,17 @@ Cc: drbd-dev@lists.linux.dev,
 	Philipp Reisner <philipp.reisner@linbit.com>,
 	Lars Ellenberg <lars.ellenberg@linbit.com>,
 	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
-	Chuck Lever <cel@kernel.org>,
-	kernel-tls-handshake@lists.linux.dev,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
 	Dan Williams <djbw@kernel.org>,
 	Vishal Verma <vishal.l.verma@intel.com>,
 	Dave Jiang <dave.jiang@intel.com>,
 	Alison Schofield <alison.schofield@intel.com>,
-	nvdimm@lists.linux.dev,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	Donald Hunter <donald.hunter@gmail.com>
-Subject: [PATCH v6 00/21] drbd: DRBD 9 rework
-Date: Fri, 11 Dec 2026 18:51:25 +0100
-Message-ID: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
+	nvdimm@lists.linux.dev
+Subject: [PATCH v6 07/21] drbd: add DAX/PMEM support for metadata access
+Date: Fri, 11 Dec 2026 18:51:32 +0100
+Message-ID: <20261211175147.688458-8-christoph.boehmwalder@linbit.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
+References: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -121,196 +111,292 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in [0], this is the DRBD 9 rework series, for
-for-7.x/drbd and linux-next, and later the block tree.
+When DRBD's metadata device resides on persistent memory (PMEM/NVDIMM),
+accessing it by reading and writing full blocks is unnecessarily
+costly.
+Add a DAX-based metadata path that directly maps the metadata region,
+enabling byte-granular, IRQ-safe access without having to go through
+the block layer.
 
-The in-tree driver is DRBD 8.4. Development has continued out of tree
-as DRBD 9 [1] for more than ten years, and the two have diverged a long
-way. This series brings the in-tree driver up to DRBD 9: multi-peer
-replication, a transport abstraction with a TCP transport, the new
-state machine and meta-data format, and an optional DRBD 8.4
-compatibility layer. The patches are grouped by topic. Some of them are
-large, because they replace most of a file.
+The PMEM path also introduces a more efficient activity log layout:
+instead of writing journal transactions, the in-memory LRU-cache hash
+table is stored directly in persistent memory and updated in-place.
+Similarly, the resync bitmap is accessed directly from PMEM rather than
+being loaded into and flushed from DRAM.
 
-Existing userspace keeps working. The "drbd" generic netlink family is
-still served at version 1, with its serialization and UAPI header
-unchanged, so every released drbd-utils works with this driver. DRBD 9
-utilities use a new family, "drbd2", specified in YNL under
-Documentation/netlink/specs/. Both families map onto the same core:
-version-1 clients see single-peer semantics, and drbd2 exposes the
-multi-peer model.
+The PMEM path is compiled in when the kernel has filesystem DAX
+support (CONFIG_FS_DAX) and the architecture can write CPU caches back
+to persistent memory (CONFIG_ARCH_HAS_PMEM_API). The hidden symbol
+CONFIG_DRBD_DAX stands for both.
 
-Most of this code has shipped in DRBD 9 releases for years, so
-automated reviews such as sashiko also report findings in it. We fix
-those out of tree first, where each fix can get a proper review instead
-of being rushed into the next revision, and they reach this series with
-a later sync. Findings in code that is new with this series are fixed
-here directly.
-
-The RDMA and load-balancing TCP transports will follow as separate
-series.
-
-The series is based on for-7.5/block.
-
-Thanks,
-Christoph
-
-[0] https://lore.kernel.org/linux-next/899e0337-9642-4ca6-9050-aeab14fa22ef@kernel.dk/
-[1] https://github.com/LINBIT/drbd
-[2] https://lore.kernel.org/linux-block/20261111083505.3998706-1-christoph.boehmwalder@linbit.com/
-[3] https://lore.kernel.org/linux-block/20261126145257.592085-1-christoph.boehmwalder@linbit.com/
-
-v5: https://lore.kernel.org/linux-block/20261206233942.344522-1-christoph.boehmwalder@linbit.com/
-v4: https://lore.kernel.org/linux-block/20261125153511.3060599-1-christoph.boehmwalder@linbit.com/
-v3: https://lore.kernel.org/linux-block/20261110162646.3028472-1-christoph.boehmwalder@linbit.com/
-v2: https://lore.kernel.org/linux-block/20261006154607.3936501-1-christoph.boehmwalder@linbit.com/
-
-Changes since v5:
-- Rebased onto the current for-7.5/block, which now has five more
-  in-tree DRBD fixes [4]. This series replaces the code they fix. Three
-  of the bugs do not exist in DRBD 9; the other two (the compressed
-  bitmap bounds check and the timers of a deleted volume) are fixed in
-  the DRBD 9 code here as well
-- Folded in the four follow-up fixes that were applied on top of v5 [5]
-- Fixed an RCU use-after-free of the resync plan when c-plan-ahead is
-  changed during a resync, the DRBD 9 version of a bug reported against
-  the in-tree driver [6]
-
-[4] https://lore.kernel.org/linux-block/20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com/
-[5] https://lore.kernel.org/linux-block/20261209113331.1837009-1-christoph.boehmwalder@linbit.com/
-[6] https://lore.kernel.org/linux-block/20260922150104.156635-1-18983559317@163.com/
-
-Changes since v4:
-- Fixed the warnings the kernel test robot reported for v4, and the
-  problems the sashiko review found in code that is new with this
-  series; sparse and smatch now report nothing for drivers/block/drbd/
-- Rebased onto the current for-7.5/block. It now has four in-tree DRBD
-  fixes [3], which this series replaces: DRBD 9 does not have the bugs
-  they fix
-- Synced with the current out-of-tree state
-
-Changes since v3:
-- Fixed the problems that the kernel test robot and the sashiko review
-  found in v3 in code that is new with this series, mostly in the
-  version-1 netlink compatibility layer and the drbd2 family: among
-  others, string attributes longer than their buffer, the 8.4 peer slot
-  and history UUIDs in 8.4 meta-data, the peer commands before the
-  first connect, the resource-name filter of the drbd2 resource dump,
-  and the notification error paths
-- Fixed the link failures with NET_HANDSHAKE=n and with BLK_DEV_DRBD=y
-  and DEV_DAX_PMEM=m: TLS for the TCP transport is now its own option,
-  BLK_DEV_DRBD_TCP_TLS, which a new patch allows to enable
-  NET_HANDSHAKE; the DAX meta-data code now depends on FS_DAX instead
-  of the device-dax driver
-- The link failure with CRYPTO=n is in the current in-tree DRBD as
-  well; it is fixed by a separate patch [2]. This series applies with
-  and without it
-- Dropped drbd_transport_template.c, which did not compile and was not
-  built
-- Removed the userspace branches of the #ifdef __KERNEL__ blocks in
-  the protocol and meta-data headers
-- Fixed kernel-doc warnings
-- Synced with the current out-of-tree state
-
-Changes since v2:
-- Rebased onto for-7.5/block; v2 no longer applied
-- Kept the in-tree DRBD changes that went into v7.4: the explicit
-  linux/umh.h include and the conversion to sk_set_nospace()
-- Synced with the current out-of-tree state
-
-
-Christoph Böhmwalder (21):
-  drbd: mark as BROKEN during DRBD 9 rework
-  drbd: extend wire protocol definitions for DRBD 9
-  drbd: introduce DRBD 9 on-disk metadata format
-  drbd: add transport layer abstraction
-  drbd: add TCP transport implementation
-  net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
-  drbd: add DAX/PMEM support for metadata access
-  drbd: add optional compatibility layer for DRBD 8.4
-  drbd: add application/resync IO synchronization documentation
-  drbd: rework sender for DRBD 9 multi-peer
-  drbd: replace per-device state model with multi-peer data structures
-  drbd: rewrite state machine for DRBD 9 multi-peer clusters
-  drbd: rework activity log and bitmap for multi-peer replication
-  drbd: rework request processing for DRBD 9 multi-peer IO
-  drbd: rework module core for DRBD 9 transport and multi-peer
-  drbd: rework receiver for DRBD 9 transport and multi-peer protocol
-  drbd: rework the netlink core for DRBD 9
-  drbd: serve the "drbd" genl family at version 1 for existing userspace
-  drbd: add the "drbd2" genl family
-  drbd: update monitoring interfaces for multi-peer topology
-  drbd: remove BROKEN for DRBD
-
- .../application-resync-synchronization.rst    |   208 +
- .../admin-guide/blockdev/drbd/index.rst       |     1 +
- Documentation/netlink/specs/drbd2.yaml        |  2605 +++
- drivers/block/drbd/Kconfig                    |    63 +
- drivers/block/drbd/Makefile                   |     9 +-
- drivers/block/drbd/drbd2_nl_gen.c             |   811 +
- drivers/block/drbd/drbd2_nl_gen.h             |   113 +
- drivers/block/drbd/drbd_actlog.c              |  1515 +-
- drivers/block/drbd/drbd_bitmap.c              |  2144 +-
- drivers/block/drbd/drbd_config.h              |    46 +-
- drivers/block/drbd/drbd_dax_pmem.c            |   175 +
- drivers/block/drbd/drbd_dax_pmem.h            |    43 +
- drivers/block/drbd/drbd_debugfs.c             |  1767 +-
- drivers/block/drbd/drbd_debugfs.h             |     2 +
- drivers/block/drbd/drbd_int.h                 |  4111 +++-
- drivers/block/drbd/drbd_interval.c            |    39 +-
- drivers/block/drbd/drbd_interval.h            |   130 +-
- drivers/block/drbd/drbd_legacy_84.c           |   653 +
- drivers/block/drbd/drbd_legacy_84.h           |   129 +
- drivers/block/drbd/drbd_main.c                |  7244 +++++--
- drivers/block/drbd/drbd_meta_data.h           |   163 +
- drivers/block/drbd/drbd_nl.c                  | 10455 ++++++---
- drivers/block/drbd/drbd_nl.h                  |   416 +
- drivers/block/drbd/drbd_nl_84.c               |  4066 ++++
- drivers/block/drbd/drbd_nl_defaults.c         |   168 +
- drivers/block/drbd/drbd_nl_drbd2.c            |  2675 +++
- drivers/block/drbd/drbd_nl_types.h            |   402 +
- drivers/block/drbd/drbd_polymorph_printk.h    |    42 +-
- drivers/block/drbd/drbd_proc.c                |   327 +-
- drivers/block/drbd/drbd_protocol.h            |   621 +-
- drivers/block/drbd/drbd_receiver.c            | 18012 ++++++++++++----
- drivers/block/drbd/drbd_req.c                 |  3248 ++-
- drivers/block/drbd/drbd_req.h                 |   343 +-
- drivers/block/drbd/drbd_sender.c              |  4664 +++-
- drivers/block/drbd/drbd_state.c               |  9262 ++++++--
- drivers/block/drbd/drbd_state.h               |   338 +-
- drivers/block/drbd/drbd_state_change.h        |    80 +-
- drivers/block/drbd/drbd_strings.c             |   103 +-
- drivers/block/drbd/drbd_strings.h             |     4 +-
- drivers/block/drbd/drbd_transport.c           |   550 +
- drivers/block/drbd/drbd_transport.h           |   447 +
- drivers/block/drbd/drbd_transport_tcp.c       |  1828 ++
- drivers/block/drbd/drbd_vli.h                 |     6 +-
- include/uapi/linux/drbd.h                     |   305 +-
- include/uapi/linux/drbd2.h                    |  1039 +
- include/uapi/linux/drbd_limits.h              |   138 +-
- net/Kconfig                                   |     2 +-
- 47 files changed, 64256 insertions(+), 17256 deletions(-)
- create mode 100644 Documentation/admin-guide/blockdev/drbd/application-resync-synchronization.rst
- create mode 100644 Documentation/netlink/specs/drbd2.yaml
- create mode 100644 drivers/block/drbd/drbd2_nl_gen.c
- create mode 100644 drivers/block/drbd/drbd2_nl_gen.h
+Co-developed-by: Philipp Reisner <philipp.reisner@linbit.com>
+Signed-off-by: Philipp Reisner <philipp.reisner@linbit.com>
+Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
+Link: https://patch.msgid.link/20261206233942.344522-8-christoph.boehmwalder@linbit.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+ drivers/block/drbd/Kconfig         |   4 +
+ drivers/block/drbd/Makefile        |   1 +
+ drivers/block/drbd/drbd_dax_pmem.c | 175 +++++++++++++++++++++++++++++
+ drivers/block/drbd/drbd_dax_pmem.h |  43 +++++++
+ 4 files changed, 223 insertions(+)
  create mode 100644 drivers/block/drbd/drbd_dax_pmem.c
  create mode 100644 drivers/block/drbd/drbd_dax_pmem.h
- create mode 100644 drivers/block/drbd/drbd_legacy_84.c
- create mode 100644 drivers/block/drbd/drbd_legacy_84.h
- create mode 100644 drivers/block/drbd/drbd_meta_data.h
- create mode 100644 drivers/block/drbd/drbd_nl.h
- create mode 100644 drivers/block/drbd/drbd_nl_84.c
- create mode 100644 drivers/block/drbd/drbd_nl_defaults.c
- create mode 100644 drivers/block/drbd/drbd_nl_drbd2.c
- create mode 100644 drivers/block/drbd/drbd_nl_types.h
- create mode 100644 drivers/block/drbd/drbd_transport.c
- create mode 100644 drivers/block/drbd/drbd_transport.h
- create mode 100644 drivers/block/drbd/drbd_transport_tcp.c
- create mode 100644 include/uapi/linux/drbd2.h
 
-
-base-commit: ac7f407c599c188600caccd98ea2c22233bfd7b0
+diff --git a/drivers/block/drbd/Kconfig b/drivers/block/drbd/Kconfig
+index 615516941fb7..fbf1d5011aa3 100644
+--- a/drivers/block/drbd/Kconfig
++++ b/drivers/block/drbd/Kconfig
+@@ -99,3 +99,7 @@ config BLK_DEV_DRBD_TCP_TLS
+ 	  https://github.com/oracle/ktls-utils.
+ 
+ 	  If unsure, say N.
++
++config DRBD_DAX
++	def_bool y
++	depends on BLK_DEV_DRBD && FS_DAX && ARCH_HAS_PMEM_API
+diff --git a/drivers/block/drbd/Makefile b/drivers/block/drbd/Makefile
+index 9f05f74e619c..750202bce516 100644
+--- a/drivers/block/drbd/Makefile
++++ b/drivers/block/drbd/Makefile
+@@ -5,6 +5,7 @@ drbd-y += drbd_main.o drbd_strings.o drbd_nl.o
+ drbd-y += drbd_interval.o drbd_state.o
+ drbd-y += drbd_nl_gen.o
+ drbd-y += drbd_transport.o
++drbd-$(CONFIG_DRBD_DAX) += drbd_dax_pmem.o
+ drbd-$(CONFIG_DEBUG_FS) += drbd_debugfs.o
+ 
+ obj-$(CONFIG_BLK_DEV_DRBD)     += drbd.o
+diff --git a/drivers/block/drbd/drbd_dax_pmem.c b/drivers/block/drbd/drbd_dax_pmem.c
+new file mode 100644
+index 000000000000..1fb22e57cf5d
+--- /dev/null
++++ b/drivers/block/drbd/drbd_dax_pmem.c
+@@ -0,0 +1,175 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2017, LINBIT HA-Solutions GmbH.
++ */
++
++/*
++ * In case DRBD's meta-data resides in persistent memory do a few things
++ * different.
++ *
++ * 1 direct access the bitmap in place. Do not load it into DRAM, do not
++ *   write it back from DRAM.
++ * 2 Use a better fitting format for the on-disk activity log. Instead of
++ *   writing transactions, the unmangled LRU-cache hash table is there.
++ */
++
++#include <linux/vmalloc.h>
++#include <linux/slab.h>
++#include <linux/dax.h>
++#include <linux/libnvdimm.h>
++#include <linux/blkdev.h>
++#include <linux/sizes.h>
++#include "drbd_int.h"
++#include "drbd_dax_pmem.h"
++#include "drbd_meta_data.h"
++
++/*
++ * Unit conversions for addressing the metadata area through DAX.
++ * DRBD keeps metadata offsets in sectors, dax_direct_access() works in pages.
++ */
++static pgoff_t md_sector_to_pgoff(sector_t sector)
++{
++	return sector >> (PAGE_SHIFT - SECTOR_SHIFT);
++}
++
++static long md_sectors_to_pages(sector_t nr_sectors)
++{
++	return nr_sectors >> (PAGE_SHIFT - SECTOR_SHIFT);
++}
++
++/* Signed, since the bitmap offset relative to the superblock may be negative. */
++static long md_sector_offset_to_bytes(long sector_offset)
++{
++	return sector_offset * SECTOR_SIZE;
++}
++
++static int map_superblock_for_dax(struct drbd_backing_dev *bdev, struct dax_device *dax_dev)
++{
++	long want = 1;
++	pgoff_t pgoff = md_sector_to_pgoff(bdev->md.md_offset);
++	void *kaddr;
++	long len;
++	int id;
++
++	id = dax_read_lock();
++	len = dax_direct_access(dax_dev, pgoff, want, DAX_ACCESS, &kaddr, NULL);
++	dax_read_unlock(id);
++
++	if (len < want)
++		return -EIO;
++
++	bdev->md_on_pmem = kaddr;
++
++	return 0;
++}
++
++/**
++ * drbd_dax_open() - Open device for dax and map metadata superblock
++ * @bdev: backing device to be opened
++ */
++int drbd_dax_open(struct drbd_backing_dev *bdev)
++{
++	struct dax_device *dax_dev;
++	int err;
++	u64 part_off;
++
++	dax_dev = fs_dax_get_by_bdev(bdev->md_bdev, &part_off, NULL, NULL);
++	if (!dax_dev)
++		return -ENODEV;
++
++	err = map_superblock_for_dax(bdev, dax_dev);
++	if (!err)
++		bdev->dax_dev = dax_dev;
++	else
++		put_dax(dax_dev);
++
++	return err;
++}
++
++void drbd_dax_close(struct drbd_backing_dev *bdev)
++{
++	put_dax(bdev->dax_dev);
++}
++
++/**
++ * drbd_dax_map() - Map metadata for dax
++ * @bdev: backing device whose metadata is to be mapped
++ */
++int drbd_dax_map(struct drbd_backing_dev *bdev)
++{
++	struct dax_device *dax_dev = bdev->dax_dev;
++	sector_t first_sector = drbd_md_first_sector(bdev);
++	sector_t al_sector = bdev->md.md_offset + bdev->md.al_offset;
++	long want = md_sectors_to_pages(drbd_md_last_sector(bdev) + 1 - first_sector);
++	pgoff_t pgoff = md_sector_to_pgoff(first_sector);
++	long md_offset_byte = md_sector_offset_to_bytes(bdev->md.md_offset - first_sector);
++	long al_offset_byte = md_sector_offset_to_bytes(al_sector - first_sector);
++	void *kaddr;
++	long len;
++	int id;
++
++	id = dax_read_lock();
++	len = dax_direct_access(dax_dev, pgoff, want, DAX_ACCESS, &kaddr, NULL);
++	dax_read_unlock(id);
++
++	if (len < want)
++		return -EIO;
++
++	bdev->md_on_pmem = kaddr + md_offset_byte;
++	bdev->al_on_pmem = kaddr + al_offset_byte;
++
++	return 0;
++}
++
++void drbd_dax_al_update(struct drbd_device *device, struct lc_element *al_ext)
++{
++	struct al_on_pmem *al_on_pmem = device->ldev->al_on_pmem;
++	__be32 *slot = &al_on_pmem->slots[al_ext->lc_index];
++
++	*slot = cpu_to_be32(al_ext->lc_new_number);
++	arch_wb_cache_pmem(slot, sizeof(*slot));
++}
++
++void drbd_dax_al_begin_io_commit(struct drbd_device *device)
++{
++	struct lc_element *e;
++
++	spin_lock_irq(&device->al_lock);
++
++	list_for_each_entry(e, &device->act_log->to_be_changed, list)
++		drbd_dax_al_update(device, e);
++
++	lc_committed(device->act_log);
++
++	spin_unlock_irq(&device->al_lock);
++}
++
++int drbd_dax_al_initialize(struct drbd_device *device)
++{
++	struct al_on_pmem *al_on_pmem = device->ldev->al_on_pmem;
++	__be32 *slots = al_on_pmem->slots;
++	/* The activity log area holds the magic followed by the slots. */
++	int i, al_slots = device->ldev->md.al_size_4k * (SZ_4K / sizeof(*slots)) - 1;
++
++	al_on_pmem->magic = cpu_to_be32(DRBD_AL_PMEM_MAGIC);
++	/*
++	 * Initialize all slots rather than just the configured number in case
++	 * the configuration is later changed.
++	 */
++	for (i = 0; i < al_slots; i++) {
++		unsigned int extent_nr = i < device->act_log->nr_elements ?
++			lc_element_by_index(device->act_log, i)->lc_number :
++			LC_FREE;
++		slots[i] = cpu_to_be32(extent_nr);
++	}
++
++	return 0;
++}
++
++void *drbd_dax_bitmap(struct drbd_device *device, unsigned long want)
++{
++	struct drbd_backing_dev *bdev = device->ldev;
++	unsigned char *md_on_pmem = (unsigned char *)bdev->md_on_pmem;
++
++	return md_on_pmem + md_sector_offset_to_bytes(bdev->md.bm_offset);
++}
+diff --git a/drivers/block/drbd/drbd_dax_pmem.h b/drivers/block/drbd/drbd_dax_pmem.h
+new file mode 100644
+index 000000000000..8e3ecf74a557
+--- /dev/null
++++ b/drivers/block/drbd/drbd_dax_pmem.h
+@@ -0,0 +1,43 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2017, LINBIT HA-Solutions GmbH.
++ */
++#ifndef DRBD_DAX_H
++#define DRBD_DAX_H
++
++#include <linux/kconfig.h>
++
++#if IS_ENABLED(CONFIG_DRBD_DAX)
++
++int drbd_dax_open(struct drbd_backing_dev *bdev);
++void drbd_dax_close(struct drbd_backing_dev *bdev);
++int drbd_dax_map(struct drbd_backing_dev *bdev);
++void drbd_dax_al_update(struct drbd_device *device, struct lc_element *al_ext);
++void drbd_dax_al_begin_io_commit(struct drbd_device *device);
++int drbd_dax_al_initialize(struct drbd_device *device);
++void *drbd_dax_bitmap(struct drbd_device *device, unsigned long want);
++
++static inline bool drbd_md_dax_active(struct drbd_backing_dev *bdev)
++{
++	return bdev->dax_dev != NULL;
++}
++static inline struct meta_data_on_disk_9 *drbd_dax_md_addr(struct drbd_backing_dev *bdev)
++{
++	return bdev->md_on_pmem;
++}
++#else
++
++#define drbd_dax_open(B) do { } while (0)
++#define drbd_dax_close(B) do { } while (0)
++#define drbd_dax_map(B) (-ENOTSUPP)
++#define drbd_dax_al_begin_io_commit(D) do { } while (0)
++#define drbd_dax_al_initialize(D) (-EIO)
++#define drbd_dax_bitmap(D, L) (NULL)
++#define drbd_md_dax_active(B) (false)
++#define drbd_dax_md_addr(B) (NULL)
++
++#define arch_wb_cache_pmem(A, L) do { } while (0)
++
++#endif /* IS_ENABLED(CONFIG_DRBD_DAX) */
++
++#endif /* DRBD_DAX_H */
 -- 
 2.56.0
 
