@@ -1,125 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796959663;
-	b=jUhVdHTDRAptfMshVyyp+zWAun53Ym313t1o99LlFd/s7SMZ81glL3+tljLbgs2Ukof2
-	 bsxm8jGSr47ytTreUim+8NHA0r0QgcBz1jmVf0yYHMtsCdyADRMHCXUKsEUt8o78IvCkB
-	 9lfDboh3lYPH6EnACx3Uoj9T+0bEusyy5B8TtvpAIMrjGKLA87WD/dglcaVkSFHVk92aP
-	 XmRIdqKAeBrUqSA+vmP0/nS4UBjtqJ0lzy0CoxWF7hqiTTUISOu6+JG+e7xPeO8kR1Cj9
-	 5VuOSiM4qH/Zj/Uofx2H2nHWy5HfIYHweUq7YY0io4MBoV1Bf0uVhrjfOesE9/zQ6hw==
+	t=1796972724;
+	b=CJqf6imGMJnlnBzZ/fTHmFlXPWeLdA86+gPhsC+dYX94eg1JvxqjirtwDFm5XPiNZZ3j
+	 s0acxW2fjRfBAe2eewEez5CYYpP83H7t0DWW/3r///8iQMKOqgwtzvfGdID/2mPUKlLmT
+	 sDivwMgoV0OD/R3qNL6zamdURyrcRwgjA00w8XbUQnw/r5PgVmGjNl6JY7epnDWGkzI4u
+	 17Si6jfkN6ynsgqu0K9cgfomBlljOpPMLbQZGs/uujq8GXu7ZGNQS5YMRTyM3zHzou4rF
+	 yvcoiGfSsxSZN40ZP3M3/jZTSZkGuKVc+iklFpGoMBpYNrT3mrPdoFsPQ4lTuQRiEdQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959663;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:Subject:Message-ID:References:
-	 Content-Type:Content-Disposition:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=kmY/1ZWEor/r5pIu2/o2zN7TE44dmq5841hAHphKiIU=;
-	b=G7EhGOIWKKdqJoM/Iw2710Otl01dpPJCm2QwxOrlTurTnwKJbW+fTHOuOpoZDuodan7c
-	 icvF6YsaBvmnj9YDIUafkAiO6X02/RjYTtT5HX74GwmM6IJGr15TLycfoyx2qyGuHieHP
-	 VaD5O1vJaANtAuyYbPkd7f+pqb+4gr3WBz5WVKqvYYDqezkCnmvlVTTpPrLXcSGdCwhM0
-	 ckMaCf5dbiC89qzHcO8F9o/IOEnIvhCpF5aA/WhUNNazzRCMg5uYkbLO9mOor8op8hFrV
-	 jep6fawuJ6EEVRrEPpaCLb2LZdZQFQSluLjU+SudTctaExP6/aDGdsMKSuL27QVEA8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972724;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=F5YigNosmCrUKAUfUZL6gyGy0ZWboj+J/XrgxVujkXQ=;
+	b=u70nCNKdo7CCT4pNt+4/f+F6+2EwRn5AjnYV02bsaKKg4dMCFU1kc6Q0xFOdYSM/APyd
+	 0Hb9T05Z22IfFilxBy3G2MyHoHYmuCu3c9xyIhNsYrKa5hDVZq1xbSLzHWYQIe27VcnTj
+	 idff99uCtk+kXX5E+98M2euhgamV1KL2xuecA9Yeejmberojn7/ZNELtbfuoY7hxtr91Q
+	 FP9cf/1pGxMNZqSWOXhRyg7Poez7MCYPaaAf2AHA8RLIBXhVuleIL9NywCW2Tc3MD8p6J
+	 oWuPpTsnQVvWojwctKeIP8a5GhXW8se1rDbOLTNsNQsYjmWRU89t8pQEixmPcU2tI+g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="GmV/Shk8";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8pAoBrs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0311606A31A
-	for <nvdimm@lists.linux.dev>; Fri, 11 Dec 2026 03:27:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0311606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32129606A31A;
+	Fri, 11 Dec 2026 07:05:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GmV/Shk8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796959663; x=1828495663;
-  h=date:from:to:subject:message-id:references:in-reply-to:
-   mime-version;
-  bh=qpreZAeZst9A5YlK78HUh8dyu2Tg6c2DRxUsEkfWX78=;
-  b=GmV/Shk8jO1PUAqg65mgpKxRqu+kOYiTD7TQpIhEKSMFoEn/NklvGOlX
-   ISiT3LYqKr4XvR2cHqjPgsRpniGq8Flh7/RNGElI2zlqRTaI+C3gvQBsC
-   14sYKw4petmbCWZY1UjFxJALyqhEo3EQU+3HchtmK8QGczn68wa8t0xoV
-   yIEIWm/uyEsvD+UiGUw1MJ7S/9aD5VkKdyZruLcAAiopuO0PJ+YacmoJX
-   8GCQdaMoa7OXEYAA/PrQCkmqox9kuQ51ioEhV0V2kOOzzpDfgCv/XHpJf
-   xLW7qACM2XrDfJj9M+o5MSHk1o3oQXB/ZhZy4EopaWh8uH4YOV5y2yGwu
-   A==;
-X-CSE-ConnectionGUID: EB4cVYyiTTyjR7yJjpbWJg==
-X-CSE-MsgGUID: vQFn28QuTT+cE4o4/z9qDQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="415250"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="415250"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:27:43 -0800
-X-CSE-ConnectionGUID: AEKxK3zJS9WIDQPlLKVuuw==
-X-CSE-MsgGUID: QHtQeyLORheM032bGM2baw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15913457"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:27:42 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 19:27:41 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 19:27:41 -0800
-Received: from PH0PR06CU001.outbound.protection.outlook.com (40.107.208.25) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 19:27:41 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ssZEBk/l5vdg2uK+yZ9xuOoYi6HU8rJXvnive4eGmGJQQHJk5TBGcj85a5ycghQKcmbvVoJP2qPluqiKUOZoqm41bGbXHF6tRwtwDW20H20zJh2gNh+IYNGQOtda5n/KA9DGAFJq2VLG6CvJCHT+3eIbQ5GZpu56KEMzCORF16/tuCaEXiZxVXxL/YBl2vMMq5tWzReww35VCZIuwQ0Cjv9L8hL6W6ZOxrLjouv9rpXX0RQHvHjLn6ok9OJaoy65a7H8jOgW9EJF5PT+jFMHfG8Pqr7/UHLSxQ2zy7/t+zWppXnSBBpOUIv2XuxQxh9l+uxw2kxsYKuaYJ2GyCuOrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kmY/1ZWEor/r5pIu2/o2zN7TE44dmq5841hAHphKiIU=;
- b=niyeUU89RMediQQtVrTDcNBoWCLS/WTrjVHDwMsr3Bm4jpStvCXMJYcY5uuAKx8GGVYaeiGIPm4bGguS+9JIlQfrs7ct5KVwIGR7t8IjHscpDMSC5F8Pha1ey7aZ+2lo95yMYv6OEqrhizOuK8kbE5WDHoO3l1QcN7BNcV6wvXL+u8Bxke/jL1OX9h9KlU9k7wuWZzX2bMQ9HLolpG7Oyv/jmZRZ5MJ6FnQIX3sRycJlPCZ1yRhS3t0YV6zOi0euiYsP+BpyskQAXcTBZQAATK8EqlVGf0xOoEwTzQ2qwyE5y28DxJZS6dl4EGFsgTfpvom0Zfbv7qphBmedR5hy/w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by SJ0PR11MB8295.namprd11.prod.outlook.com (2603:10b6:a03:479::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 03:27:36 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::f57:a372:5509:48c3]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::f57:a372:5509:48c3%7]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 03:27:30 +0000
-Date: Thu, 10 Dec 2026 19:27:27 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: <nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>
-Subject: Re: [ndctl PATCH] test/cxl-region-sysfs.sh: test a mode change of an
- allocated decoder
-Message-ID: <axttn8HrHO3aoKC8@aschofie-mobl2.lan>
-References: <20261207222913.669774-1-alison.schofield@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207222913.669774-1-alison.schofield@intel.com>
-X-ClientProxiedBy: MW4PR04CA0308.namprd04.prod.outlook.com
- (2603:10b6:303:82::13) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8pAoBrs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796972724;
+	b=03OOw7LYe60fnGLLCTNga1k7JFTXUn2Kc5h13M6nq0uBHQOimUF6aKoZAQ8HT8h4oPWs
+	 C9SRvueji9t7bgXufGSj7vtgvGUyejSdh3kEtMl+NSogR8IPe9A0vZUHUsJuEU/kC+uiH
+	 ij5bJa4ce2u0aZCk4i8GdjHy07KZjLWWOD9hbpRwIDbQtdM/fxPC/tRMKXiqVmcgnru0H
+	 mp4o5Vhz/MPx0ZoWjPK9TDAbbfxP3Uc4Ivq68HMN+AjizI0gfzhl8bus8AdJlKgYteoL/
+	 2Re4pyEUDQ+q50bG25L0WHiR3jxU6gB6c+N2T+4vkQrTw/IpqV0ujaq0hemj05hXjMw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796972724;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=F5YigNosmCrUKAUfUZL6gyGy0ZWboj+J/XrgxVujkXQ=;
+	b=CvE1clWuBUEu0+4d1f3rcF/TwSW1YsEFoI0iCfyKM82EGMyzxD37vMT96sLdLk4Jfkid
+	 4mB1ub725fQuuNYUdLbTjgsfkC8J+lVoGwDHR3Yw7Xg/X7Q8Qr/geWtDINrFOGkx7DUaH
+	 841ykKP5zYmTraIRpfBZ5JAX5JnHsmsBKe0FJAvESzzg3gaJ1XY5/WTvTDpBZeW2efge8
+	 u4ZPGPTfZ7TrWySh4BY8nmsnQagaju3MCOkdF7fqMK/t5WO9fFOQu5QrpDlQFYQTuJMd4
+	 Nudj1e+HoiYeLTNbO4Z9sj2xyKs2DYHRdmkgUEPGoOM2E4ZGy2FSkjHhZy9eIpHCeow==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 90BB61F0093B;
+	Fri, 11 Dec 2026 07:05:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796972724;
+	bh=F5YigNosmCrUKAUfUZL6gyGy0ZWboj+J/XrgxVujkXQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=G8pAoBrsXMmkA5UUq6kDKgXnUdGMj7rTj7djO7XSS3GhW5ofAKfeWSNyOE1gfoTOv
+	 unSZeo/rZ+B9N8ETUOLZ09ItEBvuFi09mSBK+I0bNVKE9/WGzRVZb1xVhGzjM4fwoI
+	 euNpPbS5Xy1droOO0XIPNh6gFDKyJPx9nWhGu0VvLO8M99UVuJcgYca3tLhTRWDtNz
+	 20ZC0DW+wbToT8JUsjph5mReViSeQHwlHycJZRWfYg79IEF1SZ7swaT34i6fhdecEY
+	 YHytAzlr9AYtamXuUkRXNFBrfDZFxv8UaH6IxGmrKHnwCmugxq2yLuG78ex9HHel/u
+	 SQxH8swCW1/oA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 107D3525CE;
+	Fri, 11 Dec 2026 07:05:21 +0000 (UTC)
+From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
+Subject: [PATCH v7 00/65] Private NUMA nodes
+Date: Fri, 11 Dec 2026 02:04:46 -0500
+Message-Id: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -129,72 +83,702 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|SJ0PR11MB8295:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0579ce09-5da9-46d6-1970-08df5736b043
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|261009223027099003|22082099003|18002099003|56012099006|261022105027099003|261026140227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: EZtzMPBVqZsBQaJUcbO4xUgKvqQ9Zr23QZwLVnuBtjNyM0bYoHN94rwaZaDtHpzOTDsjmDOjxL8CyPhJ0L+0B5a9HXtxDlR1cpT36ZYYz3jTdHRcfF3BmnVfJPqEYf8petGVA8mfmKldZJ1/SRfyEpQE8avQeDEGVoTP6LhQINqJf87kfZJRzxeMIf/eUFvDBvQUEYQ21Phb8o8Z3D4pY3eO7O6j3rT5/HiPFeT6hXvRFzIHKbOLpBRmP4F+Mn0tEy/nPDMJUlZbWc7U9tr/vjYhjoA4yx0XmUlcYJmaUDpu1DUykg9qXiTqF/tVFgEn+qEAq+we9XrM9+chBAp6w4N2Aagxsw1A7GQyyLxOck6iGsw2YevUKdbnJ5fM3Njw0PCEtM2ZgQm4E/rHn7cVsuqUc4yZ34sgNE5SdEXqyAi0y0XNNxLl3cu29W8stvXbSKu/10EoJ+Hz5Mp48IeNMWk+a6uIsgeY4NSpDgB8tjRaGtOZachharXm4zXvXFSkz8i38YK6y77sPbF5ZLs5OmshkG0c/FMETl7hKv88HcBmr5/LpbFLK7PPPNZACv9f8+KuxHWa/RqcEszO4saLTdDhU8ZZ8ATCfkA3sVzodXE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?f6vBmfc5kbudKJfZiCBXZpKBGpM9oWRdS6b9cw//25bbVpP1ZJJcPHFg50Jx?=
- =?us-ascii?Q?l3mOQRIBeoklE/2QEOr+8Kh5Jp0lwSUh7+yq7SPnBJQP4HAacslYtj8/pQI1?=
- =?us-ascii?Q?2hV/NwUoXvCRykNjhG94Dxbld9DzTHg3TeBO1dSkJTsT3wDkZwEgS4bPDi/e?=
- =?us-ascii?Q?qd6Ioc+UsZMSxl/lO29WuxguEslKsnCSUd4TXas05+nLPCMuoR+b8W2czuyp?=
- =?us-ascii?Q?U8oKHaxRAOWtJ1vppLTE0QvNooBUaDcxDwafHQuV625Bul/KUfbHH/HB6qXj?=
- =?us-ascii?Q?Ep3jZHqFbUPzeBXaSy8x0Z2pwFcsIrEtOfO7hYLrK95zsQR3N0gd6QHBU+aF?=
- =?us-ascii?Q?Y2jk6AhACWCJZ40NvmLuOOfMMtPBTBAftRN2SAoMdU3zZVnUdvCQ6e6BxqFj?=
- =?us-ascii?Q?EZ/P0n7oxKQ8Q03Ovgi+ZPlqN7MENZJQ9GTps4WirZAANyaDlB48yx2Ya9Zf?=
- =?us-ascii?Q?7op5bPSSM1jXiF9z9sgo6BVzBPKCpQTFk6W7mr23Xk8uu7Z9N5nzeSbzNTZk?=
- =?us-ascii?Q?8rOY+OlqKh1o1MZcBhMkS1cgLu4sI95KuGMxT8pnf2lfnTadnjss9Q/t0C5K?=
- =?us-ascii?Q?YnE4jwuffu48sguuQcUKbjctBjOryCJjIFKYZKNHu6RhtenKYOsp1jqfG6HM?=
- =?us-ascii?Q?Jf82aWU2XKOh5Ll/QTOlel/qyAx7zanQ8xhz2QHWwDr5d/1XJP9/tyATGl9Z?=
- =?us-ascii?Q?C2Qmq5tEzzp+pYWBUEIWHhgMcEdML1+eBY/BigoxPT6mS+6auiF0jzn/sEOU?=
- =?us-ascii?Q?/xPfRp19IOR4G7ZSYPN3cZKgxqL3g7UtbEVai6xO4eB01+zQ5buW7qDzaczi?=
- =?us-ascii?Q?ROpa6IyvkNvXRLDg4Bn39MZ24knws2S3RG9b0C6ixck3fdTMKxOt6KuePfig?=
- =?us-ascii?Q?LsjaQbto0D/+wMValZYAsjQwiRBfR7VTdzSrLGDBOr9NKIh5FrAT+La/AkGl?=
- =?us-ascii?Q?SMX4m4uZPHAoh+ikLI4ec/xub85DAzcTH+ddxl0ourqCuyz/RiZ7C9us3P87?=
- =?us-ascii?Q?KFtWK0yDhMGLj6paRC7hQkHBy6+pAAf8uJVAa3x1486UCTuNlajEb/RQo/Bk?=
- =?us-ascii?Q?k5tLTPjTv2q39d9EPlry2K5rDAD4HZjMJHlKhZ5xSC93NsbOmny1jWsETSNx?=
- =?us-ascii?Q?ao5ANHhghtpFZ8sIPFzddJO3V2eHVNiy5LCKvd722NIp103L1RT3C/usZLVc?=
- =?us-ascii?Q?XGafqTvxQ4zJdgOK+HDTgkcriay/pie6oGOv7OMCtIQCl1JqkBRddit5JL78?=
- =?us-ascii?Q?YXM7+KQTmtNNp0QJHmXxPvsjkbukmJ5h9ncaTXmFxthZrEdJprK3KEtN9wte?=
- =?us-ascii?Q?Ss6c+KsWUzgGgf6ISXmkYYmXR5PtVRBU+LL8+D4nNGS/6waVmmHw4gP4f2A8?=
- =?us-ascii?Q?Y2nDATGGvAU2l0825yCByw5ta8hj5Jtel76mkcRAZ3sjFT1+gob161Izd1gO?=
- =?us-ascii?Q?gj4jOhsc66NOaq1kks5vgR3xzkSD8xtJ+TM8m9Rh2NEBY7h/R0TL0j/X2mzC?=
- =?us-ascii?Q?mJz6V89CuN+uQ1PrwmeZ1P+LBko8L7CYgkSWAxDlt8QYV44XZF4iEXOesln/?=
- =?us-ascii?Q?+o+VI+FoXauh1KWKmE35hztshJjQqwuaSaUn0fI4SqhMIcI1o2FAjIf3lVoi?=
- =?us-ascii?Q?ThdB7KoDcFcg2i/7WtBu0nwpvSeZGv2QUo5nVAje0O7wmZOLc2ToX9/BSlfh?=
- =?us-ascii?Q?n5fOjDfWVLMmIQvp822QLQlm9zkaU8uuppT/2rrsV0tC19kwvY8TKNBGtWAu?=
- =?us-ascii?Q?9sHdTzyE8fwoZn8zmBdG3Z5o5RkUhWc=3D?=
-X-Exchange-RoutingPolicyChecked: pMfMnEd0B5s4kzrXiVXcje5wWavS4pNMmMsOE89w1gV+WNmOAdHrTF9PEFf7NMn5pQ+3M5ZEzIazrRw3+hkvM7+NIGAedBiCCulayU2u9xkHtdKfViT02+vwDRsfEBhpMnc6AdNx3WwQcONbJ87Lx/k4mMZ0rF1nNsQ/WhdpLPUphEH/Dfkpp0eMP4bIQQY2HHbnSzHV/fpY68becXBmBDdqRZGNnXFM3sgYaXWitSfeZWdlmmXbk/Gh8O9C7upervstJVAaVwbqcD24ELYcaLMqjUXo7BsmK15Tnba+qw4Bak3ELFU1gt98uncvYiBLdxYnDaTl3fjO0lWqlIqTfA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0579ce09-5da9-46d6-1970-08df5736b043
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 03:27:30.8397
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VE6Ea+0LFZX40WrNgNzvXhXQvBWXSYcL0f8E3fTz7aEFpa19OQ3vtuWagv5hkhz7sBA3kOdHE1uCKNasbEl+H+yumeQbs/+p7VEXsLbmpQQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB8295
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBG4avIrDugEUzpVUoXE/O3nUKjZFQE8
+ e7Gdvkt3tvIkBVGt2qjjEVNh1TgLxX1b0kvsMZicrXrGtfUPGZdZAKn+SuchghjwLcxdBKv4qm
+ EY8ZT19/0/vjb5vBBP50n2vcDG4xbSXYAAAA=
+X-Change-ID: 20261210-private-numa-nodes-ee73db6ad8a7
+To: Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Harry Yoo <harry@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Gregory Price <gourry@gourry.net>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ David Rientjes <rientjes@google.com>, Len Brown <lenb@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+ Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dave Chinner <david@fromorbit.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org, 
+ Brendan Jackman <brendan.jackman@google.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=27489;
+ i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
+ bh=En7tlLDwmiOs723YKRx8hISVpQA8aPc1QX73G+OcM7Y=;
+ b=BzYyozum2jJSW5YFlRHsOVCONR7FsMapWssImmF6zhBpKShWtARlbRA5+r2oQ8vE/Zigf61XV
+ xuAFmU4IYGLAT+YAMqF9dsbFBQLMWBk1soZSMtbahsoPpuTk0TYfqIV
+X-Developer-Key: i=gourry@gourry.net; a=ed25519;
+ pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
+X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
+ auth_id=1586
+X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
+Reply-To: gourry@gourry.net
 
-On Mon, Dec 07, 2026 at 02:29:12PM -0800, Alison Schofield wrote:
-> A CXL driver fix in upstream review [1] makes a write to an endpoint
-> decoder's mode attribute fail with EBUSY when the decoder has a DPA
-> allocation in a different partition. Without the fix, the write succeeds
-> and the decoder's mode no longer describes the partition that holds its
-> allocation.
-> 
-> Add a test case to backstop that fix.
-> 
-> [1] https://lore.kernel.org/linux-cxl/20261207221547.669415-1-alison.schofield@intel.com/
-> 
-> Signed-off-by: Alison Schofield <alison.schofield@intel.com>
-> ---
+This is v7 of the Private NUMA node series. The series falls into four
+parts, each building on the one before:
 
-Applied to NDCTL pending branch for v86
-https://github.com/pmem/ndctl/commit/d93a18b
+   1-18  mm: introduce N_MEMORY_COMMON
+  19-27  restrict MM services that touch existing memory to common memory
+  28-45  N_MEMORY_PRIVATE, kept out of cpusets, mempolicy, accounting
+         and the page allocator's ordinary paths
+  46-65  private node features, memory hotplug of private memory,
+         dax/kmem private mode, selftests and documentation
+
+Patches 1-27 can be reviewed and merged on their own. Without private
+nodes, these patches otherwise preserve existing system behavior.
+
+Motivation
+==========
+
+Some memory should be visible as a NUMA node without becoming part of
+the general allocation pool: HBM, coherent GPU or accelerator memory,
+or device memory a driver hands out itself.
+
+Today such memory is either ordinary System RAM, where any allocation
+can fall back onto it and every MM service manages it, or ZONE_DEVICE,
+where the buddy allocator and the MM services are not available at all.
+
+Private nodes sit in between. Their memory is managed by the buddy
+allocator, but ordinary allocations never land on it, and generic MM
+services leave it alone unless the node opts back in.
+
+Node State Model
+================
+
+Today, N_MEMORY is a singular node state that means both "this node
+has memory" and "linux/mm manages that memory. Splitting these two
+properties up gives us the useful property of: "This node has memory
+not managed by mm/".
+
+The node state model becomes:
+
+N_MEMORY:
+    the node has memory - used to manage structural meta-data
+    about the node (e.g. allocate pgdats).
+
+N_MEMORY_COMMON:
+   the node is common pool memory managed by mm/ and may be used
+   for arbitrary allocations (subject to zone and gfp rules).
+
+N_MEMORY_PRIVATE:
+   the node is private memory, which is only reached via an explicit
+   placement request. The memory is still allocated via the buddy
+   allocator, but fallback allocations can never occur here and
+   services in mm/ never touch these folios (similar to ZONE_DEVICE).
+
+N_MEMORY = N_MEMORY_COMMON + N_MEMORY_PRIVATE
+
+COMMON and PRIVATE are disjoint (prior versions attemped to make
+N_MEMORY and N_MEMORY_PRIVATE disjoint, but this was significantly
+more disruptive and required much more special-casing).
+
+The allocation control comes from the zonelists: a private node is
+on no fallback zonelist and has an empty __GFP_THISNODE zonelist.
+It is reached only through its own private zonelist.  This prevents
+incidental allocation (if the buddy hands it out, the caller explicit
+asked for it).
+
+Services that walk existing folios check folio_is_common_memory()
+where they already skip ZONE_DEVICE.
+
+Later we add feature bits and node states (N_MEMORY_RECLAIM,
+N_MEMORY_COMPACTION, N_MEMORY_MEMPOLICY) which allows private node
+owners to opt their memory back into mm/ services.
+
+Feature bits are written in terms of the service (N_MEMORY_RECLAIM),
+so that those services don't need to know about private nodes, they
+only need to know "what is the set of nodes my service manages".
+
+The node state use / filtering model goes as such:
+ 1) If you're walking the normal zonelists, it's filtered by nature
+    of private nodes not being in the fallback zonelists.
+
+ 2) nodelist walkers should use N_MEMORY_COMMON in most cases if
+    touching memory or deciding where to allocator from. If managing
+    meta-data about nodes (pgdat, accounting) then N_MEMORY may be
+    appropriate.
+
+ 3) When walking structures to operate on folios / pages, check
+    page_is_common_memory() or folio_is_common_memory()
+
+    *_is_common_memory() checks replace *_is_zone_device() checks,
+    and check for zone_device as part of the check (zone device is
+    also not common memory!).
+
+ 4) If the service allows private memory interactions, use the
+    N_MEMORY_<FEATURE> bit corresponding to the service.  Otherwise
+    using N_MEMORY_COMMON takes care of opting out.
+
+N_MEMORY_COMMON (patches 1-18)
+==============================
+
+N_MEMORY has two meanings today:
+  1) this node has memory
+  2) ordinary allocations and MM services can use this node's memory
+
+The two are the same today. They stop being the same once a NUMA node
+with memory isn't part of the general allocation pool.
+
+N_MEMORY_COMMON takes the second meaning, and the N_MEMORY users that
+mean it are converted. N_MEMORY continues reporting memory topology.
+
+The rule for choosing between them:
+
+ N_MEMORY         the node has memory: topology, per-node metadata and
+                  statistics, cpuset.mems.
+ N_MEMORY_COMMON  ordinary allocations or a kernel service may use the
+                  node's memory: zonelists, allocation and migration
+                  targets, per-node service threads, and sizing or
+                  accounting meant for ordinary allocations.
+
+Code that walks the existing zonelist needs no check. The zonelists
+are built from N_MEMORY_COMMON, so they already hold only memory the
+allocation may use.
+
+Unless a system actually has a private node, N_MEMORY and
+N_MEMORY_COMMON are the same set, so behavior should be unchanged.
+
+  1-3   node-state helpers, N_MEMORY_COMMON itself, and the
+        `has_common_memory` sysfs ABI.
+  4     zonelists: the fallback lists hold common nodes, and a node's
+        __GFP_THISNODE list is built only for a common node
+  5-11  allocation and migration targets
+  12-13 kswapd and kcompactd
+  14-18 sizing and accounting meant for ordinary allocations
+
+has_common_memory lists the same nodes as has_memory until memory
+outside N_MEMORY_COMMON exists. It is added now so that userspace, such
+as libnuma, can start choosing allocation targets from it, and so that
+the meaning is fixed before anything makes the two lists differ.
+
+MM services that touch existing memory (patches 19-27)
+======================================================
+
+Patches 1-18 decide where memory comes from: zonelists, allocation
+targets and per-node services follow N_MEMORY_COMMON.
+
+Some MM services instead reach memory that already exists:
+  through page tables:
+    - KSM, khugepaged, NUMA hinting, madvise, mbind(),
+      migrate_pages(), move_pages())
+
+  through physical addresses:
+    - DAMON, pfn walkers
+
+  through the free lists:
+    - free page reporting
+
+Walkers (pt, pfn) skip ZONE_DEVICE folios with folio_is_zone_device()
+and page_is_zone_device().
+
+Patch 19 generalizes those checks into folio_is_common_memory() and
+page_is_common_memory(), which reject ZONE_DEVICE folios and folios
+on a node outside N_MEMORY_COMMON.
+
+The rule: a service that walks folios checks folio_is_common_memory()
+where it would otherwise have checked folio_is_zone_device().
+
+The avoids the need to add new hooks, and simply reuses the places
+that already opt out of touching ZONE_DEVICE.
+
+Patches:
+  19     folio_is_common_memory() and page_is_common_memory()
+
+  20-26  ZONE_DEVICE checks in folio-walking services become
+         page/folio_is_common_memory(). One component per patch.
+
+  27     free page reporting reports only zones on common nodes, so
+         free private memory is never handed to the hypervisor
+
+N_MEMORY_PRIVATE (patches 28-45)
+================================
+
+A private node has online System RAM that ordinary allocations
+do not use and MM services leave alone, so neither an allocation that
+names no node (-1) nor a node-local kernel allocation can land on it.
+
+This is done by adding N_MEMORY_PRIVATE and allowing N_MEMORY and
+N_MEMORY_COMMON to have different sets of nodes.
+
+Most of these patches add the explicit opt-outs that the N_MEMORY to
+N_MEMORY_COMMON conversion did not cover, largely concentrated in
+cpuset, mempolicy and migration.
+
+In the page allocator, each node gets a private zonelist holding its
+own zones only if it is private. MM code reaches private memory only
+through that zonelist (ALLOC_ZONELIST_PRIVATE plus a nodemask naming
+that node).
+
+Some corner conditions and specific notes:
+
+Exhausting an eligible private pool fails the allocation instead of
+invoking the global OOM killer. (similar to __GFP_THISNODE).
+
+ - A user fault whose required page allocation fails for that reason
+   gets SIGBUS;
+
+ - kernel callers must manage the allocation error.
+
+ - Memcg charge failures keep their own handling.
+
+A non-strict private request whose node becomes ineligible (hotunplug)
+can relax onto common memory.  This is similar to a mempolicy nodemask
+no longer intersecting its task's cpuset at allocation time - the
+loosening is required to make forward progress instead of livelock.
+
+Private memory holds no emergency reserve: a private request implies
+__GFP_NOMEMALLOC, and private zones have a minimum watermark of 0.
+Since this is not system memory that carries special failure and oom
+behavior, there's no reason not to allow full usage of the node.
+
+Nothing in patches 28-45 actually creates a private memory node.
+
+Memory hotplug of private memory, with dax/kmem as its first user,
+comes in patches 60-61, after the feature bits that let a private node
+opt into reclaim, compaction and userspace placement.
+
+  28-29 N_MEMORY_PRIVATE, exported as has_private_memory.
+        A per-node feature mask on the pgdat.
+
+  30-31 accounting: exclude private memory from the system totals
+        (MemTotal, MemFree, the commit limit) and from the common
+        auto-movable ratio
+
+  32-36 cpusets and mempolicy: private nodes are inherited only on
+        request, never rebound onto, never spread over, and never
+        migrate_pages() destinations
+
+  37    explicit reclaim and compaction requests refuse private nodes
+
+  38-45 page allocator:
+
+        38-39 the reserves and watermarks, and contiguous allocation,
+              skip/refuse private memory
+
+        40-41 the private zonelist and its selection by MM callers,
+              which also denies a private request emergency reserves
+
+        42    a private request whose node becomes ineligible relaxes
+              onto common memory to ensure forward progress
+
+        43    exhausting private memory fails with SIGBUS, like an
+              exhausted HugeTLB pool
+
+        44    an alloc_flags-aware folio allocator (Brendan Jackman)
+
+        45    a bind policy whose nodes became private falls back to
+              common memory
+
+Private node features and providers (patches 46-65)
+===================================================
+
+Patches 1-45 keep every generic MM service off private memory.
+
+Some private memory wants a few of them back: HBM or coherent GPU
+memory that userspace manages with mbind() and migrate_pages() needs
+reclaim and compaction, while staying out of incidental allocation
+(no fallback onto it, only explicit placement).
+
+Patches 46-59 add three opt-in feature bits and node states:
+
+  N_MEMORY_COMPACTION   kcompactd, proactive and explicit compaction
+  N_MEMORY_RECLAIM      kswapd, memcg and explicit reclaim
+  N_MEMORY_MEMPOLICY    mbind() and explicit migration may target it
+
+N_MEMORY_COMMON nodes will usually be required to carry all feature
+bits, but there is nothing that technically requires this (it can be
+losened in the future if a use case arrives - cough compressed ram
+and write-fenced memory cough).
+
+The states cover what the kernel does on its own initiative. Direct
+reclaim and compaction serve an allocation within its own zonelist, so
+an allocation from a private node may reclaim and compact it either way.
+
+RECLAIM requires COMPACTION, and MEMPOLICY requires both. Userspace
+control (mbind, migration) generates fragmentation, and as a result
+private allocations would fail unpredictably without reclaim/compaction.
+
+Every common node carries all three, so the existing N_MEMORY_COMMON
+users that mean "reclaim" or "compaction" move to the new states.
+
+Service support:
+
+  46-47 N_MEMORY_COMPACTION, and compaction switched to it
+
+  48    N_MEMORY_RECLAIM
+  49-53 reclaim switched to it:
+        49    only a common node's kswapd may OOM kill for MGLRU's
+              min_ttl_ms
+        50    the global shrinker walk on private nodes skips
+              non-NUMA-aware shrinkers; per-memcg shrinkers still run
+        51    kswapd runs on N_MEMORY_RECLAIM nodes
+        52    reclaim-capable private zones get low and high
+              watermarks as kswapd thresholds, and no minimum
+        53    nodeN/reclaim and MGLRU's debugfs interface accept
+              N_MEMORY_RECLAIM nodes
+
+  54    madvise reclaim advice only for reclaim-capable memory
+
+  55    memcg reclaim uses a dedicated reclaim zonelist to visit
+        private nodes that permit reclaim; ordinary allocation reclaim
+        still follows its own zonelist
+
+  56    N_MEMORY_MEMPOLICY
+
+  57    explicit migration acts on N_MEMORY_MEMPOLICY memory
+
+  58    MPOL_F_PRIVATE_NODES: mbind() flag that binds a mapping to
+        one private node.
+
+  59    move_pages() and migrate_pages() allocate on eligible private
+        destinations
+
+Creating a private node
+
+  60    memory hotplug of private memory, with a feature mask
+  61    dax/kmem private mode
+
+Testing and Documentation:
+
+  62-64 selftests: private kmem devices and services, memory policy
+        bindings, migration and exhaustion, and cpuset interaction
+  65    Documentation/mm/numa_private_nodes.rst
+
+Creating a Private Node
+=======================
+
+Memory hotplug is the only source of private memory right now. Drivers
+will add private memory with their relevant feature-bits.
+
+Included in the series is a `daxN.M/private` ABI that allows dax/kmem
+to register a private node with Compaction, Reclaim, and Mempolicy
+support.
+
+This delivers an immediate user: HBM, CXL, and GPU memory onlined as
+private memory via DAX.
+
+We still export the registration interface to drivers so that device
+developers can write their own driver services against the interface.
+
+All System RAM on a node shares one node feature configuration,
+including offline blocks. Otherwise hotplug fails with -EBUSY.
+
+Mempolicy
+=========
+
+MPOL_F_PRIVATE_NODES is new uapi flag. Without it, private nodes in
+an mbind() mask are ignored, similar to nodes outside the cpuset.
+
+libnuma and numactl need a matching change to reach private nodes.
+
+There is no sysfs list of mempolicy-supporting private nodes today.
+Userspace can probe nodes in `has_private_memory` with the mpol
+flag MPOL_F_PRIVATE_NODES to find whether it's eligible.
+
+Cpuset
+======
+
+Cpuset still manages the entire set of N_MEMORY, but disallows a cgroup
+to limit the cpuset to only private memory (normal allocations can't
+land there, so kernel memory would never find a valid target).
+
+Cpuset forces the inclusion of at least one common memory node in the
+member set - exactly how it requires at least one memory node in the
+set today.
+
+Cpuset memory migration never moves pages to or from a private node.
+
+Pages on a node a cpuset revokes stay until their owner moves them or
+the node goes offline (hotunplug migrates them).
+
+Costs and known limits
+======================
+
+There are a number of issues brought up by AI review consistently
+that I do not think need to be addressed in the initial series.
+
+If brought up, I will point back to this cover letter.
+
+- On NUMA, ZONELIST_PRIVATE and ZONELIST_RECLAIM are the third and
+  fourth zonelists per pgdat. Both are sized for every possible zone
+  of every possible node. With NODES_SHIFT=10 and five zone types on
+  a 64-bit kernel, each adds about 80 KiB per pgdat.
+
+  A private zonelist holds at most one node's zones, so it can be
+  made smaller if the storage matters.
+
+- Tasks are OOM-scored by all of their resident memory, private
+  pages included, as resident device-private memory already is.
+
+  Since private memory is outside MemTotal, /proc/<pid>/oom_score
+  can exceed its documented 2000 for a task holding more private
+  memory than common memory and swap.
+
+  This is already the case for device-private memory, so it's no
+  worse than existing behavior.  This can be addressed separately
+  to the series.
+
+- Private memory, including memory that userspace can bind to,
+  stays out of MemTotal and the commit limit, because a mapping is
+  charged at mmap() time, before mbind() can bind it.
+
+  With vm.overcommit_memory=0, a mapping larger than common memory
+  plus swap needs MAP_NORESERVE.
+
+  With vm.overcommit_memory=2, private mappings share the global
+  commit limit. vm.overcommit_kbytes can raise it, for ordinary
+  mappings as well.
+
+  Its hard to predict if this will cause any real issues in practice,
+  but this will only affect systems with private nodes.  Existing
+  systems will be unaffected.
+
+- A KSM page that is explicitly migrated to a private node stays
+  shareable, so with merge_across_nodes other processes' identical
+  pages can be merged into it.
+
+- khugepaged can still collapse common huge pages in a VMA with an
+  active private binding. I don't a clear issue with this, at most
+  maybe there will be a need for some mmu_notifier event.
+
+---
+base-commit: bc42ae8d280c910250cca7ce7b55101adaf6ef27
+Link: https://lore.kernel.org/r/20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net/
+
+Changes in v7:
+
+- Restore Brendan Jackman's folio allocator prereq.
+
+(Sashiko fixes - most of these are narrow and only affect private nodes
+ themselves, so it's starting to get to the point of diminishing returns
+ to keep churning on these vs let real issues show in practice)
+
+- Keep free-page reporting off private nodes independently of reclaim.
+  This can be loosened later potentially.
+
+- Deny emergency reserves at allocator entry.
+
+- Adjusted page allocator relax/retry when the cpuset or zonelist
+  cookies change.
+
+- absurd corner case where a non-private bind becomes private.
+
+  If this keeps showing up, I may drop all handling of this issue and
+  call it operator error / start adding WARN if a node ever shifts
+  between private and common. (This show never happen in practice)
+
+- Rework some of the private-node allocaiton failure logic and SIGBUS
+  logic so that it's cleaner and only user-faults are affected.
+
+  Unshare and kernel callers still see the allocation failure.
+
+- Gate MGLRU's global TTL OOM call to common nodes
+
+- skip global non-NUMA-aware shrinkers under private pressure while
+  keeping per-node and per-memcg shrinkers.
+
+- Keep private minimum watermarks at zero but give reclaim-capable
+  zones low and high watermarks.
+
+- Replace the extra private memcg scan with one reclaim zonelist and
+  name all lists in the boot debug dump.
+
+- Adjsuted how cpuset guaranteed memory and rotors work to be more
+  accurate under race conditions and on hotunplug.
+
+- Keep all private memory out of MemTotal, MemFree and the commit
+  limit, and count only common file pages in MemAvailable.
+
+- simplified oom_score'ing when i realized device-private also causes
+  the exact same scoring issue.  This can be solved separately.
+
+- Document MAP_NORESERVE for private bindings larger than common mem.
+
+- small adjustments to memory hotplug for auto-online behavior.
+
+- Expanded dax tests for reclaim, exhaustion and cpuset/hotplug
+  transitions.
+
+---
+Gregory Price (Meta) (65):
+      nodemask: add node-state iterators
+      mm: publish and clear node memory states via helpers
+      mm: introduce the common-memory node state
+      mm/page_alloc: build zonelists from common memory
+      mm/mempolicy: keep interleave and tmpfs mount policies on common memory
+      mm/memory_hotplug: migrate offlined pages to common memory
+      mm/memory-tiers: restrict demotion topology to common memory
+      mm/migrate: reject move_pages() destinations outside common memory
+      mm/damon: reject migration destinations outside common memory
+      sched/numa: restrict NUMA migration targets to common memory
+      fork: check cached stack locality only on common memory nodes
+      mm/vmscan: restrict reclaim to common memory
+      mm/compaction: restrict compaction to common memory
+      mm: base hash distribution on common memory nodes
+      mm/page_alloc: count common memory nodes for kswapd recovery
+      mm/oom_kill: compare OOM constraints against common memory
+      PM: hibernate: size the image from common memory
+      mm/khugepaged: base the recommended min_free_kbytes on common memory
+      mm: add folio_is_common_memory() and page_is_common_memory()
+      mm/ksm: restrict merging to common memory
+      mm/khugepaged: restrict collapse to common memory
+      mm/mempolicy: don't NUMA-hint folios outside common memory
+      mm/damon: restrict DAMON-native folio operations to common memory
+      mm/madvise: restrict reclaim advice to common memory
+      mm/mempolicy: queue only common memory for mbind() and migrate_pages()
+      mm/migrate: leave pages outside common memory in move_pages()
+      mm/page_reporting: report only free common memory
+      mm: add the private-memory node state
+      mm: select memory features per node
+      mm: keep private memory out of the system memory totals
+      mm/memory_hotplug: keep private memory out of the auto-movable ratio
+      cgroup/cpuset: inherit common memory when a nodemask is private only
+      cgroup/cpuset: keep spread page cache off private nodes
+      cgroup/cpuset: ignore private nodes when matching OOM victims
+      mm/mempolicy: don't rebind policies onto private nodes
+      mm/mempolicy: keep private nodes out of migrate_pages() destinations
+      mm: refuse explicit reclaim and compaction of private nodes
+      mm/page_alloc: keep private memory out of reclaim reserves
+      mm/page_alloc: refuse contiguous allocation from private memory
+      mm/page_alloc: add a private-node zonelist
+      mm/page_alloc: let MM callers select the local private zonelist
+      mm/page_alloc: relax a private request whose node becomes ineligible
+      mm: fail private placement on exhaustion instead of OOM killing
+      mm/page_alloc: add an alloc_flags-aware folio allocator
+      mm/page_alloc: fall back when a bind policy's nodes become private
+      mm: add N_MEMORY_COMPACTION node state
+      mm/compaction: restrict compaction to N_MEMORY_COMPACTION
+      mm: add N_MEMORY_RECLAIM node state
+      mm/vmscan: keep kswapd's MGLRU OOM kill on common nodes
+      mm/shrinker: skip global non-NUMA-aware shrinkers on private nodes
+      mm/vmscan: run kswapd on N_MEMORY_RECLAIM nodes
+      mm/page_alloc: give reclaim-capable private nodes watermarks
+      mm/vmscan: allow explicit reclaim of N_MEMORY_RECLAIM nodes
+      mm/madvise: restrict reclaim advice to reclaim-capable memory
+      mm/vmscan: reclaim private nodes for memcg
+      mm: add N_MEMORY_MEMPOLICY node state
+      mm: restrict explicit migration to N_MEMORY_MEMPOLICY
+      mm/mempolicy: add MPOL_F_PRIVATE_NODES for private node bindings
+      mm/migrate: route explicit NUMA migration to private nodes
+      mm/memory_hotplug: online and offline private memory nodes
+      dax/kmem: add a private memory mode
+      selftests/dax: test private kmem devices and services
+      selftests/dax: test memory policy on private nodes
+      selftests/dax: test cpuset interaction with private nodes
+      Documentation/mm: describe private memory nodes
+
+ Documentation/ABI/stable/sysfs-devices-node        |  27 +
+ Documentation/ABI/testing/sysfs-bus-dax            |  21 +
+ Documentation/admin-guide/cgroup-v1/cpusets.rst    |   8 +
+ Documentation/admin-guide/cgroup-v2.rst            |  14 +-
+ Documentation/admin-guide/mm/memory-hotplug.rst    |  11 +
+ .../admin-guide/mm/numa_memory_policy.rst          |  22 +
+ Documentation/mm/index.rst                         |   1 +
+ Documentation/mm/numa_private_nodes.rst            | 281 +++++++
+ Documentation/mm/physical_memory.rst               |  25 +-
+ drivers/base/node.c                                |   9 +-
+ drivers/dax/kmem.c                                 |  61 +-
+ include/linux/memory_hotplug.h                     |   2 +-
+ include/linux/mmzone.h                             |  23 +-
+ include/linux/nodemask.h                           |  74 +-
+ include/linux/sched.h                              |   1 +
+ include/linux/swap.h                               |   4 +-
+ include/uapi/linux/mempolicy.h                     |   4 +-
+ kernel/cgroup/cpuset.c                             | 117 ++-
+ kernel/fork.c                                      |   2 +-
+ kernel/power/snapshot.c                            |  15 +-
+ kernel/sched/fair.c                                |   2 +-
+ mm/compaction.c                                    |  10 +-
+ mm/damon/core.c                                    |   5 +-
+ mm/damon/ops-common.c                              |   5 +-
+ mm/damon/vaddr.c                                   |   2 +-
+ mm/huge_memory.c                                   |   2 +-
+ mm/internal.h                                      |  55 ++
+ mm/khugepaged.c                                    |  20 +-
+ mm/ksm.c                                           |   8 +-
+ mm/madvise.c                                       |   6 +-
+ mm/memory-tiers.c                                  |  23 +-
+ mm/memory.c                                        |   6 +-
+ mm/memory_hotplug.c                                | 125 ++-
+ mm/mempolicy.c                                     | 180 ++++-
+ mm/migrate.c                                       |  15 +-
+ mm/mm_init.c                                       |  29 +-
+ mm/mmap.c                                          |   6 +-
+ mm/nommu.c                                         |   4 +-
+ mm/oom_kill.c                                      |   7 +-
+ mm/page-writeback.c                                |   2 +-
+ mm/page_alloc.c                                    | 262 ++++--
+ mm/page_alloc.h                                    |  28 +-
+ mm/page_reporting.c                                |   4 +
+ mm/show_mem.c                                      |  48 +-
+ mm/shrinker.c                                      |   4 +
+ mm/swap_state.c                                    |   3 +
+ mm/vmscan.c                                        |  35 +-
+ tools/testing/selftests/dax/.gitignore             |   3 +
+ tools/testing/selftests/dax/Makefile               |  10 +
+ tools/testing/selftests/dax/config                 |   7 +
+ tools/testing/selftests/dax/kmem_private.sh        | 120 +++
+ tools/testing/selftests/dax/kmem_private_cpuset.sh |  72 ++
+ tools/testing/selftests/dax/kmem_private_policy.sh |  69 ++
+ .../selftests/dax/kmem_private_policy_tool.c       | 877 +++++++++++++++++++++
+ tools/testing/selftests/dax/kmem_private_rebind.sh | 339 ++++++++
+ .../selftests/dax/kmem_private_rebind_tool.c       | 526 ++++++++++++
+ .../testing/selftests/dax/kmem_private_services.sh | 133 ++++
+ tools/testing/selftests/dax/private_node_common.sh | 349 ++++++++
+ tools/testing/selftests/dax/settings               |   2 +-
+ 59 files changed, 3899 insertions(+), 226 deletions(-)
+---
+base-commit: 74c1390e0574681adae307a67dbdb867a5ebda47
+change-id: 20261210-private-numa-nodes-ee73db6ad8a7
+
+Best regards,
+-- 
+~Gregory
+
 
