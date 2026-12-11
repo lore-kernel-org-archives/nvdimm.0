@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796972765;
-	b=zcKKp23gpXYEVNOlsqi8LeBeW2ZjFtKkI8KIYiDGmd7XKqWwsoCQray5rsiB9PwZ7mKC
-	 aJpbDuMfj+PCwNsVQciOqvfTy9Shkk1WZuBzBz2LcrOilp9ktYfoDf743jg+4jtneXMEB
-	 0rVrO1ORUTlpBwfP931ruJAkfswhhMoXYI9fDHpQxQljAFzPW+E+9r0cs4d4E21yo6YRC
-	 TnBWwYtTw1YNw+V1k3w0uUNP+a8RXCfpvLCDasT+vFkOH4VUaXsx4nZnHRnzS9aMLF19/
-	 UfkoE8PyqoyabXmpWqdojDSmHbGCPzX4LIiGtQy5aemcFRuC+ob1bM658ZCG6TN9rZw==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796972773;
+	b=DGJz0uPZu0THt1E4Of0l0J0ZLncMv8trMaosvwPhnMnMwBMoQnpr3Ywax0nJQy+skzCd
+	 QGzs9s/BN7YvhdpqNQ14gKO2t6aIlBFs1dQ22NN30jBsXYHAGUQ3NvmcCtWYaWnQAnEX3
+	 huqK7XWcKocV959/V52NuFEYwuQsoTE48nxQk9yqzMrXdnMX3vSS1kGCwhWlxIaO2+MWI
+	 nay0T58eQAf+milNB3Wsg3l6tsMVBO5GkIwP6pTeawKlqUDdc4IA7X81V5FRFMe2i5M4g
+	 hqiG6qLUsabRIqJ5NFbcMuN7l0PS1pvBWIBxjyT496UnRi4Pq7Zu8xUxnM0kA72QRBg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972773;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Fml8V+o/Ai8KXxsJJngrDOWx6KIWpz6y4NAFcNyP/gk=;
-	b=aijMmz/K+T1ACYEpyBohMtpHDww2jfnOzTiw/xLPqk8S0AZHxpRec5RihuPakpWnmziu
-	 Mitmdn+6pwxlmULwcDtlIZwpoa0tYGjLPRl5EgFd/ZCdANRrO80FRuW1uV5FqXgOyGe54
-	 Wwzbol5GXBuDL7GDSUTzm9dEuGJnKSyEAuBBCSElmfKb88tvRbBO7zvgKvMXHxYKCB4gx
-	 2C87mSa+7lDlxOD7YcUuhQBIGCwWKi7WZkb4vpng3bx3zuwCgXj0cSGAqlR6G8H9ITWZ5
-	 vUFkSISFIUiK2fNCOrjwkg9kjQ1mRqbm2Z3BP4m3BVzl+/5sN93z7lwiVRCoyftwSXg==
+	bh=o7IS09P4/lsyU048Pv+m2Cf71Df3h21OiwGRPPA0qrc=;
+	b=TKGlMwNOfbouHGojp+Z9GwvvL2zdr7OIJ6HDrOvxN/xkJnXChXBYN3+H4pRFA1KwhPhY
+	 +fCRyLSUj6fmrPzWK/0umDyLgIeyqRKq9giCmn07zTyrPyrL+DlCg73czsGmTr0FaxuBL
+	 u9hDy2Db0r9GhXBxuiEq2PwbwYjPjwcQr1VaI45hIWf5dMQ0Y8QqMBI1w5kwC9Glhx28U
+	 UwQmAnAVOaOkx640EYUgEilA3l/0a4KBhLVBnRGU85IAOFDt+mtpDsiUI2R6JB7OasreS
+	 iOn31EngZBbERScJFEdZ/h/AZlM5nvmxnNyWrIAc0hulG4JBF25RmqZo90LrUgBoGjw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDpSXCZP;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mvzt0cRh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28F56071290;
-	Fri, 11 Dec 2026 07:06:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6696075747;
+	Fri, 11 Dec 2026 07:06:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDpSXCZP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mvzt0cRh
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972765;
-	b=Pn0QLxunSoxp3BJjv0XHJVzkp9ZBemu64iduJeJpP+f2bHEI1/NriV2XFOaSK9cUO4WN
-	 BpTyuBRoQhG+YTjaTxzu8exZqcu1vYYTTD/nTSoAqWkVAqfsNnHbzZj/4+Ithh+kaZ6T4
-	 +Fl0Vuv2lsB4KvZRAxmL3cPHPdbyRmpdBB9dT8MsTviDxBCZ79brRUYIeTG4XYl+hfWhR
-	 AD2VDdbfPJVk49LQmQJ5LvSSoSePFioUiCKxIvBQSvu09RWYH4LrRHqUagmSywMpbaJOF
-	 Oku3sWxO11dpm51brojN5HdedaM1zhSmKfkaj9MkcIfSJk63/fyQnALocRdQuGNMgJA==
+	t=1796972772;
+	b=i4NshCBUK/DX65go+e1A8pEa7Q/4MqNfzXOsSRoPU5FqpNfVWyfsRpe1gycFFS3mha4Y
+	 1DcDULrrBzYhZ0T5inIEHTzVhiVQxAHv2ochKH/5Cr89QJl3QwYFKvuJ01m0qIok6jIlz
+	 paE+tcnUt058s4hNfiXQMWEvGUWIZVihmOU7zs/TyeA+petRPRtoafiyyGuunhqyzgZ4O
+	 S55Njr6Mio26mJHBemWDyf762Uyxte/iGkCQ2iBaS14ZvvtW3AKjXkALHAd5122Gx//nD
+	 j2ojl1vyq0PbgCAhbV/EjrFXy9PBzNCpu0qDl25mdZgngVcHLcFESaUxj554TwZM9Ew==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972765;
+	c=relaxed/relaxed; t=1796972772;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Fml8V+o/Ai8KXxsJJngrDOWx6KIWpz6y4NAFcNyP/gk=;
-	b=ChhSYxAmjHCDGu33Pdzju+jAN53tCCbULV3X8m8QlNM4CBAbpuN3YIlhkiT3Y5GDUmEt
-	 8WxPdifEwsDizZwRSn5MeifNB8oWTjURWjYBPG8ep3/jI6RcU8dnWnvkBqrjjEB3wi2mb
-	 lArJugg9KJ9ia0tt6bsPUi/tQ00tP5YsrvPeGg48TJ9HMGJT63BgLm97tU6j5EBQcrwjq
-	 64cJ1vhnPaYulJ5eCA+b1hjaNqsxHxOsUOV/Ynlvy1XYnhckqPL0s6NQIzvTFrfTUw+jh
-	 vSFMHj7ikrpAv6oICeffaDSJcQKzpuvrwqO/VJ3DM7Ws1TsHzEDKBx3jFkOx+JeC3QQ==
+	bh=o7IS09P4/lsyU048Pv+m2Cf71Df3h21OiwGRPPA0qrc=;
+	b=YhLuTY30Scm1IMltOXSJPpgGk/Wj5yYQeGSh2BU96dMIYY7a9YeL7kopK2OTB0ezT+Em
+	 NftEUTyYjYht1GlnZtWtUh/VzKuLDWKx2gcMsNzhV3iTtBSIAmqj3qlN0/YcrMJQmyQxE
+	 +udjlxwLABf1IYLwwO5E7KvehuQz5xq8KNPrS3JIcRzd6BNRL6wYlQYa3mv3Wkdns3QdS
+	 RDHmfohQfTEaRtw13Meu4BB8zT4jFInR/7YPeUfykiY83zwkzx+E2H115F7/JIUN+TJB6
+	 ZH4TDa/qomgw+0mYtx+0oVpcuACvPlo13ifX99SFbHGkE0Jlqr1GvGQ6pw1gAmoi36g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E78C11F01832;
-	Fri, 11 Dec 2026 07:06:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 226721F00A13;
+	Fri, 11 Dec 2026 07:06:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972765;
-	bh=Fml8V+o/Ai8KXxsJJngrDOWx6KIWpz6y4NAFcNyP/gk=;
+	s=k20260515; t=1796972772;
+	bh=o7IS09P4/lsyU048Pv+m2Cf71Df3h21OiwGRPPA0qrc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZDpSXCZPk2wzB0YW3KlzQEaVafcZoMRgEF0dsu4qeJNgjKh0vdAbF9ZgkEaV7yCr5
-	 9otKUsxzvgftFQ1OWRQqUJ9NgFQkOD+aERZTEp4+EB67G/gwHXq2n+tm06ZgDiSS2B
-	 2VeFUWs0iyYTxV6HUB+rbJEz4c6G28GfIEuDREIeXnL1CKSvp+vakPK/zuwTpvgEWS
-	 jOrm1NN7rUy9bY7ng+VLU+bwWA9a5DyVDJ8vqo/kHhC46uWOgpxu0sKdYqfDTh5RgW
-	 2QU0Vy/X+MU398mXM8KP81tnNBF3/imJ2JJy/Hh2oMU8YnofTur2YGD2VhK60bvZ0o
-	 ZSVXPqMkIFBng==
+	b=Mvzt0cRhUH79KjV+LaEKSEsVIs67QJxMhc2adQ2MMFSVVSj1CAS92/DNkbO4cg//a
+	 jPs7gK8JIKPJaMuWvdwm9lJdPX4KN2YYNsUhjTOWPSHfL/ljld2n+afiwUvvOGO9Nc
+	 yK98e8ZX4CjQoBWLxvW+Id1eqROXKhVYyZIRj0f++TDhYO6ab4MZc1WvNKqXb5hy6i
+	 9mLHUJsDat1U0W+1PF8RZ8t5s8K01ZJhYnB4U47sf4MTOlxUzY8hG0vZTazr5EyFqd
+	 //zHuQQNl3Re8yxUx2iJt+8Pip4JmmWPiDdu4OqywdxKJUIpJN281nO/WtMwux+vYD
+	 dTRXAbaaWs+WA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1DC6E5267D;
-	Fri, 11 Dec 2026 07:05:30 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 709E6526A7;
+	Fri, 11 Dec 2026 07:05:32 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:29 -0500
-Subject: [PATCH v7 43/65] mm: fail private placement on exhaustion instead
- of OOM killing
+Date: Fri, 11 Dec 2026 02:05:40 -0500
+Subject: [PATCH v7 54/65] mm/madvise: restrict reclaim advice to
+ reclaim-capable memory
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-43-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-54-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=4477;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2521;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=F0/B3EEdrnaJJVuqxfqZUnDifFWWead7crUTJFXpsIk=;
- b=1ZhAa/g3FSIhf84aGhVNipkQ4EhSVRahcKxNLkJn9TeFmo/7zeMgEVW/Xa7fPwD5scnc6NLzy
- 0awwOR8NjYnAx00UdOJU9gNPtLewtnE2+EPMgnEmf2UX3bxOXf+C4lO
+ bh=Ng0xekhCJ0imRLuyF8zlZiX9fpnHQNBdb+o2dEYInu0=;
+ b=F3H/ZFnnhymadkXURsO7EXIKMIHy66nmj2I74Idawzwwbapao5giEU7kGoTYf/ClyWD1EvP/R
+ lVlTax3E9ykBaP7vXLR/97Lz474k6Yk5SJ24Hh5h71hHJ8ByL8MmT5A
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,133 +160,85 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Exhausting a private pool does not indicate system-wide pressure. The
-faulting task need not own the pages that filled the node, and killing
-it need not release any of those pages.
+MADV_COLD, MADV_PAGEOUT and MADV_FREE reclaim or age folios directly,
+bypassing the node filter reclaim uses, so they act only on common
+memory.
 
-Skip global OOM selection for private allocations and SIGBUS userland
-faults that would have otherwise caused an OOM.
+Add folio_allows_reclaim(), which requires the folio's node to permit
+reclaim, and use it instead for those advices, including their
+huge-page paths.
 
-Kernel callers, including GUP and unshare, operate normally.
+No behavior change to common nodes.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- include/linux/sched.h |  1 +
- mm/internal.h         | 22 ++++++++++++++++++++++
- mm/memory.c           |  6 +++++-
- mm/page_alloc.c       |  7 +++++++
- mm/swap_state.c       |  3 +++
- 5 files changed, 38 insertions(+), 1 deletion(-)
+ mm/huge_memory.c | 2 +-
+ mm/internal.h    | 7 +++++++
+ mm/madvise.c     | 6 +++---
+ 3 files changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index adde12445b41..97f2ef76c454 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -1387,6 +1387,7 @@ struct task_struct {
- 	short				il_prev;
- 	u8				il_weight;
- 	short				pref_node_fork;
-+	bool				private_alloc_failed;
- #endif
- #ifdef CONFIG_NUMA_BALANCING
- 	int				numa_scan_seq;
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 6f58bd00de16..fbbe0543dbdb 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -2455,7 +2455,7 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ 
+ 	folio = pmd_folio(orig_pmd);
+ 
+-	if (!folio_is_common_memory(folio))
++	if (!folio_allows_reclaim(folio))
+ 		goto out;
+ 
+ 	/*
 diff --git a/mm/internal.h b/mm/internal.h
-index 3113e10f6fc0..ac7bc0873ff4 100644
+index ac7bc0873ff4..4904aa1e4f98 100644
 --- a/mm/internal.h
 +++ b/mm/internal.h
-@@ -66,6 +66,28 @@ bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings);
- void node_set_memory_state(int nid, unsigned long features);
- void node_clear_memory_state(int nid);
+@@ -103,6 +103,13 @@ static inline bool page_is_common_memory(struct page *page)
+ 	return folio_is_common_memory(page_folio(page));
+ }
  
-+#ifdef CONFIG_NUMA
-+static inline bool private_alloc_failed(void)
++/* May reclaim act on this folio's memory? */
++static inline bool folio_allows_reclaim(struct folio *folio)
 +{
-+	return current->private_alloc_failed;
++	return !folio_is_zone_device(folio) &&
++	       node_state(folio_nid(folio), N_MEMORY_RECLAIM);
 +}
 +
-+static inline void set_private_alloc_failed(bool failed)
-+{
-+	if (in_task())
-+		current->private_alloc_failed = failed;
-+}
-+#else
-+static inline bool private_alloc_failed(void)
-+{
-+	return false;
-+}
-+
-+static inline void set_private_alloc_failed(bool failed)
-+{
-+}
-+#endif
-+
- /*
-  * Common memory is available to generic MM services. ZONE_DEVICE folios do
-  * not qualify even when their NUMA node is common.
-diff --git a/mm/memory.c b/mm/memory.c
-index 124b816b066c..17f41078b652 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -7010,8 +7010,10 @@ vm_fault_t handle_mm_fault(struct vm_area_struct *vma, unsigned long address,
- 	 * Enable the memcg OOM handling for faults triggered in user
- 	 * space.  Kernel faults are handled more gracefully.
- 	 */
--	if (flags & FAULT_FLAG_USER)
-+	if (flags & FAULT_FLAG_USER) {
- 		mem_cgroup_enter_user_fault();
-+		set_private_alloc_failed(false);
-+	}
+ /* mm/vmscan.c */
+ unsigned long zone_reclaimable_pages(struct zone *zone);
+ unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
+diff --git a/mm/madvise.c b/mm/madvise.c
+index fca470f8467b..1d7f5f87eb2b 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -444,7 +444,7 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 		if (!folio)
+ 			goto huge_unlock;
  
- 	lru_gen_enter_fault(vma);
+-		if (!folio_is_common_memory(folio))
++		if (!folio_allows_reclaim(folio))
+ 			goto huge_unlock;
  
-@@ -7038,6 +7040,8 @@ vm_fault_t handle_mm_fault(struct vm_area_struct *vma, unsigned long address,
+ 		/* Do not interfere with other mappings of this folio */
+@@ -523,7 +523,7 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 			continue;
  
- 	if (flags & FAULT_FLAG_USER) {
- 		mem_cgroup_exit_user_fault();
-+		if (unlikely(ret & VM_FAULT_OOM) && private_alloc_failed())
-+			ret = (ret & ~VM_FAULT_OOM) | VM_FAULT_SIGBUS;
+ 		folio = vm_normal_folio(vma, addr, ptent);
+-		if (!folio || !folio_is_common_memory(folio))
++		if (!folio || !folio_allows_reclaim(folio))
+ 			continue;
+ 
  		/*
- 		 * The task may have entered a memcg OOM situation but
- 		 * if the allocation error was handled gracefully (no
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 49fef3a6acfe..927059cdcffc 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -4147,6 +4147,10 @@ __alloc_pages_may_oom(gfp_t gfp_mask, unsigned int order,
- 	 * failures more gracefully we should just bail out here.
- 	 */
+@@ -778,7 +778,7 @@ static int madvise_free_pte_range(pmd_t *pmd, unsigned long addr,
+ 		}
  
-+	/* Exhausting a private pool is not a system OOM. */
-+	if (unlikely(ac->alloc_flags & ALLOC_ZONELIST_PRIVATE))
-+		goto out;
-+
- 	/* Exhausted what can be done so it's blame time */
- 	if (out_of_memory(&oc) ||
- 	    WARN_ON_ONCE_GFP(gfp_mask & __GFP_NOFAIL, gfp_mask)) {
-@@ -5190,6 +5194,9 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
- fail:
- 	warn_alloc(gfp_mask, ac->nodemask,
- 			"page allocation failure: order:%u", order);
-+	/* Larger fault allocations can fall back to order 0. */
-+	if (!order && (ac->alloc_flags & ALLOC_ZONELIST_PRIVATE))
-+		set_private_alloc_failed(true);
- got_pg:
- 	/* A rebuild during the walk may have handed out an ineligible zone. */
- 	if (page && check_retry_zonelist(zonelist_iter_cookie)) {
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index 886b58bea86b..0ef795df4418 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -802,6 +802,9 @@ static struct folio *swap_cache_read_folio_sync(swp_entry_t entry, gfp_t gfp,
- 	struct swap_io_ctx ctx = {};
- 	struct folio *folio;
+ 		folio = vm_normal_folio(vma, addr, ptent);
+-		if (!folio || !folio_is_common_memory(folio))
++		if (!folio || !folio_allows_reclaim(folio))
+ 			continue;
  
-+	/* A failure reading a neighbor must not decide the fault. */
-+	if (unlikely(private_alloc_failed()))
-+		set_private_alloc_failed(false);
- 	folio = swap_cache_read_folio(&ctx, entry, gfp, mpol, ilx, false);
- 	swap_read_submit(&ctx);
- 	return folio;
+ 		/*
 
 -- 
 2.56.1
