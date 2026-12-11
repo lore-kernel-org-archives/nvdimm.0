@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985528;
-	b=XdDPGVS6etgSocG+Ps0PgkuxwchZdsn4DeHDWr462X7silMuo06UiuOXIHofWNJt3nCq
-	 L87bwPnh4ZyMueUtpyBly+69GL/VBpNyeWKAi/akX1BbivqkryX7wbv+l4coYNubsfJLW
-	 wtKZwWAyujRLEgkemgWsQuqcx2FwwWzJ26Sfq0gjxsgpO+d87IEfJ+BC1aeEvzyAmC/1F
-	 pjKnxHtbQia5SSr5p9XxYd3MiayNM6BddSrt6MKlyD4aN2b1s2qq6KdXPjYSwirAbTAbJ
-	 T5s+SLihygGqcg0sIgEZ9ROc//qrIpoL3S5FvTJ8R6BHtyjKxkgJN+ILPhtPeErwHAQ==
+	t=1796986359;
+	b=LaHJW1Y+EOd5tYUZJk5LO8W90waTlEGkvXkUmi/DoVsT3T11dS2uCCCbLV51YcmPG1y9
+	 DHFGAAzftVVaHnxWnMn3Z/ZVwJerCTgOzrrcyrKCAFXNkJAGGhUA1K6svUCxTPMguPCrJ
+	 ZAbLR/V/0r5yhFYqQqI7cZp/Kp8TIJb2/VggI+mQk7eBy8RBVf3A48b/pVvB20M72/wV3
+	 ODd5UfuzKPwJGNy4ar/e2JE0kw12h9MYI9ycUqWCL0cdDTxWg5yeRUXIbms3nQM/nyvVw
+	 4sAnm1M7M2k3zlC7QTvUkl9zh1MQcAq6X+PUIM2LSJMAOY/LhtsZ6tXYwReKVrqCNMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986359;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Wq2dy1mYRs0n5DQ8QIe213gmL6T9AqsJn4lGuGBuKkA=;
-	b=shu+DCHqMge9RQrRgjp2pR73TllxHi9Adizn/GYPMyBHDabPK6vPcn0lg83bizvS93P3
-	 aZIpvDGxt1oPWrS/UYlSue5DBvktrhrnmRZobZzBQW/ceR83G7y59Me429houG0U1J18q
-	 4D10QzjVcVRECdY9edf9RUp5Esaw2o6D0XTzhrZ3kl96S/ZgE1juzkw06VpkxqB5/EHYV
-	 P4OF+V+o/r7FkeSt8jltgCeORQqR45GyHafEZaNFlQKR9NJpu+us/23DjsAK9cOXyXv6i
-	 5WijfdMgF9h9PnT4MmYe2b7VnE+E/3N+azmaulKw4ySsGgWj4faHfPpE2+q8rlZjwxQ==
+	bh=baKtLvogWOut3qnYVwtuo4+/c7U9k/XKNS8bIuPDt9E=;
+	b=oVE5W66jtV5noHQB+RsYWtx+rMwph6g0z6jBk8ssZdsfyhzc3iHg3g9u9vxaPkTByMSf
+	 tRINspfQKTnw/kINTNYB+mAeSWIb/O31r9hkMx7OMnRmfFBkT9mV24Di/0ab6ZM6qhA6v
+	 VlcHD6ta7ogykggBC89Rquef9oKex9J6uDaAj6s5Yy87oQTFfSqJ6ZRBrcAGfAHOFvgdM
+	 c3jLFigYjFB2OjQgbYn9qwDMkqMOIiF3axROB+LI4GhiJW48p+V+TJkAmn728ezA7YH8A
+	 rzafqTZgwTEgWI/t7Nv5nxZGMnDvBqNJT3HhohN+kUTJxldoskn2bVUYXxBBijFzOOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URW4eqCx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bn9Ngc6t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B64606A31D;
-	Fri, 11 Dec 2026 10:38:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580C3606A31A;
+	Fri, 11 Dec 2026 10:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URW4eqCx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 192441F0093B;
-	Fri, 11 Dec 2026 10:38:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bn9Ngc6t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74ECB1F0093B;
+	Fri, 11 Dec 2026 10:52:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796985527;
-	bh=Wq2dy1mYRs0n5DQ8QIe213gmL6T9AqsJn4lGuGBuKkA=;
+	s=k20260515; t=1796986358;
+	bh=baKtLvogWOut3qnYVwtuo4+/c7U9k/XKNS8bIuPDt9E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=URW4eqCxGaT18cDcRoaPq39XRsjy4NktSH+C1JDPZoXd1npLIwlj6KCco+/hdYGa/
-	 nMBGFAARXQwxNPWVQu7GJMTv6FbvdfRSS9mpV/TSliulzeZ/T6EX+h2VPq+8wYA3rW
-	 E90on+75g/qA0uiOVVr8yJ+VXBUQYtC0WoqCJLJQb0Y8hb1tnAiWcDE2uPsaa6Gb5R
-	 iL5dhcjZoRkBzt908Jo2kPveyeNKP1NHxoDBBzxrOJ1JYYXBaMQieeIyPaFS7zqtyN
-	 SifPi/OafzZPo7vHK+UeKztfnuS9nQE0G/TWDwlaWuIY7sRdFTfxDQ9JP45mtTi5zd
-	 C6mvU9yugEItQ==
-Message-ID: <sashiko-outbox-263120@kernel.org>
+	b=Bn9Ngc6t8j2+pleV30MiP0FpPdY3HE/6p/KS4L0qotaFSe5wk5InMzNeCw2wtfma+
+	 Cywr58t7/IQHMgMYjTn2QV9no9O2Y3z0LEM5zZdduM30RA7pOH7IHY7nxNHXOA4lYD
+	 rqaH/GSDnXaQZ3GnVASd2lCfNB3S87CxK7i6ONQpaxisyUm55db0KRKM9c9LqZuJnV
+	 TYWwvux81waaEX2inJMISF/vKMzvt45nCBw3Je2MqTc2y9kBb92v9ER1FcF5/fWy//
+	 RE3RTiLjTzy5lPpP7yzjMLY1Ygf1dmKceQ7iG8U6A2X+j/fXj/Syl0545ksWrBEQfr
+	 C3nIegwBsSN5Q==
+Message-ID: <sashiko-outbox-263174@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 19/65] mm: add folio_is_common_memory() and
- page_is_common_memory()
+Subject: Re: [PATCH v7 20/65] mm/ksm: restrict merging to common memory
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +83,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-19-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-20-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-19-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-20-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,67 +97,69 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:38:43 +0000
+Date: Fri, 11 Dec 2026 10:52:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] mm: folio_is_common_memory() and page_is_common_memory() omit
-  const
-- [Low] mm: commit message references non-existent page_is_zone_device()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mm/ksm: ksm_next_page_pmd_entry() drops rmap_items for
+  non-common KSM folios
 --
 
-commit 793868849cc90188a7e66f798661696774b6283d
+commit feebdcd3a9a565ec01591ec04fb34ce85bc125cb
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm: add folio_is_common_memory() and page_is_common_memory()
+mm/ksm: restrict merging to common memory
 
-This commit adds folio_is_common_memory() and page_is_common_memory()
-helpers in mm/internal.h to check whether a folio or page is non-device
-memory on an N_MEMORY_COMMON node.
+This commit replaces folio_is_zone_device() checks with
+folio_is_common_memory() in get_mergeable_page() and
+ksm_next_page_pmd_entry() so KSM skips folios outside common memory.
 
-> Add folio_is_common_memory() and page_is_common_memory() for those
-> services. ZONE_DEVICE folios are never common memory, so the helpers
-> can replace the folio_is_zone_device() and page_is_zone_device() checks
-> those services already make. Following commits convert them.
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index c4556f6a81de8..63a8461a89855 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
 
-[Severity: Low]
-There is no page_is_zone_device() helper in the tree; the page-level
-predicate in include/linux/mmzone.h is is_zone_device_page().
+[ ... ]
 
-> diff --git a/mm/internal.h b/mm/internal.h
-> index 1503ae305f756..c584651a1115b 100644
-> --- a/mm/internal.h
-> +++ b/mm/internal.h
-> @@ -66,6 +66,21 @@ bool madvise_free_try_prepare_folio(struct folio *foli=
-o, int nr_mappings);
->  void node_set_memory_state(int nid);
->  void node_clear_memory_state(int nid);
+> @@ -2595,7 +2596,8 @@ static int ksm_next_page_pmd_entry(pmd_t *pmdp, uns=
+igned long addr, unsigned lon
+>  			continue;
+>  		folio =3D page_folio(page);
 > =20
-> +/*
-> + * Common memory is available to generic MM services. ZONE_DEVICE folios=
- do
-> + * not qualify even when their NUMA node is common.
-> + */
-> +static inline bool folio_is_common_memory(struct folio *folio)
-> +{
-> +	return !folio_is_zone_device(folio) &&
-> +	       node_state(folio_nid(folio), N_MEMORY_COMMON);
-> +}
-> +
-> +static inline bool page_is_common_memory(struct page *page)
-> +{
-> +	return folio_is_common_memory(page_folio(page));
-> +}
+> -		if (folio_is_zone_device(folio) || !folio_test_anon(folio))
+> +		if (!folio_is_common_memory(folio) ||
+> +		    !folio_test_anon(folio))
+>  			continue;
+>  		goto found_unlock;
+>  	}
 
-[Severity: Low]
-Should folio_is_common_memory() and page_is_common_memory() take const
-pointers?
+[Severity: High]
+Can skipping !folio_is_common_memory() here drop live ksm_rmap_items for
+already-merged KSM folios migrated to a private memory node?
 
-The existing predicates they replace, folio_is_zone_device() and
-is_zone_device_page(), both accept const pointers, as do folio_nid() and
-page_folio().  Without const, callers holding a const struct folio * or
-const struct page * cannot use these helpers without casting it away.
+Unlike __migrate_device_pages(), which commit 0f41c57aae7f
+("mm/migrate_device: fix ksmd oops on a migrated KSM page") updated to
+reject KSM folios, generic migration (folio_migrate_flags() ->
+folio_migrate_ksm()) moves a KSM folio onto a private node via move_pages().
+
+On the next scan, ksm_next_page_pmd_entry() skips that PTE, so
+get_next_rmap_item() or remove_trailing_rmap_items() calls
+remove_rmap_item_from_tree() and frees the ksm_rmap_item while the process
+still maps the folio.
+
+Without the rmap_item, rmap_walk_ksm() cannot find the mapping, so
+try_to_unmap() and try_to_migrate() fail permanently on the folio; this
+wedges private-node offlining in offline_pages() and breaks reclaim and
+HWPoison unmapping.
+
+With ksm_merge_across_nodes=3D1, stable_tree_search() also allows other
+processes' common-memory pages to merge onto a private-node KSM folio,
+causing their rmap_items to be dropped on the next scan as well.
+
+Should generic migration reject KSM folios targeting non-common nodes, or
+should ksm_next_page_pmd_entry() keep returning folio_test_ksm() folios
+while stable_tree_search() skips non-common folios?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D19
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D20
