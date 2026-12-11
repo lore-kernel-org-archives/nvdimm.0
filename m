@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000040;
-	b=WfzyTHAb62vG5yFYiGnVVTjk9KoL3BsZULiZ3FTS2+YDEiHTu+6iMh+7OJqthtpM0dHl
-	 +DPxbtzB/ta1KzUM2TDXxsxjC3JfI2xkZQVICypM2JHLU9LqWSmyEjx/z0mWaAY5jPQ4T
-	 mGcMi4l3gNIiljFKL7rjAPP+c1yH603rs1Wjs0tBBQbFBR5Nyc2z1OQCubmhmKiBWeuwQ
-	 kDeBd1hExq67FHhYYlicutiIkRnKdUfOQkSB8JbUTQOZGlIqMIaWhfVCEfZQpT5ZSnixs
-	 2yg0DgEu0CpUz/KyWeX6Wg6IOwJQV0WXZsyGysskHgUn43pkwq6v3Utk/Om0VjUoA1w==
+	t=1797002774;
+	b=pQkgifpcNAW6LETEFbGUBNPIYDKZkl7RMCy8Ii5liOFvNDUBkoFbOUvuFl+KO7EiKMMY
+	 Cs4yBx35fpRDGMungXx9itOwiwzxq73zp7X2IxYPLDm9bTwbK0QOdMfYepeK18HtucLwM
+	 WHSLQCWlAVeEER4QXZylcHDDMC9PaTXm4swzqHuEhvYbSfP83C/eFGI2GZJdbpi68y7fI
+	 Abi1rzuxPMvZBlyryO/mN0KoF56iKjMzvIImczWwsGWQCKVM1OGNTT1Sf4gsQLJfUAQOs
+	 FZm8586EBPGy5vub39B1bD/0E0Y1PWBC9L1IdPSBsJJ6RUUWvmjYEWb3T+72pMBE6rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002774;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=M/0A8Pn0g3TgVszhJ8fh6tkkN9U6vmhAcpAAWHh2BqE=;
-	b=MuXR6YSLoGDJ7aByfDTZSzxLxAb4MIrz6j0lX9jkC545jaCqcqI2f5gvmVXtMJhMy2c1
-	 9WftG7hTSMRsR+MuAOA1dedpVfq2D+ss1Ww/8rJZ8DHGRds+3plZcVxCfP9zaGKTelwOg
-	 D3gB99fjY/8aHLm4JNOux+0ibRQAotcCFaCysKwA+Cqy4EvQipeMXOiX3v654Pmq0PEps
-	 u/pVeWlCW5w8wEMvs5KKnSqSqsJSunbU38Y03isl3Bueg+JGbCZoPq5N59tNdIXIwW2gd
-	 VRVulRxgn2h+etHRkGXkR8caNgORwlzVGzr0pc6iNha/+aXiR2wDUKykkcetZJunpFA==
+	bh=UneaezZkGCvU9Jg3c8L5z7ziRD2mM2WfkgpmPdF2oms=;
+	b=yblstxhYsDwrANP89MRRvWkxFKqWKmPSXrF9yhoTHa69v1zR4WaOV1J7q6e6gmIwIFFX
+	 JgPxyBZUMw/BA/NIaTvOHqKBka9nynjpPZGLVBOzzV0+5dkEJtqeAP0kDQT1/wKFEiilV
+	 jjjAU2nzI9cOaDuIyQlHkmC7b2fblyJRsiih5eiZYHZMEqSf82LWfKOXzDQu20ZoLh6FM
+	 3oqMnkhpr0osfrGIHpwDoDqlwSzsRq0Iyox//eV3GUyJmY7hM3W6q/uhiGWscXNpSoWOM
+	 afcF4BA6vR6T0kHtca7AZdLX1gemLLHXOAR+PtIliPSvYZUaeYh1OnLxpdLLh+VlJrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltAsLaDs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aesTVBn5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874C1606A32F;
-	Fri, 11 Dec 2026 14:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5E1606A331;
+	Fri, 11 Dec 2026 15:26:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltAsLaDs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B19F1F01562;
-	Fri, 11 Dec 2026 14:40:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aesTVBn5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 866291F01571;
+	Fri, 11 Dec 2026 15:26:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000040;
-	bh=M/0A8Pn0g3TgVszhJ8fh6tkkN9U6vmhAcpAAWHh2BqE=;
+	s=k20260515; t=1797002773;
+	bh=UneaezZkGCvU9Jg3c8L5z7ziRD2mM2WfkgpmPdF2oms=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ltAsLaDsvTXzBDX9F+wn6jxkBg/KC0toyjC4QSsHPCVHaNAMox4SH/Z18KeOCNMiu
-	 sn/F2WtL/K81AECoShsyo/x+xxTKXq40IRX9Ou2vjUf9UJkFF8ncVRr49zbYgp3dcn
-	 93szc02mZtfPrhEgU8r3In33yh4brltwGXx65h9mVkWmxqUydS7TGBwWoggWIU/vyq
-	 KtCEMvDWn3tlRvrDi0OG5LuO4AokAv9/ys+scS1H9rdj7p9uhb56erKin3cBWji1Iw
-	 UgLKE5VqPsKxZkryuM9fApBZX2e2JA/G/by5SIYMeMHvIahmrdFqZLPCjcmzAwIS3P
-	 3A3h0VpW2JwLQ==
-Message-ID: <sashiko-outbox-263712@kernel.org>
+	b=aesTVBn5w2wImgKQB/g295eW5/EIcYyue1YEsRLLNsfIjthikWfua+w9Sq5Xvals5
+	 2sBOF5LQCJg6fPKXsMU7/oed2rq49BTgGQS3QknU+IT1wyRKehubywdjg7pQb3aU4m
+	 +7iK9yAOOMyilrLpLp5+RnPV99Nbo+bN+0fQvhG2/ldvYP3HXSaSe83isOosJJFG6J
+	 eWSi5q6wJRm+DvU1lG2ymgoVnLjpyGJUSjH0IbuWrmZuOmh9snPdXm17oAIu9thY5x
+	 oG2O61KYWkDLglXFXn7PJsYW3ARhZztgGg6/7t12C07zRJh7K+yLdOUOcIu6NDe7de
+	 QckGyW9TRnd5w==
+Message-ID: <sashiko-outbox-263812@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 39/65] mm/page_alloc: refuse contiguous allocation
- from private memory
+Subject: Re: [PATCH v7 42/65] mm/page_alloc: relax a private request whose
+ node becomes ineligible
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-39-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-42-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-39-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-42-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,73 +98,66 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:40:34 +0000
+Date: Fri, 11 Dec 2026 15:26:08 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm: TOCTOU race in alloc_contig_frozen_range_noprof()
-  N_MEMORY_PRIVATE check
+- [Medium] mm/page_alloc: synthetic __GFP_NOMEMALLOC persists after
+  private fallback
 --
 
-commit 6244c818c4c023c649e405e51d36f507aa9d800f
+commit 37aec8d2393c10edd80da5a462be4a3e58724c1e
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/page_alloc: refuse contiguous allocation from private memory
+mm/page_alloc: relax a private request whose node becomes ineligible
 
-This commit rejects contiguous range allocations on N_MEMORY_PRIVATE nodes
-with -EPERM in alloc_contig_frozen_range_noprof() and documents the error.
+This commit relaxes an ALLOC_ZONELIST_PRIVATE allocation onto the common
+fallback zonelist when its private node becomes unreachable due to a cpuset
+update or memory hotplug.
 
 > diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index b7ab5bb7591d0..c6dea4756ac60 100644
+> index bc19caaa0852a..49fef3a6acfe9 100644
 > --- a/mm/page_alloc.c
 > +++ b/mm/page_alloc.c
+> @@ -4754,23 +4765,54 @@ check_retry_cpuset(int cpuset_mems_cookie, struct=
+ alloc_context *ac)
 
 [ ... ]
 
-> @@ -7410,6 +7411,9 @@ int alloc_contig_frozen_range_noprof(unsigned long =
-start, unsigned long end,
->  	if (WARN_ON_ONCE((gfp_mask & __GFP_COMP) && order > MAX_FOLIO_ORDER))
->  		return -EINVAL;
-> =20
-> +	if (node_state(zone_to_nid(cc.zone), N_MEMORY_PRIVATE))
-> +		return -EPERM;
-> +
->  	gfp_mask =3D current_gfp_context(gfp_mask);
->  	if (__alloc_contig_verify_gfp_mask(gfp_mask, (gfp_t *)&cc.gfp_mask))
->  		return -EINVAL;
+> +static bool check_retry_cpuset_zonelist(gfp_t gfp, struct alloc_context =
+*ac,
+> +					unsigned int cpuset_mems_cookie,
+> +					unsigned int zonelist_iter_cookie)
+> +{
+
+[ ... ]
+
+> +	ac->nodemask =3D NULL;
+> +	if (ac->alloc_flags & ALLOC_ZONELIST_PRIVATE) {
+> +		ac->alloc_flags &=3D ~ALLOC_ZONELIST_PRIVATE;
+> +		ac->zonelist =3D node_zonelist(ac->preferred_nid, gfp);
+> +	}
+> +	return true;
+>  }
 
 [Severity: Medium]
-Can this N_MEMORY_PRIVATE check race with a concurrent hotplug retype of the
-node to private memory before start_isolate_page_range() runs?
+Does this leave the synthetic __GFP_NOMEMALLOC flag set on gfp_mask after
+relaxing onto the common fallback zonelist?
 
-The check runs without mem_hotplug_lock, zone->lock, or pageblock isolation,
-so a caller such as alloc_contig_frozen_pages_noprof() can pass it while the
-node is still common and then resume after the node is re-onlined as privat=
-e:
+__alloc_frozen_pages_noprof() sets __GFP_NOMEMALLOC on gfp when
+ALLOC_ZONELIST_PRIVATE is passed so private requests do not tap emergency
+reserves.  When check_retry_cpuset_zonelist() clears ALLOC_ZONELIST_PRIVATE
+and restarts __alloc_pages_slowpath(), gfp_mask still carries that flag.
 
-CPU0                                 CPU1
-alloc_contig_frozen_pages_noprof()
-  alloc_contig_frozen_range_noprof()
-    node_state(..., N_MEMORY_PRIVATE)
-      -> false
-                                     offline_pages()
-                                     ... (re-add as private)
-                                     online_pages()
-                                       node_set_memory_state(...)
-                                       undo_isolate_page_range()
-    start_isolate_page_range()       <-- isolates private-node range
-    isolate_freepages_range()        <-- allocates private pages
+On the common-memory retry under pressure, __gfp_pfmemalloc_flags() still
+denies ALLOC_OOM and ALLOC_NO_WATERMARKS reserves, alloc_flags_nonblocking()
+denies ALLOC_NON_BLOCK and ALLOC_HIGHATOMIC, and an OOM victim aborts at the
+tsk_is_oom_victim(current) && (gfp_mask & __GFP_NOMEMALLOC) check.
 
-Neither start_isolate_page_range() nor set_migratetype_isolate() checks
-N_MEMORY_PRIVATE, and alloc_contig_frozen_pages_noprof() returns the pages
-without rechecking check_retry_zonelist().  This runs reclaim on the private
-node and hands private pages to common callers such as gigantic hugetlb.
-
-Re-checking node_state(zone_to_nid(cc.zone), N_MEMORY_PRIVATE) right after
-start_isolate_page_range() succeeds and jumping to done with -EPERM would
-close this window without taking mem_hotplug_lock, since isolation acquires
-zone->lock (pairing with undo_isolate_page_range()) and blocks offlining.
+Gating reserve suppression on ac->alloc_flags & ALLOC_ZONELIST_PRIVATE inst=
+ead
+of mutating gfp would restore normal reserve handling after fallback.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D39
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D42
