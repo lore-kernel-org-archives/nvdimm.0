@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796976472;
-	b=cDG1WpKYUkXWhiC34dGu4ES4lHJaMq5JKU5GSze98OC4qZ2aGFhNRNH57s8tOt8MOlal
-	 ODTS9fv4aZtO+YlRnjoH21f1qheuRbUQYeU7ckDaVtOXmuzbv8gvLuChliqTxEGUhZd0y
-	 ehNWea/nhAx1bK5fD8wog4UZvUohciMMpM3WfofmvaXJx0d5is3vKCvo1BHLSETcXx4J6
-	 nK8/njFugCQa6/toG7iypwLFw0+CS1C/fx+3SKpO7maVJbOHDWKckoHHih+89EfCRup9c
-	 rxSq2UhftYR3AZCf8kx2biwzJJIbIZWBYodkF4A2ppGlhU73nUIx/7TolcEzcKBvt7A==
+	t=1796980568;
+	b=EtSvxIt2vJFwfjk+dWcgkzeVePW2d4IlW1kD4OWj4fpU2FujF94o4xAO7uBoZi0ciE7t
+	 UocftCoMb2ucUREiEU612BAKZ9WsGWh5DYoplQaz04Ti85jjhGsjwEWMPf38vD6KQ265e
+	 lc/QXKuVGKYEcvoIfAXwy/wEhnDZQxQRYUjasadpI1oBMqfA5bVlM3uhE+9ucI7xP2XWZ
+	 u7tNvWXOiP/EBNMpWhodrfxp2DyX29ftU8gzEcxGV+GhjOpSV/fpcDC0TJ+SvdaQlpaKD
+	 5iXT327P1Yo757vUc9jd3RWHDhhtYb6eQPaks49JAhfj34wv3Iawn0OPCJXSglt3Ntw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980568;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SI7J9YjtSpd67wpVhRBgZRDinFzTntU9FK0ZB2TrKhk=;
-	b=yJWC7LrL6GpXrT3yRGzdOy8F5W/L7We6Z6H2tsc9wnUW46pghmHJ12YlRXozZ6oZ0HE6
-	 K/0AcPvgPDnOasQrTBpHRm4RUUdGuNC9/VydjKqK9t85qgGOMkUgOHvr/hPEF1tNC/yb1
-	 p1Mog+t/MK8BQI6U56tVl2R4d7+NXxT655IOD88ClLpfEmIVQdu/9KAXYaWZ3LxBHSqLe
-	 zbznZgFCPSf0TSrXCJNifo4yWpsjJjfaFguh/EoND9Q3w+v4JGTIcEQ8ZDJZOJugoH9GC
-	 3DMi8l1K+A8CHjGOJR7egCo/VX4R3ychEHO8uFlD7dFDG3n5Kwxb0t5wGn5QE+DWi+Q==
+	bh=FH0Zpqe3qXuwBDOhtq53pc6uo+VRpzUn4zTnXUuEado=;
+	b=akVycOXuVC+yhHYNKVWUT/gcH5R+VnSO6JjYWd7IP3H4XwA+yADDRL8KTgTLj/3vjfrF
+	 vaKN2H2aoFcEH50Q+NleGhplr4OYXs4bLSLVHzUw1J/osIYmfP+7hQpvGP1MMz7HEZirK
+	 clWOoXflBmdf6t6lqM8f+VtTusKlYKuJZuOMjXQpQDfLJ2HOnmsmygjysMLYcsfqc63Uk
+	 WF8S8OdQzwjK+xlF9qe6Ox/9Xez7T1Vh121sWQGJ0XpPSuI/ARkXR2tNCTPMG+gMr5yy6
+	 WaUb+EZv43o5dNr3wJjYqkpOrUrTqiH/CF3tMrqw95Pt8HrgEBuHoouDhovW3/fZIBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CerRzJfO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf78RT6x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B31F606A31A;
-	Fri, 11 Dec 2026 08:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8701B606A31A;
+	Fri, 11 Dec 2026 09:16:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CerRzJfO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A80F1F0093B;
-	Fri, 11 Dec 2026 08:07:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf78RT6x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A821F0092B;
+	Fri, 11 Dec 2026 09:16:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796976471;
-	bh=SI7J9YjtSpd67wpVhRBgZRDinFzTntU9FK0ZB2TrKhk=;
+	s=k20260515; t=1796980568;
+	bh=FH0Zpqe3qXuwBDOhtq53pc6uo+VRpzUn4zTnXUuEado=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CerRzJfOY76eXLA7141EKLOEhB/VuOo3AOwGfD2+4CH1HdlQwSdXsxvrV7On4RtAI
-	 ETI+erODsCG1tsrfNt5iU4hHyrSMj4vxwlpZESXQPcAHXnhPpGjiIWWdPmg4ZPZH1L
-	 bsp0WS4QIXoWhnvdDITS8sVLEaXwpoCiXt5Kd8iomwJXuNjS9zdUwQp2xizT65g42a
-	 YSoxLLgffI6h2x2JvzHzAFy0iJMAjZcXHdCdsyZknc0xIUt7wfW78i4S+3AoY5tuQh
-	 UWtEZriqiZmNeq/tC1Cfsp4vN9Nsl3RaXRKVpBt3l0GcRjefUQQVYBvAXU3SNUj37c
-	 UVl55/9q6xjDQ==
-Message-ID: <sashiko-outbox-262844@kernel.org>
+	b=nf78RT6xY6FSKlq5k65SYR3dfvfsUkzWDV8RBmpRD+aPDuKbhVKZsY7rz5erZ8aUu
+	 o76jFf7pAJw1z6VpCTaA8ohXo3K1W1mc+TCZIQtqUfRzyGRrAY6EmoBf8qEQ7kFeNs
+	 JLx+y5Z0NK330f7U9ukBw6+zppl0IPk9QUSaTqPpIHLlghsbGFWjACf8TEKqOv7Aus
+	 NMB50lyGPjdUTI3lj9Zoudiu3ojyVHg75IqtgzdJ78Uh2UGIPLnQ2K0W8I5TshITTy
+	 9DmFS7MP+/alEMdm/INjjNP0uk5TC4cIY14EhxoXavk2CpckXDdzheyQYlRQXNxHo2
+	 yn5xPrfIqY6/w==
+Message-ID: <sashiko-outbox-262976@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 07/65] mm/memory-tiers: restrict demotion topology to
+Subject: Re: [PATCH v7 16/65] mm/oom_kill: compare OOM constraints against
  common memory
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-7-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-16-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-7-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-16-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,60 +98,59 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 08:07:48 +0000
+Date: Fri, 11 Dec 2026 09:16:04 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/memory-tiers: disable_all_demotion_targets() leaves stale
-  targets
+- [Medium] mm: mempolicy_in_oom_domain() does not filter by
+  N_MEMORY_COMMON
 --
 
-commit 33f7400f1ecc9cc967c1e690641593adf73b2a18
+commit 78cdc5ab93f3b4c3d195e5941dbab75c5b392e1f
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/memory-tiers: restrict demotion topology to common memory
+mm/oom_kill: compare OOM constraints against common memory
 
-This commit restricts memory tier assignment, demotion target calculation,
-and the default DRAM performance reference in mm/memory-tiers.c to
-N_MEMORY_COMMON nodes instead of all N_MEMORY nodes.
+This commit updates constrained_alloc() to compare mempolicy and cpuset
+OOM constraints against N_MEMORY_COMMON instead of N_MEMORY, and to sum
+constrained capacity only over nodes in N_MEMORY_COMMON.
 
-> diff --git a/mm/memory-tiers.c b/mm/memory-tiers.c
-> index 8eda313cf6192..2bf156cb617b4 100644
-> --- a/mm/memory-tiers.c
-> +++ b/mm/memory-tiers.c
-
-[ ... ]
-
-> @@ -550,7 +551,7 @@ static struct memory_tier *set_node_memory_tier(int n=
-ode)
-> =20
->  	lockdep_assert_held_once(&memory_tier_lock);
-> =20
-> -	if (!node_state(node, N_MEMORY))
-> +	if (!node_state(node, N_MEMORY_COMMON))
->  		return ERR_PTR(-EINVAL);
-> =20
->  	mt_calc_adistance(node, &adist);
+> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+> index 3fb70495f0826..f2d1ad228478f 100644
+> --- a/mm/oom_kill.c
+> +++ b/mm/oom_kill.c
+> @@ -274,9 +274,9 @@ static enum oom_constraint constrained_alloc(struct o=
+om_control *oc)
+>  	 * get_page_from_freelist().
+>  	 */
+>  	if (oc->nodemask &&
+> -	    !nodes_subset(node_states[N_MEMORY], *oc->nodemask)) {
+> +	    !nodes_subset(node_states[N_MEMORY_COMMON], *oc->nodemask)) {
+>  		oc->totalpages =3D total_swap_pages;
+> -		for_each_node_mask(nid, *oc->nodemask)
+> +		for_each_node_mask_state(nid, *oc->nodemask, N_MEMORY_COMMON)
+>  			oc->totalpages +=3D node_present_pages(nid);
+>  		return CONSTRAINT_MEMORY_POLICY;
+>  	}
 
 [Severity: Medium]
-Can a node that unplugs and returns outside N_MEMORY_COMMON still retain
-stale targets in node_demotion[node].preferred?
+Should mempolicy_in_oom_domain() also filter its intersection by
+node_states[N_MEMORY_COMMON]?
 
-offline_pages() calls node_clear_memory_state() (clearing N_MEMORY) before
-firing NODE_REMOVED_LAST_MEMORY.  In memtier_hotplug_callback(),
-clear_node_memory_tier() leaves node_demotion[node].preferred untouched,
-and disable_all_demotion_targets() only iterates N_MEMORY, skipping it.
+While constrained_alloc() and later commit "cgroup/cpuset: ignore
+private nodes when matching OOM victims" restrict OOM domain checks to
+N_MEMORY_COMMON, mempolicy_in_oom_domain() in mm/mempolicy.c still
+checks nodes_intersects(mempolicy->nodes, *mask) on the raw nodemasks.
 
-Previously, re-onlining the node ran set_node_memory_tier() and
-establish_demotion_targets(), wiping the old mask.  With this change,
-returning outside N_MEMORY_COMMON makes set_node_memory_tier() return
--EINVAL, so memtier_hotplug_callback() skips establish_demotion_targets().
+With CONFIG_CPUSETS=3Dn, oom_cpuset_eligible() still uses
+mempolicy_in_oom_domain(), while hotplug never rebinds task policies.
+If tasks bound to {0, 2} and {1, 2} share node 2 after it becomes
+private, an OOM on node 0 can kill the second task without freeing node 0.
 
-Although demote_folio_list() currently exits early when pgdat->memtier is
-NULL, next_demotion_node() reads node_demotion[node].preferred directly
-and would return stale targets for a non-empty allowed_mask.  Resetting
-all possible nodes in disable_all_demotion_targets() would avoid this.
+Masking the intersection in mempolicy_in_oom_domain() with
+node_states[N_MEMORY_COMMON] would keep victim eligibility aligned with
+constrained_alloc().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D7
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D16
