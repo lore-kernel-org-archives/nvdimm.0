@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996221;
-	b=tuOaocOiMMBTYwtlYzzu+EHdzmF272rexddFKhznsY+JUXwDCSs2mhXUSmtQyU/rSg0e
-	 rOAA3Rg/QEeIktD6xj5ucC/1zFDmTMY26gV3r2QCwSwSDHZsxuv99v/096Pi10S86VaWR
-	 KuQD2Sx3Z1AWX5w3I/8SLOIUmnvhURc8+wZSiWCXFpUttXNYhUxR5ipvxIcKvVVf+nYX5
-	 W0h4Qfm+Q+JQPKMKu/joz63H3T4EBFrz2ghEsgcWjBcVGo5BBxfIj0EG6LIAIfeSAYT3S
-	 EPf8K5weBHBRikDfp4j1pVbsprEO7xC8FUZKxqa1UEY3CMFVgyWJ/rc8siDUw5fz4Zw==
+	t=1796997290;
+	b=dfKRmqbVXLlAjRbhsvZmxVBwf4jRfR2bimD8epoyoqZeMTLWS4XO6h4zSRX3CvzKRDuH
+	 0JFA3dcIp2EW605eeM/ohmJpdh18H/vhA7/za7tjDrH7Rh042tYYODsbIehRm9eMJGMON
+	 UxcIKBlEqREJ5cQ3PQhrW2fVqXJMHjQNHFoM+wVMAgA+Kwm8SIwP5gvriQivJCtM+XSwx
+	 glCQlLRqi10g+17To0OiL1tfdUv3JCC62gwPxJ2wYhw8yqpTcaW51C8yqeyIsUwsmMoDr
+	 at1HgclKbPaaRAjZMy8lEPHaO37Yr5nBbO96Jveb/pDthWEiYmmS+XFW+8RlXWzpWcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997290;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=iCWZOoVWOGX2QArRuWEIg0iWuEd9fM/Z5wRhtlszQ8o=;
-	b=X0z9hxylUGoanz8MJmCRAFcls+Y5zgWR+7Qfkxb2paWmj4+HBHUUl2ylyX7PbmykQarV
-	 fu+6LvDFCRgeuRferCCxM/fmn2axwZO9Oa7OqWCUrmBCcsc6r061OIfCyc3mnMRSTwXYJ
-	 7T740pUtyOHnOWxbhEaVZdaoTuFqyVfqYlPlgZkxaiDM2ya07OD4f4i7g8JjiNFYhaZ70
-	 NH1effbsgYkNFLIsdWJDRSavTI+CyFfuep0MJJAo9D1MNZ1oakaDXSanjxl/w6JYqIfZU
-	 MxPXuCEh3oUErS/eA+oJBnIE6WiX0RRNPwbHsLe7dcpw6TS+vv8w8Q6M7A2O1XIumng==
+	bh=PbHorRWId7DEWqGE58pYDu08Pt3XVfofISlM1bRNhaY=;
+	b=VdJaxGKsMkeGBnUEP+WTih1QJUN1hmZ1N4YhjO7pn2uWLS3B+Zgs6/4DHa2RQxHt9skM
+	 o5e4pXf3+5CQtUWs1H4KJL9A9RBW/fbgjZXeHsKboWtdybRItSnT1ysI9nJxn/qY3rw2Z
+	 y81ZjPs8zHO7Mke1iVT7MxAW5XMQHZF9gKt+f826+B18/3xRc0pz8ZwZB1L/Ambnjk14p
+	 d5zVK/tLCjaRJs7eu4D/ajF/ldLU+8BTfW4g3SGu8efYt/Wg0M3G+zb1Y6yeWidCH67NZ
+	 QnX/AwDZ6y+xhatYSYWrJcMv2rxUHWZVe1e/mCIpGyEgo11kdlk/8NvRJF5vdfikuMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYu4S9Iu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myFnIgSy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3908F606A682;
-	Fri, 11 Dec 2026 13:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 598F0606A325;
+	Fri, 11 Dec 2026 13:54:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYu4S9Iu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98ACD1F0092B;
-	Fri, 11 Dec 2026 13:36:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myFnIgSy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D48E51F0093B;
+	Fri, 11 Dec 2026 13:54:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796996220;
-	bh=iCWZOoVWOGX2QArRuWEIg0iWuEd9fM/Z5wRhtlszQ8o=;
+	s=k20260515; t=1796997289;
+	bh=PbHorRWId7DEWqGE58pYDu08Pt3XVfofISlM1bRNhaY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fYu4S9Iu7B8IRS1Y67vL8TI+hHSla82c+Kx+jsmP+VvvhaJRNYlwzHuGe5k1upfjF
-	 eplvPIJDo3P7XdOVO/srXuqjwp2SbqAJRKqCL9jQUuUwIhcy0zp7ueM5QgHwNt8jxV
-	 1TCcJ6cHQV/hLbbEd8NiEHrVPADbjlcDQzg+qTZtkutY5LionK/d5t+nCy9WuPRE41
-	 Ovch7wz2H/Z7avRvkEqwdGDIrplWYta8pskDu9/+G/iB/xyAuaisWZTt/UvULmZ6qC
-	 951cVG3ldCPasXolBgXQrzus7LVPK5HNYMOMiWX73eKJGD5RLDIC331b7iUD7atmH+
-	 PoKNHq9iG31wA==
-Message-ID: <sashiko-outbox-263530@kernel.org>
+	b=myFnIgSyVedlbCa+b2egHAo2SYQZfNvqPfu8PJ18mPDhW+AnEuGPAjcq2JTK+dsiq
+	 62MfbAgpOkV3S7KKWpMxOeKhiVlo5fnxXVwsNRd9eenQozL3aUSw2ZTTzE7cemE0Jd
+	 vd5mT8KMfj+GXR16+4CcjlXXcSxLNw+VkfviCYoWBrw+mx3vIz+j/i8tJAlDrizXXi
+	 SBTe5oysNrZ0Lp56ULp+CxbnO9GrR4ggRCJE9yu+jc51U0E2YlUQUbdoRwDXindIIo
+	 80wHhfFLJ3OhHG3jZUlk3EOFjWkSfgWPtyTpF4gdqKEHzHipAVlM46+v6unVUmsO27
+	 iZeF2Agxp4Zvg==
+Message-ID: <sashiko-outbox-263571@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 35/65] mm/mempolicy: don't rebind policies onto
- private nodes
+Subject: Re: [PATCH v7 36/65] mm/mempolicy: keep private nodes out of
+ migrate_pages() destinations
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-35-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-36-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-35-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-36-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,83 +98,51 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:36:46 +0000
+Date: Fri, 11 Dec 2026 13:54:44 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/mempolicy: mpol_rebindable_mems() misses offlining private
-  nodes
+- [Medium] mm/mempolicy: kernel_migrate_pages() leaves private nodes in
+  old mask
 --
 
-commit 6625d4e410249a3cbe91b5887aaccfd78a53f18d
+commit a077a3a6522e40b20e10dfdf9b54058a9042cc7c
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/mempolicy: don't rebind policies onto private nodes
+mm/mempolicy: keep private nodes out of migrate_pages() destinations
 
-This commit excludes private nodes from the nodemask used when recording
-the remap base in mpol_set_nodemask() and when rebinding policies in
-mpol_rebind_policy().
+This commit removes private memory nodes from the destination nodemask in
+kernel_migrate_pages() before calling do_migrate_pages(), returning -EINVAL
+if no destination nodes remain.
 
 > diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 0e06273efd80b..bc8c07bf540ce 100644
+> index bc8c07bf540ce..1e3a39e2cced4 100644
 > --- a/mm/mempolicy.c
 > +++ b/mm/mempolicy.c
-> @@ -418,6 +418,18 @@ static int mpol_new_preferred(struct mempolicy *pol,=
- const nodemask_t *nodes)
->  	return 0;
->  }
+> @@ -1962,6 +1962,8 @@ static int kernel_migrate_pages(pid_t pid, unsigned=
+ long maxnode,
+>  	}
 > =20
-> +/*
-> + * Policies are rebound over the cpuset's nodes other than private ones.=
- A node
-> + * removed since the remap base was recorded keeps its position.
-> + */
-> +static void mpol_rebindable_mems(nodemask_t *dst, const nodemask_t *node=
-s)
-> +{
-> +	nodes_andnot(*dst, *nodes, node_states[N_MEMORY_PRIVATE]);
-> +	/* Cpusets keep common memory in every effective mask. */
-> +	if (WARN_ON_ONCE(nodes_empty(*dst)))
-> +		*dst =3D *nodes;
-> +}
+>  	task_nodes =3D cpuset_mems_allowed(current);
+> +	/* Private memory is not a migration destination. */
+> +	nodes_andnot(task_nodes, task_nodes, node_states[N_MEMORY_PRIVATE]);
+>  	if (!nodes_and(*new, *new, task_nodes))
+>  		goto out_put;
 
 [Severity: Medium]
-Can mpol_rebindable_mems() fail to strip a private node that is being
-offlined?
+Should private nodes also be stripped from *old before calling
+do_migrate_pages()?
 
-In offline_pages(), node_clear_memory_state() clears N_MEMORY_PRIVATE
-before build_all_zonelists(), kcompactd_stop(), kswapd_stop(), and
-node_notify(NODE_REMOVED_LAST_MEMORY) update cpusets.  Until cpusets catch
-up, nodes_andnot() against N_MEMORY_PRIVATE leaves the private node set.
+Leaving N_MEMORY_PRIVATE in *old while stripping it from *new shifts node
+weights and ordinal positions in node_remap().  With private node 1 and
+common nodes 0, 2, 3, migrating {0,1,2} to {0,1,3} trims *new to {0,3} and
+remaps node 2 to node 0 instead of node 3, leaving node 3 empty.
 
-With common nodes 0 and 2 and private node 1 being offlined:
-
-CPU0 (offline_pages)              CPU1 (set_mempolicy(MPOL_BIND, {2}))
-node_clear_memory_state(1)
-  clear N_MEMORY_PRIVATE bit 1
-  clear N_MEMORY_COMMON bit 1
-build_all_zonelists()
-kcompactd_stop() / kswapd_stop()
-                                  mpol_set_nodemask()
-                                    nsc->mask1 =3D {0, 2}
-                                    mpol_rebindable_mems()
-                                      cpuset_mems_allowed =3D {0, 1, 2}
-                                        <-- keeps offlining private node 1
-node_notify(NODE_REMOVED_LAST_MEMORY)
-  cpuset_handle_hotplug()
-    cpuset_hotplug_update_tasks()
-      mpol_rebind_policy(pol, {0, 2})
-        nodes_remap({2}, {0,1,2}, {0,2})
-          pol->nodes =3D {0}  <-- policy shifted from node 2 to node 0
-
-Because mpol_set_nodemask() records node 1 in pol->w.cpuset_mems_allowed,
-the subsequent hotplug rebind sees {0, 1, 2} !=3D {0, 2} and permanently
-remaps the policy from common node 2 to common node 0.
-
-In the same window, a concurrent cpuset_attach_task() or update_nodemask()
-can also pass a stale effective_mems mask to mpol_rebind_policy() and
-rebind a policy onto the offlining private node.
+Each private node left in *old also causes a wasted full-mm page-table walk
+in migrate_to_node() -> queue_pages_range(), since queue_folios_pmd() and
+queue_folios_pte_range() skip non-common folios.  cpuset_migrate_mm()
+strips N_MEMORY_PRIVATE from both from and to to avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D35
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D36
