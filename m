@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796988131;
-	b=XLgjydPOQHBgYpaG1VLFQo0xXKD9wZN+zy/XsteMWjg6lOldpYQ2VWdT5M7h6qMs99O+
-	 K8SAqdCQbQBWPOSWHPyjzNwW6jTkjasQTbCN5PUxfULghLiEHhSHJxukxjUmlzN9qKejw
-	 nTC3IBtJS3Bu4XBvGc+PDlEmk+PaGhh0nk5UGyq/G8U69kEI3IGoDG5hNtRDRF+v8CSdf
-	 dJ/TtF2Pfnb4aavSsPmQBVkp5PMhm6hGNTDN2PzOzwSWt6YUA7ms/qq8UXCJBJprbOOLS
-	 PwpyUTckcc06HSrckx14WzMMqClaEt9S818bgpCusNk5A+WWHNEglo0/VMR9+dyIYiQ==
+	t=1796990315;
+	b=zmWqBfdKwFDXvSjneKAYc4rZWfmiGA0WeT29iqZtC6CbiQNVUf1Xh35TLfRwXUPt/0Kt
+	 WknolqnIQHhO7ipM2KKS/mB8br/KM8xc8am4hN7xuIS/87sQmsRDBX5MpNM68Q9xoEhdp
+	 6oqe1SY0ekmMeb0gkdr8MGf4xrGw8MTF43cG1P+toJXeNVpuH2+o5rF3oA2+uXlCfgtRm
+	 x9EH8giyfWH113fFmip2QGDbFcIEytvFE+NlJr6SBvzjEH0RrfuO3gzxETxXKVMBcCa9r
+	 bifszOABo2PlgT/JvFJu3F5AYAMHX5ZvnPtOWoZZ8Wf9O5gS2M7D+cY4hrp2c1VFkNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990315;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Kdq5CjfZbnIz3PRPjo4yuZpNA65qJ5E93MItdeBjW7w=;
-	b=145gS67kcIowfDZ8JGgEoSFEgyGHf6EEJn5AmGr2Vm+3ltsIo0WGb4QnkqUseyFbbxAY
-	 qyeXzVQEWONt7ko2m/iKXXzZmOKGlMtVB8rplONaZpMrUk3LTF4BE0wd633FYPb4QJXZT
-	 p1VwqkHQO7FZgPJQxLMaglOaLce+kSkgwKR1+0wu8MT9uagJgI2gBuu+bxh2JwWycCX+2
-	 Pb2o/cfw3ClsbFa5iUW2OAWHKejd5NbDR5fymJo2NTAJeD5BQjWiwMx+niR8Rxx5xv+Hv
-	 XuT8bmuns/YBTfMzjXOk7/VMJiT4DYU+IRmmSyI/VHNS1NywxsnzWdiBpKubGG6ggaw==
+	bh=fxuY7hsZbC4HRIaemdmy4m7moBfCXudxre63U6aW1gw=;
+	b=HSgFE88zkEwl16zs4wY89gL0vf1MzMcZLUxIe6dGQWkIClXE2SE2DEK03mtL38IuT2yx
+	 fA9T5G8oniqqVbDwivQFiezhgYMIohTtjz4ouxXedk8leN28irbrTTxuURQM5IGD65qOb
+	 /HtwK4HJ3I08YsIHuQZZ28rIZJDIJ2iOBqOct6m6Rx8H9GLEGkpPay0xoFB9Z9Be9j5Aw
+	 /Y+c2fOvGHcKw5NO2Ly+EyMFQd8OM+O7Rz3go1Y2POc8jEF1k/gL2daRuMK/eBzvLci7d
+	 sLumjehqYtQKcInzRhHVrVRsqcJs7CzbJMbBESgQtOs4m6LFSMofMCqZ/WlU/YyKOng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyZ4s0le;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PbSqe5/l";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F14C606A31D;
-	Fri, 11 Dec 2026 11:22:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3513606A31A;
+	Fri, 11 Dec 2026 11:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyZ4s0le
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 219C41F0092B;
-	Fri, 11 Dec 2026 11:22:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbSqe5/l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9356C1F00A04;
+	Fri, 11 Dec 2026 11:58:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796988130;
-	bh=Kdq5CjfZbnIz3PRPjo4yuZpNA65qJ5E93MItdeBjW7w=;
+	s=k20260515; t=1796990315;
+	bh=fxuY7hsZbC4HRIaemdmy4m7moBfCXudxre63U6aW1gw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TyZ4s0leXi661FU9GtxYiMkI/qIEwTG4MRvoTMf3eEnWcsXEo+G+iE8SozKt+wRJ5
-	 wg+Bfd1qoRh1bjCVF4WDhJU+LqLNQe1lNR5ziXp3aoNRL5sSNcQi4EwSa9e1YklnsO
-	 EfbZQuhH3EjGbOm3xILoiVhqCQ/NU7F0VV+C+5tLmoPF64ZD01DLp0aabRsurrXKhR
-	 3UQNsv2ZIhoGr+l6uN0F0dXM3xl+eIwdKvBc8bBcyyNTdZSwXkBXaVhgpCAinv4DFE
-	 czC90E4C+vhHsCqW7NUz7wVji2XUrOz1z2MAl00YokVzd4l0WX7c/jIs/nbz92Jy04
-	 /OrRRFzh8zsiA==
-Message-ID: <sashiko-outbox-263253@kernel.org>
+	b=PbSqe5/ledjhIV50lumNLXWiPCDfYhXGfYl8c+Wqoy28N8ai/4me9tkqAkUpcKAfT
+	 2f0kTygF4/Ad5Vk61GZmD4nbt0niT2uIcaA6ty+pOSRK2iUDeslK8npP1GfuW9bMFo
+	 f5iXYn+mUaLfBQR1H7eufzBUcNOO1CcIcWwPPx47dZkobpuLfXMhciZMTStwCSVl1n
+	 0FBvSTT3ndM7MyYGUbTuF+KjBRnOP5ibS5sF7W3l8D77Mn7IkL7JcwdCEYs4Gtx2if
+	 lVYRV+jQE9rG4kKrGb9sXglCd8KsGPpcolXf3azEHKRZ1RzaJkfnj9hl4C1mIzoR6Z
+	 66LgiXGqUknEw==
+Message-ID: <sashiko-outbox-263320@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 23/65] mm/damon: restrict DAMON-native folio
- operations to common memory
+Subject: Re: [PATCH v7 27/65] mm/page_reporting: report only free common
+ memory
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-23-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-27-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-23-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-27-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,60 +98,86 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:22:06 +0000
+Date: Fri, 11 Dec 2026 11:58:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/damon: check N_MEMORY_COMMON after folio_try_get() in
-  __damon_get_folio()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm/page_reporting: non-common frees still trigger
+  page_reporting_notify_free()
+- [Medium] mm: TOCTOU race on N_MEMORY_COMMON check in
+  page_reporting_process_zone()
 --
 
-commit 27a04510e6f5814cb0fa00c77afb06df1364c99f
+commit 2e180260f637f77b15021bbb8ae0f319dcaf7ba2
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/damon: restrict DAMON-native folio operations to common memory
+mm/page_reporting: report only free common memory
 
-This commit restricts DAMON folio acquisition in damon_folio_acceptable()
-and DAMOS virtual-address migration isolation in
-damos_va_migrate_dests_add() to folios on N_MEMORY_COMMON nodes.
+This commit skips zones belonging to nodes outside N_MEMORY_COMMON in
+page_reporting_process_zone(), so free page reporting only processes
+common memory.
 
-> diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-> index c20b69658a38d..29bccc1415356 100644
-> --- a/mm/damon/ops-common.c
-> +++ b/mm/damon/ops-common.c
-> @@ -17,6 +17,9 @@
->
->  static bool damon_folio_acceptable(struct folio *folio, bool monitor)
->  {
-> +	if (!folio_is_common_memory(folio))
-> +		return false;
+> diff --git a/mm/page_reporting.c b/mm/page_reporting.c
+> index de587be178010..1f4d46294647b 100644
+> --- a/mm/page_reporting.c
+> +++ b/mm/page_reporting.c
+> @@ -272,6 +272,10 @@ page_reporting_process_zone(struct page_reporting_de=
+v_info *prdev,
+>  	unsigned long watermark;
+>  	int err =3D 0;
+> =20
+> +	/* Free memory outside common memory is left to its owner. */
+> +	if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON))
+> +		return err;
 > +
->  	return folio_test_lru(folio) ||
->  		(monitor && folio_test_hugetlb(folio));
->  }
+>  	/* Generate minimum watermark to be able to guarantee progress */
+>  	watermark =3D low_wmark_pages(zone) +
+>  		    (prdev->capacity << page_reporting_order);
 
 [Severity: Medium]
-Should the N_MEMORY_COMMON check happen in __damon_get_folio() before
-folio_try_get() rather than in damon_folio_acceptable()?
+Should __free_one_page() also skip page_reporting_notify_free() for zones
+outside N_MEMORY_COMMON?
 
-Unlike ZONE_DEVICE, online private memory returns a valid struct page from
-pfn_to_online_page(), so rejecting it here makes __damon_get_folio() run
-folio_try_get() and folio_put() on every private-node PFN lookup.  That
-speculative refcount churn can also race with folio_ref_freeze().
+When high-order pages are freed on a private node while page reporting is
+enabled, __free_one_page() still calls page_reporting_notify_free(order) ->
+__page_reporting_notify() -> __page_reporting_request(), scheduling
+page_reporting_process().
 
-In physical-address walkers such as damon_pa_pageout(), a NULL return also
-falls back to PAGE_SIZE stepping instead of folio_size(folio), turning a
-2 MiB THP into 512 iterations and 1,024 atomic refcount updates without
-cond_resched().
+Each spurious run skips the private zone, then acquires
+spin_lock_irq(&zone->lock) and walks every non-empty high-order freelist on
+all N_MEMORY_COMMON zones above watermark even though no common pages were
+freed.  Passing zone into page_reporting_notify_free() and checking
+node_state(zone_to_nid(zone), N_MEMORY_COMMON) after the enabled and order
+checks would avoid these wakeups and lock contention.
 
-Because private nodes are registered as System RAM and damon_pa_young()
-reports them as not accessed, cold-memory DAMOS schemes repeatedly
-prioritize and scan them.
+[Severity: Medium]
+Can this N_MEMORY_COMMON check race with a node transitioning from common
+memory to private memory?
 
-Checking node_state(page_to_nid(page), N_MEMORY_COMMON) on the online page
-in __damon_get_folio() before folio_try_get() would avoid the refcount
-churn.
+page_reporting_process() walks zones without get_online_mems(), and
+page_reporting_process_zone() checks node_state() once without zone->lock.
+Because NODE_DATA(nid) persists across hot-remove, a dax/kmem node can be
+offlined and re-onlined as private memory while CPU0 holds no locks:
+
+CPU0                                 CPU1
+page_reporting_process_zone()
+  node_state(nid, N_MEMORY_COMMON)
+  (preempted, no locks held)
+                                     offline_pages()
+                                       node_clear_memory_state(nid)
+                                     online_pages() (private mode)
+                                       node_set_memory_state(nid, ...)
+                                       undo_isolate_page_range()
+  page_reporting_cycle()
+    spin_lock_irq(&zone->lock)
+    __isolate_free_page()
+    prdev->report()  <-- reports private memory
+
+When CPU0 resumes, page_reporting_cycle() isolates free private pages and
+hands them to prdev->report(), which may discard their backing and mark them
+PageReported.  Re-checking node_state(zone_to_nid(zone), N_MEMORY_COMMON)
+under zone->lock in page_reporting_cycle() would close this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D23
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D27
