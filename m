@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008944;
-	b=lEi6Vyi/9b+bRn7CFzSPh670l7yui4YHs2uJJTp8icAxf/PG+al/02skSnK0dm2gmORB
-	 L9H/1d/jGfQJSoHKteDAKk8zgqWqPqm+6xP7Le5FZ/f90ycJk8DZdyGamDh0WrE4y6jry
-	 cPwxD4JWq9tC5gFBTLgdu6Y9LWDAIK88MYWYo0PVA5Ws3QUa/ECVfehYA2mNuwlX1vrSG
-	 vN5wgP6o+VtHMhk21QiWTTyUTC1+FFZRx5EvoD8OfTTVlvdf+OxtLNs6T5Bl072Ak8qQF
-	 HVVBR2mbUiJo1e/ktlDlHL2MYo/hHYJ5K9DUBVxofjApc77njPYIObchrzBEe52QpGw==
+	t=1797010164;
+	b=gAJHmz+6fYSZw300WEYjbQQH5Xs0oZtFCJT3LSJYMm0DYkWRW10C4iFA94I0vdfGBOQt
+	 wUGb3jfjIdNzB+t05IFoDcrhvVY6B6VX8dVgQmcJ/yOXTwqHrTcwyOBCfu8xrE/+iaOAj
+	 sWJrGF6K5VsJipeDoeZXCPpWbC0jANDATCcgVD9MVX9cDwgYdIWOr9NZyQ+50RFRFZRbt
+	 m+WsImb1pGDAb2p2NRwSvUpt8rq7JzYQUhZ+458tt/el5U22rOvtDy0Nzs/wYchjhPygk
+	 16kEuwLnI9Br4OeLsrVZeOSvjOrCfDHvRGmr6+5ECoUaPbnkpR0NC60G8u0k1v1CSDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010164;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=iEC/egP/gLK/QlptinaNIknhE1gwQ+JM/8kKwfIubHM=;
-	b=1GtD1DK+7R3FFm3XCZFBcT+PrUE5G0zwIGSkgVaWPJwUqX/COjLdSDDUGC+Jmn2kORRx
-	 33XLCzkkMev9nG0ZO2jzuYgDScvxUExlB4D/hXpMQeKW9hbdJmPnUObNxvtTBiPtumFHv
-	 4YdxEvUudH3Hy4zmIcuuPYEjxyPhaLCB5UnpGKQBht9eA0a+g490U4PaZCJJzsk+kyyLG
-	 vXW1xr12ibvk1hxgdMv+yFqi3K2vIeq3QUrE4qHx5CNyyEFiCCpIJtYC2gHOVxunad9a4
-	 +MLzCxBHODNshaw9uAwS5Es8IqB4eu1Uy75I9nz68mvL6FRB+XF68U5v8fhv1QeTBGw==
+	bh=9S2qLCmqf5Y7P9I8/vnKxE/S+FS5IP5PY2ogz5TTCLg=;
+	b=A2jUHs9RVtgOwcxp4wXXrDXVzlKmDtT1H4dSe6CRLeCp772n5PjC5GkQjKVFnn5+noPw
+	 7O4xEe0png8ovbcf8Su6JwUZvWQYwEkPGFYaCv1+nxWkGGXMK8gEzX3jQvj/j64zyTdKz
+	 PcVphFWqe5DOEFC1DYWQxkj1lHhElByoK4Z/2N75amT7Z86HcOXaK6O/fgzVRlNaU4eYP
+	 woqGKcc6E2LhutMDQ42wvICtR1yKIiPaVsS5Y4+dzZPYM0AuJSPJxADooctHsjsgEUVDO
+	 CTbvb11Veds/EqdCt0TKTLILisSUP0B8y6uTuw1vycSmxlgglUUKdv0HdQkCNqCmmmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXGtk5AP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZuX5zj5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7B2D606A31D;
-	Fri, 11 Dec 2026 17:09:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8A7606A31D;
+	Fri, 11 Dec 2026 17:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXGtk5AP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76121F01562;
-	Fri, 11 Dec 2026 17:09:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZuX5zj5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269041F01563;
+	Fri, 11 Dec 2026 17:29:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008944;
-	bh=iEC/egP/gLK/QlptinaNIknhE1gwQ+JM/8kKwfIubHM=;
+	s=k20260515; t=1797010163;
+	bh=9S2qLCmqf5Y7P9I8/vnKxE/S+FS5IP5PY2ogz5TTCLg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gXGtk5APsiiBaBmC/nHm/McVj1k8pZ5LLLoUo237eRNn6P2XZGdAblXq3Q2PEg5kE
-	 GlzgFSfNBffVJhSYTlwJSM1O7Oc7OG+uCQpukwOYy2EAVFroCP983eqCVyc4VHcV4i
-	 OggUr3eKrkqQYwfXivTWBF1nh2lTZOZKyXtIuFWjgk0u9ITJjA6PiRU06z1YtfonSj
-	 u2eP99RX1rqedEKHX7w+LPnuHJBoe7Cvguj6uwnNE8F9AEQtl1bpN4kxgCD5Eovm3s
-	 DsGb+J3DA2RyNZkX8LZfuJafrIcpGt9dL6P1NeqjWvi/eJb3LkM0lubrPSexLRxRKA
-	 Jvx28XfBKx3EA==
-Message-ID: <sashiko-outbox-264067@kernel.org>
+	b=gZuX5zj5eAhSMAFmYbMaaMQto71ATq9FE17aGa0VLPz+O6IMK4w4m8EQPoOo1upJI
+	 b75gdZRQd8oiXuXdWvqk25TK0PrV2Ql5i4B/LrzcU2hd3GNfsbNozRyy+nAXcx/cv4
+	 BqPppXO+MegIUP9qqXLyuUVxBXeySr9eHeRl7W/Fp1joZ81iKk9vFxWeGlCHR7JEVM
+	 zRu6XySHT7jsTIlbmrFjHoLp25rS8paHTVLtoEPhcPOY+gx0Msv5mAYoqn+7jMRTul
+	 M7wFmB//j/xhgxRgo46zvY8jzbZDokZEb/eXJlEbrsL7o7n7cZ7mAbOSvvc2r439YC
+	 Xo4HBDi/n2eHg==
+Message-ID: <sashiko-outbox-264126@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 50/65] mm/shrinker: skip global non-NUMA-aware
- shrinkers on private nodes
+Subject: Re: [PATCH v7 52/65] mm/page_alloc: give reclaim-capable private
+ nodes watermarks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-50-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-52-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-50-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-52-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,90 +98,85 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:09:00 +0000
+Date: Fri, 11 Dec 2026 17:29:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: shrink_slab() still runs non-NUMA XFS/Btrfs superblock
-  cache shrinkers
-- [Low] mm/shrinker: data race reading shrinker->flags before
-  shrinker_try_get()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/page_alloc: private reclaim nodes get stuck in hopeless
+  kswapd state
 --
 
-commit a043dd042654feefe5a8440cd522ad1757c0df05
+commit db4d383e0fbbd8c381931a6c06e084b92ac16a4b
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/shrinker: skip global non-NUMA-aware shrinkers on private nodes
+mm/page_alloc: give reclaim-capable private nodes watermarks
 
-This commit skips shrinkers without SHRINKER_NUMA_AWARE during the global
-shrink_slab() walk when reclaiming on a node that is not in N_MEMORY_COMMON.
+This commit restores non-zero low and high watermarks for reclaim-capable
+private memory nodes while keeping their minimum watermark at zero, and
+excludes private zones from si_mem_available()'s low watermark sum.
 
-> diff --git a/mm/shrinker.c b/mm/shrinker.c
-> index 4fbdade6d2f6d..aa1377be999e0 100644
-> --- a/mm/shrinker.c
-> +++ b/mm/shrinker.c
-> @@ -633,6 +633,7 @@ static unsigned long shrink_slab_memcg(gfp_t gfp_mask=
-, int nid,
->  unsigned long shrink_slab(gfp_t gfp_mask, int nid, struct mem_cgroup *me=
-mcg,
->  			  int priority)
->  {
-> +	bool common_node =3D node_state(nid, N_MEMORY_COMMON);
->  	unsigned long ret, freed =3D 0;
->  	struct shrinker *shrinker;
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index a70fe2961d211..a092b719bb705 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+
+[ ... ]
+
+> @@ -6817,8 +6817,8 @@ static void __setup_per_zone_wmarks(void)
+>  		u64 tmp;
 > =20
-> @@ -675,6 +676,9 @@ unsigned long shrink_slab(gfp_t gfp_mask, int nid, st=
-ruct mem_cgroup *memcg,
->  			.memcg =3D memcg,
->  		};
-> =20
-> +		if (!common_node && !(shrinker->flags & SHRINKER_NUMA_AWARE))
-> +			continue;
-> +
->  		if (!shrinker_try_get(shrinker))
->  			continue;
+>  		spin_lock_irqsave(&zone->lock, flags);
+> -		/* No kswapd runs for a private node to restore watermarks. */
+> -		if (node_state(zone_to_nid(zone), N_MEMORY_PRIVATE)) {
+> +		/* Nodes that reclaim does not serve carry no watermarks. */
+> +		if (!node_state(zone_to_nid(zone), N_MEMORY_RECLAIM)) {
+>  			zone->_watermark[WMARK_MIN] =3D 0;
+>  			zone->_watermark[WMARK_LOW] =3D 0;
+>  			zone->_watermark[WMARK_HIGH] =3D 0;
+> @@ -6829,7 +6829,14 @@ static void __setup_per_zone_wmarks(void)
+>  		}
+>  		tmp =3D (u64)pages_min * zone_managed_pages(zone);
+>  		tmp =3D div64_ul(tmp, lowmem_pages);
+> -		if (is_highmem(zone) || zone_idx(zone) =3D=3D ZONE_MOVABLE) {
+> +		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON)) {
+> +			/*
+> +			 * Private memory holds no emergency reserve: only
+> +			 * private requests reach it, and they are denied
+> +			 * reserves. LOW and HIGH remain as kswapd thresholds.
+> +			 */
+> +			zone->_watermark[WMARK_MIN] =3D 0;
+> +		} else if (is_highmem(zone) || zone_idx(zone) =3D=3D ZONE_MOVABLE) {
 
 [Severity: Medium]
-Does filtering only on SHRINKER_NUMA_AWARE still allow non-NUMA filesystem
-caches such as XFS and Btrfs to be reclaimed from a private node?
+Can a reclaim-capable private node get stuck in the hopeless kswapd state on
+a host with only one common memory node?
 
-alloc_super() sets SHRINKER_NUMA_AWARE on every superblock shrinker.
-Although s_dentry_lru and s_inode_lru are empty on private nodes,
-super_cache_count() and super_cache_scan() also invoke
-sb->s_op->nr_cached_objects() and sb->s_op->free_cached_objects().
+With non-zero low and high watermarks, a private N_MEMORY_RECLAIM zone now
+tracks ZONE_BELOW_HIGH and hopeless-node state.  If unreclaimable pages fill
+the node until kswapd hits MAX_RECLAIM_RETRIES, it becomes hopeless, and
+__alloc_pages_may_oom() skips OOM kill until the workload frees its pages.
 
-xfs_fs_nr_cached_objects() and btrfs_nr_cached_objects() ignore sc->nid and
-report global objects on common nodes.  Private-node reclaim then evicts
-common-node XFS inodes and Btrfs extent maps, pushes the XFS AIL via
-xfs_ail_push_all(), and builds nr_deferred debt while freeing no local page=
-s.
+When freed pages bring the private zone back above high_wmark_pages(zone),
+free_frozen_page_commit() skips kswapd_clear_hopeless() whenever
+num_node_state(N_MEMORY_COMMON) is 1:
 
-Checking node_state(sc->nid, N_MEMORY_COMMON) in xfs_fs_nr_cached_objects()
-and btrfs_nr_cached_objects() would avoid thrashing common-node caches while
-leaving shmem's NUMA-aware superblock shrinker active.
+mm/page_alloc.c:free_frozen_page_commit() {
+    ...
+	if (kswapd_test_hopeless(pgdat) &&
+	    num_node_state(N_MEMORY_COMMON) > 1)
+		kswapd_clear_hopeless(pgdat, KSWAPD_CLEAR_HOPELESS_PCP);
+}
 
-[Severity: Low]
-Can reading shrinker->flags before shrinker_try_get() cause a data race with
-shrinker_register() and shrinker_free()?
+After that, wakeup_kswapd() skips the hopeless node, and direct reclaim at
+WMARK_MIN =3D=3D 0 does not reclaim enough to satisfy pgdat_balanced() in
+kswapd_try_clear_hopeless().  Background kswapd reclaim stays disabled on
+that private node, forcing later workloads to drain to zero and stall in
+direct reclaim.
 
-CPU0                                    CPU1
-shrinker_register()                     shrink_slab()
-  list_add_tail_rcu(&shrinker->list)      rcu_read_lock()
-                                          list_for_each_entry_rcu(...)
-  shrinker->flags |=3D SHRINKER_REGISTERED
-                                            shrinker->flags  <-- data race
-
-shrinker_free() similarly clears SHRINKER_REGISTERED after list_del_rcu()
-and before call_rcu() waits for an RCU grace period.  Because all previous
-reclaim-path reads of shrinker->flags ran after shrinker_try_get() succeede=
-d,
-they were serialized with both writers.
-
-Although SHRINKER_NUMA_AWARE is immutable and writers only toggle
-SHRINKER_REGISTERED, this unmarked load triggers KCSAN warnings.  Checking
-after shrinker_try_get() (putting the reference when skipped) or using
-READ_ONCE()/WRITE_ONCE() on shrinker->flags would avoid the race.
+Should free_frozen_page_commit() also clear the hopeless state for private
+nodes (for example, when num_node_state(N_MEMORY_COMMON) > 1 ||
+node_state(pgdat->node_id, N_MEMORY_PRIVATE))?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D50
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D52
