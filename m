@@ -1,79 +1,187 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972795;
-	b=WubU53gYDMkz6rE17iNkR+4cUyBHIM2kRk+y44tfHCXbk3wuBuLJWMEk6VlGUgijZDhJ
-	 dDOvaoTSCjLEkQ7Gz7uqw7dxwNwZFP8qAiwsR6DV5buz0ZKCZmNFKaizFyWEJzwiZIGuP
-	 ELP6bIW7Y8Xd3f+7s5lEwGgyOnkOO3vXlHmgKH5aoFGgANkwqzIZuFrJcsWM0fK5mhoi3
-	 Bhr24rzd43qknVvaD4eZrAik0Sp9srkKE0mg9z0Ds/SqX7w/BRGjPBIGrt+xFI+mMvtv/
-	 CC1Lt6H7IZ69DvACGzyxaoDv5f9nwCEchH0i4hy3R2Hzlu00nfBxWpqBI9V265nvmOQ==
+	t=1796973132;
+	b=njUDAPswwdzAV23Bnx/XabwT7SWuR6mDwnIxZjRHrsoSUZxQQl/woX2REACCYFcA42Vh
+	 i1NmiWJLtI0ogkvR1I5kKTmGkowcVfch2AdCIofB2k03zXluNRZQgMcsLJaBX2MWZudRO
+	 qLPfUZGwMgkN9HPMMy6/959d1baVYlpubgA5Cp60UNfeA+4mgF46ZFmZPhplxDgMTtStu
+	 DLfdgLboGiXVBcbey1cVyHT/mGuRez9qJfDNbQ0558mwwoehb/CdadT7X0eVZ6aM+vTTh
+	 H5RoBpSAyfh8BH4LIntQXX4VFX8QY3jj3YNo5py0RFEfdXOUUQ8xLuSrzZzAVXZj9Aw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972795;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ppe9QK5c1ArKWU5uSLaTe/u0NjEsM+jKs2He6v+33L8=;
-	b=tIJLKkfmgl69ycfv6Ii5LfgqvIWu1e/PeoDPr0OOcey+VNCvazFFBCJdzs3hH07guzch
-	 L7LO1AIqZUU8RvL0b7bvOX75e9pbtYCQDuq2m1Q97ai66Xq1V9ZWjy8R4a/1mB7jDSiaX
-	 D6sFhmmcpIJiSWko14UMG9w4KuHaDRzFzN3k4d2z41wm4y70TTV7/WB7GlgEW58G67ijo
-	 nFe7+zz5pEk7DuayeYuJA+GbwESYLroVqcE2MiorZ19W4mSw+XmG+Vru9Zo0ay/1yqSm5
-	 5VKt0osRkVj7rkPKWY5KiygRD04DJJHXRzW3dtB5EuhxNABr4NlNQheLj/DH/EDM4Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973132;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:user-agent:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=dx5FmJnyRAOLb2+adW7vXVnp4ShaOZV39hKCbsLw5oQ=;
+	b=YsGMnKcgceIJbFPKReVU1pmTxjEX+m1ZwxbyAsmLC0NdywvgYzJWdkBNlXtMqe5Gce4D
+	 SVf1Qj6fC2/n73fHTWJZ68Wo9ScvwRc2tePdmHABc5QvIAQDssMrtRGb+en2TGNBSngK7
+	 5B3wpYSKQa4doStXdUWYOF0FOgFF2IGfC6ChpodDMHTbmooMkM0TBqcNLf+dNT6hUOIqm
+	 k8scqTvqsiGVhKeL+M//544KYCgkC4Djy/hHhmrm/ch50RYd/7WQZfi2CMXB4E4/bLhBf
+	 Loh/r2YfCikCaYdZ6oaf7MvKQQb4gvKI0AWyvu8yJ4dFU8Nejn5TlyYa77dNjivabpw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReQy5LbD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VrCVWTbd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CC8608EC4C;
-	Fri, 11 Dec 2026 07:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B114606A325
+	for <nvdimm@lists.linux.dev>; Fri, 11 Dec 2026 07:12:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B114606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReQy5LbD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972795;
-	b=3qniz91MM6e7m6GYYydWa205q9xvYHoJrDjccg2iroPhpOXrXyI0yjc+GWthZosyxvcd
-	 nWgJkPYV92oTy0Mu9YTeRuTt3scD7I1k9zqyisNWpfCftKQ1PYrJg67+XfNH96ay6xP4w
-	 Q7vpGMvEyLzZXnVHP/QxjcV4r/Gb++fCSoY30mKg3r5T/F5cqJ1VtX4kCDjN3L3zsM7z3
-	 SpIIXIbjqNbmRo4UKnmWOIkPJGcTZ9gouDnoTHb+JT8xZkGAdUFC2tQfzFMMtY8UTOXqw
-	 3ruu65XT46FPAkQBSTw0Xs16FkcRmz/+PKw/nY1wgD5Mot/xPgKdGSlQriHvjLOf1IA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972795;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ppe9QK5c1ArKWU5uSLaTe/u0NjEsM+jKs2He6v+33L8=;
-	b=DwA1sjpUpDY5Q5rfLMfRMlktePdSD8hNswLjY+IZXty92huNrW9Caf7bdLlOIPJyGIxn
-	 G087/a/a8Ie9Gk46Wo1YC4xxB7y3dertBw/JgomJ3N7yv0mRLyKHY1ZMG+CdBYQGV5jdd
-	 pZecVz4LdzJoILLFfjiKsxY8nMkHQjEnit0SrcpyDvMy4z/Q/IOfq6zbutYVrj+TNQAuN
-	 G2OtkOBuTvBcStJ4SaNMAVkpvUzRIl0FicJXbIcxuizTj3qwrnaK2wllAnfB5aGXfN8Oe
-	 uyE18fgggTpkRFbqyxe1KvV8TCwg38zfOVkLviDfhsMhwyGf9JI6bzMlX+ERx90QT9g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3EE391F00A1A;
-	Fri, 11 Dec 2026 07:06:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972795;
-	bh=ppe9QK5c1ArKWU5uSLaTe/u0NjEsM+jKs2He6v+33L8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ReQy5LbDt+4Vd/lstkgDXabg90qFu/CzNIn4igyfn/ej0VTrRjbdoLKS3FxrVb8Gz
-	 RFg6Iqd8Lrr1itSiRLMFibYycqWA10RUIrr6zs3Z27C3/vMOdx9PoQYEr7mi0Iaw8M
-	 OmUukerb7Fjp4cNsX2NQ+vnLlcPdaD8uf8kgm8WJS/FAbTGdpRypzUPtioffK5KsQm
-	 jBLEDdSfrsqrSBseCxl1Q9lV8C+BkPe/9GxmhtDfzoyb6XmBKPIlrbR3uV8JUs78Vr
-	 lvnfjiaXNP4r3uLg6ONykn5LM8S8NFw9WL3o3+eNYjFXuIp+xkXOjF9ukuA5WeuW7D
-	 2c+xlmRRo4KhA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5A2F8526CB;
-	Fri, 11 Dec 2026 07:05:34 +0000 (UTC)
-From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:49 -0500
-Subject: [PATCH v7 63/65] selftests/dax: test memory policy on private
- nodes
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VrCVWTbd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796973132; x=1828509132;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-id:content-transfer-encoding:
+   mime-version;
+  bh=dx5FmJnyRAOLb2+adW7vXVnp4ShaOZV39hKCbsLw5oQ=;
+  b=VrCVWTbd3f98CkaNOxv+NKTUyQ0AqtibgodF0bBTrx7+66uQBRNRdkaf
+   id3RoIccmJMUr+gBM9Bgn8MelagvCXdpIyBXt1Rsr0EzUlybo0YALFoLt
+   FnI46uBev0JaKCOsO21JwjDmqnuH+neowKW4u6ZDk12/xe7nlf671ih0G
+   wk5vzRXBqOPOurXRwr0uV9rDugK78kJ3LBjEo3dxivuuc55eFXdrCyPFR
+   g0pJD3Nu5tGW3bOyE39BS2C11iwk6oZNQBQq6qUXaNg9lusIAfLUxRPH5
+   rwmOpouH9tqIG4YHVa6jGbuuWdniEaiDMHCekjq5JuHxc67UeZPMI4jyb
+   w==;
+X-CSE-ConnectionGUID: o4Rxomf7Qtuy9NnLT8EREQ==
+X-CSE-MsgGUID: LodQiedPRSSNanUMFZcxyg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5891494"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5891494"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 23:12:11 -0800
+X-CSE-ConnectionGUID: 890rX02kRfuucszJaktCnA==
+X-CSE-MsgGUID: QDx+FHtdRiqlIaroIUNfLg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="7292604"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 23:12:11 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 23:12:10 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 23:12:10 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.1) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 23:12:10 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V4/SJBaPTkxIW4Bi4/damg8QQcCIGi4if0aRwmqzQvwnzA4Fs/O4Grf6QLHt8bC2E50gd9Xq/AzT1ed2jfZ8v6Nlxw3FXyuueBCUvNYIrhePXmgkdnMlNbXK5aOA8SkQOIoh41rjEv5IrnX4aBh0GWDHltvp7JrhiuclcrTODKmzhNf8TZBcQqwbOCcFayMQhgiQCpmqdb9sRUJroOYN5SJeaH55jp/UZGLtUiezCom2lLOUTx1Aj4eBMYfG7mPid2ghv/haLOnl8HjCFv5QYpw934YsCvPzseIhSgORx0qM+AI9Jb4NKk5UfQ3A/WXj3xVEt4AdebPMVtS+nxDucQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dx5FmJnyRAOLb2+adW7vXVnp4ShaOZV39hKCbsLw5oQ=;
+ b=YBwBp481D0q1q5PKeB6C1LqCKpFmUVtyMyEuiMCyuyMnGmfx6b36TVbNk5vnH3wy1JaMh2roqoXt04Feo1w1Imwlf01YW24n5rlk3SQnIlc2g4EK0DZBQtO+FSRMd9MnO3Nnf/2nfjReUcWNttsCONS8st8Wvv5b7v+3T3HRZNhIWnqaWQnex9vqs1Smd0NQam6xgtwu6gOj+C/N1bbfLX36BFUbeBfR8yH+suSHqYD9D1fIIfXihWNr4M7NtUTG8rj4Rq5EjR3PIanTzLoMzB6kc7nanLl89+32SWL+VZxMOYMcbvNZKNdRjiY127sPGi6TnbLt0djnKU418rZNLA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SA2PR11MB5162.namprd11.prod.outlook.com (2603:10b6:806:114::22)
+ by SA2PR11MB5052.namprd11.prod.outlook.com (2603:10b6:806:fa::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 07:12:07 +0000
+Received: from SA2PR11MB5162.namprd11.prod.outlook.com
+ ([fe80::70e1:28f7:f440:ff0c]) by SA2PR11MB5162.namprd11.prod.outlook.com
+ ([fe80::70e1:28f7:f440:ff0c%4]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 07:12:07 +0000
+From: "Verma, Vishal L" <vishal.l.verma@intel.com>
+To: "Schofield, Alison" <alison.schofield@intel.com>
+CC: "Jiang, Dave" <dave.jiang@intel.com>, "linux-cxl@vger.kernel.org"
+	<linux-cxl@vger.kernel.org>, "nvdimm@lists.linux.dev"
+	<nvdimm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 0/2] Update Vishal Verma's maintainer entries and email
+Thread-Topic: [PATCH 0/2] Update Vishal Verma's maintainer entries and email
+Thread-Index: AQHdh1slwYN5nzJ/HEaZ2Hp5mLN0PbdXKm+AgABEtgA=
+Date: Fri, 11 Dec 2026 07:12:07 +0000
+Message-ID: <4a1291486618a6e6218fc32d935d6ada5e88028b.camel@intel.com>
+References: <20261208-b4-vishal_maint_update-v1-0-0ec55310424b@intel.com>
+	 <axtoo_qFDkrt2qrI@aschofie-mobl2.lan>
+In-Reply-To: <axtoo_qFDkrt2qrI@aschofie-mobl2.lan>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+user-agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SA2PR11MB5162:EE_|SA2PR11MB5052:EE_
+x-ms-office365-filtering-correlation-id: 3185a3ba-d012-433c-d8f5-08df5756110e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|22082099003|38070700021|10067099003|18002099003|56012099006|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003|4143699003|11063799006;
+x-microsoft-antispam-message-info: wHilm6NWrDF5t9fpIsahcpvYtEIJuqRE1xi7q2mRcQeYAzwUz0WZ2EvuSn1bno/m+BNoHkoobEcc3InzCebT/WbsjPev7bdOYKu/Btm6pyV6risq0aJy98oAcvyDLc0bzoadKrcnzBSrwM1nEIRbioDCw2xv150nQBkhv27HIqemMFng7mnRxa7koKB3XcO+NTDISlXpxEiVd/CBGViVSoUzUYW8oONOD0MULxJ3c3pQw8chJ673LvBBblRezWMWNQLPggHanOnXnxRm13MNXBfrC44HF7fuQt2umpsEo/NLFy2NvGb2R7VtafnDHtaAMffe5hC4u06Y1M3kf+lqJHWFHwSlsLtsegCZTMVjXBylUTH1OpHWN7hFioqb6QJeN6rdn9L5M7+LtvmX07CrcZ+GejyZev1aM/HN076RmmJVtoTnUmasDHZQXCctbHHpjfiPWBfzwbVYsaa0BKGNoFMArILOtHf/IdLdIZXBfpmymtEEAsIDMsmBp/7rluKcLSwxITH5oTm8Jic2ScpdWmzKo4ghuamF0Ku78mFuJ/kLzYDTY7lmE+Lk0UBgav8CsttOqcVLnOXAbeAX3yQtF77Z8GTXP4exVgsvp75ohVGuxzLQq+R+A2UBsCgstAU6GUcuqHzPXiheStln6lU+8eaDyh+2vkWmxX6UpCvYTH8=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA2PR11MB5162.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(22082099003)(38070700021)(10067099003)(18002099003)(56012099006)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?cWllRnZSTzVxN0VWYnRhSjJYdTlsdmxIT3VmVmt2cHNnWlh3NE5EL2h6MDFL?=
+ =?utf-8?B?ZmtRWHJRL3grRGRMYWVIbUgrenN1RTR1akhCQ25sVmdqVWQ2YWN4NmxzU0da?=
+ =?utf-8?B?MlpkZFByS2lXVzRya3NFeE9ES3N6MEJYUk1qeVFEYzEyYTJvbHluQStPelRm?=
+ =?utf-8?B?S1FSYjBRdVNyWGNmZEk5LzlsSTlnc2J2NkVoNGpWNEFYUEQrWmV2TTVNcFNa?=
+ =?utf-8?B?RFIxaVQ0MVdiWGViSnFlWGl5Q0U5N2VTWmcvR2gvN1BrcHltWTJXR0FRYVRL?=
+ =?utf-8?B?RWxvS29hTTJBUEQ0cW1NMkk5Q3ErMXJ3blp5OFFFTUpaa1VRNzF6MEt5YnUz?=
+ =?utf-8?B?YkJta1A5YVZnVjlCN3paQjlmbHc4WjJjMzVCVU44Umsvcmh0QXlxRFFBa0xT?=
+ =?utf-8?B?bEZrSlpYck9tYks3ejNkWGoxM1VUYVR5N1F1VVVmc1NDdmlKZTRCY0h2emFn?=
+ =?utf-8?B?TXYvRnVvSUhsK3M5R3ZBSDBCU3VIbU1HdWQ1ZG5rQjVpUTVDL1lBdjRacFZ3?=
+ =?utf-8?B?VjUxNGVEcExjRHFFTkZtMDFuTmFjeDBlOTRBZ3dabFRERWZFVzJ2cnM2SGpQ?=
+ =?utf-8?B?cGdSRldhNmkwdFJ6R2pzck95bm5EbThMQ2Job0JsWWVXRnhRNG53Wk9nZFo0?=
+ =?utf-8?B?K0F5TzFENFBxZm1COUN6azNOeFRNQU5Ld2JPSGY3Mk9ZcGdJRG9KMlh5Y2Fm?=
+ =?utf-8?B?MnNvVHF0eVhqMUxJVXp6cC9Kdkowcll4d1lZOFdjWG9wNXcyZ2dLd1hzdTZ6?=
+ =?utf-8?B?SEl0ZTNQLzNZRWJsS2d1c245TW50RkpWTm1TeU9ITmtWYWxEd3Q4Tmx5dFRz?=
+ =?utf-8?B?cGdxVDFvaWVpemxuSHJYUkF4MVA1aWhWZFhRcmM5c0VoVE9nU0s0elh4TzBn?=
+ =?utf-8?B?MGdtVlNMNnB0eU42NStvR0lKYlBUd0FLRHo2cU1EUkI4SVJHeEZCWG1seEIr?=
+ =?utf-8?B?MDdzQ2s5cFFTUEdkVGJVMlhpZmpZZVpzNlRoWHlWcFhjdkhCOVExWkJZbjFN?=
+ =?utf-8?B?UkdvVTYvTTRjSTR3V05rVERMTXlUaWFvbTJBNHkwZ2svQ3hlVGlYKzFxU3dh?=
+ =?utf-8?B?aVJyNXRYS3JmaVUvZWZVKzFEaWdoUnd0L0tCQ2h6czZuNjIrQkZuVkFqN2w3?=
+ =?utf-8?B?NitCcTZnOG1uYVB5ZUlRei9vTnZHMHZEY1I0UmtadDRRYjA5WXBLM0RnNEds?=
+ =?utf-8?B?bmtMZ3FhcnpKUU4yb3lWaCs1YjR3anFkR2hucUk3SDdOcU9UalM5TzlkSDE2?=
+ =?utf-8?B?ZHl0a1d3ZEtGOHd1NmpMWHFKM1RPUmN3UTVtd1l4eGJUcCt2eHM2SVlMMUwx?=
+ =?utf-8?B?c0dNTlA2QkwzL2NQTW9aUXVlbWZhZEE2bDk3QWgyQnVVdklZUGRZeU0xd3pP?=
+ =?utf-8?B?R1pBenduMkVnMGxlTFFwM2pxYVlpOHNHdnFVVVRjRThxd1dlb1pHM3I2TVAz?=
+ =?utf-8?B?aFNLNmdKZ0JLNHkvSTVxWjNib0s5VmVZUWxrUjJRUHl4cndPNHl3V1VYWWFK?=
+ =?utf-8?B?UUtVcFkyUTQrQVRNOHRCaTJIQytTeG1JTXZ3NGNyb3phUVBCVGJHSmdiR3RV?=
+ =?utf-8?B?ZnViTmc0VDh3ZmhlQWxWS3dVa0dET0RxcG8yN1VNQmpGUGZIam44YW96a0F0?=
+ =?utf-8?B?ZGh6QjF3c1E1dnJkSGJFK2d4WGcyZFpicUt2M1pNMVgxRWY0ZldTanUxWmw4?=
+ =?utf-8?B?a2pwbGprN1hxbEtWTDNWUTVYK09VZUxMZWZjRTdwUDVYL0pIODM4bVduaHRt?=
+ =?utf-8?B?MHpHY3ZJTmpOMEE3VFk4ZFAwaUhxMkdQQzNNelZzTnFTL1lqQVA3cEJIb05I?=
+ =?utf-8?B?eGwwQlFHdTRod0xEMUFLVHB2RkFZYmI2VGJ4VmNxR1JiVzNGbjV2dktlclgr?=
+ =?utf-8?B?QkRudVJNMHV3OERpU0pBWVkxcFJ2TnlxZExEbTZSWFBsSlZZa0dxbGFwUTEr?=
+ =?utf-8?B?T0xyWExUQlFlYTRWSm1oZnpxelhyMXZGZUpnbktkaXRnVTlRNzNwOER4azFO?=
+ =?utf-8?B?MlpZYWtDN3BGNEk2bHZrY3lkbkc0RWhhS3B6NDJMVzVqS282bXUvRUUwWHFB?=
+ =?utf-8?B?SHczOUtGaHhEZVlJUjVHVVFpbnVjeVpQSkU1Wk0wUGhzV0Z0VkdJTEEyUWRR?=
+ =?utf-8?B?SEk3UjhoaktqRGJtNG11N3pKWVVNaEFnY08vWTB5YnVORXFwczVRTTlPdURj?=
+ =?utf-8?B?bWlpVmtSOGNRdVNQRThGK3FBU2g4QW5tVUhUS21RZkFlM3ROajYrSTRyNFRj?=
+ =?utf-8?B?cUZ4UUtlQXU2WElXVUJESmJVWW1ZWHZsMFNMYVI2THA5NlQ2WlV1SnhjMTNq?=
+ =?utf-8?B?UFdLNUYzUjhZc1R4WFpGMzRRYUpvYXgwaUp1YWcrcGJPTmc0UUtXcS9DZVVR?=
+ =?utf-8?Q?PsTImg3y1poklVy8=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <2883A570369601429E556DF1C3D2D45A@namprd11.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -83,1161 +191,28 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-63-1be29f58c80f@gourry.net>
-References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
-In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
-To: Yury Norov <yury.norov@gmail.com>, 
- Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Harry Yoo <harry@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Gregory Price <gourry@gourry.net>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
- Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
- Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- David Rientjes <rientjes@google.com>, Len Brown <lenb@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
- Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
- Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
- Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
- Tejun Heo <tj@kernel.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Dave Chinner <david@fromorbit.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
- driver-core@lists.linux.dev, damon@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=33701;
- i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=/5FX3rVM21CyTGcUfpV8JKqIknwA74Ot/E8T2r30WnM=;
- b=TLzJ9YE9oBk2bhBOJuoZHYu1H048E4nklFjJFexkJb52g+weJPNY8ElrF2kdZRTneegqowaPk
- 6oAYPb7VuArAysxy+9rZvqikWK9NkeVV92k5yQ9926FN3ufNr/mpWxA
-X-Developer-Key: i=gourry@gourry.net; a=ed25519;
- pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
-X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
- auth_id=1586
-X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
-Reply-To: gourry@gourry.net
-Content-Transfer-Encoding: 7bit
+X-Exchange-RoutingPolicyChecked: cBqXbMnm//yPp5A1yKV//ml2T8xDkJgo+Iv3Sr0+5c067A6wOW1hwo8b7mAtsuuyM0UZlT/4u+9kjrpXR7PNANEL9aGXXP1JCcQ8cQid7YDXeRSwDhLFuqAzhMipkQhh7cecDRuTqto2/T6LtDIdt9Qoa6q8D4Q/Uz5ms2NrjNjPfvOGdyD8xZrttVdGMHlV/0oE5rg9bJJuCOLAbYDd+uOCDG7BjfP+WrGHpggvnz0XsayVYWdB4k6mjNyMV9FAYImLAOJkBz1+utemLD0aXzhQdWJRHYXwVcy4DyKkb5fxp8kiC6y8DZ5MVUmnQB9xXgDIeqdwtMsAmEJoRqrpsg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SA2PR11MB5162.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3185a3ba-d012-433c-d8f5-08df5756110e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 07:12:07.4749
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: VCrT+nm6GwH/XCn12l3efEdC0y4AONruN+1ceT9FxSHcJLGC+eXJ4axBRnn3xFXduNrs7rloPrpYvkw3pm4zm0Z99quw76lXipHtmGNHjbc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR11MB5052
+X-OriginatorOrg: intel.com
 
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-
-Test the userspace interfaces for private memory with
-kmem_private_policy_tool, which reports KTAP results:
-  - MPOL_F_PRIVATE_NODES: mbind() binds one private node and
-    get_mempolicy() reports the flag, while set_mempolicy(), other
-    modes and flags, other masks and HugeTLB mappings are rejected.
-  - unflagged, relative and static masks naming the private node use
-    only common memory.
-  - move_pages() and migrate_pages() move pages to and from the node.
-  - reclaim: MADV_PAGEOUT, and node and memcg reclaim splitting
-    partially mapped THPs.
-  - overcommit: in the default mode, a mapping larger than common
-    memory and swap fails at mmap(), while a MAP_NORESERVE mapping
-    binds to the node and faults three quarters of its free memory
-    there.
-  - exhausting private memory fails the fault with SIGBUS and leaves
-    another task on the node alone. The test forks the faulting tasks.
-
-Raise the dax selftest timeout to 300 seconds; the policy test faults in
-node-sized buffers.
-
-Run with DAX_KMEM_TEST_DEV=<daxX.Y|auto>.
-
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
----
- tools/testing/selftests/dax/.gitignore             |   2 +
- tools/testing/selftests/dax/Makefile               |   4 +
- tools/testing/selftests/dax/config                 |   4 +
- tools/testing/selftests/dax/kmem_private_policy.sh |  69 ++
- .../selftests/dax/kmem_private_policy_tool.c       | 877 +++++++++++++++++++++
- tools/testing/selftests/dax/private_node_common.sh |  28 +
- tools/testing/selftests/dax/settings               |   2 +-
- 7 files changed, 985 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/dax/.gitignore b/tools/testing/selftests/dax/.gitignore
-new file mode 100644
-index 000000000000..fce2950a4e05
---- /dev/null
-+++ b/tools/testing/selftests/dax/.gitignore
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+kmem_private_policy_tool
-diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
-index 55d2ba0de8d9..26473b640a4c 100644
---- a/tools/testing/selftests/dax/Makefile
-+++ b/tools/testing/selftests/dax/Makefile
-@@ -4,6 +4,10 @@ all:
- TEST_PROGS := dax-kmem-hotplug.sh
- TEST_PROGS += kmem_private.sh
- TEST_PROGS += kmem_private_services.sh
-+TEST_PROGS += kmem_private_policy.sh
- TEST_FILES := private_node_common.sh
-+TEST_GEN_FILES := kmem_private_policy_tool
-+
-+CFLAGS += -Wall $(KHDR_INCLUDES)
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/dax/config b/tools/testing/selftests/dax/config
-index 42853ed9e99f..416223248661 100644
---- a/tools/testing/selftests/dax/config
-+++ b/tools/testing/selftests/dax/config
-@@ -4,3 +4,7 @@ CONFIG_MEMORY_HOTPLUG=y
- CONFIG_MEMORY_HOTREMOVE=y
- CONFIG_NUMA=y
- CONFIG_COMPACTION=y
-+CONFIG_MIGRATION=y
-+CONFIG_NUMA_MIGRATION=y
-+CONFIG_MEMCG=y
-+CONFIG_TRANSPARENT_HUGEPAGE=y
-diff --git a/tools/testing/selftests/dax/kmem_private_policy.sh b/tools/testing/selftests/dax/kmem_private_policy.sh
-new file mode 100755
-index 000000000000..43e603e4236d
---- /dev/null
-+++ b/tools/testing/selftests/dax/kmem_private_policy.sh
-@@ -0,0 +1,69 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Check memory policy, migration, reclaim and exhaustion on private kmem
-+# memory. The checks live in kmem_private_policy_tool, which reports the
-+# KTAP plan and results.
-+#
-+# Needs root, DAX_KMEM_TEST_DEV=<daxX.Y|auto> (see private_node_common.sh)
-+# and one common memory node. A memoryless node, swap and a cgroup-v2 memory
-+# controller enable a few more checks.
-+
-+# shellcheck disable=SC1091
-+DIR="$(dirname "$(readlink -f "$0")")"
-+. "$DIR"/../kselftest/ktap_helpers.sh
-+. "$DIR"/private_node_common.sh
-+
-+TOOL="$DIR/kmem_private_policy_tool"
-+CG="$CGROOT/kmem-private-policy-$$"
-+
-+# Kill what is left in the test cgroup, wait for it to empty and remove it.
-+# The memory controller stays enabled at the root: other cgroups may use it.
-+# shellcheck disable=SC2317 # invoked by the EXIT trap
-+cleanup()
-+{
-+	local i
-+
-+	if [ -d "$CG" ]; then
-+		echo 1 > "$CG/cgroup.kill" 2>/dev/null
-+		for ((i = 0; i < 100; i++)); do
-+			[ -z "$(cat "$CG/cgroup.procs" 2>/dev/null)" ] && break
-+			sleep 0.1
-+		done
-+		rmdir "$CG" 2>/dev/null || ktap_print_msg "cannot remove $CG"
-+	fi
-+	pn_cleanup
-+}
-+trap cleanup EXIT
-+
-+pn_setup
-+[ -x "$TOOL" ] || pn_skip "kmem_private_policy_tool not built"
-+pn_find_common_nodes 1
-+pn_require_mask_nodes "$PN" "${COMMON[0]}"
-+
-+# A memoryless node lets the tool check that a private binding names one node.
-+MEMLESS=
-+possible=$(cat "$NODE_BASE/possible")
-+for ((nid = 0; nid < $(getconf LONG_BIT); nid++)); do
-+	pn_nodelist_has "$possible" "$nid" || continue
-+	pn_node_in "$nid" has_memory && continue
-+	MEMLESS=$nid
-+	break
-+done
-+
-+# memcg reclaim needs the tool in a non-root memory cgroup, which the tool
-+# is told about only once it runs there.
-+RECLAIM=
-+if [ "$(stat -fc %T "$CGROOT" 2>/dev/null)" = cgroup2fs ] &&
-+   grep -qw memory "$CGROOT/cgroup.controllers" 2>/dev/null; then
-+	if grep -qw memory "$CGROOT/cgroup.subtree_control" ||
-+	   echo +memory > "$CGROOT/cgroup.subtree_control" 2>/dev/null; then
-+		mkdir "$CG" 2>/dev/null && RECLAIM="$CG/memory.reclaim"
-+	fi
-+fi
-+
-+# An empty MEMLESS omits the optional argument.
-+sh -c "if [ -n '$RECLAIM' ] && echo \$\$ > '$CG/cgroup.procs'; then
-+		export KMEM_PRIVATE_MEMCG_RECLAIM='$RECLAIM'
-+	fi
-+	exec '$TOOL' '$PN' '${COMMON[0]}' $MEMLESS"
-diff --git a/tools/testing/selftests/dax/kmem_private_policy_tool.c b/tools/testing/selftests/dax/kmem_private_policy_tool.c
-new file mode 100644
-index 000000000000..460f80bc32e1
---- /dev/null
-+++ b/tools/testing/selftests/dax/kmem_private_policy_tool.c
-@@ -0,0 +1,877 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Memory policy, migration, reclaim and exhaustion on a private memory node,
-+ * reported as KTAP results. kmem_private_policy.sh prints the KTAP header,
-+ * provisions the node and runs:
-+ *
-+ *   kmem_private_policy_tool <private-nid> <common-nid> [memoryless-nid]
-+ *
-+ * With KMEM_PRIVATE_MEMCG_RECLAIM set to a memory.reclaim file, it also checks
-+ * memcg reclaim, which must be the file of the cgroup the tool runs in.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <linux/capability.h>
-+#include <linux/mempolicy.h>
-+#include <poll.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/prctl.h>
-+#include <sys/resource.h>
-+#include <sys/syscall.h>
-+#include <sys/wait.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#include "../kselftest.h"
-+
-+#ifndef MLOCK_ONFAULT
-+#define MLOCK_ONFAULT 1
-+#endif
-+
-+#ifndef MPOL_F_PRIVATE_NODES
-+#define MPOL_F_PRIVATE_NODES (1 << 12)
-+#endif
-+
-+#define NR_PAGES 64
-+#define PATTERN 0xab
-+#define NR_THPS 8
-+/* The kernel reads maxnode - 1 bits. */
-+#define MAXNODE (8 * sizeof(unsigned long) + 1)
-+/*
-+ * get_mempolicy() needs room for nr_node_ids, and writes whole 64-bit words:
-+ * size output masks for MAX_NUMNODES at its largest.
-+ */
-+#define OUT_NODES 1024
-+#define OUT_MAXNODE (OUT_NODES + 1)
-+#define OUT_LONGS (OUT_NODES / (8 * sizeof(unsigned long)))
-+
-+enum { FAIL, PASS, SKIP };
-+
-+static long page_size;
-+static size_t huge_len;
-+
-+static void report(int result, const char *name)
-+{
-+	if (result == SKIP)
-+		ksft_test_result_skip("%s\n", name);
-+	else
-+		ksft_test_result(result == PASS, "%s\n", name);
-+}
-+
-+static void *anon_map(size_t len)
-+{
-+	void *ptr = mmap(NULL, len, PROT_READ | PROT_WRITE,
-+			 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+
-+	return ptr == MAP_FAILED ? NULL : ptr;
-+}
-+
-+/*
-+ * How many of the @nr pages at @addr are on @nid, by a move_pages() query, or
-+ * -1 if the query fails or a page has no node. With @nonresident_ok, a page
-+ * that is not present (paged out) counts as off the node instead.
-+ */
-+static long count_on_node(void *addr, long nr, int nid, int nonresident_ok)
-+{
-+	void **pages = calloc(nr, sizeof(*pages));
-+	int *status = calloc(nr, sizeof(*status));
-+	long i, count = -1;
-+
-+	if (pages && status) {
-+		for (i = 0; i < nr; i++)
-+			pages[i] = addr + i * page_size;
-+		if (!syscall(SYS_move_pages, 0, nr, pages, NULL, status, 0UL)) {
-+			count = 0;
-+			for (i = 0; i < nr; i++) {
-+				if (status[i] >= 0) {
-+					count += status[i] == nid;
-+				} else if (!nonresident_ok ||
-+					   status[i] != -ENOENT) {
-+					count = -1;
-+					break;
-+				}
-+			}
-+		}
-+	}
-+	free(pages);
-+	free(status);
-+	return count;
-+}
-+
-+static long pages_on_node(void *addr, long nr, int nid)
-+{
-+	return count_on_node(addr, nr, nid, 0);
-+}
-+
-+/* The node of the page at @addr, or a negative error. */
-+static int page_node(void *addr)
-+{
-+	int status;
-+
-+	if (syscall(SYS_move_pages, 0, 1UL, &addr, NULL, &status, 0UL))
-+		return -errno;
-+	return status;
-+}
-+
-+static long mbind_mask(void *addr, size_t len, int mode, unsigned long mask)
-+{
-+	return syscall(SYS_mbind, addr, len, mode, &mask, MAXNODE, 0UL);
-+}
-+
-+static long bind_private(void *addr, size_t len, int nid)
-+{
-+	return mbind_mask(addr, len, MPOL_BIND | MPOL_F_PRIVATE_NODES,
-+			  1UL << nid);
-+}
-+
-+static int rejected(long rc)
-+{
-+	return rc == -1 && errno == EINVAL;
-+}
-+
-+static long read_long(const char *path)
-+{
-+	FILE *file = fopen(path, "r");
-+	long val = -1;
-+
-+	if (file) {
-+		if (fscanf(file, "%ld", &val) != 1)
-+			val = -1;
-+		fclose(file);
-+	}
-+	return val;
-+}
-+
-+/* A field of /sys/devices/system/node/node<nid>/meminfo, in kB. */
-+static long node_meminfo(int nid, const char *field)
-+{
-+	char path[64], line[256], key[64];
-+	FILE *file;
-+	long val = -1;
-+
-+	snprintf(path, sizeof(path), "/sys/devices/system/node/node%d/meminfo",
-+		 nid);
-+	snprintf(key, sizeof(key), " %s:", field);
-+	file = fopen(path, "r");
-+	if (!file)
-+		return -1;
-+	while (fgets(line, sizeof(line), file)) {
-+		char *pos = strstr(line, key);
-+
-+		if (pos) {
-+			val = atol(pos + strlen(key));
-+			break;
-+		}
-+	}
-+	fclose(file);
-+	return val;
-+}
-+
-+/* A field of /proc/meminfo, in kB. */
-+static long meminfo_kb(const char *field)
-+{
-+	char line[256], key[64];
-+	FILE *file = fopen("/proc/meminfo", "r");
-+	long val = -1;
-+
-+	if (!file)
-+		return -1;
-+	snprintf(key, sizeof(key), "%s:", field);
-+	while (fgets(line, sizeof(line), file)) {
-+		if (!strncmp(line, key, strlen(key))) {
-+			val = atol(line + strlen(key));
-+			break;
-+		}
-+	}
-+	fclose(file);
-+	return val;
-+}
-+
-+static int thp_disabled(void)
-+{
-+	char mode[128] = "";
-+	FILE *file = fopen("/sys/kernel/mm/transparent_hugepage/enabled", "r");
-+
-+	if (!file)
-+		return 1;
-+	if (!fgets(mode, sizeof(mode), file))
-+		mode[0] = '\0';
-+	fclose(file);
-+	return strstr(mode, "[never]") != NULL;
-+}
-+
-+/*
-+ * Reclaim through @path splits partially unmapped THPs on a private node,
-+ * returning the unmapped subpages.
-+ */
-+static int thp_split_reclaimed(int nid, const char *path)
-+{
-+	size_t len = NR_THPS * huge_len;
-+	char stat[256], *map, *buf;
-+	long before, partial;
-+	FILE *file;
-+	int i;
-+
-+	if (!huge_len)
-+		return SKIP;
-+	snprintf(stat, sizeof(stat),
-+		 "/sys/kernel/mm/transparent_hugepage/hugepages-%zukB/stats/nr_anon_partially_mapped",
-+		 huge_len >> 10);
-+	before = read_long(stat);
-+	if (before < 0)
-+		return SKIP;
-+	map = anon_map(len + huge_len);
-+	if (!map)
-+		return FAIL;
-+	buf = (char *)(((unsigned long)map + huge_len - 1) & ~(huge_len - 1));
-+	if (madvise(buf, len, MADV_HUGEPAGE) || bind_private(buf, len, nid)) {
-+		munmap(map, len + huge_len);
-+		return SKIP;
-+	}
-+	memset(buf, PATTERN, len);
-+	if (pages_on_node(buf, len / page_size, nid) !=
-+	    (long)(len / page_size)) {
-+		munmap(map, len + huge_len);
-+		return FAIL;
-+	}
-+	for (i = 0; i < NR_THPS; i++)
-+		madvise(buf + i * huge_len + huge_len / 2, huge_len / 2,
-+			MADV_DONTNEED);
-+
-+	/* Without every PMD mapping in place, there is nothing to check. */
-+	partial = read_long(stat) - before;
-+	if (partial < NR_THPS) {
-+		munmap(map, len + huge_len);
-+		ksft_print_msg("%ld of %d PMD mappings established%s\n",
-+			       partial, NR_THPS,
-+			       thp_disabled() ? ", THP disabled" : "");
-+		return SKIP;
-+	}
-+
-+	/* Ask for the unmapped halves, which the splits free. */
-+	file = fopen(path, "w");
-+	if (!file) {
-+		munmap(map, len + huge_len);
-+		return FAIL;
-+	}
-+	if (fprintf(file, "%zu", len / 2) < 0) {
-+		fclose(file);
-+		munmap(map, len + huge_len);
-+		return FAIL;
-+	}
-+	/* Reclaim may fall short with EAGAIN; the splits decide the result. */
-+	if (fclose(file) && errno != EAGAIN) {
-+		munmap(map, len + huge_len);
-+		return FAIL;
-+	}
-+	partial = read_long(stat);
-+	munmap(map, len + huge_len);
-+	if (partial < 0)
-+		return FAIL;
-+	return partial - before <= NR_THPS / 4 ? PASS : FAIL;
-+}
-+
-+static int swap_active(void)
-+{
-+	char line[256];
-+	FILE *file = fopen("/proc/swaps", "r");
-+	int lines = 0;
-+
-+	if (!file)
-+		return 0;
-+	while (fgets(line, sizeof(line), file))
-+		lines++;
-+	fclose(file);
-+	return lines > 1;
-+}
-+
-+/* Reclaim advice pages out private memory, given active swap. */
-+static int pageout_acts(void *addr, size_t len, int nid)
-+{
-+	long resident;
-+
-+	if (!swap_active())
-+		return SKIP;
-+	if (bind_private(addr, len, nid))
-+		return FAIL;
-+	memset(addr, PATTERN, len);
-+	if (pages_on_node(addr, NR_PAGES, nid) != NR_PAGES ||
-+	    madvise(addr, len, MADV_PAGEOUT))
-+		return FAIL;
-+	/* Reclaim may skip a few pages, for example ones still in a batch. */
-+	resident = count_on_node(addr, NR_PAGES, nid, 1);
-+	return resident >= 0 && resident <= NR_PAGES / 4 ? PASS : FAIL;
-+}
-+
-+/* The memory.reclaim file of the test cgroup, which the script names. */
-+static const char *memcg_reclaim_path(void)
-+{
-+	const char *path = getenv("KMEM_PRIVATE_MEMCG_RECLAIM");
-+
-+	return path && *path && !access(path, W_OK) ? path : NULL;
-+}
-+
-+/*
-+ * A relative or static policy whose mask names the private node must still
-+ * place memory on common nodes, and keep the user's mask.
-+ */
-+static int common_policy(void *addr, size_t len, int nid, int requested_mode,
-+			 unsigned long mask, int task_policy)
-+{
-+	unsigned long reported[OUT_LONGS] = { 0 };
-+	int mode = 0, ret = FAIL;
-+	size_t i;
-+	long rc;
-+
-+	if (task_policy) {
-+		if (syscall(SYS_mbind, addr, len, MPOL_DEFAULT, NULL, 0UL, 0UL))
-+			return FAIL;
-+		rc = syscall(SYS_set_mempolicy, requested_mode, &mask, MAXNODE);
-+	} else {
-+		rc = mbind_mask(addr, len, requested_mode, mask);
-+	}
-+	if (rc)
-+		return FAIL;
-+
-+	/* Fault the pages in and check them under the requested policy. */
-+	rc = syscall(SYS_get_mempolicy, &mode, reported, OUT_MAXNODE,
-+		     task_policy ? NULL : addr, task_policy ? 0 : MPOL_F_ADDR);
-+	for (i = 1; i < OUT_LONGS; i++)
-+		rc |= reported[i];
-+	if (!rc && mode == requested_mode && reported[0] == mask &&
-+	    !madvise(addr, len, MADV_DONTNEED)) {
-+		memset(addr, PATTERN, len);
-+		if (pages_on_node(addr, NR_PAGES, nid) == 0)
-+			ret = PASS;
-+	}
-+	if (task_policy)
-+		syscall(SYS_set_mempolicy, MPOL_DEFAULT, NULL, 0UL);
-+	return ret;
-+}
-+
-+/* The flag binds exactly one private node and excludes the other modes. */
-+static int private_flag_validated(void *addr, size_t len,
-+				  unsigned long private_mask,
-+				  unsigned long common_mask)
-+{
-+	const struct {
-+		int mode;
-+		unsigned long mask;
-+	} cases[] = {
-+		{ MPOL_BIND | MPOL_F_PRIVATE_NODES | MPOL_F_STATIC_NODES,
-+		  private_mask },
-+		{ MPOL_BIND | MPOL_F_PRIVATE_NODES | MPOL_F_RELATIVE_NODES,
-+		  private_mask },
-+		{ MPOL_BIND | MPOL_F_PRIVATE_NODES | MPOL_F_NUMA_BALANCING,
-+		  private_mask },
-+		{ MPOL_PREFERRED | MPOL_F_PRIVATE_NODES, private_mask },
-+		{ MPOL_BIND | MPOL_F_PRIVATE_NODES, common_mask },
-+		{ MPOL_BIND | MPOL_F_PRIVATE_NODES, private_mask | common_mask },
-+	};
-+	size_t i;
-+
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		errno = 0;
-+		if (!rejected(mbind_mask(addr, len, cases[i].mode,
-+					 cases[i].mask)))
-+			return FAIL;
-+	}
-+	return PASS;
-+}
-+
-+/* Run @fn in a child, so its effects on this process do not leak. */
-+static int in_child(int (*fn)(int), int nid)
-+{
-+	int status;
-+	pid_t pid = fork();
-+
-+	if (pid < 0)
-+		return FAIL;
-+	if (!pid)
-+		_exit(fn(nid));
-+	if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status))
-+		return FAIL;
-+	return WEXITSTATUS(status);
-+}
-+
-+static int common_nid;
-+
-+/* migrate_pages(2) moves a task's pages onto the private node. */
-+static int migrate_to_private(int nid)
-+{
-+	unsigned long old_nodes = 1UL << common_nid, new_nodes = 1UL << nid;
-+	char *addr = anon_map(NR_PAGES * page_size);
-+
-+	/* Place the pages on the common node first. */
-+	if (!addr || mbind_mask(addr, NR_PAGES * page_size, MPOL_BIND,
-+				old_nodes))
-+		return FAIL;
-+	memset(addr, PATTERN, NR_PAGES * page_size);
-+	if (pages_on_node(addr, NR_PAGES, common_nid) != NR_PAGES ||
-+	    syscall(SYS_mbind, addr, NR_PAGES * page_size, MPOL_DEFAULT, NULL,
-+		    0UL, 0UL))
-+		return FAIL;
-+	if (syscall(SYS_migrate_pages, 0, MAXNODE, &old_nodes, &new_nodes) < 0)
-+		return FAIL;
-+	return pages_on_node(addr, NR_PAGES, nid) >= NR_PAGES * 3 / 4 ?
-+	       PASS : FAIL;
-+}
-+
-+/* migrate_pages(2) moves a task's private pages to common memory. */
-+static int migrate_from_private(int nid)
-+{
-+	unsigned long old_nodes = 1UL << nid, new_nodes = 1UL << common_nid;
-+	char *addr = anon_map(NR_PAGES * page_size);
-+
-+	if (!addr || bind_private(addr, NR_PAGES * page_size, nid))
-+		return FAIL;
-+	memset(addr, PATTERN, NR_PAGES * page_size);
-+	if (pages_on_node(addr, NR_PAGES, nid) != NR_PAGES)
-+		return FAIL;
-+	if (syscall(SYS_migrate_pages, 0, MAXNODE, &old_nodes, &new_nodes) < 0)
-+		return FAIL;
-+	return pages_on_node(addr, NR_PAGES, common_nid) >= NR_PAGES * 3 / 4 ?
-+	       PASS : FAIL;
-+}
-+
-+/*
-+ * MemTotal leaves out private memory, so in the default overcommit mode a
-+ * mapping larger than common memory and swap fails at mmap(), before mbind()
-+ * can bind it. MAP_NORESERVE skips that check. Fault three quarters of the
-+ * private node's free memory, which exceeds common memory and swap on a node
-+ * that large. Runs in a child, which an exhausted node would kill.
-+ */
-+static int noreserve_binding(int nid)
-+{
-+	long limit_kb = meminfo_kb("MemTotal") + meminfo_kb("SwapTotal");
-+	long free_kb = node_meminfo(nid, "MemFree");
-+	size_t len, touch, off;
-+	char *addr;
-+
-+	if (read_long("/proc/sys/vm/overcommit_memory") != 0)
-+		return SKIP;
-+	if (limit_kb <= 0 || free_kb <= 0)
-+		return FAIL;
-+	len = (size_t)(limit_kb + free_kb) << 10;
-+	touch = ((size_t)free_kb * 3 / 4) << 10;
-+	if (touch < 2 * NR_PAGES * page_size)
-+		return SKIP;
-+
-+	addr = mmap(NULL, len, PROT_READ | PROT_WRITE,
-+		    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	if (addr != MAP_FAILED || errno != ENOMEM) {
-+		ksft_print_msg("mmap() of %zu kB without MAP_NORESERVE: %s\n",
-+			       len >> 10, addr == MAP_FAILED ?
-+			       strerror(errno) : "succeeded");
-+		return FAIL;
-+	}
-+	addr = mmap(NULL, len, PROT_READ | PROT_WRITE,
-+		    MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-+	if (addr == MAP_FAILED || bind_private(addr, len, nid) ||
-+	    madvise(addr, touch, MADV_NOHUGEPAGE))
-+		return FAIL;
-+	for (off = 0; off < touch; off += page_size)
-+		addr[off] = 1;
-+	ksft_print_msg("faulted %zu kB, common memory and swap %ld kB\n",
-+		       touch >> 10, limit_kb);
-+	return pages_on_node(addr, NR_PAGES, nid) == NR_PAGES &&
-+	       pages_on_node(addr + touch - NR_PAGES * page_size, NR_PAGES,
-+			     nid) == NR_PAGES ? PASS : FAIL;
-+}
-+
-+static double now(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec + ts.tv_nsec / 1e9;
-+}
-+
-+/*
-+ * Fork a child that faults @kb of locked memory bound to the private node,
-+ * so that reclaim cannot make room, then writes to @ready and sleeps.
-+ */
-+static pid_t start_faulter(int nid, long kb, int ready)
-+{
-+	size_t len = (size_t)kb << 10, off;
-+	char *addr;
-+	pid_t pid;
-+
-+	pid = fork();
-+	if (pid)
-+		return pid;
-+	/* Die with the tool, and without dumping the node-sized mapping. */
-+	if (prctl(PR_SET_PDEATHSIG, SIGKILL) || prctl(PR_SET_DUMPABLE, 0) ||
-+	    getppid() == 1)
-+		_exit(2);
-+	addr = mmap(NULL, len, PROT_READ | PROT_WRITE,
-+		    MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-+	if (addr == MAP_FAILED || bind_private(addr, len, nid) ||
-+	    madvise(addr, len, MADV_NOHUGEPAGE) ||
-+	    syscall(SYS_mlock2, addr, len, MLOCK_ONFAULT))
-+		_exit(2);
-+	for (off = 0; off < len; off += page_size)
-+		addr[off] = 1;
-+	if (write(ready, "", 1) != 1)
-+		_exit(2);
-+	pause();
-+	_exit(0);
-+}
-+
-+static int alive(pid_t pid);
-+
-+/*
-+ * Wait up to @secs for faulter @pid to write to @ready. A faulter that exits
-+ * first failed to set up its mapping.
-+ */
-+static int faulter_ready(int ready, pid_t pid, int secs)
-+{
-+	struct pollfd pfd = { .fd = ready, .events = POLLIN };
-+	char byte;
-+	int i;
-+
-+	for (i = 0; i < secs * 10; i++) {
-+		if (poll(&pfd, 1, 100) == 1)
-+			return read(ready, &byte, 1) == 1;
-+		if (!alive(pid)) {
-+			ksft_print_msg("faulter %d could not set up its mapping\n",
-+				       pid);
-+			return 0;
-+		}
-+	}
-+	return 0;
-+}
-+
-+/* Wait up to @secs for @pid to exit and return its status, or -1. */
-+static int wait_exit(pid_t pid, double secs)
-+{
-+	double end = now() + secs;
-+	int status;
-+
-+	do {
-+		if (waitpid(pid, &status, WNOHANG) == pid)
-+			return status;
-+		usleep(100000);
-+	} while (now() < end);
-+	return -1;
-+}
-+
-+/* Whether child @pid is still running. It stays unreaped either way. */
-+static int alive(pid_t pid)
-+{
-+	siginfo_t info = { 0 };
-+
-+	if (waitid(P_PID, pid, &info, WEXITED | WNOHANG | WNOWAIT))
-+		return 0;
-+	return info.si_pid == 0;
-+}
-+
-+static void stop(pid_t pid)
-+{
-+	kill(pid, SIGKILL);
-+	waitpid(pid, NULL, 0);
-+}
-+
-+/* Whether CAP_IPC_LOCK is in this task's effective set. */
-+static int has_ipc_lock(void)
-+{
-+	unsigned long long caps = 0;
-+	char line[256];
-+	FILE *file = fopen("/proc/self/status", "r");
-+
-+	if (!file)
-+		return 0;
-+	while (fgets(line, sizeof(line), file)) {
-+		if (sscanf(line, "CapEff: %llx", &caps) == 1)
-+			break;
-+	}
-+	fclose(file);
-+	return !!(caps & (1ULL << CAP_IPC_LOCK));
-+}
-+
-+/* Whether this task may mlock @len bytes. */
-+static int can_lock(size_t len)
-+{
-+	struct rlimit lim;
-+
-+	if (has_ipc_lock())
-+		return 1;
-+	if (getrlimit(RLIMIT_MEMLOCK, &lim)) {
-+		ksft_print_msg("cannot read RLIMIT_MEMLOCK\n");
-+		return 0;
-+	}
-+	if (lim.rlim_cur != RLIM_INFINITY && lim.rlim_cur < len) {
-+		ksft_print_msg("RLIMIT_MEMLOCK is below the node size\n");
-+		return 0;
-+	}
-+	return 1;
-+}
-+
-+/*
-+ * Exhausting private memory fails the fault with SIGBUS, as an exhausted
-+ * HugeTLB pool does, and leaves other tasks on the node alone.
-+ */
-+static void private_exhaustion(int nid)
-+{
-+	const char *name = "exhausting private memory fails the fault with SIGBUS";
-+	long free_kb = node_meminfo(nid, "MemFree");
-+	long total_kb = node_meminfo(nid, "MemTotal");
-+	int pipefd[2], status = -1, result = FAIL;
-+	pid_t holder, faulter;
-+
-+	if (free_kb <= 0 || total_kb <= 0) {
-+		report(FAIL, name);
-+		return;
-+	}
-+	/*
-+	 * Strict overcommit refuses the oversized mapping before it faults,
-+	 * and the faulters lock up to twice the node's memory.
-+	 */
-+	if (read_long("/proc/sys/vm/overcommit_memory") == 2 ||
-+	    !can_lock((size_t)total_kb << 11)) {
-+		report(SKIP, name);
-+		return;
-+	}
-+	if (pipe(pipefd)) {
-+		report(FAIL, name);
-+		return;
-+	}
-+
-+	/* Another task holding memory on the node must be left alone. */
-+	holder = start_faulter(nid, free_kb * 6 / 10, pipefd[1]);
-+	if (holder > 0 && faulter_ready(pipefd[0], holder, 60)) {
-+		faulter = start_faulter(nid, total_kb * 2, pipefd[1]);
-+		if (faulter > 0) {
-+			status = wait_exit(faulter, 60);
-+			if (status == -1)
-+				stop(faulter);
-+		}
-+		if (status != -1 && WIFSIGNALED(status) &&
-+		    WTERMSIG(status) == SIGBUS && alive(holder))
-+			result = PASS;
-+	}
-+	report(result, name);
-+
-+	if (holder > 0)
-+		stop(holder);
-+	close(pipefd[0]);
-+	close(pipefd[1]);
-+}
-+
-+/* A node argument, which must fit the single-word node masks. */
-+static int parse_nid(const char *arg)
-+{
-+	char *end;
-+	long val;
-+
-+	errno = 0;
-+	val = strtol(arg, &end, 10);
-+	if (errno || end == arg || *end || val < 0 ||
-+	    val >= (long)(8 * sizeof(unsigned long)))
-+		ksft_exit_fail_msg("invalid node %s\n", arg);
-+	return val;
-+}
-+
-+/* The default HugeTLB page size, from /proc/meminfo. */
-+static size_t hugetlb_size(void)
-+{
-+	char line[256];
-+	FILE *file = fopen("/proc/meminfo", "r");
-+	unsigned long kb = 0;
-+
-+	if (!file)
-+		return 0;
-+	while (fgets(line, sizeof(line), file)) {
-+		if (sscanf(line, "Hugepagesize: %lu kB", &kb) == 1)
-+			break;
-+	}
-+	fclose(file);
-+	return (size_t)kb << 10;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	unsigned long private_mask, common_mask, mixed_mask;
-+	unsigned long allowed[OUT_LONGS] = { 0 };
-+	void *ordinary, *bound, *probe, *mixed, *paged, *huge;
-+	int nid, common, memless = -1, mode, status, result;
-+	const char *memcg_reclaim;
-+	size_t hugetlb_len;
-+	char path[4096];
-+	void *pages[1];
-+	int nodes[1];
-+	long len, rc;
-+
-+	/* The script prints the KTAP header; children print messages too. */
-+	setvbuf(stdout, NULL, _IOLBF, 0);
-+	if (argc != 3 && argc != 4)
-+		ksft_exit_fail_msg("usage: %s <private-nid> <common-nid> [memoryless-nid]\n",
-+				   argv[0]);
-+	/* The node-sized mappings need a 64-bit address space and size_t. */
-+	if (sizeof(long) < 8)
-+		ksft_exit_skip("needs a 64-bit build\n");
-+	nid = parse_nid(argv[1]);
-+	common = parse_nid(argv[2]);
-+	if (argc == 4)
-+		memless = parse_nid(argv[3]);
-+	common_nid = common;
-+
-+	/* Every placement check queries move_pages(). */
-+	if (syscall(SYS_move_pages, 0, 0UL, NULL, NULL, NULL, 0) &&
-+	    errno == ENOSYS)
-+		ksft_exit_skip("move_pages() unavailable (CONFIG_NUMA_MIGRATION)\n");
-+
-+	page_size = sysconf(_SC_PAGESIZE);
-+	rc = read_long("/sys/kernel/mm/transparent_hugepage/hpage_pmd_size");
-+	huge_len = rc > 0 ? rc : 0;
-+	hugetlb_len = hugetlb_size();
-+	len = NR_PAGES * page_size;
-+	private_mask = 1UL << nid;
-+	common_mask = 1UL << common;
-+	mixed_mask = private_mask | common_mask;
-+
-+	ordinary = anon_map(len);
-+	bound = anon_map(len);
-+	probe = anon_map(len);
-+	mixed = anon_map(len);
-+	paged = anon_map(len);
-+	if (!ordinary || !bound || !probe || !mixed || !paged)
-+		ksft_exit_fail_msg("mmap failed\n");
-+	/* move_pages() moves whole folios: keep the moved pages order 0. */
-+	if (madvise(ordinary, len, MADV_NOHUGEPAGE) && errno != EINVAL)
-+		ksft_exit_fail_msg("MADV_NOHUGEPAGE failed\n");
-+	if (madvise(bound, len, MADV_NOHUGEPAGE) && errno != EINVAL)
-+		ksft_exit_fail_msg("MADV_NOHUGEPAGE failed\n");
-+
-+	ksft_set_plan(22);
-+
-+	memset(ordinary, PATTERN, len);
-+	report(pages_on_node(ordinary, NR_PAGES, nid) == 0 ? PASS : FAIL,
-+	       "ordinary allocation stays off private memory");
-+
-+	rc = syscall(SYS_get_mempolicy, &mode, allowed, OUT_MAXNODE, NULL,
-+		     MPOL_F_MEMS_ALLOWED);
-+	report(!rc && (allowed[0] & private_mask) ? PASS : FAIL,
-+	       "mems_allowed reports the private node");
-+
-+	errno = 0;
-+	rc = syscall(SYS_set_mempolicy, MPOL_BIND | MPOL_F_PRIVATE_NODES,
-+		     &private_mask, MAXNODE);
-+	report(rejected(rc) ? PASS : FAIL,
-+	       "set_mempolicy() rejects MPOL_F_PRIVATE_NODES");
-+	syscall(SYS_set_mempolicy, MPOL_DEFAULT, NULL, 0UL);
-+
-+	rc = bind_private(bound, len, nid);
-+	memset(bound, PATTERN, len);
-+	report(!rc && pages_on_node(bound, NR_PAGES, nid) == NR_PAGES &&
-+	       pages_on_node(bound, NR_PAGES, common) == 0 ? PASS : FAIL,
-+	       "a private binding places memory on the private node");
-+
-+	mode = 0;
-+	rc = syscall(SYS_get_mempolicy, &mode, NULL, 0UL, bound, MPOL_F_ADDR);
-+	report(!rc && mode == (MPOL_BIND | MPOL_F_PRIVATE_NODES) ? PASS : FAIL,
-+	       "get_mempolicy() reports MPOL_F_PRIVATE_NODES");
-+
-+	/* A mixed mask is an ordinary binding narrowed to common memory. */
-+	rc = mbind_mask(mixed, len, MPOL_BIND, mixed_mask);
-+	memset(mixed, PATTERN, len);
-+	report(!rc && pages_on_node(mixed, NR_PAGES, common) == NR_PAGES ?
-+	       PASS : FAIL,
-+	       "an unflagged mixed mask uses only common memory");
-+
-+	/* Without the flag, a private-only mask has no usable node. */
-+	errno = 0;
-+	report(rejected(mbind_mask(probe, len, MPOL_BIND, private_mask)) ?
-+	       PASS : FAIL, "an unflagged private-only mask is rejected");
-+
-+	report(private_flag_validated(probe, len, private_mask, common_mask),
-+	       "MPOL_F_PRIVATE_NODES rejects other modes, flags and masks");
-+
-+	/* Adding a memoryless node to a private binding must fail. */
-+	if (memless < 0) {
-+		result = SKIP;
-+	} else {
-+		errno = 0;
-+		result = rejected(mbind_mask(probe, len,
-+					     MPOL_BIND | MPOL_F_PRIVATE_NODES,
-+					     private_mask | (1UL << memless))) ?
-+			 PASS : FAIL;
-+	}
-+	report(result, "a private binding names exactly one node");
-+
-+	/* Private nodes cannot hold HugeTLB pages. */
-+	huge = hugetlb_len ? mmap(NULL, hugetlb_len, PROT_READ | PROT_WRITE,
-+				  MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB |
-+				  MAP_NORESERVE, -1, 0) : MAP_FAILED;
-+	if (huge == MAP_FAILED) {
-+		result = SKIP;
-+	} else {
-+		errno = 0;
-+		result = rejected(bind_private(huge, hugetlb_len, nid)) ?
-+			 PASS : FAIL;
-+		munmap(huge, hugetlb_len);
-+	}
-+	report(result, "a private binding on HugeTLB memory is rejected");
-+
-+	/* Relative bits are positions in the common-node set, not node IDs. */
-+	report(common_policy(probe, len, nid, MPOL_BIND | MPOL_F_RELATIVE_NODES,
-+			     private_mask, 1),
-+	       "a relative task policy stays on common memory");
-+	report(common_policy(probe, len, nid, MPOL_BIND | MPOL_F_RELATIVE_NODES,
-+			     private_mask, 0),
-+	       "a relative binding stays on common memory");
-+	/* Filtering the effective policy must not alter its user mask. */
-+	report(common_policy(probe, len, nid, MPOL_BIND | MPOL_F_STATIC_NODES,
-+			     mixed_mask, 1),
-+	       "a static task policy keeps its mask and uses common memory");
-+
-+	pages[0] = ordinary;
-+	nodes[0] = nid;
-+	rc = syscall(SYS_move_pages, 0, 1UL, pages, nodes, &status,
-+		     MPOL_MF_MOVE);
-+	report(!rc && status == nid && page_node(ordinary) == nid ?
-+	       PASS : FAIL, "move_pages() moves a page to the private node");
-+
-+	pages[0] = bound;
-+	nodes[0] = common;
-+	rc = syscall(SYS_move_pages, 0, 1UL, pages, nodes, &status,
-+		     MPOL_MF_MOVE);
-+	report(!rc && status == common && page_node(bound) == common ?
-+	       PASS : FAIL,
-+	       "move_pages() moves a private page to common memory");
-+
-+	report(in_child(migrate_to_private, nid),
-+	       "migrate_pages() moves pages to the private node");
-+	report(in_child(migrate_from_private, nid),
-+	       "migrate_pages() moves private pages to common memory");
-+
-+	report(pageout_acts(paged, len, nid),
-+	       "MADV_PAGEOUT pages out private memory");
-+
-+	snprintf(path, sizeof(path), "/sys/devices/system/node/node%d/reclaim",
-+		 nid);
-+	report(thp_split_reclaimed(nid, path),
-+	       "node reclaim splits partially mapped private THPs");
-+
-+	/* memcg reclaim may page out the mappings above, so it runs late. */
-+	memcg_reclaim = memcg_reclaim_path();
-+	report(memcg_reclaim ? thp_split_reclaimed(nid, memcg_reclaim) : SKIP,
-+	       "memcg reclaim splits partially mapped private THPs");
-+
-+	munmap(paged, len);
-+	munmap(probe, len);
-+	munmap(mixed, len);
-+	munmap(bound, len);
-+	munmap(ordinary, len);
-+
-+	report(in_child(noreserve_binding, nid),
-+	       "MAP_NORESERVE maps beyond common memory for a private binding");
-+
-+	private_exhaustion(nid);
-+
-+	ksft_finished();
-+}
-diff --git a/tools/testing/selftests/dax/private_node_common.sh b/tools/testing/selftests/dax/private_node_common.sh
-index b30ad9684872..19d29a6c1595 100644
---- a/tools/testing/selftests/dax/private_node_common.sh
-+++ b/tools/testing/selftests/dax/private_node_common.sh
-@@ -21,6 +21,7 @@
- DAX_BASE=/sys/bus/dax/devices
- NODE_BASE=/sys/devices/system/node
- MEM_BASE=/sys/devices/system/memory
-+CGROOT=/sys/fs/cgroup
- 
- # Whether nodelist $1 (e.g. "0-2,4") contains node $2.
- pn_nodelist_has()
-@@ -290,3 +291,30 @@ pn_setup()
- 	done
- 	pn_skip_or_fail "no private kmem device"
- }
-+
-+# Set COMMON to the first $1 nodes with common memory.
-+pn_find_common_nodes()
-+{
-+	local node nid
-+
-+	COMMON=()
-+	for node in "$NODE_BASE"/node[0-9]*; do
-+		nid=${node##*node}
-+		pn_node_in "$nid" has_common_memory || continue
-+		COMMON+=("$nid")
-+		[ "${#COMMON[@]}" = "$1" ] && return 0
-+	done
-+	pn_skip "requires $1 common memory node(s)"
-+}
-+
-+# The helper tools pass node masks as a single unsigned long.
-+pn_require_mask_nodes()
-+{
-+	local nid bits
-+
-+	bits=$(getconf LONG_BIT)
-+	for nid in "$@"; do
-+		[ "$nid" -lt "$bits" ] ||
-+			pn_skip "node $nid does not fit the helper node mask"
-+	done
-+}
-diff --git a/tools/testing/selftests/dax/settings b/tools/testing/selftests/dax/settings
-index ba4d85f74cd6..694d70710ff0 100644
---- a/tools/testing/selftests/dax/settings
-+++ b/tools/testing/selftests/dax/settings
-@@ -1 +1 @@
--timeout=90
-+timeout=300
-
--- 
-2.56.1
-
-
+T24gVGh1LCAyMDI2LTEyLTEwIGF0IDE5OjA2IC0wODAwLCBBbGlzb24gU2Nob2ZpZWxkIHdyb3Rl
+Og0KPiBPbiBUdWUsIERlYyAwOCwgMjAyNiBhdCAwMjoyODoyOFBNIC0wNzAwLCBWaXNoYWwgVmVy
+bWEgd3JvdGU6DQo+ID4gTXkgSW50ZWwgZW1haWwgd2lsbCBzdG9wIHdvcmtpbmcgc29vbi4NCj4g
+PiANCj4gPiBVcGRhdGUgLm1haWxtYXAgdG8gcG9pbnQgYXQgbXkga2VybmVsLm9yZyBhZGRyZXNz
+LiBNb3ZlIG15c2VsZiBmcm9tIE06DQo+ID4gdG8gUjogcm9sZXMgZm9yIE5WRElNTSwgREFYLCBh
+bmQgQ1hMLg0KPiA+IA0KPiA+IEkgZXhwZWN0IHRoaXMgY2FuIGdvIGluIHZpYSB0aGUgTlZESU1N
+IHRyZWUgd2l0aCBhY2tzIGZyb20gQ1hMLg0KPiANCj4gQXBwbGllZCB0byBsaWJudmRpbW0tZm9y
+LW5leHQ6DQo+IGh0dHBzOi8vZ2l0Lmtlcm5lbC5vcmcvbnZkaW1tL252ZGltbS9jLzg2NDQwN2M5
+NGYxYQ0KPiBodHRwczovL2dpdC5rZXJuZWwub3JnL252ZGltbS9udmRpbW0vYy8yYWYxOWNiY2Ri
+M2UNCg0KVGhhbmsgeW91IEFsaXNvbiBhbmQgRGF2ZSENCg0KPiBGaXN0IG15IGJ1bXAsIFZpc2hh
+bA0KDQpZb3Ugd2lsbCBtaXNzIG1lLCBxdWVzdGlvbj8gSSB3aWxsIG1pc3MgeW91LiBZb3UgYXJl
+IGZyaWVuZCENCg==
