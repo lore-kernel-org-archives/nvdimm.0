@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972787;
-	b=tAnr3ifiQ4hDCJtC5n37nxUXoO9wmDlckYdOFfzObI3rVo34jFx+itt+S6oI5YqpX1yD
-	 1z++RLO19wWfDI0WZDVWb95hwIZ8XB2zkAQ/JeTtN2McYWlPpGXdzavCvx8bhLXSZHkIy
-	 EmEGniKgvliV6zeMiy8GLkvhJYXdx4MbODRXnyorzFDI1OXDekF+uPiUxfG2D22I+Escz
-	 uXC85XXGDZilXtchmIjZz7sewY0WjyVww72KpHs/iWAViGhU3BZ+Xtb/IQMfZGz1U6BBt
-	 duMDWefojZ0wNAtfhXRaC7TIX6ZprfguBJ2ckRK8Dm6fkCgnFttk5968zKSDL8R8iFg==
+	t=1796972783;
+	b=FrSS/zZ32vSKFxariX5vfhrlBsCOntNKlrbpQ9juD8oWV2exxEx/KQ5qgq6SdGK5IqjX
+	 NMWTpEfjY/tq+EH7D+/vSSnKQKOEI4KOziD+f5ngEmXWubUrc+EevU94u5B2Sif8y8hhC
+	 V1XkVAb/3DA0kV3y7ngsCzd8inpbzCsWFIHLc7Y78xgugka7k49BZIK6vdo32L7t4lz98
+	 7d4ig7pebZoQmIS0LzSksiEGS8O+46ZZkNkBw4mRozUiuepMXCugDTS5iQeD+MjWjOYlN
+	 jp8gSl1FBgME07np65jb63v+vyI+g0oHksLXiyiBVpew6ozvdT4lMb8FbyghLdx+b/w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972783;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
-	b=NEgmBA80dCrWhi1ZZgCTFUo7WWDvcJlGhoHE9vDlYX6TOJX4/fgs7emDBbGlIRJtZtQG
-	 2dxN+zGGVeoYViROWbxm5OUjjza3nGnZQJTRhpWpFVr5oLgCUJI3Gxioi86qK0+nmg4vx
-	 b6LaC3674bmAOa0KRlj3t2ctIxv/Q0DD96iEjGyY7MHMmO30jvwlZXPNiOb+CjYqwKvad
-	 gz3fLivjsmeKATpeeJ06Tbgw2+TkT+ikbmqKEH72itQORAp2MV3UJzOuhYnmL5PjG4upP
-	 j0uomICfXKKrip3vPpNACc/XsiHc32pK6cIsDjYeggYC4HDzXBDrKa3+bh4053iVyQQ==
+	bh=bx3/KuISTxYrCDeH3w6N/B/X4B3R6Pqa6UwC+kgOT7c=;
+	b=lt4vq5JigrpRUvdHDQymEFvNFutZXLBjfkN6DYaAOmNV+Zt988IOI9l4LVbYSH16J/au
+	 /9Qozp9BaJ62Zyqke+kE+RJEcNSvWcUFQ0CNreJW71jIzVl/E0xPMWxwIONfgwSLZlQ18
+	 g6NlgRT3lB4ifk24mSldpKmE7qWVDggthcHAcohcAl4wiScDAGEbgm215v5kf24ifUEDt
+	 euqctckKUXBa/y5GP7+3iJ+3BU4eWbwAfd3uHAX9zUFD3jyqw1qyemnNrLlQ1z5Nd09fD
+	 q76XKcNf2rsLnQ6i9Bu0wNwnVM+K4MGL3hnfgzCK+PNftRFZDHnU8D9r/5I2mBlEsTw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs8zmo93;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUA8EbF8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4376079B92;
-	Fri, 11 Dec 2026 07:06:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E7E60A382E;
+	Fri, 11 Dec 2026 07:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs8zmo93
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUA8EbF8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972787;
-	b=IzugE0V+PEJmczSTyHfAGKpbaZuYQ0D6+5ldj4ePT5SW81QjYSkGgfecxXV1TZzDXZ1g
-	 JP4CY7f5besIwR7/oWGiF2dW527qpsoXX9JxPFleQQgVwLtFvVKHSh+3uw1RyfQLgqofc
-	 qObV14D1SgrTK4Dix0U4TR+2PY7a9MMOY/p7T0QnVnA8AGhAENYT3P2ZFVnxqvgr18r5C
-	 J9r6nDn0tYoPI/MUcYnSXhfeWuTSPfK+m9mbZcDs9d35wzrp9gNkshahw4sVBdRPjEN/c
-	 hEyl/r8TOU4UqK6UwKuMpXBqshczdLKA9982x7mf3KcrF74j1Q06eBZdFdovgU7y3Gg==
+	t=1796972782;
+	b=FyHmQt+G5oDIzi3KhFW91Q2grnl0BeZLZwFIRzKu536sK8C1y2XASFI9YihrZdSNDDkk
+	 L6aXb/1rihYID9pXL0WpXCvA4bRN8pzXzfYh3pw6O6aIsFtjtMFOinLw31xr40e69a+EY
+	 zt98lkuF7ZK07a75Haz0MDaONkQqdE0/n0fIi/MsDjgBBpEivUSugsscSeTcVBXffJJzk
+	 vAHuEYrO8TjFMAHv2J3sJ6Ya6t5etpetpZi0zpdHb/2lFVFfDUm91n+OBJR/hJyXcxLnN
+	 D27I9pgrIMeYn31K/roifTOmJthkElzkIVgjpiEBOUqZSISOwtTpeGHnAVSHjQPxaBA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972787;
+	c=relaxed/relaxed; t=1796972782;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
-	b=HW7+6P/7N3WUZ/bCvzv+4giOUrS/3pJo7Xv7/ak5JPKOpowfIQVFp34QInImXFYv9KDR
-	 vS9Mo+O4G7wXYwD4J8vVqVTK5GLj+5jiG/pIWuKS7qVT77L4uSz3t/cMCMWtxsshEkng1
-	 znGnMY2yZJGaei/zJBNOEOMgQEvqMaX5/QhcslRo4SQSHSajxKSUURrBD1DHs5c/+yK3t
-	 tvjB7XydkF+yLdS1CK+Pc91aylNERk8DIFIBQUKka0723MIEOHGJVw/AAX0L4ZmZt2F2u
-	 mVor888p0qsTSRzR/mkqqHRbSgMccW3hLsVcnEMSc4ljIOgfgxOQYlzc8fgXRbO0IuA==
+	bh=bx3/KuISTxYrCDeH3w6N/B/X4B3R6Pqa6UwC+kgOT7c=;
+	b=ohtxDOHvoLiGTZeIyUq9UIaZnjkwEt2CT3BhAwPbGv/V24Nax6E97od31hUuZVwm2eSI
+	 YlcwH89YZNaEYfLOBmICWCTI8WwLghlZx9hLZ7aNaRktnJiTE8F9FdlHDa2lZl3RGDFcT
+	 bp5fJdgD9flCMg4lfAtsO3fwD4Z2KQs1LGB2MV2S9UsO5chSOeYRPfncKz39KRVlOUNPk
+	 yzXtREDNJXmJwiYl92mHR9Myr398v3fiQ66CjUMI28eW2znXh8dsh9Bv9LW/5dg7RBluC
+	 tkH9dmwUIiwd8MShcFjpILVV0OwT2+DtLwkh1i09d2aKlygX+AqDNbMPiube3JlCZMg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2159C1F00ACB;
-	Fri, 11 Dec 2026 07:06:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C6B991F00AD5;
+	Fri, 11 Dec 2026 07:06:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972787;
-	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
+	s=k20260515; t=1796972782;
+	bh=bx3/KuISTxYrCDeH3w6N/B/X4B3R6Pqa6UwC+kgOT7c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gs8zmo93ztoRfbadKq7iQUqgh4W+TkfAZcF26XjvFpJq5i9sYLVxjta133Kt+knGW
-	 NUyPHYVL4IOKzDqIdxS4TCCT/sVC1vmLSGWrrzaSeWJa5kHl3SexssrKKMusgUBKRm
-	 ekgdofpWO8EZpAaLWMRAShhSxycK4dgWBH2JEdqDRgh7jOCSoqdD3SuadODDeF8ltX
-	 mLG7wXoZTtWrkQ6KUyQAf8f/Gem1NjLdPNTwktITu5wH4LWcHlBSN7rF/u33FBO0l5
-	 Ln7rItT5YX7V0WPGyzanjd+UsCLLXyFoC9FW3pl+IxfR+YzRIpqfWXDpBK6e/XDDbg
-	 gB5GRR0xlkdEQ==
+	b=dUA8EbF8QGIB6YUupgFJKC3fOGwXed+aFVcDwdZKoUohfrTsb5ppf0sqRQvffNd/r
+	 xsQa/+Agl90W8vEbU5l7Oey778O+TV/xZ8mSDaRoO8QPLIKQyzURhQ+5y4FSD+C+dr
+	 7XS/Q1NPVVSGGsoIdQOnlWa20huEcKFxxIKzu1wtJBrehQ4K08Y71rb/Upuk+KUYPW
+	 5VDNQLbx22VRC4Uc7sV2YnACtPb9BmAv0iL66Ks6kh4Lzhy9KaJGfIHId+cVlg2CgN
+	 G2eg1hOT0Qg/0gcnzuXkx3Zy4Ae3ra/uTnt09/vMdPqG6PKRQD/5vYqcPZEcrjdh6s
+	 ajckO0C1BxBwQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 14EEC526B3;
-	Fri, 11 Dec 2026 07:05:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9B52552697;
+	Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:43 -0500
-Subject: [PATCH v7 57/65] mm: restrict explicit migration to
- N_MEMORY_MEMPOLICY
+Date: Fri, 11 Dec 2026 02:05:36 -0500
+Subject: [PATCH v7 50/65] mm/shrinker: skip global non-NUMA-aware shrinkers
+ on private nodes
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-57-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-50-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2835;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=1297;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=0+Y7fjQkHqv6/in+0kGUgUMDdPIygutNNHDvF2u/zhc=;
- b=SoSYuX65zYjSLs8h82r8foq4P1OV428Pt/OMEo/MFwqGDDRov2ZvNkaQ9OH/lVSMqlPdvYrG4
- st84mL0EjQCBSX/XQMZ5D6SFu689YibEpoFGuvGvqB45ZSSe14b64xw
+ bh=zPngn6OZBniOPmcVGJQcXmruvQPBF9JxXzpnpdb28PQ=;
+ b=sWEuvo2Q2fFWZMW5R5JzIZVyiCYBeCsE5SWXcjTdDtSR52wmfLqj5ggRK80/0enaFZ6UBS/of
+ oou01hg2TUzD4bo53+AogrNirxrD3rcTiVrLDJrb+KFhR0Icqt1ZTth
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,83 +160,43 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-mbind(MPOL_MF_MOVE), migrate_pages() and move_pages() act only on folios
-on common memory.
+Reclaim on a private node can call non-NUMA-aware shrinkers. They scan
+global caches and can credit pages freed on common nodes to reclaim on
+the private node, where those pages cannot satisfy an allocation.
 
-N_MEMORY_MEMPOLICY nodes are the nodes memory policy and explicit
-migration may target - so let them act on those private node folios.
+Skip non-NUMA-aware shrinkers in the global walk on non-common nodes.
 
-Add folio_allows_mempolicy(), which requires the folio's node to permit
-memory policy, and use it instead.
-
-Memory on other private nodes is still left alone:
- - move_pages() refuses to migrate it.
- - mbind(MPOL_MF_MOVE) and migrate_pages() skip its folios.
-
-Cpuset migration still never acts on private nodes. It is not explicit
-migration but a side effect of a cgroup write, and it passes only
-common source and destination nodes, so it never queues private folios.
+Keep NUMA-aware shrinkers available to reclaim local objects, including
+the deferred split queue for private THPs (relevant when someone calls
+MADVISE syscalls).
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/internal.h  | 7 +++++++
- mm/mempolicy.c | 4 ++--
- mm/migrate.c   | 2 +-
- 3 files changed, 10 insertions(+), 3 deletions(-)
+ mm/shrinker.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/mm/internal.h b/mm/internal.h
-index 4904aa1e4f98..1d346dac7853 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -110,6 +110,13 @@ static inline bool folio_allows_reclaim(struct folio *folio)
- 	       node_state(folio_nid(folio), N_MEMORY_RECLAIM);
- }
+diff --git a/mm/shrinker.c b/mm/shrinker.c
+index 4fbdade6d2f6..aa1377be999e 100644
+--- a/mm/shrinker.c
++++ b/mm/shrinker.c
+@@ -633,6 +633,7 @@ static unsigned long shrink_slab_memcg(gfp_t gfp_mask, int nid,
+ unsigned long shrink_slab(gfp_t gfp_mask, int nid, struct mem_cgroup *memcg,
+ 			  int priority)
+ {
++	bool common_node = node_state(nid, N_MEMORY_COMMON);
+ 	unsigned long ret, freed = 0;
+ 	struct shrinker *shrinker;
  
-+/* May userspace NUMA operations act on this folio's memory? */
-+static inline bool folio_allows_mempolicy(struct folio *folio)
-+{
-+	return !folio_is_zone_device(folio) &&
-+	       node_state(folio_nid(folio), N_MEMORY_MEMPOLICY);
-+}
+@@ -675,6 +676,9 @@ unsigned long shrink_slab(gfp_t gfp_mask, int nid, struct mem_cgroup *memcg,
+ 			.memcg = memcg,
+ 		};
+ 
++		if (!common_node && !(shrinker->flags & SHRINKER_NUMA_AWARE))
++			continue;
 +
- /* mm/vmscan.c */
- unsigned long zone_reclaimable_pages(struct zone *zone);
- unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 1e3a39e2cced..42afffa0e740 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -709,7 +709,7 @@ static void queue_folios_pmd(pmd_t *pmd, unsigned long addr,
- 		return;
- 	}
- 	folio = vm_normal_folio_pmd(walk->vma, addr, pmdval);
--	if (!folio || !folio_is_common_memory(folio))
-+	if (!folio || !folio_allows_mempolicy(folio))
- 		return;
- 	if (!queue_folio_required(folio, qp))
- 		return;
-@@ -767,7 +767,7 @@ static int queue_folios_pte_range(pmd_t *pmd, unsigned long addr,
+ 		if (!shrinker_try_get(shrinker))
  			continue;
- 		}
- 		folio = vm_normal_folio(vma, addr, ptent);
--		if (!folio || !folio_is_common_memory(folio))
-+		if (!folio || !folio_allows_mempolicy(folio))
- 			continue;
- 		if (folio_test_large(folio) && max_nr != 1)
- 			nr = folio_pte_batch(folio, pte, ptent, max_nr);
-diff --git a/mm/migrate.c b/mm/migrate.c
-index f7177cf024de..64c8245dbb3d 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -2347,7 +2347,7 @@ static int __add_folio_for_migration(struct folio *folio,
- 	if (is_zero_folio(folio) || is_huge_zero_folio(folio))
- 		return -EFAULT;
  
--	if (!folio_is_common_memory(folio))
-+	if (!folio_allows_mempolicy(folio))
- 		return -ENOENT;
- 
- 	if (folio_nid(folio) == node)
 
 -- 
 2.56.1
