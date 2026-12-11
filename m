@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972785;
-	b=Xs5JFsAS/yaroBrmeZfxP73Ui97vzF6VmIrGG0txwYzbu0fmiQfn1RzJ8E8czpChcN6F
-	 CpreNvFfvcNDJqFwVhAzXkafzRD9J+39NuXGJxZX5iihDDBz26acjOfbw7SR+LoKSG5Yu
-	 iYhjgzn7F3Ez0o+8xA4nu0jouagMKH1uPJnXsf4ma2y7OgRJHL56n0PhgEY/ZJDL0pmUJ
-	 am+FiyxYmnIoxQXjmVXmjgN0L2UcPsPI+fWD16aMHvLyIWgxDs070eTMeyOa0DdZn4NG6
-	 8aJcdpA31ueMp3WTLFWsw1vBA2EaC3WlRJEtQq16/okD/JMmpDqhm+69fE7RlYZZrww==
+	t=1796972787;
+	b=tAnr3ifiQ4hDCJtC5n37nxUXoO9wmDlckYdOFfzObI3rVo34jFx+itt+S6oI5YqpX1yD
+	 1z++RLO19wWfDI0WZDVWb95hwIZ8XB2zkAQ/JeTtN2McYWlPpGXdzavCvx8bhLXSZHkIy
+	 EmEGniKgvliV6zeMiy8GLkvhJYXdx4MbODRXnyorzFDI1OXDekF+uPiUxfG2D22I+Escz
+	 uXC85XXGDZilXtchmIjZz7sewY0WjyVww72KpHs/iWAViGhU3BZ+Xtb/IQMfZGz1U6BBt
+	 duMDWefojZ0wNAtfhXRaC7TIX6ZprfguBJ2ckRK8Dm6fkCgnFttk5968zKSDL8R8iFg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972787;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6O+La/05uKcLUeSwFgmF0efeNBlhbDs8a+8X9W0/+84=;
-	b=dXCh/3Ss2B16lZgBHP56FO5IjF94qIG8eW7KpjzqZZ7Qx+dAKMUh+gO51dTEWZ8NGTdv
-	 ZG5FDEmpHBiYmjFY/HNOM/jiJBgT8G+VQKfNw/8zq79V+kA9JIx+xYg1yPxQA+o8Mqfr5
-	 v+vfoCHlbY10ZrEXzGkwch8FpBSHozj+AtcdKcOkdNBNW4IyUrBT653Vdw78jJdI+lufC
-	 SKVejGPF8EzbBrg7/xLKLommzkbvDqUwwzDOdQTRHJEOK+Cm257xJSBxx1mZ72o6Jijb+
-	 zylI6jKWlwIpIz2VH3oJ4p/WiTBZApH/0/8kNaXOLj7P0QGIRJH/bkNkrWLXnf0sXig==
+	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
+	b=NEgmBA80dCrWhi1ZZgCTFUo7WWDvcJlGhoHE9vDlYX6TOJX4/fgs7emDBbGlIRJtZtQG
+	 2dxN+zGGVeoYViROWbxm5OUjjza3nGnZQJTRhpWpFVr5oLgCUJI3Gxioi86qK0+nmg4vx
+	 b6LaC3674bmAOa0KRlj3t2ctIxv/Q0DD96iEjGyY7MHMmO30jvwlZXPNiOb+CjYqwKvad
+	 gz3fLivjsmeKATpeeJ06Tbgw2+TkT+ikbmqKEH72itQORAp2MV3UJzOuhYnmL5PjG4upP
+	 j0uomICfXKKrip3vPpNACc/XsiHc32pK6cIsDjYeggYC4HDzXBDrKa3+bh4053iVyQQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnCpze3z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs8zmo93;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8118606B42B;
-	Fri, 11 Dec 2026 07:06:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4376079B92;
+	Fri, 11 Dec 2026 07:06:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnCpze3z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs8zmo93
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972785;
-	b=aRGtgVrjreIHfEldfxpY8QU1z0Hu/ejxFn1uea5+SjfIodrIF/fAVX37QHhanfHzny7s
-	 SRJmFwM0h6M0Oxkxt9g2C6n4cZUrGS1lNQIIB72xCwIt/WCw2toK/h5OGbwaD0VfnnzKF
-	 KlFfYWN6MMpBEwMJ6tmgLCh0a5MykGevJGqAv4jueafKMcuCAbKNgtbK0tDkYSKYeVoCC
-	 jcXC39uIJaZ+YHdQBZN16wBq52wCIMB03NcHsC7KFwJ4F1DDmM5dl5BVSIzk+B0w6onmI
-	 EkC3CGhw5ZRj7t3z65HB6mge/RfyovYW6/dDna5WmSWR1+jtoZiZhbobCxsOfSuisUg==
+	t=1796972787;
+	b=IzugE0V+PEJmczSTyHfAGKpbaZuYQ0D6+5ldj4ePT5SW81QjYSkGgfecxXV1TZzDXZ1g
+	 JP4CY7f5besIwR7/oWGiF2dW527qpsoXX9JxPFleQQgVwLtFvVKHSh+3uw1RyfQLgqofc
+	 qObV14D1SgrTK4Dix0U4TR+2PY7a9MMOY/p7T0QnVnA8AGhAENYT3P2ZFVnxqvgr18r5C
+	 J9r6nDn0tYoPI/MUcYnSXhfeWuTSPfK+m9mbZcDs9d35wzrp9gNkshahw4sVBdRPjEN/c
+	 hEyl/r8TOU4UqK6UwKuMpXBqshczdLKA9982x7mf3KcrF74j1Q06eBZdFdovgU7y3Gg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972785;
+	c=relaxed/relaxed; t=1796972787;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6O+La/05uKcLUeSwFgmF0efeNBlhbDs8a+8X9W0/+84=;
-	b=SoNNKPxL2GKgeeuZitX3xArdjlJeM+j5pT1Fv2Nn+olGJ32LHTh+N9ee7MzlKlbvhh6s
-	 xmOY0eNbkrBQgJdHWxPuiRKdyXP3ouYWVqE1ruMxu8LjIAGS+chrRkc6nXsZDVFJV+odN
-	 QO9ea/vISx4InHeFIfCIpY2JTAZjWmky2GrM5TRdxamx4l18s8bv6X9Cw8dMpfKI3GIxh
-	 IddXeJ4Vgg149UFPVk7nx/TLaWZX4b5J7wZnaDIlzqM5QrkVRgrJIYkF8S5tJeLYKzIF4
-	 PcNbTZ43nDG2mXJXRcfyWF52hUUFqUjGvF9wiQrqGKY7pHHjrGdmzKcPNvTBMJr6/ZA==
+	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
+	b=HW7+6P/7N3WUZ/bCvzv+4giOUrS/3pJo7Xv7/ak5JPKOpowfIQVFp34QInImXFYv9KDR
+	 vS9Mo+O4G7wXYwD4J8vVqVTK5GLj+5jiG/pIWuKS7qVT77L4uSz3t/cMCMWtxsshEkng1
+	 znGnMY2yZJGaei/zJBNOEOMgQEvqMaX5/QhcslRo4SQSHSajxKSUURrBD1DHs5c/+yK3t
+	 tvjB7XydkF+yLdS1CK+Pc91aylNERk8DIFIBQUKka0723MIEOHGJVw/AAX0L4ZmZt2F2u
+	 mVor888p0qsTSRzR/mkqqHRbSgMccW3hLsVcnEMSc4ljIOgfgxOQYlzc8fgXRbO0IuA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 43E121F0181C;
-	Fri, 11 Dec 2026 07:06:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2159C1F00ACB;
+	Fri, 11 Dec 2026 07:06:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972785;
-	bh=6O+La/05uKcLUeSwFgmF0efeNBlhbDs8a+8X9W0/+84=;
+	s=k20260515; t=1796972787;
+	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hnCpze3zRVPKZtRMUuXHGwhadfLbBEXBQj8zoM/s+uyyRzDhlf0ND0hcYykPbkVvN
-	 316xqzC7TktRJSoq1UoRxC/2lgXtTSSPYhJMPQcwg2e4eSiXPcWgvKi/6n1DgJpw79
-	 2PVmZ5Cf53BHmZXF/t4dqJQGNoijN3MO9LbzgKZWKJx2WFIv6dwyujzrz6JSWOi1ON
-	 BxF+y7GB1mVxdNGC+9y+egfg1tKnOIb2c1AAb5T8+aI5CrMZu/TjtTg5cIVo+SeD/J
-	 ZjgJPXcO3a4726pq+Wau0psB8nOEFizByG00rGwI6t/DpVNVzn3GoVe6RLD8Mn1B93
-	 z8PDS9JKELzdA==
+	b=gs8zmo93ztoRfbadKq7iQUqgh4W+TkfAZcF26XjvFpJq5i9sYLVxjta133Kt+knGW
+	 NUyPHYVL4IOKzDqIdxS4TCCT/sVC1vmLSGWrrzaSeWJa5kHl3SexssrKKMusgUBKRm
+	 ekgdofpWO8EZpAaLWMRAShhSxycK4dgWBH2JEdqDRgh7jOCSoqdD3SuadODDeF8ltX
+	 mLG7wXoZTtWrkQ6KUyQAf8f/Gem1NjLdPNTwktITu5wH4LWcHlBSN7rF/u33FBO0l5
+	 Ln7rItT5YX7V0WPGyzanjd+UsCLLXyFoC9FW3pl+IxfR+YzRIpqfWXDpBK6e/XDDbg
+	 gB5GRR0xlkdEQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7B48C526BB;
+	by lkml.kernel.org (Postfix) with ESMTP id 14EEC526B3;
 	Fri, 11 Dec 2026 07:05:33 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:45 -0500
-Subject: [PATCH v7 59/65] mm/migrate: route explicit NUMA migration to
- private nodes
+Date: Fri, 11 Dec 2026 02:05:43 -0500
+Subject: [PATCH v7 57/65] mm: restrict explicit migration to
+ N_MEMORY_MEMPOLICY
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-59-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-57-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=4872;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2835;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=u9kdMnGfemJzFwBxR2gthO2/K2RiE3FuZesQY/dEevo=;
- b=W1PR7uGId8pB+BkQe4cDk8Wp5F3jQyckS4VJEUTIJJm0IrCNwsPz64pWRmxVJL8fwgtcXf9nO
- 16EdXf0qqstDKYKfiL52OeYV6KZuQTlqxK0yrym+NLhhlFPpSebXCES
+ bh=0+Y7fjQkHqv6/in+0kGUgUMDdPIygutNNHDvF2u/zhc=;
+ b=SoSYuX65zYjSLs8h82r8foq4P1OV428Pt/OMEo/MFwqGDDRov2ZvNkaQ9OH/lVSMqlPdvYrG4
+ st84mL0EjQCBSX/XQMZ5D6SFu689YibEpoFGuvGvqB45ZSSe14b64xw
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,141 +160,83 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-move_pages(2) and migrate_pages(2) allocate the destination folio by
-node id with __GFP_THISNODE. A private node is not on its own
-__GFP_THISNODE (ZONELIST_NOFALLBACK) zonelist, so the allocation never
-lands on it.
+mbind(MPOL_MF_MOVE), migrate_pages() and move_pages() act only on folios
+on common memory.
 
-When the destination is a private node in N_MEMORY_MEMPOLICY, select the
-node's private zonelist and a single-node mask in the syscall path, and
-pass them to alloc_migration_target() via migration_target_control.
+N_MEMORY_MEMPOLICY nodes are the nodes memory policy and explicit
+migration may target - so let them act on those private node folios.
 
-move_pages(2) now accepts such a destination rather than only common
-memory, and still refuses other private nodes with -ENODEV, so
-do_move_pages_to_node() only needs to check N_MEMORY_PRIVATE.
-migrate_pages(2) keeps such nodes in its destination mask, and drops
-other private nodes as it drops nodes outside the caller's cpuset.
+Add folio_allows_mempolicy(), which requires the folio's node to permit
+memory policy, and use it instead.
 
-The other users of alloc_migration_target() are unchanged.
+Memory on other private nodes is still left alone:
+ - move_pages() refuses to migrate it.
+ - mbind(MPOL_MF_MOVE) and migrate_pages() skip its folios.
 
-HugeTLB folios still cannot move to a private node, since private nodes
-hold no HugeTLB pages.
+Cpuset migration still never acts on private nodes. It is not explicit
+migration but a side effect of a cgroup write, and it passes only
+common source and destination nodes, so it never queues private folios.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/internal.h  |  1 +
- mm/mempolicy.c | 19 +++++++++++++++----
- mm/migrate.c   | 13 ++++++++++++-
- 3 files changed, 28 insertions(+), 5 deletions(-)
+ mm/internal.h  | 7 +++++++
+ mm/mempolicy.c | 4 ++--
+ mm/migrate.c   | 2 +-
+ 3 files changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/mm/internal.h b/mm/internal.h
-index 1d346dac7853..3f7ccc9712c7 100644
+index 4904aa1e4f98..1d346dac7853 100644
 --- a/mm/internal.h
 +++ b/mm/internal.h
-@@ -1305,6 +1305,7 @@ struct migration_target_control {
- 	int nid;		/* preferred node id */
- 	nodemask_t *nmask;
- 	gfp_t gfp_mask;
-+	unsigned int alloc_flags;	/* ALLOC_ZONELIST_PRIVATE or 0 */
- 	enum migrate_reason reason;
- };
- 
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 36a86404c319..63f464618393 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -1344,7 +1344,7 @@ static bool migrate_folio_add(struct folio *folio, struct list_head *foliolist,
- static long migrate_to_node(struct mm_struct *mm, int source, int dest,
- 			    int flags)
- {
--	nodemask_t nmask;
-+	nodemask_t nmask, dest_mask;
- 	struct vm_area_struct *vma;
- 	LIST_HEAD(pagelist);
- 	long nr_failed;
-@@ -1355,6 +1355,14 @@ static long migrate_to_node(struct mm_struct *mm, int source, int dest,
- 		.reason = MR_SYSCALL,
- 	};
- 
-+	/* Private placement is reachable only through the private zonelist. */
-+	if (node_state(dest, N_MEMORY_MEMPOLICY) &&
-+	    node_state(dest, N_MEMORY_PRIVATE)) {
-+		init_nodemask_of_node(&dest_mask, dest);
-+		mtc.nmask = &dest_mask;
-+		mtc.alloc_flags = ALLOC_ZONELIST_PRIVATE;
-+	}
-+
- 	nodes_clear(nmask);
- 	node_set(source, nmask);
- 
-@@ -1955,7 +1963,7 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
- 	struct mm_struct *mm = NULL;
- 	struct task_struct *task;
- 	nodemask_t task_nodes;
--	int err;
-+	int err, nid;
- 	nodemask_t *old;
- 	nodemask_t *new;
- 	NODEMASK_SCRATCH(scratch);
-@@ -2005,8 +2013,11 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
- 	}
- 
- 	task_nodes = cpuset_mems_allowed(current);
--	/* Private memory is not a migration destination. */
--	nodes_andnot(task_nodes, task_nodes, node_states[N_MEMORY_PRIVATE]);
-+	/* Private nodes are destinations only if they permit userspace placement. */
-+	for_each_node_state(nid, N_MEMORY_PRIVATE) {
-+		if (!node_state(nid, N_MEMORY_MEMPOLICY))
-+			node_clear(nid, task_nodes);
-+	}
- 	if (!nodes_and(*new, *new, task_nodes))
- 		goto out_put;
- 
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 64c8245dbb3d..1d3fd1bbbee4 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -2309,6 +2309,9 @@ struct folio *alloc_migration_target(struct folio *src, unsigned long private)
- 	if (is_highmem_idx(zidx) || zidx == ZONE_MOVABLE)
- 		gfp_mask |= __GFP_HIGHMEM;
- 
-+	if (mtc->alloc_flags)
-+		return __folio_alloc_flags(gfp_mask, order, nid, mtc->nmask,
-+					   mtc->alloc_flags);
- 	return __folio_alloc(gfp_mask, order, nid, mtc->nmask);
+@@ -110,6 +110,13 @@ static inline bool folio_allows_reclaim(struct folio *folio)
+ 	       node_state(folio_nid(folio), N_MEMORY_RECLAIM);
  }
  
-@@ -2326,6 +2329,7 @@ static int store_status(int __user *status, int start, int value, int nr)
- 
- static int do_move_pages_to_node(struct list_head *pagelist, int node)
- {
-+	nodemask_t nmask;
- 	int err;
- 	struct migration_target_control mtc = {
- 		.nid = node,
-@@ -2333,6 +2337,13 @@ static int do_move_pages_to_node(struct list_head *pagelist, int node)
- 		.reason = MR_SYSCALL,
- 	};
- 
-+	/* A private node is reachable only through its private zonelist. */
-+	if (node_state(node, N_MEMORY_PRIVATE)) {
-+		init_nodemask_of_node(&nmask, node);
-+		mtc.nmask = &nmask;
-+		mtc.alloc_flags = ALLOC_ZONELIST_PRIVATE;
-+	}
++/* May userspace NUMA operations act on this folio's memory? */
++static inline bool folio_allows_mempolicy(struct folio *folio)
++{
++	return !folio_is_zone_device(folio) &&
++	       node_state(folio_nid(folio), N_MEMORY_MEMPOLICY);
++}
 +
- 	err = migrate_pages(pagelist, alloc_migration_target, NULL,
- 		(unsigned long)&mtc, MIGRATE_SYNC, MR_SYSCALL, NULL);
- 	if (err)
-@@ -2477,7 +2488,7 @@ static int do_pages_move(struct mm_struct *mm, nodemask_t task_nodes,
- 		err = -ENODEV;
- 		if (node < 0 || node >= MAX_NUMNODES)
- 			goto out_flush;
--		if (!node_state(node, N_MEMORY_COMMON))
-+		if (!node_state(node, N_MEMORY_MEMPOLICY))
- 			goto out_flush;
+ /* mm/vmscan.c */
+ unsigned long zone_reclaimable_pages(struct zone *zone);
+ unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 1e3a39e2cced..42afffa0e740 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -709,7 +709,7 @@ static void queue_folios_pmd(pmd_t *pmd, unsigned long addr,
+ 		return;
+ 	}
+ 	folio = vm_normal_folio_pmd(walk->vma, addr, pmdval);
+-	if (!folio || !folio_is_common_memory(folio))
++	if (!folio || !folio_allows_mempolicy(folio))
+ 		return;
+ 	if (!queue_folio_required(folio, qp))
+ 		return;
+@@ -767,7 +767,7 @@ static int queue_folios_pte_range(pmd_t *pmd, unsigned long addr,
+ 			continue;
+ 		}
+ 		folio = vm_normal_folio(vma, addr, ptent);
+-		if (!folio || !folio_is_common_memory(folio))
++		if (!folio || !folio_allows_mempolicy(folio))
+ 			continue;
+ 		if (folio_test_large(folio) && max_nr != 1)
+ 			nr = folio_pte_batch(folio, pte, ptent, max_nr);
+diff --git a/mm/migrate.c b/mm/migrate.c
+index f7177cf024de..64c8245dbb3d 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -2347,7 +2347,7 @@ static int __add_folio_for_migration(struct folio *folio,
+ 	if (is_zero_folio(folio) || is_huge_zero_folio(folio))
+ 		return -EFAULT;
  
- 		err = -EACCES;
+-	if (!folio_is_common_memory(folio))
++	if (!folio_allows_mempolicy(folio))
+ 		return -ENOENT;
+ 
+ 	if (folio_nid(folio) == node)
 
 -- 
 2.56.1
