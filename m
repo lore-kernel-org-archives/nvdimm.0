@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019743;
-	b=xwAnep1ALWB1E4dnpBx9MK40iSazFdI/vDzK1MJepWka1jzbgBB40Mbaia1embNoNyam
-	 6FUIus8FSMt4EQgnpqojaJDvjhwXDLwWGgUjPr8lkj5SQhCtC2++QBbnDXOJH4V/kC4Cj
-	 yEMDAVjUI75Y8vX7DWZGCr1cHPQW2cO4NcsSlIbGPYW7CLKxdirhuvT0KjpZ+8UtQuxGr
-	 DH3NjbhhboHMzwskvlIIUYCW/+Pginczrrph0gAQQb1yVmq/Wo3SM0xgY3tlRAAlluX1l
-	 4vIZDwXfwiQ05CsuUkjFIPG5jRKxlMsxecP0u/17oVShMGBa2VGgxXwBchiKfGZJoKQ==
+	t=1797020075;
+	b=iIY/ZmdXCyMs+uYHa4fKPYeagpVXQ2nfdlzAXlTdgX5+prhS9N18p9gmzJI+nYNiSKs3
+	 LSKbSuw/INU2Jj47RAVQ/+HmmZYUPUOdNgqh7aPvHQ2D61rD354+opVC81ARnsTb1K75p
+	 OKM/jf3nky0/hUU5dcfnInrjlmNsqIYtiQ4ANkgNH7dLYu8GZE3bN45celDBmG99hlV5Q
+	 uX1wbiu4N5POzWNupZ+MqBMixF814ZsdjVEAQb/rbvftTPXtMp195RDgaZa2kYhw33JWA
+	 Az/6n+SrfxUB3WxyRwEzVI5DdGeN7MgGWrkoAAFHs7HX8rdq0l19n9V1nCqjTIzRXPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020075;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lV6lWqrsJlFnvxiW8Xtbb9bYh7t542J9fgBptwKN1OA=;
-	b=4WdoG1ZjFEDo9ryfqSeIwbo/Hp+y4lPu2F6SfroQKz/Sn49Eg/Qn0mYjQ7WHNkpgkPZf
-	 gcdEi1JeFNBgE1JcBkF3sEKU3BWjdp3fUwOy7KSCAUF6qgcb3zr36GbP2nh1cwej5Xei3
-	 km/CwAa2SSAOeAnJmiNNsAJP1l7HuU3QElLbCy0Dq+9bEMvJzesaGbIVg0ZWFbb3iR3K+
-	 KL3NYmdvr6zOO+hCV99Kmh7+hDnSSWqLAN4LTJpitpaGRBI0NvfWORTBH6kSXno7YalbS
-	 m9MugBd/y1FNyNuAjWiri7LtGhVrbKA5USLDJoInB5BdLRlJGP69K1QaCNGzTCLslHQ==
+	bh=kiU/8ycvM1OhF5A5DmJ721JZ2kcxHJcQ1I0eKPcEBlU=;
+	b=bB8FB9K6rZnEbQhRhhH1mvvH4H4TimdsdKpOrbw2Cce+Be+ndsEtK1zqKuaFC9c2LnU7
+	 Y2YX09kihVOLCLvmdzwUY8kwemHxeqlf1P+z/DmUKJrJsA/sovK/NgDdVqO4Ne8deYthD
+	 gapA+gvEAcMNL5tMYfkBDM/fNfF4rnPaBEqE0EbYBPmKT4olDBDt7e/2aYGMYCNIClAel
+	 tOgZ55tqQ+MUvJRYhl/nGNDY8L/RpVi3ulVl1x2fob9hPypSKMTHchB3USq9DJIsBSzn2
+	 mkqZrsnKjvTkGnLoQ9mvdyFSurtL0ocCmYXaJ/sSStyDOQK3yMqt2nxgo8gLnUeWaTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGVzYy8+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYAwAOCj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A90F2606A31A;
-	Fri, 11 Dec 2026 20:09:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26015606A31A;
+	Fri, 11 Dec 2026 20:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGVzYy8+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF95C1F01563;
-	Fri, 11 Dec 2026 20:08:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYAwAOCj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7B21F01562;
+	Fri, 11 Dec 2026 20:14:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797019743;
-	bh=lV6lWqrsJlFnvxiW8Xtbb9bYh7t542J9fgBptwKN1OA=;
+	s=k20260515; t=1797020074;
+	bh=kiU/8ycvM1OhF5A5DmJ721JZ2kcxHJcQ1I0eKPcEBlU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OGVzYy8+q+c+h/KXM2Rw+d6w0XU4gMEngPRRr+di7MjJ4vRW8zUivmyEUwnt+yM8m
-	 eMN412GHAF+GKcexro/MyEOih5VDLxRfrQT9iJ48bfGAwov5A4fgVeRHIFgX/RgzJm
-	 sYn5UUPBJcJC5rD/61i3XJGE37KcqR1w3OuDCjorOHU6cwQn5YO6MGK7TklFfu1u3i
-	 ZIpkufDfvwry413iUoaQHYJP5dQS2/SWX93qvOYHRE5AgG/0mwqIm5yZ6xiZGjE6qd
-	 fL2vt1y3wAhqQ9ROGoWPLNUJxVBYLVy/MxuYNTL/su1M04qGDr9VxvLdYT+VcdMu/V
-	 c6FqmTEfZNrgQ==
-Message-ID: <sashiko-outbox-264504@kernel.org>
+	b=DYAwAOCj3ZQ8Fs/QGCXYSn01kLBsywj2WeAW4paVvKjhtlud7kwBumdoaTqPgGROe
+	 p7ahRG9Jgj4Z6aHiCwt59dR51AUzHYKdGzHZE5hrStnHWZfy0iTmiS+A55VY9jy9VX
+	 +mo37cPBXI4tmZ7KNAid8euxMZC5jHE/35d95xonP55WSVZRm1WK1Vqb6iWdMO85pI
+	 Wo38zxh4D/0O0mGfNT0skfVaKw3EtcKKV87Shx+HfiZ4aR43mggYNMTMADwyXHXoF4
+	 un3j4RN3lvTZITEXWlVnJqmOksMGx/chVAD2ubYcsXStdPRvZ6Ohec4mOijW1EkawE
+	 M1tOsV4Jxr7qw==
+Message-ID: <sashiko-outbox-264507@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 64/65] selftests/dax: test cpuset interaction with
- private nodes
+Subject: Re: [PATCH v7 65/65] Documentation/mm: describe private memory
+ nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-64-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-65-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-64-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-65-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,126 +98,43 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 20:08:54 +0000
+Date: Fri, 11 Dec 2026 20:14:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] selftests/dax: wait_output() TOCTOU race misses final stage
-  output
-- [Low] selftests/dax: run_common_retype() hides diagnostics on check
-  failure
-- [Low] selftests/dax: private_rebind() lacks getppid() check after
-  PR_SET_PDEATHSIG
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] Documentation/mm: /proc/vmstat misclassified as per-node
+  statistic
 --
 
-commit 19aee57d5c635d14061a722919a5a2027343b38b
+commit 3ac8510bd66bf210eb22b0d5fa06f846dd1927c6
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-selftests/dax: test cpuset interaction with private nodes
+Documentation/mm: describe private memory nodes
 
-This commit adds cgroup-v2 cpuset and policy rebind selftests for private
-kmem nodes along with the kmem_private_rebind_tool helper.
+This commit adds Documentation/mm/numa_private_nodes.rst describing how
+to create, use, and manage private memory nodes, and updates the cgroup
+v1 and v2 cpuset guides to document private node behavior.
 
-> diff --git a/tools/testing/selftests/dax/kmem_private_rebind.sh b/tools/t=
-esting/selftests/dax/kmem_private_rebind.sh
-> new file mode 100755
-> index 0000000000000..5282ca0f8228e
-> --- /dev/null
-> +++ b/tools/testing/selftests/dax/kmem_private_rebind.sh
-
-[ ... ]
-
-> +wait_output()
-> +{
-> +	local pattern=3D$1 i
-> +
-> +	for ((i =3D 0; i < 100; i++)); do
-> +		grep -q "$pattern" "$OUT" && return 0
-> +		kill -0 "$CHILD" 2>/dev/null || break
-> +		sleep 0.1
-> +	done
-> +	return 1
-> +}
-
-[Severity: Medium]
-Can wait_output() miss the final stage line and return 1 even when the tool
-succeeded?
-
-On the last stage of private_rebind() and private_retype(),
-kmem_private_rebind_tool flushes its stage line and exits right away:
-
-shell                             tool
-report_stage()
-  kill -USR1 "$TARGET"
-  wait_output()
-    grep -q "$pattern" "$OUT"
-                                  printf("stage=3D...\n")
-                                  fflush(stdout)
-                                  exit(0)  (CHILD exits and is reaped)
-    kill -0 "$CHILD" || break
-    return 1  <-- misses final output
-
-Because wait_output() returns 1 without re-checking $OUT after breaking out
-of the loop (or after the final sleep), report_stage() reports "no answer
-from the tool" and fails the test.  Ending wait_output() with
-grep -q "$pattern" "$OUT" instead of return 1 closes the race.
-
-[ ... ]
-
-> +	kill -USR1 "$TARGET"
-> +	if wait "$CHILD"; then
-> +		line=3D$(tail -1 "$OUT")
-> +		ktap_print_msg "$line"
-> +		if grep -q 'ok=3D1$' <<<"$line"; then
-> +			ktap_test_pass "$name"
-> +		else
-> +			ktap_test_fail "$name"
-> +		fi
-> +	else
-> +		ktap_print_msg "tool failed or timed out"
-> +		ktap_test_fail "$name"
-> +	fi
-
-[Severity: Low]
-Will run_common_retype() hide the diagnostic line whenever a check fails?
-
-common_retype() prints its private/common/policy/ok counts and returns !ok,
-so an ok=3D0 failure exits with status 1.  Because wait "$CHILD" takes the
-else branch on any non-zero status, $OUT is never printed and the failure is
-reported as "tool failed or timed out", leaving the inner else unreachable.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/dax/kmem_private_rebind_tool.c b/too=
-ls/testing/selftests/dax/kmem_private_rebind_tool.c
+> diff --git a/Documentation/mm/numa_private_nodes.rst b/Documentation/mm/n=
+uma_private_nodes.rst
 > new file mode 100644
-> index 0000000000000..176720e2f732e
+> index 0000000000000..20718fcbfd417
 > --- /dev/null
-> +++ b/tools/testing/selftests/dax/kmem_private_rebind_tool.c
+> +++ b/Documentation/mm/numa_private_nodes.rst
 
 [ ... ]
 
-> +	if (shared) {
-> +		if (pipe(requests) || pipe(replies))
-> +			return 2;
-> +		child =3D fork();
-> +		if (child < 0)
-> +			return 2;
-> +		if (!child && prctl(PR_SET_PDEATHSIG, SIGKILL))
-> +			return 2;
+> +Other ``/proc/meminfo`` fields, such as ``AnonPages`` and the LRU sizes,=
+ count
+> +pages on every node, private memory included. So do per-node statistics,
+> +including ``nodeN/meminfo``, ``/proc/vmstat`` and ``memory.numa_stat``.
 
 [Severity: Low]
-Can the forked child in private_rebind() be orphaned and hang if the parent
-exits between fork() and prctl(PR_SET_PDEATHSIG, SIGKILL)?
-
-PR_SET_PDEATHSIG only fires if the parent exits after prctl().  If the
-parent dies in that window, the reparented child proceeds to sigwait() and
-blocks indefinitely while holding the shared private-node mapping, which can
-prevent device hot-unplug during cleanup if TARGET was not yet captured.
-
-Recording the parent PID before fork() and checking getppid() after prctl()
-closes the window.
+Should /proc/vmstat be listed as nodeN/vmstat here?  /proc/vmstat
+reports system-wide global counters (vmstat_start() in mm/vmstat.c),
+while the per-node sysfs counterpart is nodeN/vmstat
+(node_read_vmstat() in drivers/base/node.c).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D64
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D65
