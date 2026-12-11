@@ -1,93 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012629;
-	b=oQ6NS+93fnpIwKV8756cp5DdD4xq8dt1/Rd+QEdWSPNwvSUsBN4fB3Ol4RvmYtGAKBBR
-	 dBAKcdnQji4BrlpbVvTa4AT6KERNey1N6Ghh7pl0B+CTcnHcSkn7nU7s54aK7ikuklPdW
-	 +76Yik8lvCv7naq8yQSqzS6X09tSqBN17+7PPw6wOAq8NPjjjjMO7p/hMesVtRwe2B1Ed
-	 FwYAqoR/z0/Mxo7movBYMShWiJNacfjiscqujnzf+BIybYdjAQNGvSUwCeGuzpekNQ8Kk
-	 bWPmXDhqB4tglh7Zlg2dK6Zm/bnIQJmOTG/iH3ps2RV1aK5ClEAbAnQ4Fg34VYdGG9g==
+	t=1797013109;
+	b=R3sBXNPOSNDzr7oH1xPI/ybCFgJfoPdU6ESEgwXqxvJrr07WxmK++GD2xMcM+jubavr2
+	 /4hJZAnPcNCLrHjNYRInQ7WB1d+nU3yER3pSWzp04pSjyzgltx5BwBPuf6JG7JyItVl7+
+	 C7AJBogKWBUU0cRnqJVxT9rswDv4a8vJVcab+ivb5uZX/LlojGQp3lHpCVMSdUW4ghlxI
+	 pEH+xXbws0PKEqVuytSTx8iXrEtMaGxycFYQ2fiRuJsaEOhrH5azDU8o87VAD98p7aSE8
+	 u/tJNGwms2S40+OcAzxvnqz0nLHGtFiFewMsM2yrtDl8k6yzc4Q7VMQb0ar0FSREIuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012629;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=kIMFywqlXSlSSqaiLX+NQewNzvbJYbvbZ2zJ5FDuCQE=;
-	b=XgBo6T0zMwRxvt4KfwYcHtWDEzVabaWXe/EACfEptxKnhArZwtJiBoJUAIlOjp3QJ8pf
-	 +56KgFIWzNQD3F2X6FrNh4Wp1OwSYk86Etzt0BbjTtBr4NQiZ78WzPVaEMQ4hFgFljloc
-	 xhGh6bhluU5GCkjJvAZROM0tuWEvCuxdrETyYX24Cg67ioWKUaryKmFJQB/4AI/cYBzhE
-	 Za0PznQCKJFLxCKjDA8M4WCxZUW9fLLrQy4vyVJyLg0WPY1AC+cpr++ivw96qJAYu/6+A
-	 8U4vRGkKUMJacZ90CWE090t9/yjXttZD8cmDsvye0abtxDddJMkZwf54RbvHRHdruzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013109;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=VEwj9q5i4bIc0UHkxPuVF1fYWnx5z8Krbu8zdNTWQhw=;
+	b=2BlADqlIJbyparYh4+FAum+BwoxdEVMwMocm3/yZfXONHhqZso8abiIEewouN6VdfsSc
+	 Zz/XRhQO34zDaWBpdqr57fAX+MqFI8yS43wk+nV/Ltfja0loRk590TQ9Clo7zw7ClmZ6F
+	 28dHhhRhHOTMq2CuF7rY8rpfal7puxHocLZ3dUzwss4Xb7ibCp+h+k2SVVXmeZh/zMjA8
+	 h3rDZ+bEYmXtcZ/tyWIvJUTFVWzBlAzI+OtnL3K9UPCmM8YfdKxR0Njh+QZZyGVGTsi5K
+	 FLSq/NotYvvfjpbBnqDCCosT8ItJ+jKeoWGQJUqFkEso+tFz67JIwX34yc70uEkt2yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RaciLoEA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hw6PnwCr;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658B0606A330;
-	Fri, 11 Dec 2026 18:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B19606A32D
+	for <nvdimm@lists.linux.dev>; Fri, 11 Dec 2026 18:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9B19606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RaciLoEA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31721F01563;
-	Fri, 11 Dec 2026 18:10:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797012629;
-	bh=kIMFywqlXSlSSqaiLX+NQewNzvbJYbvbZ2zJ5FDuCQE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RaciLoEAeTFzecVbMU6bNEZOF9hI+juPurv5P7+wupjlTFSIVPmSBlKMzKmDgMEjX
-	 w6N1sqROeZiGMJUkgI8Dl5xcgZk/FIZzMzP+M+NchTKSwBwU6i31iC+OoTw8SkgyiM
-	 QELuwL21GRboj2aIu0BOIeuySIdusDqelLVpqGfMbLsFfTF9tu3YpBw5x+Jwi7n3Jc
-	 a4anBPl5XGc8lfoBeeRGsqlxhJYubvsD4X6hLPuBb7M0Iteh3TozIwi7UmbjlGxulT
-	 SAKmrKOv+2tLF6ELlZdYbPS8aoMMFZG/q35JWsj7OhBo0ybKgtNq+b8A9NPi77K2Gg
-	 HQlGbL/Y7/Ipg==
-Message-ID: <sashiko-outbox-264227@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 55/65] mm/vmscan: reclaim private nodes for memcg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
- Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
- Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
- Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
- Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
- Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
- Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
- Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
- Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
- Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
- Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
- Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
- Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
- Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
- Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
- Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
- =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
- Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
- Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
- Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
- Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
- Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
- Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-55-1be29f58c80f@gourry.net>
-References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-55-1be29f58c80f@gourry.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hw6PnwCr
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso561882a91.3
+        for <nvdimm@lists.linux.dev>; Fri, 11 Dec 2026 10:18:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797013107; x=1797617907; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VEwj9q5i4bIc0UHkxPuVF1fYWnx5z8Krbu8zdNTWQhw=;
+        b=hw6PnwCrh+Guwe3pK70Cyccu0e3+2WnhYlwr15mugZbjh2KGljKJk+lwN0Jrn53+ao
+         NdgtWPqorhpWQyr2h2JVgk6imPaDJjXbc28HhSnsappp1z+eOaDZLYDQ4HIvKYdaOUmN
+         4op5pz2366gVy9qPjh6UMA7NzJ6e6hJMtdapZQGBJ5mvPl8ttcxQUqIXcqs8iitqiy9U
+         pZTA2yt7Mzg8pimtW2jQKQHw7wQU9Qp3VObaLE6/yi4eeC69S8gwot+wkGbHhUzMkBOE
+         DDXifRdLQalDk4pI4RmHlJnwOQFxDeg6sL/oHB5vLwYftZK8PXTsKtutM0ba5+QDWoJf
+         LT1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797013107; x=1797617907;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VEwj9q5i4bIc0UHkxPuVF1fYWnx5z8Krbu8zdNTWQhw=;
+        b=I9MqRCq5uZT1jF1PKg1Jzc233/Ub3eIdQ3ZqC11zqV/EeHBO0js30a5TrLjcGo8Os2
+         MTacpL+P961c/e3P7zvT5oFviWsO18P3qjAJAwkWk59kty7cOHbijaTOQDKfXKt/F5Mk
+         0zhN1IZ8laM5IEJv3OMPVPL+O3ijyHXGYFbqcCUcLxGkKUtThe3vji1qMaNKpsvQK1UE
+         QxkJjaZeiexq6/iYOiOGRbrDAjue/c4kksuAgSFQB8aThyTRF8mcSnEn/0sbpdx2GPs9
+         9ZCoEpHpR9/hNhR4NlKMrSA+Da+B6t5S2Kf+V38heSWCwWTABZOFLzgZfGj+xzbHyxYI
+         JBTQ==
+X-Forwarded-Encrypted: i=1; AL+hErFjbcVCxeXbMzApsC1JppGqCpsALrIEArrxZX9tCW0JZvMMp2REHhEVRJWep7QRv1v83TsnAG8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHIJTHHejhbATWk2FSLHsySFsjnHjEGy1G+isVfb8J8pNEw82JA
+	RfI+In0YCYc85FM8jdUp1TPSkyIknvzGO4z0ZV+UwSd24AGM+vI1RSXp38VS+Y/UPMk=
+X-Gm-Gg: AZFdTZcEn+RAsHUrCjd1TNHdztPMtHcR7La/4iX7sxE3bSaBjq935fNo5cdSi5J/8OV
+	lKlnnVAOY1BcZARPM2bGUcNBODdTW7Kkk6EOT4Y+hJplTojLJ3BM7KGI1oIA03TqUKQjFTzG6Tu
+	TW1qGPDTU9Sp6mPqyQaBa3I6dENJBqvJxZ8fr25RcqEqRrLDBRarmYfABm9d4ewmkTln/JhVfzL
+	/SFPjORvhQwKAlqoaRnWQQLxZN2ciAjp6EEPMtCetENq95/z7C4bIEVGkozxYXpVZB/xwfGobOf
+	6hiH37zrYHisdLnaK33hOKWFHHR55d3Y6xZZvVvgeTF/6AT1P2tR7I+7dCC7Yhn2t+KaGZLh/tw
+	PO11uGVQG+HCAy168wpAnoUUByZdgTls4np1/CsxX+XE8uV5CFHwEcvQZut/lO+dYbBW/nkriXS
+	0PZzwWlxVSIeN43Ic98mB9o5VH2/0yNS7fqhDNtCqy2zBQZotqRRXpctYOOoCkO/p6SfHmEAlT4
+	nEOE3a2xnsZ3CBHcT6PKyQz/VCjDfRoGU/a0Lkzu50mq0DzZzmK66I4Rk2wqSa357mLgoL5Dsce
+	lYmibatIPZIMlpYh0aOqeNbY1b1j97lZ9dV89nSU9olDq/sAYeLqO5jitsy2lSlBteA3PO+SWCt
+	a2PO4ts/7bjQ4jehxnQe6on9QeGZ0m0wJv4O4j5shVtXEML1p
+X-Received: by 2002:a17:90b:2d07:b0:3b0:a9de:9884 with SMTP id 98e67ed59e1d1-3b8ba834a49mr3024328a91.40.1797013107081;
+        Fri, 11 Dec 2026 10:18:27 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3ba213sm2983203a91.2.2026.12.11.10.18.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 10:18:26 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
+ kernel-tls-handshake@lists.linux.dev, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+ Donald Hunter <donald.hunter@gmail.com>
+In-Reply-To: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
+References: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
+Subject: Re: [PATCH v6 00/21] drbd: DRBD 9 rework
+Message-Id: <179701310545.224513.4553994912975101578.b4-ty@b4>
+Date: Fri, 11 Dec 2026 11:18:25 -0700
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -97,87 +109,73 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 18:10:23 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.15.2
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: full-struct copy in build_reclaim_zonelist() risks torn
-  reads and latency
-- [Medium] mm: non-atomic full-struct zonelist copy in
-  build_reclaim_zonelist()
---
 
-commit 88966c0b1734a2efe3ddb89be141b3ec2ec01161
-Author: Gregory Price (Meta) <gourry@gourry.net>
+On Fri, 11 Dec 2026 18:51:25 +0100, Christoph Böhmwalder wrote:
+> As discussed in [0], this is the DRBD 9 rework series, for
+> for-7.x/drbd and linux-next, and later the block tree.
+> 
+> The in-tree driver is DRBD 8.4. Development has continued out of tree
+> as DRBD 9 [1] for more than ten years, and the two have diverged a long
+> way. This series brings the in-tree driver up to DRBD 9: multi-peer
+> replication, a transport abstraction with a TCP transport, the new
+> state machine and meta-data format, and an optional DRBD 8.4
+> compatibility layer. The patches are grouped by topic. Some of them are
+> large, because they replace most of a file.
+> 
+> [...]
 
-mm/vmscan: reclaim private nodes for memcg
+Applied, thanks!
 
-This commit adds a per-node ZONELIST_RECLAIM zonelist built from
-N_MEMORY_RECLAIM and switches memcg reclaim in
-try_to_free_mem_cgroup_pages() to walk it so reclaim-capable private
-nodes are included.
+[01/21] drbd: mark as BROKEN during DRBD 9 rework
+        commit: 894be69a45c91af298f126c713b9f61ba8ef3505
+[02/21] drbd: extend wire protocol definitions for DRBD 9
+        commit: 35ebcc2cdce61b940fb54a178f055fbdfe79a174
+[03/21] drbd: introduce DRBD 9 on-disk metadata format
+        commit: 6a6d50ffb66833017ba5cf7daad2977b7bb6841a
+[04/21] drbd: add transport layer abstraction
+        commit: b45a1a6de49aad806dbf91d81f74e89e13677dc1
+[05/21] drbd: add TCP transport implementation
+        commit: 51f6f616c5e0815adaf80949d063c9c62e63b984
+[06/21] net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
+        commit: a2a3e16f2b4298d2b33aa4ca64e30e3be84d82ca
+[07/21] drbd: add DAX/PMEM support for metadata access
+        commit: 4a24085dd66565ebdf65887cfb7e2486630eed4a
+[08/21] drbd: add optional compatibility layer for DRBD 8.4
+        commit: 1004a2b661ad003fadcae1578c3ecd988369043b
+[09/21] drbd: add application/resync IO synchronization documentation
+        commit: 3bca0312a83ba03c85b0a6e723d9a15047008be7
+[10/21] drbd: rework sender for DRBD 9 multi-peer
+        commit: 4412307386aeae6fdcc2f8246bad8021e9039a58
+[11/21] drbd: replace per-device state model with multi-peer data structures
+        commit: cd4fd315fbfa1b3918ab6e8aa4573a1cec9d646a
+[12/21] drbd: rewrite state machine for DRBD 9 multi-peer clusters
+        commit: 398e6c7c2c0ef7cd3a0afe3400ff43ceeb35e287
+[13/21] drbd: rework activity log and bitmap for multi-peer replication
+        commit: 466cdf600e8f687250cf0f0839839fa59f4528a3
+[14/21] drbd: rework request processing for DRBD 9 multi-peer IO
+        commit: 84026f05c0515223f161d20891e8a655e3f223f4
+[15/21] drbd: rework module core for DRBD 9 transport and multi-peer
+        commit: 0375d719bbc305ec56da236a3673dc6719f1b0a0
+[16/21] drbd: rework receiver for DRBD 9 transport and multi-peer protocol
+        commit: 51f1a95480b8f08c0f887bf02cef4a4be9d786cc
+[17/21] drbd: rework the netlink core for DRBD 9
+        commit: 4e54202c982ab38e927d14a2592dff07d364a2c8
+[18/21] drbd: serve the "drbd" genl family at version 1 for existing userspace
+        commit: d4a205c7379a7da8af6571c5f62a5b6b6e7bbf0b
+[19/21] drbd: add the "drbd2" genl family
+        commit: 1af33f80c430fa50587dc9bd885a5f8ac49bfea2
+[20/21] drbd: update monitoring interfaces for multi-peer topology
+        commit: b973b4ece519a2754767d53ffbb288dd1ac30fbc
+[21/21] drbd: remove BROKEN for DRBD
+        commit: 28528f9c58dca69b99afa308e9e0f5b64693d7a2
 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index a092b719bb705..1db222367a413 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
+Best regards,
+-- 
+Jens Axboe
 
-[ ... ]
 
-> @@ -6093,6 +6097,24 @@ static void update_policy_zone(pg_data_t *pgdat)
->  	}
->  }
-> =20
-> +static void build_reclaim_zonelist(pg_data_t *pgdat)
-> +{
-> +	struct zonelist *lists =3D pgdat->node_zonelists;
-> +
-> +	/*
-> +	 * Preserve the exact fallback order when the candidates match: a second
-> +	 * build reads the node_load penalties the fallback build just added.
-> +	 */
-> +	if (nodes_equal(node_states[N_MEMORY_RECLAIM],
-> +			node_states[N_MEMORY_COMMON])) {
-> +		lists[ZONELIST_RECLAIM] =3D lists[ZONELIST_FALLBACK];
-> +		return;
-> +	}
 
-[Severity: Medium]
-Can this whole-struct assignment to lists[ZONELIST_RECLAIM] tear
-zoneref->zone pointers for concurrent memcg reclaimers?
-
-During memory hotplug, online_pages() -> __build_all_zonelists() rebuilds
-zonelists in place under write_seqlock_irqsave(&zonelist_update_seq, ...)
-without stop_machine().  Concurrently, try_to_free_mem_cgroup_pages()
-walks ZONELIST_RECLAIM via shrink_zones() without zonelist_update_seq.
-
-The compiler lowers the struct assignment to memcpy() over
-sizeof(struct zonelist) bytes, which does not guarantee atomic pointer
-stores (for example, x86_64 __memcpy uses rep movsb under
-X86_FEATURE_FSRM).  A concurrent reader can observe a torn zone pointer:
-
-CPU0                                CPU1
-online_pages()
-  __build_all_zonelists()
-    write_seqlock_irqsave(...)
-    build_reclaim_zonelist()
-      memcpy(&lists[ZONELIST_RECLAIM],
-             &lists[ZONELIST_FALLBACK],
-             sizeof(struct zonelist))
-                                    try_to_free_mem_cgroup_pages()
-                                      shrink_zones()
-                                        zonelist_zone(z)  <-- torn zone *
-                                        zone->zone_pgdat  <-- page fault
-
-In addition, copying the full struct zonelist (up to ~80 KiB per node
-with CONFIG_NODES_SHIFT=3D10) copies unused entries past the NULL sentinel
-for every possible node with interrupts disabled, extending IRQ-off
-latency and allocator stalls on zonelist_update_seq.
-
-Copying only the populated entries up to and including the NULL sentinel
-using WRITE_ONCE() on zoneref->zone would avoid both the torn reads and
-the unused tail copy.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D55
