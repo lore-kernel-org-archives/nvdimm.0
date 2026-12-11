@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007045;
-	b=gcGszDqNOP+SCy41Ky2uH4gaFsmHbn4SXA/SlwWi8XnZMDdyNUP+6F0/lB+ymrm17kKX
-	 a8+VZqqGeol1EQ+9Myp7ujUN6E/xVqogXzAn0snATPr+5WBhHx0wfsdO2SkhbRjOjDhJe
-	 zdlyO5ajhOwz7VvCsBrUu/fqJAl34plFqSTQBMBM+rak+pX7nvXOAS1LM3h/XXeBHUZlk
-	 9/jEGZ7G6GnWMzDmBAlA1J3OQLiAQV8CUyMoCIPFeEOIxqdBWJA0VvCl/HDOJf0vnI7eJ
-	 km+egYoNQZR05dOElezZuffBlF9j4X1BV7MQjfeW4Syue9hzOpbK1SS5fUS0gKifUtQ==
+	t=1797008079;
+	b=0yF0MVIQaY6BBOWTW5fHB0PbI9ULeuZjdvRVkOkKLWDytxm3ksljePVzoCkrnmQXYItd
+	 3pVb0qRtrfm1XwV8WZR3A7Ph76xoCOtoLtouEwS7q/2hXLQi78wUt4+mgnKo9MHnWPuCD
+	 PlrUYGrPFklloxk52hVbElA8Yd3UZa5G4BVNbRb2t/kn7bz+hHCZrP4E519tLyuo8/WtB
+	 JKvW2w2imB7fe9zXSMeR31yIzTskewY5g+Zq5FS7RSfHMOmYy7w70rF+N+YMym+4fn22/
+	 NZESRn1dfyc2xzP8F3lFg9GHnY4FI8ZhFWiIFjXJJJ0ixrtIUA3BDegS4ufQpDn72rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008079;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ye8zg4NmUCj8pAi13RyZ7S1Y5J5Q0tGo6p6KKdgoTjQ=;
-	b=vweGqt+jjVcZXcrH8rwhdXOIQ0IsLWLIueu4VmoeguBkx/H3iXoOwxSJPF4mJ9rXDnz+
-	 ZmCwIWIII3QfSoh1m8qKYezRRMQgByntyJhzsDZImiLXnkkTxlKpRsVPkfUemqYTKhKY9
-	 W6qBINmw+CVasTkHnuvWhjhoZjU3P+DrgJUV3V1xtArbbRsNrqiMBNxqiGRS5YP1Pp4Cu
-	 gg1OhMP4V612ce9B+DDROWKq87gGG1HeH5BRFNZx7sa6loKfIOtSb1LXixrVwifaS6V24
-	 +ey5hxCH5yeaKZxop8S2XL1/7HmgnJGcKNj5ukXTq0sz0fHp2XkwyC2h3W9mfKjh5qg==
+	bh=R6hhYE3eYP7drLsEo93njebR+fSehGcUXouRrw36seU=;
+	b=yrYo+eDXD316TnTVhabG8KNNUIIaHw882uRJAnZRW10mHRKXjjo9zCkKRxYAA4n1ugws
+	 pO54maQ0+/wmjcAUFjzaTXtcMoz60TlnRV8njGaSPvOSOOBKDPUjYssw+mkyWuUF8kTDe
+	 jl/fgoIQK04ay1Il9/ZGZk4l58FpkY10MZWMcTkSvEpRA8RO/AdsZ+mCgZYkXV95tjBPX
+	 hnhip3iCja5jdOt3DJay7UMy3LO5W5BO6wgpgnK3we3/wZSyTL3OLK9xfOvsBfuhLqqHC
+	 XWV2qrFH71h2LLYnZYp6l0tFwt+s9gKIxesouGcSrHVL8RYslmYasSUwnu3Fo98tfhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9YJ0znX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhfgOCJl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1200606A31A;
-	Fri, 11 Dec 2026 16:37:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2319606A331;
+	Fri, 11 Dec 2026 16:54:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9YJ0znX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FA671F01562;
-	Fri, 11 Dec 2026 16:37:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhfgOCJl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A2D1F01562;
+	Fri, 11 Dec 2026 16:54:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007044;
-	bh=ye8zg4NmUCj8pAi13RyZ7S1Y5J5Q0tGo6p6KKdgoTjQ=;
+	s=k20260515; t=1797008079;
+	bh=R6hhYE3eYP7drLsEo93njebR+fSehGcUXouRrw36seU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d9YJ0znXfD1zMPKNMHY5ta80ViiNd6VQ5HlUsQBdO3/hp/TtkWCQ9VRdxpLFEzor1
-	 x+531MG0YQP20GWEBpSvVGCRZJpa3j/4RcqllFb3xdzEZ/TycPl/e+KVpXI/0Kw08n
-	 0jvFozrHeI6Y+QNpSbNLw2DXInOXus5ouPgCbp+Yo8Wio95HdLsDssls+Vl/kKvgci
-	 VOtK0zLAoDZyPB7pCgdBxpOvOVBL/2xnar9ALOAJf3bvbB0aaa8ntYmgTNPu/yw/2E
-	 G0o7e40tKHwBjpLnlNPSROKubhZS19v0TvM0fmlb+dVxF6ro2ZpN8LUFBbEobuJhdr
-	 VmQ8vU67kqP1Q==
-Message-ID: <sashiko-outbox-263978@kernel.org>
+	b=HhfgOCJloqwamfviJH3RvF8At9xF9OWHwnoTejoSZ6wYbIuUpI48B3c7rOYmgh2cg
+	 WuLX4DuY0MeNLFAl503urPd0QcBHr04d8ZgDdNcA6p1jMwPEC5sErwj3htJvGtYuRu
+	 wxOsXuyPZi6+llqGN/GJGShCs+w0CypKUedZLuOXN6WPnH1cnvvfkxeehuBTzm1arj
+	 q6SVbYC0hKFNZ0RgPUt5L8DlxfuyJT6pf4dM6HUEvF60u4yPfWfIF8YLes+xysHDwr
+	 oUzrDaqqvbXfD6KZLHEReG7JLjPSgZDQc08e5dRvxL+aMPB2zvcz61E4wozUySh2Zh
+	 zATt3LTaOD5yg==
+Message-ID: <sashiko-outbox-264019@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 47/65] mm/compaction: restrict compaction to
- N_MEMORY_COMPACTION
+Subject: Re: [PATCH v7 49/65] mm/vmscan: keep kswapd's MGLRU OOM kill on
+ common nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-47-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-49-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-47-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-49-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,69 +98,55 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:37:15 +0000
+Date: Fri, 11 Dec 2026 16:54:35 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/compaction: race in compact_store() causes spurious
-  -EOPNOTSUPP
+- [Low] mm/vmscan: dead per-memcg reclaimability scan in
+  lru_gen_age_node()
 --
 
-commit eaf1b168eaec7298691eac5a0acdbd9f3ec630da
+commit 9dedcabb0f4a7a793181bbf4c55fcb5cbe9c0072
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/compaction: restrict compaction to N_MEMORY_COMPACTION
+mm/vmscan: keep kswapd's MGLRU OOM kill on common nodes
 
-This commit updates compaction paths (compact_nodes(), proactive
-compaction, kcompactd startup, and nodeN/compact) to check
-N_MEMORY_COMPACTION instead of N_MEMORY_COMMON or N_MEMORY_PRIVATE.
+This patch restricts kswapd's MGLRU min_ttl OOM kill in
+lru_gen_age_node() to nodes in N_MEMORY_COMMON so private memory nodes do
+not trigger global OOM kills.
 
-> diff --git a/mm/compaction.c b/mm/compaction.c
-> index d59e9aa831ee1..5bd2cc67555e7 100644
-> --- a/mm/compaction.c
-> +++ b/mm/compaction.c
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 16e09b04e34f5..86c9589fa08f4 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -4578,8 +4578,13 @@ static void lru_gen_age_node(struct pglist_data *p=
+gdat, struct scan_control *sc)
+>  	 * The main goal is to OOM kill if every generation from all memcgs is
+>  	 * younger than min_ttl. However, another possibility is all memcgs are
+>  	 * either too small or below min.
+> +	 *
+> +	 * The kill is global: the victim need not have any memory on this node.
+> +	 * A private node is a fixed pool whose exhaustion fails its own
+> +	 * allocations instead, so only a common node may OOM kill here.
+>  	 */
+> -	if (!reclaimable && mutex_trylock(&oom_lock)) {
+> +	if (!reclaimable && node_state(pgdat->node_id, N_MEMORY_COMMON) &&
+> +	    mutex_trylock(&oom_lock)) {
 
-[ ... ]
+[Severity: Low]
+Should the N_MEMORY_COMMON check also be folded into the initialization of
+reclaimable before the mem_cgroup_iter() loop?
 
-> @@ -3028,7 +3028,8 @@ static ssize_t compact_store(struct device *dev,
->  	int nid =3D dev->id;
-> =20
->  	if (nid >=3D 0 && nid < nr_node_ids && node_online(nid)) {
-> -		if (node_state(nid, N_MEMORY_PRIVATE))
-> +		if (node_state(nid, N_MEMORY) &&
-> +		    !node_state(nid, N_MEMORY_COMPACTION))
->  			return -EOPNOTSUPP;
-> =20
->  		/* Flush pending updates to the LRU lists */
+Right now reclaimable starts as !min_ttl, so on a private node with
+min_ttl_ms set, the loop still calls lruvec_is_reclaimable() on every
+memcg while reclaimable stays false, only to discard the result here.
 
-[Severity: Medium]
-Can this two-bitmap check race with memory hotplug and return a spurious
--EOPNOTSUPP for a common memory node or a compaction-enabled private node?
-
-compact_store() runs without mem_hotplug_lock, while
-node_set_memory_state() sets N_MEMORY before N_MEMORY_COMPACTION in
-preemptible context:
-
-CPU0                              CPU1
-online_pages()
-  node_set_memory_state()
-    node_set_state(..., N_MEMORY)
-                                  compact_store()
-                                    node_state(..., N_MEMORY) -> true
-                                    node_state(..., N_MEMORY_COMPACTION)
-                                      -> false
-                                    return -EOPNOTSUPP  <-- spurious
-    node_set_state(...,
-      N_MEMORY_COMPACTION)
-
-The same transient window occurs during offline_pages(), where
-node_clear_memory_state() clears N_MEMORY_COMPACTION before N_MEMORY.
-
-Taking get_online_mems() in compact_store() would ABBA deadlock with
-try_remove_memory() -> try_offline_node() -> compaction_unregister_node(),
-so checking a single consistently updated state such as
-NODE_DATA(nid)->memory_features would avoid the race.
+lruvec_is_reclaimable() has no side effects and walks memcg swap margins
+and lrugen->nr_pages via lruvec_evictable_size() -> lruvec_gen_size() on
+each balance_pgdat() priority pass.  Initializing reclaimable =3D !min_ttl =
+||
+!node_state(pgdat->node_id, N_MEMORY_COMMON) skips those dead scans.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D47
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D49
