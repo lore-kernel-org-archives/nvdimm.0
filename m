@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999209;
-	b=HQvCZwSSouxYMt1UBvghni92FOCVWi7Zo0eDqkpqygDs6MfOxO2yC0ZwVU5RsgBgKVIb
-	 YVKzada3vrHtKI4C2i0NjXdTvYKm8WBGzG4Xd4KGICMGenZR/V7AkrKe5FB3o7gL00m4V
-	 0hhax0F++a7JLEXBhPUfRYn8YJdw8Dovs1r7/xjAl6XL35n87dbq+8/GO1M0XxO6X+8Zp
-	 xwO0NoIva9CGOfGfbZNQgug/6j1NujkLkGEFXJCDwITAhGDJxZHj1RRGEBNtWApxV9iRn
-	 I4Gro3mnFUh7jBiH/giPQd/jRJ+t2HfxZUxfQ60gTlXKds5jzl2Gg5U8ftKTlnRk4iA==
+	t=1797000040;
+	b=WfzyTHAb62vG5yFYiGnVVTjk9KoL3BsZULiZ3FTS2+YDEiHTu+6iMh+7OJqthtpM0dHl
+	 +DPxbtzB/ta1KzUM2TDXxsxjC3JfI2xkZQVICypM2JHLU9LqWSmyEjx/z0mWaAY5jPQ4T
+	 mGcMi4l3gNIiljFKL7rjAPP+c1yH603rs1Wjs0tBBQbFBR5Nyc2z1OQCubmhmKiBWeuwQ
+	 kDeBd1hExq67FHhYYlicutiIkRnKdUfOQkSB8JbUTQOZGlIqMIaWhfVCEfZQpT5ZSnixs
+	 2yg0DgEu0CpUz/KyWeX6Wg6IOwJQV0WXZsyGysskHgUn43pkwq6v3Utk/Om0VjUoA1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000040;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=T1IJAh0t4vRLVobn+egS6Toymd0/16Sf8byv8a1UeDo=;
-	b=DQA40suAbptO1YSyDUE73tb47MA0pllFsiSOVXN3Swti/Hg4DuGp6rcoHN+TewLYaDOC
-	 i1EwTTZQ34DJdTPXDaH8w3mQjz7fxDy6U1+KVBQA0nxbjqJxCL7BQzAu3sy86tz5gYO26
-	 wxJp0LoIztRTBRochZ0vVS8txamVoCE6hQcHD2xsVJyzjSXCbBal6B5pKfI2zj85urAvo
-	 8NhaTz8Fxf7W7N1aa45yk9ft9sDFpUx1mE0u3+u+d6/t2dZw1rD3nCnDSRqEwrz7zYo51
-	 7haWyc6yEi2rGemZ42perXMwL7NGO8eWT0z/5t+Cl6zqMqunJyMuyaXbNZbPr5mbKEQ==
+	bh=M/0A8Pn0g3TgVszhJ8fh6tkkN9U6vmhAcpAAWHh2BqE=;
+	b=MuXR6YSLoGDJ7aByfDTZSzxLxAb4MIrz6j0lX9jkC545jaCqcqI2f5gvmVXtMJhMy2c1
+	 9WftG7hTSMRsR+MuAOA1dedpVfq2D+ss1Ww/8rJZ8DHGRds+3plZcVxCfP9zaGKTelwOg
+	 D3gB99fjY/8aHLm4JNOux+0ibRQAotcCFaCysKwA+Cqy4EvQipeMXOiX3v654Pmq0PEps
+	 u/pVeWlCW5w8wEMvs5KKnSqSqsJSunbU38Y03isl3Bueg+JGbCZoPq5N59tNdIXIwW2gd
+	 VRVulRxgn2h+etHRkGXkR8caNgORwlzVGzr0pc6iNha/+aXiR2wDUKykkcetZJunpFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtDf0jWQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltAsLaDs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484B8606A31A;
-	Fri, 11 Dec 2026 14:26:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874C1606A32F;
+	Fri, 11 Dec 2026 14:40:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtDf0jWQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6706E1F01564;
-	Fri, 11 Dec 2026 14:26:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltAsLaDs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B19F1F01562;
+	Fri, 11 Dec 2026 14:40:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796999208;
-	bh=T1IJAh0t4vRLVobn+egS6Toymd0/16Sf8byv8a1UeDo=;
+	s=k20260515; t=1797000040;
+	bh=M/0A8Pn0g3TgVszhJ8fh6tkkN9U6vmhAcpAAWHh2BqE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QtDf0jWQmlqP4A8pj6o5IAtylJH5eirHSuTe32NaiunWlPnwDsGIHKocJ8EEn+nOW
-	 M4hlrD+esCBcaSW+EFHUtOC2VrM/ntmoAaHDgarUIxH9FM0JgFoHgkGiUxds9N5NHf
-	 6kPcBFgGkbgd1rQ4iN92b2tqseA/WLjpFdG14iMepsqqKB3WenkYJo4Ew+517+5j+W
-	 Cd3piovLAwdlfsh7rn8H9kmLW9ymUgxtuw113XyBoW/R7Dz/OMNUtA2xwTAItXrl4j
-	 SgPWvYsnujKeekG9EmeKy+00OhSKx0PYul3rtykFuP2CT0mhPnPLN2aGxPoE4DW44N
-	 RtnGzoe88O3yA==
-Message-ID: <sashiko-outbox-263676@kernel.org>
+	b=ltAsLaDsvTXzBDX9F+wn6jxkBg/KC0toyjC4QSsHPCVHaNAMox4SH/Z18KeOCNMiu
+	 sn/F2WtL/K81AECoShsyo/x+xxTKXq40IRX9Ou2vjUf9UJkFF8ncVRr49zbYgp3dcn
+	 93szc02mZtfPrhEgU8r3In33yh4brltwGXx65h9mVkWmxqUydS7TGBwWoggWIU/vyq
+	 KtCEMvDWn3tlRvrDi0OG5LuO4AokAv9/ys+scS1H9rdj7p9uhb56erKin3cBWji1Iw
+	 UgLKE5VqPsKxZkryuM9fApBZX2e2JA/G/by5SIYMeMHvIahmrdFqZLPCjcmzAwIS3P
+	 3A3h0VpW2JwLQ==
+Message-ID: <sashiko-outbox-263712@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 38/65] mm/page_alloc: keep private memory out of
- reclaim reserves
+Subject: Re: [PATCH v7 39/65] mm/page_alloc: refuse contiguous allocation
+ from private memory
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-38-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-39-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-38-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-39-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,57 +98,73 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:26:43 +0000
+Date: Fri, 11 Dec 2026 14:40:34 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm: __setup_per_zone_wmarks() skips tracepoint on private-node
-  early continue
+- [Medium] mm: TOCTOU race in alloc_contig_frozen_range_noprof()
+  N_MEMORY_PRIVATE check
 --
 
-commit d184b7bd7f10f08b580e8a6cf7de1f006909050b
+commit 6244c818c4c023c649e405e51d36f507aa9d800f
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/page_alloc: keep private memory out of reclaim reserves
+mm/page_alloc: refuse contiguous allocation from private memory
 
-This commit excludes private memory nodes from the global reserve total
-and lowmem watermark denominator, and zeros watermarks for zones on
-private nodes.
+This commit rejects contiguous range allocations on N_MEMORY_PRIVATE nodes
+with -EPERM in alloc_contig_frozen_range_noprof() and documents the error.
 
 > diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index a94a619a237e8..b7ab5bb7591d0 100644
+> index b7ab5bb7591d0..c6dea4756ac60 100644
 > --- a/mm/page_alloc.c
 > +++ b/mm/page_alloc.c
 
 [ ... ]
 
-> @@ -6715,6 +6722,16 @@ static void __setup_per_zone_wmarks(void)
->  		u64 tmp;
+> @@ -7410,6 +7411,9 @@ int alloc_contig_frozen_range_noprof(unsigned long =
+start, unsigned long end,
+>  	if (WARN_ON_ONCE((gfp_mask & __GFP_COMP) && order > MAX_FOLIO_ORDER))
+>  		return -EINVAL;
 > =20
->  		spin_lock_irqsave(&zone->lock, flags);
-> +		/* No kswapd runs for a private node to restore watermarks. */
-> +		if (node_state(zone_to_nid(zone), N_MEMORY_PRIVATE)) {
-> +			zone->_watermark[WMARK_MIN] =3D 0;
-> +			zone->_watermark[WMARK_LOW] =3D 0;
-> +			zone->_watermark[WMARK_HIGH] =3D 0;
-> +			zone->_watermark[WMARK_PROMO] =3D 0;
-> +			zone->watermark_boost =3D 0;
-> +			spin_unlock_irqrestore(&zone->lock, flags);
-> +			continue;
-> +		}
+> +	if (node_state(zone_to_nid(cc.zone), N_MEMORY_PRIVATE))
+> +		return -EPERM;
+> +
+>  	gfp_mask =3D current_gfp_context(gfp_mask);
+>  	if (__alloc_contig_verify_gfp_mask(gfp_mask, (gfp_t *)&cc.gfp_mask))
+>  		return -EINVAL;
 
-[Severity: Low]
-Should this early continue still emit trace_mm_setup_per_zone_wmarks(zone)
-before unlocking zone->lock?
+[Severity: Medium]
+Can this N_MEMORY_PRIVATE check race with a concurrent hotplug retype of the
+node to private memory before start_isolate_page_range() runs?
 
-When a private node transitions from memoryless to populated, its
-watermarks are overwritten from non-zero values to 0 without firing the
-tracepoint.  Tracers subscribed to kmem:mm_setup_per_zone_wmarks miss the
-update and keep stale values, unlike setup_per_zone_lowmem_reserve().
+The check runs without mem_hotplug_lock, zone->lock, or pageblock isolation,
+so a caller such as alloc_contig_frozen_pages_noprof() can pass it while the
+node is still common and then resume after the node is re-onlined as privat=
+e:
 
-Sharing the tracepoint and spin_unlock_irqrestore() tail with an if/else
-would emit the update and avoid duplicating the unlock.
+CPU0                                 CPU1
+alloc_contig_frozen_pages_noprof()
+  alloc_contig_frozen_range_noprof()
+    node_state(..., N_MEMORY_PRIVATE)
+      -> false
+                                     offline_pages()
+                                     ... (re-add as private)
+                                     online_pages()
+                                       node_set_memory_state(...)
+                                       undo_isolate_page_range()
+    start_isolate_page_range()       <-- isolates private-node range
+    isolate_freepages_range()        <-- allocates private pages
+
+Neither start_isolate_page_range() nor set_migratetype_isolate() checks
+N_MEMORY_PRIVATE, and alloc_contig_frozen_pages_noprof() returns the pages
+without rechecking check_retry_zonelist().  This runs reclaim on the private
+node and hands private pages to common callers such as gigantic hugetlb.
+
+Re-checking node_state(zone_to_nid(cc.zone), N_MEMORY_PRIVATE) right after
+start_isolate_page_range() succeeds and jumping to done with -EPERM would
+close this window without taking mem_hotplug_lock, since isolation acquires
+zone->lock (pairing with undo_isolate_page_range()) and blocks offlining.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D38
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D39
