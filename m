@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984216;
-	b=I5a+BEBqcDuAFAQrh9kydIRJRhbjajVgN5cbJHajsKEThcOCSqaZbdRglXPmpobjtWnb
-	 X5tfSCxwkPcLd2LtZMODWS4Cn2SVNH3nnczYdynurupr+ed+VRQurgmU5x/Vczdw+FPhs
-	 iMnDGqUBN6NycQXBNYHP3U25hoS/R0IntzR2si1COmoF0u5qTZ0hwURZ8agr+7EyLwVyZ
-	 WyyviK6GMijOCR/xOm53DYEP3NGNae6e/58o/MvKVCfsnAoBhqWZO95iBM0E5BWuiqSfl
-	 u0SLb+YR0nPdNW6VqaLU7evlKwVFj4MLFGwKfh1uzJh7G3d2enQlaV66vEX2BunZ0rw==
+	t=1796985528;
+	b=XdDPGVS6etgSocG+Ps0PgkuxwchZdsn4DeHDWr462X7silMuo06UiuOXIHofWNJt3nCq
+	 L87bwPnh4ZyMueUtpyBly+69GL/VBpNyeWKAi/akX1BbivqkryX7wbv+l4coYNubsfJLW
+	 wtKZwWAyujRLEgkemgWsQuqcx2FwwWzJ26Sfq0gjxsgpO+d87IEfJ+BC1aeEvzyAmC/1F
+	 pjKnxHtbQia5SSr5p9XxYd3MiayNM6BddSrt6MKlyD4aN2b1s2qq6KdXPjYSwirAbTAbJ
+	 T5s+SLihygGqcg0sIgEZ9ROc//qrIpoL3S5FvTJ8R6BHtyjKxkgJN+ILPhtPeErwHAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985528;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cuXMKG/2F5wtRsw+zm3V7NOuLYIeHNNH0T+2CiLRuKg=;
-	b=HJ2kpSM8CnA7f0vJxiWisg8jZHn1VkHzOPsg5QPuUflAITBmvuIXpyaoiOLK8Nn7oMDV
-	 W0m8rBnp/qCfc8lYjd60AYJOFBfpAXP3q5CfT0XN3I41lW2BhHNtfk19YWHCDcbOm7R2z
-	 qA3w/DWfiRRBahrC2fvBKu+qq3twRVLjuKnd9iry2KAJuWnS3nWwEBZtFc46crgFK+hTR
-	 nAKE7OTh8m/o5/lwGMJvoDp4xPqEQZpKrIZ3eHd6jTyAtq/zwTtIs3ynUX11MTm0u/qgE
-	 xF6emH9pvbD9b7XvUUrBbJobP7zFXXrRVn5V3x3qoYLdhBClAN0gYXoNUX0DTXFO3pA==
+	bh=Wq2dy1mYRs0n5DQ8QIe213gmL6T9AqsJn4lGuGBuKkA=;
+	b=shu+DCHqMge9RQrRgjp2pR73TllxHi9Adizn/GYPMyBHDabPK6vPcn0lg83bizvS93P3
+	 aZIpvDGxt1oPWrS/UYlSue5DBvktrhrnmRZobZzBQW/ceR83G7y59Me429houG0U1J18q
+	 4D10QzjVcVRECdY9edf9RUp5Esaw2o6D0XTzhrZ3kl96S/ZgE1juzkw06VpkxqB5/EHYV
+	 P4OF+V+o/r7FkeSt8jltgCeORQqR45GyHafEZaNFlQKR9NJpu+us/23DjsAK9cOXyXv6i
+	 5WijfdMgF9h9PnT4MmYe2b7VnE+E/3N+azmaulKw4ySsGgWj4faHfPpE2+q8rlZjwxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUTfIx9m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URW4eqCx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D21606A33F;
-	Fri, 11 Dec 2026 10:16:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B64606A31D;
+	Fri, 11 Dec 2026 10:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUTfIx9m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2148A1F0092B;
-	Fri, 11 Dec 2026 10:16:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URW4eqCx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 192441F0093B;
+	Fri, 11 Dec 2026 10:38:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796984216;
-	bh=cuXMKG/2F5wtRsw+zm3V7NOuLYIeHNNH0T+2CiLRuKg=;
+	s=k20260515; t=1796985527;
+	bh=Wq2dy1mYRs0n5DQ8QIe213gmL6T9AqsJn4lGuGBuKkA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jUTfIx9mSDs/BH5cqleyU8IifNjQw21auH8lsqaPRTjexxf0ui76SHQ6EoN8Dh1DQ
-	 0e4T4cqmxUWbRiUIVuZ+ubj1ynjnyecWOKO5WDR5FXYjdHuoX7fHhoQBd1lyVVYI6p
-	 LRZ64IvjQR0pwxwNvsNR3zWH11zVAgJl9LJre9yAechPKfsXqTkSRb5VrC5GagU73f
-	 je5+XQax7I5GsBMQLxCvrOsWTz3XN2lqMML0MBjPQPkLlsna7L2o9ndATjXoqUN7I1
-	 jzAbtHqh3IKfM0I6cjUybj+vAgSz47GTJKA03OicFoyG1qPAAegXK5+K4QiJfuttNb
-	 3bCY8jw/KFZqg==
-Message-ID: <sashiko-outbox-263071@kernel.org>
+	b=URW4eqCxGaT18cDcRoaPq39XRsjy4NktSH+C1JDPZoXd1npLIwlj6KCco+/hdYGa/
+	 nMBGFAARXQwxNPWVQu7GJMTv6FbvdfRSS9mpV/TSliulzeZ/T6EX+h2VPq+8wYA3rW
+	 E90on+75g/qA0uiOVVr8yJ+VXBUQYtC0WoqCJLJQb0Y8hb1tnAiWcDE2uPsaa6Gb5R
+	 iL5dhcjZoRkBzt908Jo2kPveyeNKP1NHxoDBBzxrOJ1JYYXBaMQieeIyPaFS7zqtyN
+	 SifPi/OafzZPo7vHK+UeKztfnuS9nQE0G/TWDwlaWuIY7sRdFTfxDQ9JP45mtTi5zd
+	 C6mvU9yugEItQ==
+Message-ID: <sashiko-outbox-263120@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 17/65] PM: hibernate: size the image from common
- memory
+Subject: Re: [PATCH v7 19/65] mm: add folio_is_common_memory() and
+ page_is_common_memory()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-17-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-19-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-17-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-19-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -98,60 +98,67 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:16:52 +0000
+Date: Fri, 11 Dec 2026 10:38:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PM: hibernate: minimum_image_size() counts unreclaimable
-  non-common LRU pages
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] mm: folio_is_common_memory() and page_is_common_memory() omit
+  const
+- [Low] mm: commit message references non-existent page_is_zone_device()
 --
 
-commit 5ffaa8f69c2f3da78df08b0add0659def51e5a41
+commit 793868849cc90188a7e66f798661696774b6283d
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-PM: hibernate: size the image from common memory
+mm: add folio_is_common_memory() and page_is_common_memory()
 
-This commit restricts free page counting in count_free_highmem_pages(),
-hibernate_preallocate_memory(), and enough_free_mem() to zones on
-N_MEMORY_COMMON nodes while still summing metadata pages across all
-populated zones.
+This commit adds folio_is_common_memory() and page_is_common_memory()
+helpers in mm/internal.h to check whether a folio or page is non-device
+memory on an N_MEMORY_COMMON node.
 
-> diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-> index d5dba0e50b2eb..912804bee361c 100644
-> --- a/kernel/power/snapshot.c
-> +++ b/kernel/power/snapshot.c
+> Add folio_is_common_memory() and page_is_common_memory() for those
+> services. ZONE_DEVICE folios are never common memory, so the helpers
+> can replace the folio_is_zone_device() and page_is_zone_device() checks
+> those services already make. Following commits convert them.
 
-[ ... ]
+[Severity: Low]
+There is no page_is_zone_device() helper in the tree; the page-level
+predicate in include/linux/mmzone.h is is_zone_device_page().
 
-> @@ -1868,6 +1871,9 @@ int hibernate_preallocate_memory(void)
->  	size =3D 0;
->  	for_each_populated_zone(zone) {
->  		size +=3D snapshot_additional_pages(zone);
-> +		/* Image pages come from ordinary allocations. */
-> +		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON))
-> +			continue;
->  		if (is_highmem(zone))
->  			highmem +=3D zone_page_state(zone, NR_FREE_PAGES);
->  		else
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 1503ae305f756..c584651a1115b 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -66,6 +66,21 @@ bool madvise_free_try_prepare_folio(struct folio *foli=
+o, int nr_mappings);
+>  void node_set_memory_state(int nid);
+>  void node_clear_memory_state(int nid);
+> =20
+> +/*
+> + * Common memory is available to generic MM services. ZONE_DEVICE folios=
+ do
+> + * not qualify even when their NUMA node is common.
+> + */
+> +static inline bool folio_is_common_memory(struct folio *folio)
+> +{
+> +	return !folio_is_zone_device(folio) &&
+> +	       node_state(folio_nid(folio), N_MEMORY_COMMON);
+> +}
+> +
+> +static inline bool page_is_common_memory(struct page *page)
+> +{
+> +	return folio_is_common_memory(page_folio(page));
+> +}
 
-[Severity: Medium]
-Should minimum_image_size() also restrict its reclaimable page counts to
-N_MEMORY_COMMON nodes?
+[Severity: Low]
+Should folio_is_common_memory() and page_is_common_memory() take const
+pointers?
 
-Later in hibernate_preallocate_memory(), minimum_image_size() subtracts
-global reclaimable slab and anon/file LRU counts from saveable.  However,
-shrink_all_memory() only scans ZONELIST_FALLBACK (built from
-N_MEMORY_COMMON), so pages on non-common nodes cannot be reclaimed.
-
-When non-common nodes hold LRU or reclaimable slab pages and saveable
-exceeds the target size, minimum_image_size() underestimates the floor.
-That drives shrink_all_memory() to over-reclaim common memory and leaves
-avail_normal inflated above actual common normal capacity.
-
-Summing node_page_state_pages() and node_page_state() over
-for_each_node_state(nid, N_MEMORY_COMMON) would match the nodes
-shrink_all_memory() can reclaim.
+The existing predicates they replace, folio_is_zone_device() and
+is_zone_device_page(), both accept const pointers, as do folio_nid() and
+page_folio().  Without const, callers holding a const struct folio * or
+const struct page * cannot use these helpers without casting it away.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D17
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D19
