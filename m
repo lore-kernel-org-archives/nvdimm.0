@@ -1,96 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034251;
-	b=EUITVzSMQxkptI988rVD7U6lMJJ8wp0M51CvKheRLxO9/y5r6vkE2Z+CyRLHaO84lPDn
-	 J2o7EL33edf7U4EpAwF2aWNy9z7p6mKDNua+AKgTbJJM3RlX0PjdxPZqSQeh3Ll4GE4m6
-	 UyKrn5Bb6giciu+saaPrzDoiYcP5SrCPWalRDjH7bf8dmOGM1SYbJIMxxD4wVHapDkLZN
-	 BJ5EJxIH1d2vqwMoK2lsk7ONjrIQ58ExMUGn36wNLKGDzhr5VCGhIdAtX988t9LQnzZaV
-	 8V7uj5CzAYITXx2mv34L5oEszU6iTpDxFkGoVFhqhTnOWgd9Tm4pwadFIStUB79ye8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034251;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=LTYZRbqYtg6ujHQUwHnLE9iR+NoGUqjrF+3sFvx02G0=;
-	b=GoZnm1hHRCIr7PEt4Z3MCsOnX5dgQy4pLg6jSC2+7cnDycI/qwhqR8SiJt2goYhf0ei9
-	 SStV9NFqJYKfrIWWdbNw45scOwgPZ5U3FaWtiFva4oesdsQhOmi1rMkAnqHsk+5r4T6QN
-	 dBJKczcfhI2+A6NQ6OWHvtTZ3VGe3taPX7ZjlfAb5+gAx6H3kIuy3/iqLdMWV6L81GnBL
-	 v7uJGWert4m/th13xQ5YaiFf5I7HWfz++TEuXy/vOwbwqddM6adFdF9I669QlZwFeVNGT
-	 rq9gBFD2B/FSBQxANhyMBbf/yUF9Aik9zOnLkjnDQU+dVgm8dpObb0WbHOtgIT3Dl0g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xAU4Y5Xp;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797037118;
+	b=4XTQefmgifGhzE42VSQVDGjzFd3PtNyp5NqZCh8kifNy5fXCQj6dFbF+/FDq//UtZICx
+	 pVIQQDAcYiv9Wtr105dDshQ8zJlIULvMfNXCjo0O6DgcTHuEOFVgrDYW2yYiyNaWc1M5u
+	 ZWJV81MNO0MsNPYz/6Mt0B0gsEsz48ksTbDBdqPW6q2t62hCCZvsp8Xsn2Sp1SxLHR2TU
+	 +MW0uqeP+GBFjebzPjtlxaH9gVhJGX9gP1niJq2z+g6IYm4iOXf37UZUJAFkNyEqJMX4x
+	 tFowDpOrHREZT3SKW56i85+GMENcv1QUozPOO1OZpkkgslDY/KVj/xPGL/wre0ZG9Kw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037118;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=THAKvcwF3/f6RFuNXnbGB/Il9+U6UEgfToF70QbDKIA=;
+	b=MT8EIHTj+R8d3ppYj3jOWrEqyFjfMj8gxv816GTxfvJqTguQ3Ny1NuBxVHr1HLRxmt4F
+	 4lhdROZLZRd9SMb35zLyCCVZ4efU9emm5h7TnrGePtetqtYf/4Zc1N1ujY+ZNBZRLy+YU
+	 AMgRZe4UTeKwI9MmLSK4Rx63mI+GA9HMrpkHtL7nlLsM2CF8TNyvMsBEJYOoRiEdvNGM1
+	 UaLWALCzQ2F5LNM2M0PIuExpR1Lnzppd6jvQuEbNQQVCETCbDWifX7eUnfuQ8miNce8UZ
+	 u3D9EQkGm5mArrmYBpbcsjQsG4l8GGBVklVakjLOATdUI8939vYwZjyWPNStBorgkUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RhEMAjiS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC93606A31A
-	for <nvdimm@lists.linux.dev>; Sat, 12 Dec 2026 00:10:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBC93606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69438606A31D
+	for <nvdimm@lists.linux.dev>; Sat, 12 Dec 2026 00:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69438606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xAU4Y5Xp
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f47b6d9f93so10148555ad.1
-        for <nvdimm@lists.linux.dev>; Fri, 11 Dec 2026 16:10:50 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RhEMAjiS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797034250; x=1797639050; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LTYZRbqYtg6ujHQUwHnLE9iR+NoGUqjrF+3sFvx02G0=;
-        b=xAU4Y5XpBENM/rbDfo2VSolv0kl08ev4+3y317zPfAUk/CpDVvH/3QTSDbAD4mPCUp
-         8mTs9pZuvhOZuYkVp1zG88IdU9iM8uCP9ttU8wucQez4FJPmAIjd0Uo2grWfN8LBm3jo
-         ebUusTDnzHTzI0x61Ls6VxJxD00NcWd5iXSmiCWQASx9v3ER8SMzI6qIVZTH7q9emeFi
-         9Fa3fb8RWL0u0jcm6CW1J9ozeamFVGo3xHSzj1BheGOVFcRq8JFxqrsLpZKdqcImL54w
-         ltmW2XPlW3LiQhO5qaor/LxPLaiVdfbTJ27MzqtFmknFfdWRP4YF1GgKAKmGjbmlvYuz
-         02sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797034250; x=1797639050;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LTYZRbqYtg6ujHQUwHnLE9iR+NoGUqjrF+3sFvx02G0=;
-        b=hf7at5+hBRdYGtKrhDPI5bKOfrzhqeXQnNV/WScvHvyTb1Xm3139SocJoHzBMGLKeN
-         2eaE/TLR4HIUb8zvva7Nuf1m1GZathxelT7KG0JtHfk8S4PauilmuOPlrkMW9DxZWBL2
-         Wk/zWn5DY1iJPCvFXxEz7UkkrD7MfpEyWtV2OKC1g0J/aplnfCpkVSFjDYEedzhn7G6z
-         RBPrMMuuxogOCARb0GSQFikGOm2tCXZU6m+HiNbm4X2CtIpmo6y3lXqqRiCnwAS/JUtL
-         IbSRoUgKFMLY+x6FLYrhOOieIai0kb4gvnpdHg44HPH9s2MZpggoc/EOPR8a0ZuQCzUk
-         lW8w==
-X-Forwarded-Encrypted: i=1; AL+hErFV1Wjp2vfdjgk0M9Mc95yGjUB+vUf2blblkfuQVlt5DNVwEQK1b4xFMREuSsQCXQjqJV27X9E=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFTG8Ffak0inPico9eu+s5vocK4O6GmLi0aEJ5C+2uatrFCVJ2s
-	x+eJrsT/TbvrkCHKFUltr8E0OXvR0trcEBkAw4xWWLmIX/QACoUzD8L9
-X-Gm-Gg: AZFdTZfxku7b3qRcWDRAqZBH6RqLR2Ufgkn1nSGd850wMzh39WDpqs6vYNm5BZJColA
-	/1IuNx1JIhjjj6oljLXPV49xfQr+cSn7zY1MYFNRR6dovdWGsVOmhzLB1nEj5Z5cPUswIQVVmAS
-	/znZ7Vw1ksuu9/JaSklDB/liLT+DeMlV7OlY/4I8/qZWjxrRLlXlI1vytcMPKEqVKmerWPr1I93
-	PdPvLORbxPS9cUQk+iE+ppG1AkOvxpoDBBRCEgv/qwGJhFLpomjhpxhDzHIQU1CvIxGtbEdYLAb
-	v6ssPWcZETfmVvcSCXF1tW0hUsHWEb0xZJD1SMXgZCReX1x7V/Sfm0l4L7BRfrEzpSKdsGTfmvP
-	fvEIHAaE7izYB2e4pmDz0Ggu/ng+g2PXsvrJxgy7WEWKNqVueVo6jYpGZzEbLI9KrLJh5niY/4B
-	e1Yfao6/Mzcdl8bsZP2fP7fFqsn2taAGdRsQFB12ijPlCGpMEt7/p9YF5Ve21oiooOR4HuP2Xn6
-	7F+oQimf28a1I9iGyqcPp6HYmIludfmIv5FuiuSc417EH9Jln2w8pmH0LsNNeP3yx+GU/mhVNkq
-	XbVIVris4fj6RmLyLuDQlrJ2ikJhJsUqthCFyLLt4EJq+DuiOGZFrmtBzO0=
-X-Received: by 2002:a17:902:f642:b0:2ef:cf8a:622f with SMTP id d9443c01a7336-2f47b7e1f53mr43900105ad.17.1797034249801;
-        Fri, 11 Dec 2026 16:10:49 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990f52sm27906615ad.31.2026.12.11.16.10.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:10:49 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Sat, 12 Dec 2026 09:12:31 +0900
-To: sashiko-reviews@lists.linux.dev
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev
-Subject: Re: [PATCH v1 06/14] cxl/extent: Handle DC Add Capacity events
-Message-ID: <axyRbyUE4RY_S01i@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-7-anisa.su@samsung.com>
- <sashiko-outbox-198300@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797037117; x=1828573117;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=THAKvcwF3/f6RFuNXnbGB/Il9+U6UEgfToF70QbDKIA=;
+  b=RhEMAjiSruKrEd8A9FGviiNXSnnMMs3q2TDXqmZOOqA2BbnyWtP38y79
+   Hz3iSD7GTOuc8MNTx3tdOfpOSlRlRcgBtIBDy4qhIFNkzjkgWYXBzULpC
+   KtaUolbfzcMaZyATLsCjkS9tPxbl+1SZzoImVv2TTblLZqiGV5GsydRAG
+   TLHvrXJpbJSI8bDszLuaQpon6jqIERkK4W002KHU63oZ94pnbZbLemyZf
+   6dD33KOcWtovqjk+pOYXDt64qlJNBrFnZEG8ILUzxYkhbHNcouPiiF/VR
+   UOghcfUvAnIBabm2okfaBKsExVa1eF5YtMnN5trODpWxsBGgKSWeJ/dOG
+   A==;
+X-CSE-ConnectionGUID: rysO6Ed3TPahZGdCTu9qFA==
+X-CSE-MsgGUID: qECsAAH0Tm+m4NdhvrUbVQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5940718"
+X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
+   d="scan'208";a="5940718"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 16:58:36 -0800
+X-CSE-ConnectionGUID: roNC2fFaRNawkP5gBfgbjA==
+X-CSE-MsgGUID: avgjPNFbQ6ukXzuZ/v2atA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
+   d="scan'208";a="15897915"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 16:58:37 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 16:58:35 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 16:58:35 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.35) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 16:58:34 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UThoqer7c8CJ6FrJqBm47MiH10WIIuJ/ab7jc26TUo0Cabqv69Den0LhUY+9rfpA5RfjunqlIWZlHBMhT0IHHnuF8H6VyiEelHln/6BaUlKT//3j7kO7RC20+qkVPAhOH7tnyZPaG1Jy7OPWsipKMCTBlD7FfZfp7Dz9yL5JCODrRL++InqJSeuDqlmLa96IN7dvLzl7ght90XIm+g0OOLRTj5jGR+YvaqJ7K6u0l/4fdQCgQXDpJjsAEm/W7Xb6uO5q4+32BwBgh4xl7GrT+sArPsyBFkH+Vqcqvp+NLddmxPaMfmrhdBNU2NrnY1JDHtoh3d+hqzSP1k+TzkS3SA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=THAKvcwF3/f6RFuNXnbGB/Il9+U6UEgfToF70QbDKIA=;
+ b=Wph0k2BphLXbkQy1Z0dUvXHCYLRcYDKsIdVVvw1K2COHETBDMpaE/Ea9t1DNWOV4N73diwu83hKOkPsGGDSXz5MP9X5lg/m4Q4n3Jmiw57CFwGARjH578Lyxmtcnpz3tXfeqXnIZ/eJ/uY9ioeQPwdBZBF/NLeMsiyZdGU9+TskgEYQ+Q3sRWL/FHKdQ6nEyuspxaldJKvQt0vhhuMSg6/z2DZISxm/FdbEizizIr3dyjR+U6n+twmqXI9XXhHwg3DJcGczBkAB9LFzZdxdVVXz4KiGSLMbEIKBkiH/hN0izwvxKuWb+EbFQUfasqkrLmKH9+hrSk47I8IftKPofkA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
+ by PH0PR11MB4918.namprd11.prod.outlook.com (2603:10b6:510:31::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Sat, 12 Dec
+ 2026 00:58:32 +0000
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::f57:a372:5509:48c3]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::f57:a372:5509:48c3%7]) with mapi id 15.21.0709.005; Sat, 12 Dec 2026
+ 00:58:32 +0000
+Date: Fri, 11 Dec 2026 16:58:29 -0800
+From: Alison Schofield <alison.schofield@intel.com>
+To: YeeLi <seven.yi.lee@gmail.com>
+CC: <nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>
+Subject: Re: [ndctl PATCH v2] cxl/filter: reject trailing characters in
+ identifiers
+Message-ID: <axycNedbx0LgH4kg@aschofie-mobl2.lan>
+References: <CALX8JfR2cBZtMyX=KJ28mX0r6u2LLUrsiC6xzfNVgAy6811Cyw@mail.gmail.com>
+ <20261203082837.238868-1-seven.yi.lee@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203082837.238868-1-seven.yi.lee@gmail.com>
+X-ClientProxiedBy: MW4PR04CA0048.namprd04.prod.outlook.com
+ (2603:10b6:303:6a::23) To DS4PPF0BAC23327.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::9)
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -100,601 +132,419 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-198300@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|PH0PR11MB4918:EE_
+X-MS-Office365-Filtering-Correlation-Id: f77de59e-b690-4169-7612-08df57eb0ad4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|261102123227099003|261028144727099003|261022113327099003|261021121427099003|261022075727099003|261026121527099003|10067099003|261009223027099003|261026140227099003|261022105027099003|261021123027099003|18002099003|22082099003|11063799006|5023799004|4143699003|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info: wiRCmuZJRwoI+YJBMR86BgiJNfk8LvtQp5ZvEtqimBDbnxqqMhKj5qiRXNm5kBr1/YtqVwQu0A/H6J/DFd1lgEMeWpbUYIbAhlmUp8dad1/X5qTOpPr7/TR6ci4bt5GamJznZVNFVfN0vZwSg9spEyIgQ5EpkItWaM7qwmw0peCuRTelFz/uisVT4hwxg3sFUZc9Qc70qEpBDwDQPvcgXFp2vA0bOoT3SX/99yWeE3HBwKNlGX2/lfvKbhI+Y33m59rmw7A7iJefRPZ/+XWXdN5JJwbBzY08S8JMyUs71mx7sZFjcBQykJhRvkIvCEJXGVWYCS7Kz+7C7eCvJREKC1apVWPJ1hhMK4g8kl9frs1DeSlMNahtOi7lGKTtfQ9AOdT8spox364mZT7uAmCt07AuCj+5Qlq/Wa8Mak9vhJkG5G+gyee8uBtEFXLXGwgheo6uoFHqcGQxccLFnqY1H52STlVvebYZCa3DjpWUoNoYQlsNw3hqC3yprCr3M+60x+R9JLd7Rcg2RfRqVUyezsU79sjtWYeqt9wrHLoaB35QIMlMhtxItlFU4vVEdaYjvZyQERiuXabd2lpgu4CWNOCWEv4cbVEEjLJw1ScWnwWC78NdMGSviaIAsc+O8Ab4odh/KeZzhpDleQ8gLcpXhcXjSWcrX5/YAUznS2QxHKs=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(261102123227099003)(261028144727099003)(261022113327099003)(261021121427099003)(261022075727099003)(261026121527099003)(10067099003)(261009223027099003)(261026140227099003)(261022105027099003)(261021123027099003)(18002099003)(22082099003)(11063799006)(5023799004)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?4neARQA6y7SALFj01x9Ch31fyvgXkkVuudqy5zWKllt5PUe3cIw+azqm41C5?=
+ =?us-ascii?Q?IL43BmZd9ybwePqE888gGMs8PM9e//OdWG3rQQbJYnU+ThsA/UF5XfLTDYWg?=
+ =?us-ascii?Q?GkNxugjBnhayso3hrqjTBXLqqn3Rr37qV5rW5s0k+c/zkOelvw9k2j6H5GHK?=
+ =?us-ascii?Q?b+F3/nzBbgeRUvhPsjRyOk7E1Wr9B9uWIFJ29VCxgyxdKZLVf91DP6ddb0u2?=
+ =?us-ascii?Q?NBlPiJjkIFZXEYIkKQ2i28n1l+D/EWrw/+doZS7/gwCkwFT6mSMjvACqBKf4?=
+ =?us-ascii?Q?8afKQlvGEXk41QYBQ6BHULok87rHCZAA1Gvang5ht6w2eTpbLXTbC+NrmRIx?=
+ =?us-ascii?Q?+0IueWsymh/8EZtw8VM7BnX1FNOZX4Sn/BEWQOWyygfZjTJ49PlGFTcrLbcK?=
+ =?us-ascii?Q?s/ebdCi5+0ZKnMk4ooNc6rAyU6vwNkXrTsjMeyzsPzahdNZD2W6uCBcYFX3y?=
+ =?us-ascii?Q?rPFSfhisuKV1kZVHSmdJPmR4+Id+vrbIidbf7Aav8tSGloy++zy8LanHAxjk?=
+ =?us-ascii?Q?g+xn3UafNDTbdaTimPPqWYpPkkbKTObXW23/3xVAE1OWfOvJGH3CRFxYWgBr?=
+ =?us-ascii?Q?MTdN+c2iQrkGMv8xfyAwiZU+rg5N4GD19BpqdW8ARql3QfHSwD3jsGL4rNTD?=
+ =?us-ascii?Q?8j9AWyArTFjry4Pc09yeAAPV/r0kztEhiF7z4LWod5f+WObrdrxTuyE8+Fwd?=
+ =?us-ascii?Q?hDueMyjGZoQyRuE90lwbqNVDk9DlohOjFt62LfBU4StIMliMQnikBlruedvK?=
+ =?us-ascii?Q?4EMT2b9GxYOX+3I2eXYk2eAZvUwpXQMB742GiK/8M/KWLfytfMgxZ4rAiJkD?=
+ =?us-ascii?Q?jrhLGvtEeieTn3s6M4aN8eQo6eP5FMrRvDo/D7lQ2thOIZBqQ3EflylNuqM/?=
+ =?us-ascii?Q?lYiQBmlOkWkOJ2AWIRNyxX8oOauTgjkGJAlhHhj/+Fc+hIdHT3R8UWBIPCga?=
+ =?us-ascii?Q?oYK7+4RudzaiDEN78iVGKDqFfBnZNncWKfnt8I17mPOwy81/CaahbFJflOSg?=
+ =?us-ascii?Q?4bQtpr2rbEkgF8VLtn3zQ00l7gQDPZydwk9akBOd2F/WZz2/p7VVBLc1MQk7?=
+ =?us-ascii?Q?Ycm1yh+uGPcDxguMOaah2PDNdxFGBGTpWMF5MK7nPQdK4a0jXTJIn0xL/3Dr?=
+ =?us-ascii?Q?6hKD/y08PCjQ79PcZO5BF5vPuTWpmD3QBqkpcHVSJvxJNEZg1NuCgCcG1Bo7?=
+ =?us-ascii?Q?rcphXmALAW0k59UasQDv/wYAz6aqpSXC9MQPniEcWkNsEM5/zRuhM2yqU+8l?=
+ =?us-ascii?Q?Po71Ez27P9amLS7gA0u5P7XL6j4B66uYaHKE2ZP+hIFZ41a3Ts8CLnSpYmln?=
+ =?us-ascii?Q?pGT9sdvBqh3mfAheCxom//HXM0UqgEqJrcnCgjIstNTeTT7k/fhFJEPr40Am?=
+ =?us-ascii?Q?LQXtbZClgwkfG1Pq/beufPh9lDsc9MvNBcQRFnM1xnW9aOrIQLraU5oKWeVa?=
+ =?us-ascii?Q?jaTpoGZSVLz9X92U0NwuqcvADVR78bG1R9XVDTgHy20iwoLb8J84CpGibg4e?=
+ =?us-ascii?Q?R/1+tcUSqgfey4JnAk/IaEx1lELv6qA5KlcHWUFawAJcmlne9T3kOZBF/ng+?=
+ =?us-ascii?Q?eRYkk3qCu10ORlPStIdvld6R3NScNDTVdtsjsc88SStliVt038V+h+Vc+7Bg?=
+ =?us-ascii?Q?9z6Vrc347lOioK7c6g0XApxeUqqE7s1NeuksM+nntIuMO40yCj6C5iuEnWM7?=
+ =?us-ascii?Q?rveLUdtm1iVPRDf4Fv+UlypE/kAcenZ8Z3YtWHqFvqA+t0LC+5WiFZdJbg+y?=
+ =?us-ascii?Q?E/XFw2mlB7cq/EGS+LMBTOytTVC1Vfg=3D?=
+X-Exchange-RoutingPolicyChecked: bFQjtCeb9jYBebNM62JGKwLlswanmu63tjoK2X7Il7pLsQEl0ehMYG7WqS3q7NargQjUvPNETLGGvg2xn/criKwe1LvPpr5KLymxzIwHpIe7IzaUAip1kPeO9TqIMpzYAJcuMcLFqF1cE//27MMli62QilzVxYJ0CGAkOHpa+PsUsJca5RJ6rRpkmCtj5XtHiXASo7GwqveHA9Rf/ShOM0WZXcUSz/ppMZZn6ZeSXp3U3D2KJKlMfyUTHlipTVayYs/23e5FLRxNaikNoGBYgGNVE3yMIe6tCU819xR56HK5xBQXqp1mpkJVGNE14XkR67JESs67KnmmrXMop/8AOA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: f77de59e-b690-4169-7612-08df57eb0ad4
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 00:58:32.4652
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fVXu7Zl7V7HYD8LGrOSRggDysYWG4VDeUkaJKBjCjS3GDNlrTXhepMQJnh3G9q1U4oAAmZ3MYYHpxVzHHjYtKVfda2X9RGnnEZ+axo7Tsoc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB4918
+X-OriginatorOrg: intel.com
 
-On Wed, Nov 04, 2026 at 11:34:41PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential issue(s) to consider:
-> - [High] cxl/mbox: unrolled online tag groups in cxl_add_pending() on response failure
-> - [High] cxl/extent: unsynchronized nr_extents refcount and deferred release race
-> - [High] cxl/extent: missing intra-group overlap and region checks in cxl_add_extent()
-> - [High] cxl/extent: missing cxlmd device lock around cxl_dpa_to_region()
-> - [High] cxl/extent: UAF and NULL deref of cxled and mds in memdev_release_group()
-> --
+On Thu, Dec 03, 2026 at 04:28:37PM +0800, YeeLi wrote:
+> From: yeeli <seven.yi.lee@gmail.com>
 > 
-> commit f4748dabe1962c23e99c77520895fa0832cc59a0
-> Author: Ira Weiny <iweiny@kernel.org>
+> The CXL filter helpers parse identifiers with sscanf("%d") and
+> prefixed variants such as "mem%d".  These conversions stop at the
+> first non-digit, so "0abc" and "mem0abc" match object 0.
 > 
-> cxl/extent: Handle DC Add Capacity events
+> The same issue affects PCI host identifiers: "0000:0d:00.0" is
+> parsed as ID 0 before the host comparison, so it selects mem0 in
+> addition to mem1.  The same extra match can affect disable-memdev
+> when it is given a host identifier.  A port BDF can similarly match
+> root0 and pull in its descendants in ancestry mode.
 > 
-> This commit implements the Dynamic Capacity Add Capacity event pipeline by
-> validating pending extents, grouping and sorting them by tag and sequence
-> number, registering tag_group, untagged, and extent devices under cxlr_dax,
-> and sending the CXL_MBOX_OP_ADD_DC_RESPONSE mailbox command.
+> Make spaces and commas both list separators before tightening the
+> match.  With "mem0, mem1", which_sep() previously chose space,
+> leaving "mem0," and "mem1"; the old numeric conversion accepted the
+> trailing comma.  Add cxl_list_sep() in cxl/filter.h and use it in
+> cxl/filter.c and cxl/region.c, so mixed lists keep selecting both
+> devices.
 > 
-> > diff --git a/drivers/cxl/core/extent.c b/drivers/cxl/core/extent.c
-> > new file mode 100644
-> > index 0000000000000..8afb18e7ae5a2
-> > --- /dev/null
-> > +++ b/drivers/cxl/core/extent.c
-> > @@ -0,0 +1,513 @@
+> Then require the whole token to be consumed by adding a trailing %c
+> and checking that the conversion returns only the expected fields.
+> The intended host-name match is unchanged.
 > 
-> [ ... ]
+> After the fix, cxl disable-memdev mem0abc reports "no memdev
+> matches mem0abc" and leaves mem0 alone; the exit status remains 0.
 > 
-> > +static void dc_extent_release(struct device *dev)
-> > +{
-> > +	struct dc_extent *dc_extent = to_dc_extent(dev);
-> > +	struct cxl_dc_tag_group *group;
-> > +
-> > +	if (!dc_extent)
-> > +		return;
-> > +
-> > +	group = dc_extent->group;
-> > +	xa_erase(&group->cxlr_dax->dc_extents, dc_extent->dev.id);
-> > +	xa_erase(&group->dc_extents, dc_extent->seq_num);
-> > +	group->nr_extents--;
-> > +	if (!group->nr_extents)
-> > +		free_tag_group(group);
-> > +	kfree_rcu(dc_extent, rcu);
-> > +}
+> Tested on a system with mem0/mem1, region0/region1, port1/port2 and
+> endpoint3/endpoint4:
 > 
-> [ ... ]
+>   - filters covered: memdev (0/1, mem0/mem1, host), bus (0/root0),
+>     port (1/2, port1/port2), endpoint (3/4, endpoint3/4),
+>     decoder (0.0, 3.0/4.0), region (0/1, region0/region1);
+>   - comma-only, space-only and comma-plus-space lists select both
+>     objects for memdev, port, endpoint, decoder and region;
+>   - "0abc", "mem0abc", "region0abc", "0x0" and "0.0" select
+>     nothing;
+>   - decoder "0.0" still matches decoder0.0, "decoder0.0abc" does
+>     not; "0abc" already failed to match;
+>   - "0000:0d:00.0" selects mem1 only, not mem0 by ID 0;
+>     "0000:0f:00.0" selects mem0 only.
 > 
-> > +static int cxl_validate_extent(struct cxl_memdev_state *mds,
-> > +			       struct cxl_extent *extent,
-> > +			       struct cxl_endpoint_decoder **out_cxled,
-> > +			       struct cxl_dax_region **out_cxlr_dax,
-> > +			       struct range *out_ext_range)
-> > +{
-> > +	u64 start_dpa = le64_to_cpu(extent->start_dpa);
-> > +	struct cxl_memdev *cxlmd = mds->cxlds.cxlmd;
-> > +	struct cxl_endpoint_decoder *cxled;
-> > +	struct cxl_region *cxlr;
-> > +	struct range ext_range = (struct range) {
-> > +		.start = start_dpa,
-> > +		.end = start_dpa + le64_to_cpu(extent->length) - 1,
-> > +	};
-> > +	struct range ed_range;
-> > +
-> > +	cxlr = cxl_dpa_to_region(cxlmd, start_dpa, &cxled);
-> > +	if (!cxlr || !cxlr->cxlr_dax)
-> > +		return -ENXIO;
-> 
-> [Severity: High]
-> Is device_lock(&cxlmd->dev) needed around the cxl_dpa_to_region() call here
-> (or in cxl_add_pending() before acquiring cxl_rwsem.region and
-> cxl_rwsem.dpa)?
-> 
-> In drivers/cxl/core/region.c, cxl_dpa_to_region() reads port =
-> cxlmd->endpoint, checks if (!cxlmd->dev.driver) return NULL, and then
-> dereferences port in cxl_num_decoders_committed(port) and
-> device_for_each_child(&port->dev, ...):
-> 
->   struct cxl_port *port = cxlmd->endpoint;
->   ...
->   if (!cxlmd->dev.driver)
->           return NULL;
->   ...
->   if (cxl_num_decoders_committed(port))
->           device_for_each_child(&port->dev, &ctx, __cxl_dpa_to_region);
-> 
-> Neither cxl_mem_probe() nor delete_endpoint() acquires cxl_rwsem.region or
-> cxl_rwsem.dpa when updating cxlmd->endpoint:
-> 
-> 1. During probe or re-probe, really_probe() sets cxlmd->dev.driver before
->    calling cxl_mem_probe(), while cxlmd->endpoint is still ERR_PTR(-ENXIO) or
->    NULL until devm_cxl_add_endpoint() -> cxl_port_add() assigns
->    cxlmd->endpoint = port.
-> 
-> 2. During unbind, device_unbind_cleanup() runs devres_release_all() ->
->    delete_endpoint(), which sets cxlmd->endpoint = NULL and drops the final
->    reference on endpoint->dev before clearing cxlmd->dev.driver.
-> 
-> In cxl_event_trace_record(), guard(device)(&cxlmd->dev) is taken before
-> cxl_rwsem.region, cxl_rwsem.dpa, and cxl_dpa_to_region(). Without holding
-> device_lock(&cxlmd->dev) in thecxl_event_thread() -> cxl_mem_get_records_log()
-> -> cxl_handle_dcd_event_records() -> handle_dcd_chain_event() ->
-> cxl_add_pending() -> cxl_realize_group() -> cxl_add_extent() ->
-> cxl_validate_extent() path, can a concurrent cxl_mem probe or unbind cause
-> cxl_dpa_to_region() to dereference ERR_PTR(-ENXIO), NULL, or a freed
-> cxl_port?
-> 
-Fixed in v2. handle_dcd_chain_event() grabs the memdev lock:
-guard(device)(&mds->cxlds.cxlmd->dev);
+> AI disclosure: the analysis, reproducer and initial fix were produced
+> with an AI coding assistant (DeepSeek V4.1 Flash, OpenCode).  The
+> submitter reviewed and verified the change and added the sign-off.
 
-so processing a DC event can't race memdev driver probe or unbind.
+Thanks for the v2 updates!
 
-Scanning get extent list to recover previously accepeted extents after a
-reboot runs under the cxl_rwsem.region and cxl_rwsem.dpa so no region
-detach or DPA reassignment can happen in the middle of the scan.
-> > +
-> > +	ed_range = (struct range) {
-> > +		.start = cxled->dpa_res->start,
-> > +		.end = cxled->dpa_res->end,
-> > +	};
-> > +	if (!range_contains(&ed_range, &ext_range)) {
-> > +		dev_err_ratelimited(&cxled->cxld.dev,
-> > +				    "DC extent DPA %pra (%pU) is not fully in ED %pra\n",
-> > +				    &ext_range, extent->uuid, &ed_range);
-> > +		return -ENXIO;
-> > +	}
-> > +
-> > +	*out_cxled = cxled;
-> > +	*out_cxlr_dax = cxlr->cxlr_dax;
-> > +	*out_ext_range = ext_range;
-> > +	return 0;
-> > +}
-> > +
-> > +enum cxl_extent_class {
-> > +	CXL_EXT_NEW,
-> > +	CXL_EXT_DUPLICATE,
-> > +	CXL_EXT_OVERLAP,
-> > +};
-> > +
-> > +/*
-> > + * Stage 2: classify @ext_range against extents already accepted on this
-> > + * cxlr_dax+cxled.  Walks cxlr_dax->dc_extents once: a stored extent that
-> > + * fully contains @ext_range means the device re-offered accepted capacity;
-> > + * a stored extent that only overlaps means an inconsistent offer.
-> > + */
-> > +static enum cxl_extent_class
-> > +cxlr_dax_classify_extent(struct cxl_dax_region *cxlr_dax,
-> > +			 struct cxl_endpoint_decoder *cxled,
-> > +			 const struct range *ext_range)
-> > +{
-> > +	struct dc_extent *entry;
-> > +	unsigned long i;
-> > +
-> > +	/* kfree_rcu() defers the free; hold RCU so entries stay live while walked */
-> > +	guard(rcu)();
-> > +	xa_for_each(&cxlr_dax->dc_extents, i, entry) {
-> > +		if (entry->cxled != cxled)
-> > +			continue;
-> > +		if (range_contains(&entry->dpa_range, ext_range))
-> > +			return CXL_EXT_DUPLICATE;
-> > +		if (range_overlaps(&entry->dpa_range, ext_range))
-> > +			return CXL_EXT_OVERLAP;
-> > +	}
-> > +	return CXL_EXT_NEW;
-> > +}
-> > +
-> > +/*
-> > + * Stage 3: allocate and populate a dc_extent for an already-validated,
-> > + * already-classified-as-new @ext_range.  Only -ENOMEM can fail here.
-> > + */
-> > +static struct dc_extent *
-> > +dc_extent_build(struct cxl_endpoint_decoder *cxled,
-> > +		struct cxl_dax_region *cxlr_dax,
-> > +		struct cxl_extent *extent,
-> > +		const struct range *ext_range, u16 seq_num)
-> > +{
-> > +	resource_size_t dpa_offset = ext_range->start - cxled->dpa_res->start;
-> > +	resource_size_t hpa = cxled->cxld.hpa_range.start + dpa_offset;
-> > +	struct dc_extent *dc_extent;
-> > +
-> > +	dc_extent = kzalloc_obj(*dc_extent);
-> > +	if (!dc_extent)
-> > +		return ERR_PTR(-ENOMEM);
-> > +
-> > +	dc_extent->cxled = cxled;
-> > +	dc_extent->dpa_range = *ext_range;
-> > +	dc_extent->hpa_range.start = hpa - cxlr_dax->hpa_range.start;
-> > +	dc_extent->hpa_range.end = dc_extent->hpa_range.start +
-> > +				   range_len(ext_range) - 1;
-> > +	dc_extent->seq_num = seq_num;
-> > +	import_uuid(&dc_extent->uuid, extent->uuid);
-> > +	return dc_extent;
-> > +}
-> > +
-> > +/*
-> > + * Stage 4: insert @dc_extent into the pending tag group.  All extents in
-> > + * one More-chain group share a UUID — enforced here as the group is
-> > + * either being created (first extent) or appended to.  On any failure
-> > + * the dc_extent is freed.
-> > + *
-> > + * Returns 0 on success, <0 on error.
-> > + */
-> > +static int cxlr_add_extent(struct cxl_memdev_state *mds,
-> > +			   struct cxl_dax_region *cxlr_dax,
-> > +			   struct dc_extent *dc_extent)
-> > +{
-> > +	struct cxl_dc_tag_group **group = &mds->dc_chain.group;
-> > +	int rc;
-> > +
-> > +	if (*group && !uuid_equal(&(*group)->uuid, &dc_extent->uuid)) {
-> > +		kfree(dc_extent);
-> > +		return -EINVAL;
-> > +	}
-> 
-> [Severity: High]
-> What happens if two extents within the same tag group have duplicate or
-> overlapping DPA ranges, or resolve to different cxl_dax_region instances on
-> the same DC partition?
-> 
-> In cxl_realize_group(), cxl_add_extent() is called for every extent in the
-> group before online_tag_group() is invoked:
-> 
-> 1. cxlr_dax_classify_extent() only walks cxlr_dax->dc_extents, which is not
->    populated until online_tag_group() runs after the loop finishes, and does
->    not check extents already staged in mds->dc_chain.group->dc_extents. If a
->    tag group contains duplicate or overlapping extents, both are classified
->    as CXL_EXT_NEW, onlined into cxlr_dax->dc_extents, and sent together in
->    CXL_MBOX_OP_ADD_DC_RESPONSE (which the device rejects per CXL r4.0 Section
->    8.2.10.9.9.3 after the group is already online).
-> 
-> 2. Multiple endpoint decoders on the same memdev can allocate disjoint DPA
->    ranges from the same DC partition and attach to different cxl_region (and
->    cxl_dax_region) instances. Even with cxl_check_group_partition() in the
->    subsequent commit "cxl/mem: Enforce tag-group semantics", two extents in
->    the same tag group that resolve to different endpoint decoders in the same
->    DC partition pass partition validation. In dc_extent_build(), the second
->    extent's hpa_range is calculated relative to the second region's
->    cxlr_dax->hpa_range.start, while cxlr_add_extent() only checks
->    uuid_equal() and does not verify (*group)->cxlr_dax == cxlr_dax. That
->    inserts the second extent into the first region's tag group and
->    cxlr_dax->dc_extents with an HPA offset relative to the second region, and
->    later release lookups in cxl_resolve_extent() will look in the second
->    region's cxlr_dax and fail to find it.
-> 
-> Should cxlr_dax_classify_extent() (or cxlr_add_extent()) also check against
-> extents already staged in mds->dc_chain.group->dc_extents, and verify that
-> (*group)->cxlr_dax == cxlr_dax?
-> 
-Fixed in v2. cxlr_dax_classify_extent() now checks for overlaps/dups
-across tag groups and tag_group_insert_extent() now checks that all
-extents resolve to the same cxl_region/cxl_dax_region
+Applied to NDCTL pending branch for v86
+https://github.com/pmem/ndctl/commit/58368eb
 
-> [ ... ]
-> 
-> > +/* Unregister every member; the group is freed with its last extent */
-> > +static void unregister_tag_group(struct cxl_dc_tag_group *group)
-> > +{
-> > +	struct dc_extent *dc_extent;
-> > +	unsigned long index;
-> > +
-> > +	/*
-> > +	 * Pin @group across the walk: unregistering a dc_extent drops its
-> > +	 * last reference and fires dc_extent_release(), which frees @group
-> > +	 * on the final nr_extents decrement.  Without the pin the next
-> > +	 * iteration's xa_find_after() dereferences a freed xarray.
-> > +	 */
-> > +	group->nr_extents++;
-> > +	xa_for_each(&group->dc_extents, index, dc_extent) {
-> > +		dev_dbg(&dc_extent->dev, "DAX region rm extent HPA %pra\n",
-> > +			&dc_extent->hpa_range);
-> > +		device_unregister(&dc_extent->dev);
-> > +	}
-> > +	dc_tag_group_del(group);
-> > +	group->nr_extents--;
-> > +	if (!group->nr_extents)
-> > +		free_tag_group(group);
-> > +}
-> 
-> [ ... ]
-> 
-> > +int online_tag_group(struct cxl_dc_tag_group *group)
-> > +{
-> > +	struct cxl_dax_region *cxlr_dax = group->cxlr_dax;
-> > +	struct device *parent = &cxlr_dax->untagged;
-> > +	struct dc_extent *dc_extent;
-> > +	unsigned long index;
-> > +	int rc = 0;
-> > +
-> > +	/*
-> > +	 * Seed nr_extents with the full group size plus a +1 pin held by
-> > +	 * this function.  The size counts every dc_extent that might
-> > +	 * decrement nr_extents on cleanup; the pin keeps @group alive
-> > +	 * across the body even if every dc_extent release fires in the
-> > +	 * unwind (e.g. a devm_add_action() failure with a single extent).
-> > +	 * The pin is dropped at the end of the function.
-> > +	 */
-> > +	xa_for_each(&group->dc_extents, index, dc_extent)
-> > +		group->nr_extents++;
-> > +	group->nr_extents++;
-> > +
-> > +	/* A tagged group parents its extents; untagged ones share @untagged */
-> > +	if (!uuid_is_null(&group->uuid)) {
-> > +		rc = dc_tag_group_add(group);
-> > +		if (rc)
-> > +			goto unwind;
-> > +		parent = &group->dev;
-> > +	} else {
-> > +		rc = cxl_dax_untagged_add(cxlr_dax);
-> > +		if (rc)
-> > +			goto unwind;
-> > +	}
-> > +
-> > +	xa_for_each(&group->dc_extents, index, dc_extent) {
-> > +		struct device *dev = &dc_extent->dev;
-> > +		u32 id;
-> > +
-> > +		device_initialize(dev);
-> > +		device_set_pm_not_required(dev);
-> > +		dev->parent = parent;
-> > +		dev->type = &dc_extent_type;
-> > +
-> > +		rc = xa_alloc(&cxlr_dax->dc_extents, &id, dc_extent,
-> > +			      xa_limit_32b, GFP_KERNEL);
-> > +		/*
-> > +		 * put_device() fires dc_extent_release().  On xa_alloc failure
-> > +		 * dev->id is still its invalid init value (0), but the xarray is
-> > +		 * declared XA_FLAGS_ALLOC1 so 0 is never a valid id and erasing
-> > +		 * it cannot remove another extent.
-> > +		 */
-> > +		if (rc < 0) {
-> > +			put_device(dev);
-> > +			break;
-> > +		}
-> > +		dev->id = id;
-> > +
-> > +		rc = dev_set_name(dev, "extent%d.%d", cxlr_dax->cxlr->id,
-> > +				  dev->id);
-> > +		if (rc) {
-> > +			put_device(dev);
-> > +			break;
-> > +		}
-> > +
-> > +		rc = device_add(dev);
-> > +		if (rc) {
-> > +			put_device(dev);
-> > +			break;
-> > +		}
-> > +
-> > +		dev_dbg(dev, "dc_extent HPA %pra (%pU)\n",
-> > +			&dc_extent->hpa_range, &group->uuid);
-> > +	}
-> > +
-> > +	/* Give the capacity back when the region goes away */
-> > +	if (!rc)
-> > +		rc = devm_add_action(&cxlr_dax->dev, dc_tag_group_teardown, group);
-> > +
-> > +unwind:
-> > +	if (rc) {
-> > +		/*
-> > +		 * Unwind every remaining dc_extent in the group.  The pin
-> > +		 * above keeps @group alive across this walk.  Onlined
-> > +		 * dc_extents are unregistered; pending ones were never
-> > +		 * initialized as devices.
-> > +		 */
-> > +		xa_for_each(&group->dc_extents, index, dc_extent) {
-> > +			if (device_is_registered(&dc_extent->dev))
-> > +				device_unregister(&dc_extent->dev);
-> > +			else
-> > +				cleanup_pending_dc_extent(dc_extent);
-> > +		}
-> > +		dc_tag_group_del(group);
-> > +	}
-> > +
-> > +	/* Drop the pin; if nothing else still references @group, free it. */
-> > +	group->nr_extents--;
-> > +	if (!group->nr_extents)
-> > +		free_tag_group(group);
-> > +	return rc;
-> > +}
-> 
-> [Severity: High]
-> Can asynchronous execution of dc_extent_release() race on group->nr_extents
-> and group->dc_extents when a sysfs/udev reader holds a reference to
-> dc_extent->dev or when CONFIG_DEBUG_KOBJECT_RELEASE=y is enabled?
-> 
-> 1. In struct cxl_dc_tag_group, nr_extents is a plain unsigned int modified
->    with non-atomic increments and decrements. Once device_add(&dc_extent->dev)
->    publishes the extent in sysfs and emits KOBJ_ADD, userspace (such as udevd
->    or sysfs readers) can hold a kobject reference across device_unregister()
->    in unregister_tag_group() or online_tag_group() unwind (or
->    CONFIG_DEBUG_KOBJECT_RELEASE=y can defer kobject_cleanup() to a delayed
->    workqueue). When that reference is dropped asynchronously on another CPU,
->    dc_extent_release() performs an unlocked group->nr_extents-- and checks
->    if (!group->nr_extents) free_tag_group(group), racing with sibling
->    dc_extent_release() calls and with unregister_tag_group() or
->    online_tag_group() and risking either a leaked group (and its
->    cxlr_dax->dev reference) or a double free_tag_group(group).
-> 
-> 2. In online_tag_group(), if xa_alloc(), dev_set_name(), or device_add()
->    fails after device_initialize(dev), put_device(dev) is called and the loop
->    breaks to unwind:. If dc_extent_release() is deferred (for instance under
->    CONFIG_DEBUG_KOBJECT_RELEASE=y), the failed dc_extent is still present in
->    group->dc_extents with device_is_registered(&dc_extent->dev) == false. The
->    unwind loop then calls cleanup_pending_dc_extent(dc_extent) on that same
->    extent, decrementing group->nr_extents a second time and calling
->    kfree_rcu(dc_extent, rcu) before the delayed kobject release runs.
-> 
-> 3. Because xa_erase(&group->cxlr_dax->dc_extents, dc_extent->dev.id) is inside
->    dc_extent_release() rather than performed synchronously before
->    device_unregister() or put_device(), any deferred dc_extent_release()
->    leaves unregistered or failed extents visible in cxlr_dax->dc_extents where
->    cxlr_dax_classify_extent() continues to match them.
-> 
-Fixed in v2 by making teardown synchronous. cxl_rm_tag_group() erases
-and frees all members. nr_extents is a fixed count and there is no
-deferred dc_extent_release().
+In the future, when you send a new version, send it as an entirely new
+email. Do not thread it under the previous version. Adding a link to
+the previous version in the Changelog is helpful.
 
-> > diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> > index fea910e6c5108..18044f216de58 100644
-> > --- a/drivers/cxl/core/mbox.c
-> > +++ b/drivers/cxl/core/mbox.c
-> 
-> [ ... ]
-> 
-> > +/* Give @group's capacity back to the device with a Release DC response */
-> > +void memdev_release_group(struct cxl_dc_tag_group *group)
-> > +{
-> > +	unsigned long idx = 0;
-> > +	struct dc_extent *dc_extent = xa_find(&group->dc_extents, &idx,
-> > +					      ULONG_MAX, XA_PRESENT);
-> > +	struct cxl_memdev_state *mds;
-> > +	LIST_HEAD(acks);
-> > +	int cnt;
-> > +
-> > +	if (!dc_extent)
-> > +		return;
-> > +	/* A DC region is not interleaved: every member shares one memdev */
-> > +	mds = cxled_to_mds(dc_extent->cxled);
-> > +
-> > +	cnt = stage_group_release(group, &acks);
-> > +	if (cnt < 0 ||
-> > +	    cxl_send_dc_response(mds, CXL_MBOX_OP_RELEASE_DC, &acks, cnt))
-> > +		dev_dbg(mds->cxlds.dev, "Failed to release tag %pUb\n",
-> > +			&group->uuid);
-> > +	drop_extent_group(&acks);
-> > +}
-> 
-> [Severity: High]
-> Could dc_tag_group_teardown() -> memdev_release_group() dereference a freed
-> dc_extent->cxled or a NULL/freed mds if the region target is detached while
-> the endpoint and memdev are concurrently unbound?
-> 
-> When a committed region's target is detached via target0_store() ->
-> store_targetN() -> detach_target() -> cxl_decoder_detach(cxlr, NULL, pos,
-> DETACH_ONLY), __cxl_decoder_detach() runs under cxl_rwsem.region and clears
-> cxled->cxld.region = NULL via cxl_port_detach_region() -> free_region_ref()
-> -> cxl_rr_free_decoder(), and then cxl_decoder_detach() drops
-> cxl_rwsem.region before calling device_release_driver(&detach->dev).
-> 
-> If the endpoint decoder and memdev/PCI driver are concurrently unbound during
-> that window, cxld_unregister() calls cxl_decoder_detach(NULL, cxled, -1,
-> DETACH_INVALIDATE), sees cxled->cxld.region == NULL in
-> __cxl_decoder_detach(), and returns NULL without waiting for
-> device_release_driver(&cxlr->dev):
-> 
-> 1. In this commit, dc_extent_build() stores an unreferenced pointer in
->    dc_extent->cxled, so cxld_unregister() can unregister and free cxled while
->    device_release_driver(&cxlr->dev) -> cxlr_dax_unregister() ->
->    device_release_driver(&cxlr_dax->dev) -> dc_tag_group_teardown() ->
->    memdev_release_group() is still running and dereferences dc_extent->cxled.
-> 
-> 2. Even after the later commit "cxl/region: Read existing extents on region
->    creation" pins cxlr_dax->cxled->cxld.dev in cxl_dax_region_alloc(), that
->    reference only pins cxled and its parent endpoint cxl_port
->    (cxled->cxld.dev.parent), not port->uport_dev (&cxlmd->dev) or mds. Once
->    cxld_unregister() returns early, cxl_memdev_unregister() runs
->    cxl_memdev_shutdown() (setting cxlmd->cxlds = NULL) and cxl_pci unbind
->    frees mds via devres while memdev_release_group() calls
->    mds = cxled_to_mds(dc_extent->cxled) and dereferences mds in
->    cxl_send_dc_response().
-> 
-Fixed in 2 parts for v2:
 
-1) cxl_dax_region records the region's endpoint decoder with a
-reference when the dax region is allocated (DC regions are not
-interleaved), so the release paths no longer find cxled through
-dc_extents.
-
-2) We also need to hold a reference on the memdev. A reference keeps struct
-cxl_memdev but not cxlmd->cxlds, which cxl_memdev_shutdown()
-clears under cxl_memdev_rwsem when the memdev is deleted and cxl_pci
-then frees. The two paths that reach the mailbox after the detach has
-dropped cxl_rwsem.region, the region teardown's Release DC in
-cxl_dax_region_release_groups() and the existing-extent scan in
-__cxl_process_extent_list(), take cxl_memdev_rwsem for read and check
-cxlmd->cxlds before using it, similar to cxl_memdev_ioctl() does.
-
-There's nothing we can do if the memdev has been deleted, so its groups are
-dropped without a Release DC command. Unbinding cxl_mem keeps cxlds, so a
-teardown happening concurrently with cxl_mem unbind still sends the Release DC.
-
-> [ ... ]
 > 
-> > +static int cxl_add_pending(struct cxl_memdev_state *mds,
-> > +			   struct list_head *pending)
-> > +{
-> > +	LIST_HEAD(accepted);
-> > +	int total_accepted = 0;
-> > +
-> > +	/*
-> > +	 * Held across validation, add and online so that cxlr_dax_unpublish()
-> > +	 * excludes a whole flush; cxl_dpa_to_region() also walks every dpa_res.
-> > +	 */
-> > +	guard(rwsem_read)(&cxl_rwsem.region);
-> > +	guard(rwsem_read)(&cxl_rwsem.dpa);
-> > +
-> > +	while (!list_empty(pending)) {
-> > +		struct cxl_extent_list_node *first;
-> > +		LIST_HEAD(group);
-> > +		uuid_t tag;
-> > +		int cnt;
-> > +
-> > +		first = list_first_entry(pending, struct cxl_extent_list_node,
-> > +					 list);
-> > +		import_uuid(&tag, first->extent->uuid);
-> > +		/*
-> > +		 * A null tag carries no allocation identity: surface each
-> > +		 * untagged extent as its own single-extent group rather than
-> > +		 * coalescing all untagged extents together.
-> > +		 */
-> > +		if (uuid_is_null(&tag))
-> > +			list_move_tail(&first->list, &group);
-> > +		else
-> > +			extract_tag_group(pending, &tag, &group);
-> > +
-> > +		/*
-> > +		 * Only a sharable allocation carries a meaningful per-extent
-> > +		 * shared_extn_seq; order those by it.  For non-sharable groups,
-> > +		 * the stable sort maintains arrival order.
-> > +		 */
-> > +		list_sort(NULL, &group, extent_seq_compare);
-> > +
-> > +		cnt = cxl_realize_group(mds, &tag, &group);
-> > +		if (cnt < 0) {
-> > +			drop_extent_group(&group);
-> > +			continue;
-> > +		}
-> > +
-> > +		list_splice_tail_init(&group, &accepted);
-> > +		total_accepted += cnt;
-> > +	}
-> > +
-> > +	list_splice(&accepted, pending);
-> > +
-> > +	return cxl_send_dc_response(mds, CXL_MBOX_OP_ADD_DC_RESPONSE,
-> > +				    pending, total_accepted);
-> > +}
+> Signed-off-by: yeeli <seven.yi.lee@gmail.com>
+> ---
 > 
-> [Severity: High]
-> Does cxl_add_pending() leave the onlined tag groups registered on the host if
-> cxl_send_dc_response() fails or refuses the extents?
+> Changes in v2:
+> - Preserve mixed comma/space list separators with cxl_list_sep() in
+>   cxl/filter.h, used by both cxl/filter.c and cxl/region.c; the
+>   generic util which_sep() is left unchanged.
+> - Update the commit log with the positional disable-memdev syntax,
+>   host identifier impact and the expanded test matrix.
+> - Add a before/after comparison against the pre-fix binary:
 > 
-> In cxl_add_pending(), each group is onlined via cxl_realize_group() ->
-> online_tag_group() before cxl_send_dc_response(mds,
-> CXL_MBOX_OP_ADD_DC_RESPONSE, pending, total_accepted) is called.
+>     selector                  before        after
+>     0abc                      mem0          none
+>     mem0abc                   mem0          none
+>     0000:0d:00.0              mem0, mem1    mem1
+>     "mem0, mem1"              mem0, mem1    mem0, mem1
+>     decoder3.0abc             decoder3.0    none
+>     "decoder3.0, decoder4.0"  both          both
 > 
-> Inside cxl_send_dc_response(), if kzalloc(pl_size, GFP_KERNEL) fails while
-> total_accepted > 0, it falls back to sending an empty response:
+>   The mixed region, port and endpoint lists selected both objects
+>   before and after.
 > 
-> 	if (!response) {
-> 		struct cxl_mbox_dc_response empty = { };
+> The mixed-list verification uses cxl list.  Without the separator
+> change, the stricter parser would leave "mem0," unmatched; because
+> "mem1" still matched, disable-memdev would silently operate on mem1
+> only.  With both separators handled, both memdevs are selected.
 > 
-> 		/* An empty Release DC is invalid (CXL r4.0 Table 8-352) */
-> 		if (opcode == CXL_MBOX_OP_RELEASE_DC)
-> 			return -ENOMEM;
-> 		/* Refuse all extents rather than stall the device. */
-> 		return send_one_response(cxl_mbox, &empty, opcode, 0, 0);
-> 	}
+> Trailing-character checks per filter: memdev 0abc/mem0abc, bus
+> 0abc/root0abc, port 1abc/port1abc, endpoint 3abc/endpoint3abc,
+> decoder decoder0.0abc, region region0abc.
+>  cxl/filter.c | 75 +++++++++++++++++++++++++---------------------------
+>  cxl/filter.h |  5 ++++
+>  cxl/region.c | 10 +++----
+>  3 files changed, 46 insertions(+), 44 deletions(-)
 > 
-> That empty CXL_MBOX_OP_ADD_DC_RESPONSE tells the device that the host refused
-> all offered extents (and returns 0 if the mailbox command succeeds), or
-> send_one_response() can fail with a mailbox error. Because the tag groups
-> onlined during the loop are not unwound with rm_tag_group(), won't the host
-> keep those refused extents online in cxlr_dax->dc_extents and sysfs (and later
-> send CXL_MBOX_OP_RELEASE_DC for them during region teardown) while the device
-> treats the capacity as unaccepted?
-> 
-Fixed in v2.  The Add response is sent before any group is onlined;
-a group that fails to online is released with a Release DC; if the
-response itself fails every built group is discarded without being
-onlined.
-
+> diff --git a/cxl/filter.c b/cxl/filter.c
+> index 5d634d3..31932ea 100644
+> --- a/cxl/filter.c
+> +++ b/cxl/filter.c
+> @@ -12,15 +12,6 @@
+>  #include "filter.h"
+>  #include "json.h"
+>  
+> -static const char *which_sep(const char *filter)
+> -{
+> -	if (strchr(filter, ' '))
+> -		return " ";
+> -	if (strchr(filter, ','))
+> -		return ",";
+> -	return " ";
+> -}
+> -
+>  bool cxl_filter_has(const char *__filter, const char *needle)
+>  {
+>  	char *filter, *save;
+> @@ -36,8 +27,8 @@ bool cxl_filter_has(const char *__filter, const char *needle)
+>  	if (!filter)
+>  		return false;
+>  
+> -	for (arg = strtok_r(filter, which_sep(__filter), &save); arg;
+> -	     arg = strtok_r(NULL, which_sep(__filter), &save))
+> +	for (arg = strtok_r(filter, cxl_list_sep(), &save); arg;
+> +	     arg = strtok_r(NULL, cxl_list_sep(), &save))
+>  		if (strstr(arg, needle))
+>  			break;
+>  
+> @@ -53,6 +44,7 @@ struct cxl_endpoint *util_cxl_endpoint_filter(struct cxl_endpoint *endpoint,
+>  	char *ident, *save;
+>  	const char *arg;
+>  	int endpoint_id;
+> +	char c;
+>  
+>  	if (!__ident)
+>  		return endpoint;
+> @@ -61,13 +53,13 @@ struct cxl_endpoint *util_cxl_endpoint_filter(struct cxl_endpoint *endpoint,
+>  	if (!ident)
+>  		return NULL;
+>  
+> -	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
+> -	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
+> +	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
+> +	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
+>  		if (strcmp(arg, "all") == 0)
+>  			break;
+>  
+> -		if ((sscanf(arg, "%d", &endpoint_id) == 1 ||
+> -		     sscanf(arg, "endpoint%d", &endpoint_id) == 1) &&
+> +		if ((sscanf(arg, "%d%c", &endpoint_id, &c) == 1 ||
+> +		     sscanf(arg, "endpoint%d%c", &endpoint_id, &c) == 1) &&
+>  		    cxl_endpoint_get_id(endpoint) == endpoint_id)
+>  			break;
+>  
+> @@ -90,6 +82,7 @@ static struct cxl_port *__util_cxl_port_filter(struct cxl_port *port,
+>  	char *ident, *save;
+>  	const char *arg;
+>  	int port_id;
+> +	char c;
+>  
+>  	if (!__ident)
+>  		return port;
+> @@ -98,8 +91,8 @@ static struct cxl_port *__util_cxl_port_filter(struct cxl_port *port,
+>  	if (!ident)
+>  		return NULL;
+>  
+> -	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
+> -	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
+> +	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
+> +	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
+>  		if (strcmp(arg, "all") == 0)
+>  			break;
+>  
+> @@ -112,8 +105,8 @@ static struct cxl_port *__util_cxl_port_filter(struct cxl_port *port,
+>  		if (strcmp(arg, "endpoint") == 0 && cxl_port_is_endpoint(port))
+>  			break;
+>  
+> -		if ((sscanf(arg, "%d", &port_id) == 1 ||
+> -		     sscanf(arg, "port%d", &port_id) == 1) &&
+> +		if ((sscanf(arg, "%d%c", &port_id, &c) == 1 ||
+> +		     sscanf(arg, "port%d%c", &port_id, &c) == 1) &&
+>  		    cxl_port_get_id(port) == port_id)
+>  			break;
+>  
+> @@ -185,8 +178,8 @@ struct cxl_dport *util_cxl_dport_filter(struct cxl_dport *dport,
+>  	if (!ident)
+>  		return NULL;
+>  
+> -	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
+> -	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
+> +	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
+> +	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
+>  		if (strcmp(arg, cxl_dport_get_devname(dport)) == 0)
+>  			break;
+>  	}
+> @@ -213,6 +206,7 @@ struct cxl_bus *util_cxl_bus_filter(struct cxl_bus *bus, const char *__ident)
+>  	char *ident, *save;
+>  	const char *arg;
+>  	int bus_id;
+> +	char c;
+>  
+>  	if (!__ident)
+>  		return bus;
+> @@ -221,13 +215,13 @@ struct cxl_bus *util_cxl_bus_filter(struct cxl_bus *bus, const char *__ident)
+>  	if (!ident)
+>  		return NULL;
+>  
+> -	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
+> -	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
+> +	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
+> +	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
+>  		if (strcmp(arg, "all") == 0)
+>  			break;
+>  
+> -		if ((sscanf(arg, "%d", &bus_id) == 1 ||
+> -		     sscanf(arg, "root%d", &bus_id) == 1) &&
+> +		if ((sscanf(arg, "%d%c", &bus_id, &c) == 1 ||
+> +		     sscanf(arg, "root%d%c", &bus_id, &c) == 1) &&
+>  		    cxl_bus_get_id(bus) == bus_id)
+>  			break;
+>  
+> @@ -312,8 +306,8 @@ util_cxl_memdev_serial_filter(struct cxl_memdev *memdev, const char *__serials)
+>  	if (!serials)
+>  		return NULL;
+>  
+> -	for (arg = strtok_r(serials, which_sep(__serials), &save); arg;
+> -	     arg = strtok_r(NULL, which_sep(__serials), &save)) {
+> +	for (arg = strtok_r(serials, cxl_list_sep(), &save); arg;
+> +	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
+>  		serial = strtoull(arg, &end, 0);
+>  		if (!arg[0] || end[0] != 0)
+>  			continue;
+> @@ -334,6 +328,7 @@ struct cxl_memdev *util_cxl_memdev_filter(struct cxl_memdev *memdev,
+>  	char *ident, *save;
+>  	const char *name;
+>  	int memdev_id;
+> +	char c;
+>  
+>  	if (!__ident)
+>  		return util_cxl_memdev_serial_filter(memdev, serials);
+> @@ -342,13 +337,13 @@ struct cxl_memdev *util_cxl_memdev_filter(struct cxl_memdev *memdev,
+>  	if (!ident)
+>  		return NULL;
+>  
+> -	for (name = strtok_r(ident, which_sep(__ident), &save); name;
+> -	     name = strtok_r(NULL, which_sep(__ident), &save)) {
+> +	for (name = strtok_r(ident, cxl_list_sep(), &save); name;
+> +	     name = strtok_r(NULL, cxl_list_sep(), &save)) {
+>  		if (strcmp(name, "all") == 0)
+>  			break;
+>  
+> -		if ((sscanf(name, "%d", &memdev_id) == 1 ||
+> -		     sscanf(name, "mem%d", &memdev_id) == 1) &&
+> +		if ((sscanf(name, "%d%c", &memdev_id, &c) == 1 ||
+> +		     sscanf(name, "mem%d%c", &memdev_id, &c) == 1) &&
+>  		    cxl_memdev_get_id(memdev) == memdev_id)
+>  			break;
+>  
+> @@ -432,6 +427,7 @@ struct cxl_decoder *util_cxl_decoder_filter(struct cxl_decoder *decoder,
+>  	int pid, did;
+>  	char *ident, *save;
+>  	const char *name;
+> +	char c;
+>  
+>  	if (!__ident)
+>  		return decoder;
+> @@ -440,8 +436,8 @@ struct cxl_decoder *util_cxl_decoder_filter(struct cxl_decoder *decoder,
+>  	if (!ident)
+>  		return NULL;
+>  
+> -	for (name = strtok_r(ident, which_sep(__ident), &save); name;
+> -	     name = strtok_r(NULL, which_sep(__ident), &save)) {
+> +	for (name = strtok_r(ident, cxl_list_sep(), &save); name;
+> +	     name = strtok_r(NULL, cxl_list_sep(), &save)) {
+>  		if (strcmp(name, "all") == 0)
+>  			break;
+>  
+> @@ -452,8 +448,8 @@ struct cxl_decoder *util_cxl_decoder_filter(struct cxl_decoder *decoder,
+>  		if (strcmp(name, "endpoint") == 0 && cxl_port_is_endpoint(port))
+>  			break;
+>  
+> -		if ((sscanf(name, "%d.%d", &pid, &did) == 2 ||
+> -		     sscanf(name, "decoder%d.%d", &pid, &did) == 2) &&
+> +		if ((sscanf(name, "%d.%d%c", &pid, &did, &c) == 2 ||
+> +		     sscanf(name, "decoder%d.%d%c", &pid, &did, &c) == 2) &&
+>  		    cxl_port_get_id(port) == pid &&
+>  		    cxl_decoder_get_id(decoder) == did)
+>  			break;
+> @@ -668,6 +664,7 @@ struct cxl_region *util_cxl_region_filter(struct cxl_region *region,
+>  	char *ident, *save;
+>  	const char *name;
+>  	int id;
+> +	char c;
+>  
+>  	if (!__ident)
+>  		return region;
+> @@ -676,13 +673,13 @@ struct cxl_region *util_cxl_region_filter(struct cxl_region *region,
+>  	if (!ident)
+>  		return NULL;
+>  
+> -	for (name = strtok_r(ident, which_sep(__ident), &save); name;
+> -	     name = strtok_r(NULL, which_sep(__ident), &save)) {
+> +	for (name = strtok_r(ident, cxl_list_sep(), &save); name;
+> +	     name = strtok_r(NULL, cxl_list_sep(), &save)) {
+>  		if (strcmp(name, "all") == 0)
+>  			break;
+>  
+> -		if ((sscanf(name, "%d", &id) == 1 ||
+> -		     sscanf(name, "region%d", &id) == 1) &&
+> +		if ((sscanf(name, "%d%c", &id, &c) == 1 ||
+> +		     sscanf(name, "region%d%c", &id, &c) == 1) &&
+>  		    cxl_region_get_id(region) == id)
+>  			break;
+>  
+> diff --git a/cxl/filter.h b/cxl/filter.h
+> index 70463c4..54cd6b6 100644
+> --- a/cxl/filter.h
+> +++ b/cxl/filter.h
+> @@ -7,6 +7,11 @@
+>  #include <util/log.h>
+>  #include <util/json.h>
+>  
+> +static inline const char *cxl_list_sep(void)
+> +{
+> +	return " ,";
+> +}
+> +
+>  struct cxl_filter_params {
+>  	const char *memdev_filter;
+>  	const char *serial_filter;
+> diff --git a/cxl/region.c b/cxl/region.c
+> index 85d4d9b..03d996f 100644
+> --- a/cxl/region.c
+> +++ b/cxl/region.c
+> @@ -140,8 +140,8 @@ static const char *to_csv(int *count, const char **strings)
+>  		if (!list)
+>  			return NULL;
+>  
+> -		for (arg = strtok_r(list, which_sep(list), &save); arg;
+> -		     arg = strtok_r(NULL, which_sep(list), &save)) {
+> +		for (arg = strtok_r(list, cxl_list_sep(), &save); arg;
+> +		     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
+>  			len += strlen(arg);
+>  			new_count++;
+>  		}
+> @@ -161,8 +161,8 @@ static const char *to_csv(int *count, const char **strings)
+>  			return NULL;
+>  		}
+>  
+> -		for (arg = strtok_r(list, which_sep(list), &save); arg;
+> -		     arg = strtok_r(NULL, which_sep(list), &save)) {
+> +		for (arg = strtok_r(list, cxl_list_sep(), &save); arg;
+> +		     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
+>  			cursor += snprintf(csv + cursor, len - cursor, "%s%s",
+>  					   arg, i + 1 < new_count ? "," : "");
+>  			if (cursor >= len) {
+> @@ -184,7 +184,7 @@ static struct sort_context {
+>  static int memdev_filter_pos(struct json_object *jobj, const char *_csv)
+>  {
+>  	struct cxl_memdev *memdev = json_object_get_userdata(jobj);
+> -	const char *sep = which_sep(_csv);
+> +	const char *sep = cxl_list_sep();
+>  	char *csv, *save;
+>  	const char *arg;
+>  	int pos;
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261104230445.66625-1-anisa.su@samsung.com?part=6
+> 2.34.1
+> 
+> 
