@@ -1,66 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174592;
-	b=YO1j/p06VhFhNGPKucH8TshQTo/ByhOgOxAVvLaTqJ5w82Av6VyC8mdGo5vDcIbd7cza
-	 cK34afFij7669yNQGDjPOHwvGJqwSIwaQ1kdiIh0dcVzSjdsSD9ZI89jZdfvXE3QBhf4p
-	 HRXYIW48nv5Ztm37EwH0timo7TSzkLKgKCWgy5KKC393Qnm+FAiGSIW+I+xPFSEY0YaBv
-	 VimWym1NekMfWQe+amYkI5Au32w6gYCJBIA8Ipq0cUQskg4oFrR/TnPHJ0cfS/M7c8KCb
-	 VDyNwIcKo3l2WGGzQ6Hugf0FRK2fMHDaBlBdjupyZaCx2x85XtSO7wQPWefKe3ZcwFA==
+	t=1797217492;
+	b=Xpsr4c0Ddc5EZf5oka5K5jt37TrLQ6xamNHzf6fis5FSolvaBCrc49V6hNMlP0Dn6rgT
+	 cDGXmAc1uJ+LqIzj/FZAUaDszVU9BVA/YF+eVKCi9elCI5m+MK4UZ1Y+g96fOxcVRARIC
+	 zIJ4fSjc2xHLVdHsYqwjiQrqhMPtvF76GwAp2OvzNTCmdfBsg8xrrcQW/o/T5a0ctigGw
+	 3pZbAt8P4nGtb+ksT2sFAP4dUoVLv6U+TFnoY11Hb0VQ53TCzwGmfQab+nOTNizUBnutX
+	 V497ICxcIKPoPMcdM5vs4E8BbuAk/Ssg90arcQLKX3dLhdGWo4LzO5KXMq/OIRmx7Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174592;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CfyFYX2MUVvCfKAEOLhyktEWotQcD2T4gKXfb4cH9f4=;
-	b=Cqftk57ab6NkkyuKAwq7eNBHNcdSnVj6V1/i2l15XMd8ggl8X++czPVPYg0NSR1pseAv
-	 SP2/nS1YRvF7D7YzTGjM8vgVtn2ih/8tMnnTaknGcNkf0E5L0rjvf5353EqdOIwcWarSu
-	 ++xjXGEtIP63iVVcYmyP8sRvDOI2BWr/X8iOQ/Eu4C4yAC2g8ARY5zyd66os805OPSRwq
-	 dpB8OHhfcRpjRbBHABvatrR/PvYwHui5JIMdHu95hBQ/LhY7uqSH9wcM323zownk7Tq48
-	 0LYSaIVgXCnQCvCrbsKpn/FKq8PPyg0hF6hJqM/RhIjI2s8GEjid+KGvRifmHLRgkRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217492;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
+	b=Ov94BI6D+Ofy1Xo+SGbnMvVcLedna5nnVC8o4oO4Z+bvhnDvqhGT055vOtaKqe4Q1qHv
+	 +nWV3k+ijh6KHFCwSdddrpGmqmfZL7/wsrGsZH67gBIyDgQNrufjNhuIiJqntjfNpRRkr
+	 TZDDmbaLZgvTRtH8EWcbxHyf02PpwW4FRoEYn7B5pyJEkwAKwgsSy8Wey7b5HI0pzOe+f
+	 DbWFuzOV1A7nEZDXCXwoDE/Xww5dwdCBPQccfu0744T5fvRShiLjNmx+OwVMtjFGdk+Ip
+	 5gzLBIOlORtGc0cJPnrKjiZZS7KB+TcUqmw9JBnZWyR6SuBte89xkimJs5QIO+duZww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th7rKgDo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TsDLIt9t;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4F5606A327;
-	Sun, 13 Dec 2026 15:09:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB0D606A32D
+	for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 03:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB0D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th7rKgDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4F141F01563;
-	Sun, 13 Dec 2026 15:09:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797174592;
-	bh=CfyFYX2MUVvCfKAEOLhyktEWotQcD2T4gKXfb4cH9f4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Th7rKgDot3qj9+Q4ME/8sPHkxQiAVBQE0bVtAu2xDfoECP8MNFuemgLu420UncKLk
-	 3ospuspPyXtIaz6HATomHtzkZAGfzDOIx8pvNJKSsVA6b/RUQMJwgNDS8iOg9ikWJx
-	 flIEPtAptsyym/uf4PqBWBykxNv1xOMM19k3OWLEVcHHDOrjghaiQ5zb1D1r3cdj2P
-	 XDGq6xUKaU9TqwADbc8qAWPIYSPApKCzyQL7wLrv1PqTM4AqRcCKV1CWVsUBd5jloQ
-	 V+wuVBZesHKlMw7nAN7i6s+gKRFM5rpWvKCzu2Jw7JOTVBNJs5sWR6nLglM0m98yQd
-	 NoOX3SIQ6dShw==
-Message-ID: <sashiko-outbox-266879@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] fs: report writeback errors to fsync after a
- synchronous write
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ding Feng" <dingf3ng@gmail.com>
-Cc: "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>, "Christian
- Brauner" <brauner@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
- Kara" <jack@suse.cz>, "Matthew Wilcox" <willy@infradead.org>, "Jens Axboe" <axboe@kernel.dk>, "Trond
- Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>, "Chuck
- Lever" <cel@kernel.org>, "Miklos Szeredi" <miklos@szeredi.hu>, "Amir
- Goldstein" <amir73il@gmail.com>, "Tyler Hicks" <code@tyhicks.com>, "Namjae
- Jeon" <linkinjeon@kernel.org>, "Jan Harkes" <jaharkes@cs.cmu.edu>, "Dan
- Williams" <djbw@kernel.org>, "Vishal Verma" <vishal.l.verma@intel.com>, "Dave
- Jiang" <dave.jiang@intel.com>, "Alison Schofield" <alison.schofield@intel.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
- R . Howlett" <liam@infradead.org>, "Suren Baghdasaryan" <surenb@google.com>, linux-cifs@vger.kernel.org, codalist@coda.cs.cmu.edu, linux-mm@kvack.org, nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261212150819.32498-1-dingf3ng@gmail.com>
-References: <20261212150819.32498-1-dingf3ng@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TsDLIt9t
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-862ad1e3959so2123908a34.2
+        for <nvdimm@lists.linux.dev>; Sun, 13 Dec 2026 19:04:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797217491; x=1797822291; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
+        b=TsDLIt9thbV0JxyFhOCVr1H92MrngFnSm/BKHk1I8MTdPo5Bi1f1CKbX52KVvPbn9d
+         Y/TZVZFPTcIvttNXbLReeYr3ya1ueP57L0nG/oME+7ymq+htUqYhXwqc8QJawbywl2lf
+         m0IXMmBaSHiRxbtIkJZ5ykT2/LpG9Y1uGPXX5tPPwRn1u1AlnPFo9sjCo5N1npmrzOGv
+         P7iWEcE3IvNUD0LBdCkLx/TREzTgMVl9PpPhrPBeTEVI+qsNQ5F35Q81mLdfhBPmyHhy
+         B68u66IP9O9+YjrGxvuXFzJzxM3t/S8mEO9FRwiZU86fN1WluLQAh2DBCmYDBqSGFugX
+         RaPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797217491; x=1797822291;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
+        b=izmLw7v60lNfmG7k+/VLlf2eE7GFrXCEAvo79jBo2d4KLSXpB2456sxBOTfl/mDilO
+         MHx3NZWb9onrHe+55qaf6s2SdDevgerq1zmN/227r/8PoB1kUFtQHTjjMLR/SLqHomlW
+         LqKyDUELxBsk4tljzLPYVm8T5lUb6OFukZnMidrhuZWez0a5ScC0MFPV4Qh7YURR1ERu
+         lAYA2UF8H5TuaS/p0tIMdtSGcSbG5TouD1EqWs9Ov49hGjH1gs2/UhiqQcsW1EO1agna
+         yVVAuHZgpozLpbjnYxicGzdGULFRk750d2r7EoCXYiAgb6j+wEYtWTBIVb4SYy4b02vP
+         yR2Q==
+X-Forwarded-Encrypted: i=1; AL+hErFMGrmMfsYsbXyeUOOGmzglVwgQvb7dKZvVvjg9a8UHgX/rm8W7LaPqEA4xLk+97Sm+CEEZgSw=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+KxV7/CcJyyHE3ancpToVTiUbwwmo3FAq6HEytNU102xOKD7I6
+	XDZd33spWPbabMHInsi8dZhjQ24jX5w+zUkDXinBUMxKSwZs7fLy17LoYFDWXw55vxb7qpMwLgF
+	Disb29LWNLa8v9FJ9CXPwFfCAVA==
+X-Received: from japo26.prod.google.com ([2002:a02:cc3a:0:b0:624:4683:b9])
+ (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:821:b0:71b:7f8a:be6a with SMTP id 006d021491bc7-71c5fbc1f13mr6104488eaf.19.1797217490373;
+ Sun, 13 Dec 2026 19:04:50 -0800 (PST)
+Date: Mon, 14 Dec 2026 03:04:41 +0000
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -69,210 +75,133 @@ List-Subscribe: <mailto:nvdimm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 15:09:50 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261214030448.2826328-1-souravpanda@google.com>
+Subject: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard via
+ fallocate() / MADV_REMOVE
+From: Sourav Panda <souravpanda@google.com>
+To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org
+Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
+	shuah@kernel.org, david@kernel.org, souravpanda@google.com, 
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] nfs: nfs_write_reported() can advance f_fsync_err past an
-  unreported EIO
-- [Medium] overlayfs/coda: fsync can advance f_fsync_err and swallow
-  writeback errors
-- [Medium] fs: struct file alignment hole inflates 32-bit filp slab by
-  50%
-- [Low] fs: unmarked store to f_fsync_err in
-  file_check_and_advance_fsync_err()
---
+Device-dax on top of virtio-pmem is a cheap way to give an application
+in a guest a large heap.  With 1G alignment the guest spends about 4K
+of struct page per GiB instead of 16M, the mappings are PUD entries, and
+the guest physical layout never changes.  What it cannot do is give
+memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
+application has touched a page the host backs it until the device goes
+away.
 
-commit 1a3ba74af187ec7738ee76ab91bb11a3d23a7120
-Author: Ding Feng <dingf3ng@gmail.com>
+This series lets userspace punch holes in a device-dax instance, with
+fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
+madvise(MADV_REMOVE), and passes them to the host through a new
+virtio-pmem discard request.  The host frees the backing, for example by
+punching a hole in the backing file, and the range reads back as zeroes.
 
-fs: report writeback errors to fsync after a synchronous write
+  Guest
+  userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
+       |
+       v
+  vfs           vfs_fallocate()                              [patch 5]
+       |
+       v
+  device-dax    dax_fallocate()                              [patch 6]
+       |          1. block page faults on the device
+       |          2. zap the align-sized mappings covering the range
+       |          3. -EBUSY if any page is still referenced
+       v
+  libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
+       |
+       v
+  virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
+  =====|==============================================================
+       v
+  Host VMM      punch a hole in the backing file
 
-This commit adds a second errseq_t cursor (f_fsync_err) to struct file so
-that fsync(), fdatasync(), msync(), sync_file_range(), and async fsync
-requests still report writeback errors that were already observed by a
-synchronous write.
+The granularity of a discard is whatever the host can free, 2M for a
+hugetlbfs-backed region say, and has nothing to do with the size of the
+guest mappings.  Device-dax only has mappings of dev_dax->align, so a
+discard zaps the entries that cover it and lets them fault back in at
+full size.  Guest mappings are never split:
 
-Link: https://lore.kernel.org/r/87fub75xxr.fsf@notabene.neil.brown.name
+  guest mapping   |<------------------ 1 GiB ----------------->|
+  host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
+                                        ^^
+                    released to the host; zero-filled on next touch
 
-[ ... ]
+Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
+to 4 add a ->discard() hook to the nd_region and the virtio-pmem request
+behind it, patch 5 lets a character device implement ->fallocate(),
+patch 6 is the device-dax side and patch 7 a selftest.
 
-> diff --git a/fs/nfs/file.c b/fs/nfs/file.c
-> index 38f830a6467c9..3004c120ea21a 100644
-> --- a/fs/nfs/file.c
-> +++ b/fs/nfs/file.c
-> @@ -734,6 +734,13 @@ static const struct vm_operations_struct nfs_file_vm=
-_ops =3D {
->  	.page_mkwrite =3D nfs_vm_page_mkwrite,
->  };
-> =20
-> +/* fsync() does not repeat these errors after write() has reported them.=
- */
-> +static void nfs_write_reported(struct file *file, int error)
-> +{
-> +	if (error =3D=3D -EDQUOT || error =3D=3D -EFBIG || error =3D=3D -ENOSPC)
-> +		file_check_and_advance_fsync_err(file);
-> +}
-> +
->  ssize_t nfs_file_write(struct kiocb *iocb, struct iov_iter *from)
->  {
->  	struct file *file =3D iocb->ki_filp;
-> @@ -801,8 +808,10 @@ ssize_t nfs_file_write(struct kiocb *iocb, struct io=
-v_iter *from)
->  					iocb->ki_pos - 1);
->  	}
->  	result =3D generic_write_sync(iocb, written);
-> -	if (result < 0)
-> +	if (result < 0) {
-> +		nfs_write_reported(file, result);
->  		return result;
-> +	}
-> =20
->  out:
->  	/* Return error values */
-> @@ -815,6 +824,7 @@ ssize_t nfs_file_write(struct kiocb *iocb, struct iov=
-_iter *from)
->  	case -ENOSPC:
->  		nfs_wb_all(inode);
->  		error =3D file_check_and_advance_wb_err(file);
-> +		nfs_write_reported(file, error);
->  		if (error < 0)
->  			result =3D error;
->  	}
+Changes since the RFC:
 
-[Severity: Medium]
-Can nfs_write_reported() advance file->f_fsync_err past an unreported -EIO?
+ - Patch 5: let every character device through instead of only those
+   that implement ->fallocate().  One without it now gets -EOPNOTSUPP
+   instead of -ENODEV.  (Jan Kara)
 
-nfs_end_io_write() releases inode->i_rwsem before generic_write_sync() and
-file_check_and_advance_wb_err(), and file->f_lock is dropped before
-nfs_write_reported() calls file_check_and_advance_fsync_err():
+ - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
+   overwrites device data, so it now skips unless DAXDEV names the
+   device.  (Sashiko)
 
-CPU0                                  CPU1
-nfs_file_write()
-  nfs_end_io_write(inode)
-  file_check_and_advance_wb_err()
-    (f_wb_err =3D seq1/-ENOSPC)
-                                      nfs_file_write() (O_SYNC)
-                                        generic_write_sync()
-                                          (f_wb_err =3D seq2/-EIO)
-                                        nfs_write_reported(file, -EIO)
-                                          (leaves f_fsync_err behind)
-  nfs_write_reported(file, -ENOSPC)
-    file_check_and_advance_fsync_err()
-      f_fsync_err =3D f_wb_err          <-- swallows -EIO
+ - Patches 2 to 4 were one patch.  It is now split into the nd_region
+   hook, a refactor of the request path and the new feature.  The
+   ranges are checked in one place, nvdimm_discard(), which also
+   refuses a read-only region.
 
-Because file_check_and_advance_fsync_err() unconditionally copies f_wb_err
-into f_fsync_err and nfs_write_reported() discards the return value, a later
-fsync() sees f_fsync_err =3D=3D f_wb_err and returns 0, losing the -EIO.
+ - Patch 6: reject misaligned requests before taking the per-device
+   lock for write, clear the device_dax binding flag before waiting
+   for readers on unbind, and fail a request that the ranges of the
+   device do not cover contiguously.
 
-The same happens on a single thread if an earlier synchronous write left an
-unreported -EIO in f_wb_err and a later generic_write_sync() fails in
-pnfs_sync_inode() with -ENOSPC, -EDQUOT, or -EFBIG without updating
-mapping->wb_err.
+ - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
+   device that is too small.
 
-Advancing f_fsync_err under file->f_lock should check that file->f_wb_err
-still encodes one of the suppressed errors (or the specific errseq_t observ=
-ed
-by that write).
+ - Rebased on current mainline.
 
-[ ... ]
+RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpanda@google.com/
 
-> diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
-> index 7433220d4ad6c..4eb5f06b58893 100644
-> --- a/fs/overlayfs/file.c
-> +++ b/fs/overlayfs/file.c
-> @@ -462,7 +462,11 @@ static int ovl_fsync(struct file *file, loff_t start=
-, loff_t end, int datasync)
->  		return PTR_ERR(upperfile);
-> =20
->  	with_ovl_creds(file_inode(file)->i_sb)
-> -		return vfs_fsync_range(upperfile, start, end, datasync);
-> +		ret =3D vfs_fsync_range(upperfile, start, end, datasync);
-> +	/* msync() syncs upperfile directly and must not repeat the error. */
-> +	if (ret)
-> +		file_check_and_advance_fsync_err(upperfile);
-> +	return ret;
->  }
+Sourav Panda (7):
+  dax/device: validate mmap offset alignment against dev_dax->align
+  libnvdimm: add a discard operation to nd_region
+  virtio_pmem: factor request submission out of virtio_pmem_flush()
+  virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+  vfs: allow fallocate() on character devices
+  dax/device: add fallocate() discard support
+  selftests/dax: add devdax_discard tests
 
-[Severity: Medium]
-Can ovl_fsync() swallow a pending writeback error on upperfile when
-vfs_fsync_range() returns an unrelated error?
+ Documentation/ABI/testing/sysfs-bus-dax      |  10 +
+ drivers/dax/bus.c                            |  42 +++
+ drivers/dax/bus.h                            |   5 +
+ drivers/dax/dax-private.h                    |  17 ++
+ drivers/dax/device.c                         | 195 +++++++++++++-
+ drivers/dax/pmem.c                           |  15 ++
+ drivers/nvdimm/nd.h                          |   3 +
+ drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
+ drivers/nvdimm/region_devs.c                 |  45 ++++
+ drivers/nvdimm/virtio_pmem.c                 |  31 +++
+ drivers/nvdimm/virtio_pmem.h                 |   7 +-
+ fs/open.c                                    |   3 +-
+ include/linux/libnvdimm.h                    |  19 ++
+ include/uapi/linux/virtio_pmem.h             |  49 +++-
+ tools/testing/selftests/dax/.gitignore       |   2 +
+ tools/testing/selftests/dax/Makefile         |   3 +-
+ tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
+ 17 files changed, 818 insertions(+), 40 deletions(-)
+ create mode 100644 tools/testing/selftests/dax/.gitignore
+ create mode 100644 tools/testing/selftests/dax/devdax_discard.c
 
-If an earlier synchronous write failed with -EIO and left f_fsync_err behind
-f_wb_err, and a later fsync() fails in vfs_fsync_range() with a non-writeba=
-ck
-error such as -EINTR or -ENOMEM, file_check_and_advance_fsync_err(upperfile)
-advances f_fsync_err past the -EIO and discards it.  A subsequent msync() on
-the mapped upperfile then returns 0, so neither fsync() nor msync() reports
-the writeback error.
 
-coda_fsync() has the same problem on host_file.  In ovl_fsync(), which does
-not hold inode_lock(), a concurrent synchronous ovl_write_iter() can also
-advance upperfile->f_wb_err to a newer -EIO before
-file_check_and_advance_fsync_err() runs, dropping the newer error.
+base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
-> diff --git a/fs/sync.c b/fs/sync.c
-> index 4a84dd837b863..8931ac07a1860 100644
-> --- a/fs/sync.c
-> +++ b/fs/sync.c
-
-[ ... ]
-
-> +int file_check_and_advance_fsync_err(struct file *file)
-> +{
-> +	int err;
-> +
-> +	if (READ_ONCE(file->f_fsync_err) =3D=3D READ_ONCE(file->f_wb_err))
-> +		return 0;
-> +
-> +	spin_lock(&file->f_lock);
-> +	err =3D errseq_check(&file->f_wb_err, file->f_fsync_err);
-> +	file->f_fsync_err =3D file->f_wb_err;
-> +	spin_unlock(&file->f_lock);
-> +	return err;
-> +}
-
-[Severity: Low]
-Should the store to file->f_fsync_err use WRITE_ONCE()?  The lockless fast
-path reads file->f_fsync_err with READ_ONCE(), so a plain assignment here
-triggers a KCSAN data race when two threads call
-file_check_and_advance_fsync_err() concurrently on the same open file.
-
-[ ... ]
-
-> diff --git a/include/linux/fs.h b/include/linux/fs.h
-> index 016eeea5da5bf..b3bd78958920e 100644
-> --- a/include/linux/fs.h
-> +++ b/include/linux/fs.h
-
-[ ... ]
-
-> @@ -1286,6 +1287,7 @@ struct file {
->  	/* --- cacheline 2 boundary (128 bytes) --- */
->  	errseq_t			f_wb_err;
->  	errseq_t			f_sb_err;
-> +	errseq_t			f_fsync_err;
->  #ifdef CONFIG_EPOLL
->  	struct hlist_head		*f_ep;
->  #endif
-
-[Severity: Medium]
-Does placing f_fsync_err here inflate the filp slab object by 50% on 32-bit
-SMP?
-
-On 32-bit EABI SMP (such as ARMv7 with 64-byte L1 cache lines,
-CONFIG_SECURITY, and CONFIG_EPOLL), inserting f_fsync_err before f_ep creat=
-es
-a 4-byte alignment hole before the 8-byte aligned f_ra union, growing
-sizeof(struct file) from 128 to 136 bytes.  Because files_init() creates
-__filp_cache with SLAB_HWCACHE_ALIGN, each filp slab object rounds up from
-128 to 192 bytes and f_ref is pushed onto a third cache line.
-
-Placing f_fsync_err after f_ref fills the existing 4-byte tail hole on 32-b=
-it
-while keeping sizeof(struct file) at 184 bytes on 64-bit.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212150819.3249=
-8-1-dingf3ng@gmail.com?part=3D1
