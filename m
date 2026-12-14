@@ -1,75 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217500;
-	b=iuQ5oUmWxRM9BgU5WV0E0Tcgz9Ebyd5urcKkShJH9HOywcYKVdzGI4wRkmxZoZlA/FbK
-	 IABhfzgcE8oot2eGhy7+c1n/RyFAbiRtPW5jPzrDBVNhjxYKZ/K2PjI7mVCZgcR0YEoAA
-	 N1iOPgiNxFwbsPxu2Qn5XZJndqO5Q000rXzg1HC5HRciBkqGhZ0+X5tmSrG6PkwKCWIXN
-	 eX65uEWxU8Atq2R2Q8zdHr/vCE+kfp7GeQY0Vn0XA/PoioaL91DxWFmkaJReLSB45EjD9
-	 J8qncrYRHcPKli5b92NdyaGe8dZKZpBf5TtZwFswmZsSNKMni3fwJ4mzwu968HCding==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217500;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-	b=CuwdjieiQKTiTHM87PD6t00ve/CXJp0H0vzeEDnD7n0OH6aX3V8pGzJP6Cpg3z2Q8HRX
-	 dfYDisGiwAhq85H2AnAVnVtQ+OiSTQC6xZHpVeoKaiaVtklprgBnoBoru2Uj0Px4DVSEQ
-	 vM/d+23CvUfoSM95HfdGYLp+UTQPBBd+4CcN5pWpn5awZ4bkZLlmT9/YhbRZ0KcdD35ZO
-	 CuYGNufkOiS18Ns3vdQOrtMdGO9efNTbAcUxsfTokP3cqXp+ZfjHCRECbNS691f1MdGxw
-	 WI8xFwpsU1DQy1SXzA/Wt7rYcgD9W7v7N/pjNCmJH3rXv1RMYTJb+JlQSJnzp4pvYrw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c3Iago8O;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797231170;
+	b=MOK4Rw7pUjh2QQWV6LLEuoqtXImXXHI3Mb/poojwi3udMncNjZtXsZiEIDCUK89kAZbM
+	 T+6bSqu9gbLJJv9C6H2otgJ/Bj1EdqfeJ7sq9qGcwbPXT9HsF2M8IwLd6SIwDfSRgIVs6
+	 yaAPfDZw0WcRgBANj6j8JUds92qPZQ7AFTv1+LhOPQv6OCu7v8AoyQ249CfDVIDyd4Bow
+	 zNB54vNgVbS+RDCAos++HaPUa7huJPa56+miRvqGJb7ttt64zmoruFu9vqt+OkiBe8z9c
+	 IolUPtLGcv8pvlFPiDjCTGHIndQPF81baBt28k+apTvR8k1SdxZv8IfFkZkiF1LwBQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231170;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=S9DUfKhleGRRZfddNLbOHDPxY+1CRTKwN4dexu8bP0s=;
+	b=0lRW76aDv1qSazZcZb84/JKzsLE2F3/wFIp6s1gvrLIWbW5fOwXO6IMgV/PSSupciP9z
+	 jHP/ZtDTY5FrwqMbRcK8xXr1luvWpNH2+WGYc0WKIud6MNXI2rR7nY2o6qqZxzhyWQ3ky
+	 syQwoMxLW6dkMP8IntUq4v4oXNMWRdSdl1NCq0snIRPSelxMXjQzVFltFAj9uInYzsOF0
+	 kSTm70LnSVCoGy5z/KIsad4CbMUO97fvwLnI2Km372nNnulaOEH/glVEN4uuNqmm2bphg
+	 tWfD4sOb9kxMdIj0rnem8jNJ78JfJ3BMfLxfhHG3x8FDLndVkVxY7aVlJsxWAjBoMoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ff3DjWMn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.2
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011002.outbound.protection.outlook.com [40.107.208.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176B2606A6AC
-	for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 03:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 176B2606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D26606A31D;
+	Mon, 14 Dec 2026 06:52:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D26606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c3Iago8O
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8642a91b400so4760852a34.3
-        for <nvdimm@lists.linux.dev>; Sun, 13 Dec 2026 19:04:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797217499; x=1797822299; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-        b=c3Iago8OE3+ufG3KxAgXCzGpJWON99sNQzfMFoNpNILqvZ2wYPIfoxpPDi3GoR/p1q
-         rz+3mO7ABzxoKgLSz9HLiyu37SuZsUXOhpxgh61C/b9xh64SR8UAT5h5+MsBvxIcbM2s
-         TCPPmaLsPH9KZWqY+m2/6yql7jjVzPEeM77GORnOrzdIr8XKbiX0tgMMlgOdhvOC74A6
-         jzDCIysUAV3OlzrN3otJhQy61qoARsWQVy9pu8/fMHOYn4WORwDl5jhDoJmc9ink7/Fn
-         QRI7sUAWO0+M+3FWG+Myw1w0XDhQbmEo+k0hwx4Kr4Ikc2Pwm5EC2B7qI4sjwchzyNlZ
-         jiCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217499; x=1797822299;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-        b=21titmlsdlAC0fxkfGtZCVRGPKA9eGiyT6yZlgrSW57IqKXjqFLos7vQtL8L3Cra9b
-         yuS2ll0PxRRiNxPr3petcABjZHqF7u2r6Qlf2NUu5YKzqlqkIJbRO2SNrhan5s9JjrZx
-         Ze9+bpptm3sQ7JpUpiB0Y8qkv5ziDPRLRHiuLskBgesHF/4h+cV/eSaHDBsTqDRKgdnU
-         k3IG+e42DNgrolow4+BCg4YRdDVy1GRG8HluJOUgs7tIgZdVevTTRaNtWavNuDfXg0Wz
-         JHcN6xWX+DWq7GoDXrv2XaArm37haMccHQ46+x+TSPSvAa/2+AxIc0qk625Dd2jNfr88
-         vi/w==
-X-Forwarded-Encrypted: i=1; AL+hErHSLLk9h9uuLX925Ln10Wg+zkJ6yoszEFRF649GwLcs0dQPUpjAou45sdc/R7tmMDm9VUymCWo=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9B31vAq4byJUozDa7tTY8D3fBkRPuYmgJ3nAIL8PN89xg1r0Ye
-	fsLrfSBV+T9Y0QvPxGn+FEA9EG8oXLR8c/WCcwsFX034RoiXmw3TDAlgr5ap+NxxUaF57ZCU+9w
-	gpEXId74h/nWt18jsKZJIUDiNkQ==
-X-Received: from iofi19-n2.prod.google.com ([2002:a05:6602:7053:20b0:9e9:e318:2af9])
- (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:308c:b0:71a:df61:2f8 with SMTP id 006d021491bc7-71c5fc6444fmr5503794eaf.85.1797217498925;
- Sun, 13 Dec 2026 19:04:58 -0800 (PST)
-Date: Mon, 14 Dec 2026 03:04:48 +0000
-In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ff3DjWMn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kiVl7DMpqY32qr0lfJrhXBzMmqOtvBzs3MFRDvmzxo0GNFKmCYThuwcDccgHXv+gH+zBsTQlgYXW9iAci2NfxpuUzGfqXB/ruu6rlj6Abb3qwFmWVCCCXsWTqD0NuyislJxLBgqbWTWOyGIuDwepZLRhDCPKf9ACrvkCCY02i8dy+HtSdWKBSIXY51xs41kMfZLebwynKCW6H3WfwkeJ0690spQh56jnaDJyafvxQhcUM2cOg95rmYXkak+kTO/UuA+XABO7rRgt0nw7oM38BERa6G7aBOYFhMxdiIcqmM7RvhCykJAJaXn7ooaaOPwn+7B2GW24sPVAFqfte4Amzw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=S9DUfKhleGRRZfddNLbOHDPxY+1CRTKwN4dexu8bP0s=;
+ b=QwoO0rVGh05GY1zWLXNwUVGeZeE77oirHYtiMpUPbO7HgoqVycrtpnp0RxA6tdBVpxTVjSExmOp2UxjKIVMkEpxzKm0U7XV+up7rPwOvzo0n8CBMyo8ysA8BVXauQ69rdnCSZhoDfFZPa7wAbLqOavUlK4L7qtW5NoWO/TRhsO2FSW9V8rF9U/D3DvZOTkNY1zew0vR8MH7EqiXnL9wjIBFUYWmTl9M55oC49CXttAKNOCLY5ATI/SSa+83Ux8sDtHwbpyxKc5wC2JeYKPQsWXI2BxA4JmrSfhnRXPUO4pwengx/me3acS3l20kbijoM9LomvIYGU/96WzOsR03F8A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=S9DUfKhleGRRZfddNLbOHDPxY+1CRTKwN4dexu8bP0s=;
+ b=Ff3DjWMnK0HbLgvaZ6yp9k7uLrEmEwhr/pGjBGV7tuTuuYv7/L+YCiAaxRKJ2LtlxOpyw8F8LE/BJZqJzu9ogeknNlv98Q2JdbA2fvCEHsG4kN2ZB2skhAbBIT8nrdHMl1L9sMZwT2H1kEf3nKBk2F585QvKnG54oZ3nwD8j4qmfaYjH50XsSI0fDZ4UvoW7iiDgE1TbewdTeS9u8IQke5TcL7D4573HmYcATbdoIHHYKxo89PyX2IAhmsGxxoWZHonZDRuDZJnTtlFUp8ly55LmW13XmOghe9pLbEtzrEuVUYLvXLq552rWG6wVpgexle7OxLFKjWI8B5eAeknf1g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14) by CH3PR12MB8331.namprd12.prod.outlook.com
+ (2603:10b6:610:12f::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Mon, 14 Dec
+ 2026 06:52:45 +0000
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
+ 06:52:45 +0000
+Date: Mon, 14 Dec 2026 17:52:39 +1100
+From: Alistair Popple <apopple@nvidia.com>
+To: Amit Prasad <amit@modal.com>
+Cc: sashiko-reviews@lists.linux.dev, nvdimm@lists.linux.dev
+Subject: Re: [PATCH v2 1/2] fsdax: check the mapped length for all
+ dax_iomap_direct_access() callers
+Message-ID: <ax-QkV11-bHXryqT@nvdebian.thelocal>
+References: <20261203022139.1022927-1-amit@modal.com>
+ <20261203022139.1022927-2-amit@modal.com>
+ <sashiko-outbox-247022@kernel.org>
+ <CAOZ=hg6csukHEbzx7y+OxJE0owuDf3eK=AAvKahjD1Yw7jE4Ww@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAOZ=hg6csukHEbzx7y+OxJE0owuDf3eK=AAvKahjD1Yw7jE4Ww@mail.gmail.com>
+X-ClientProxiedBy: SY5PR01CA0053.ausprd01.prod.outlook.com
+ (2603:10c6:10:1fc::8) To SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14)
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -78,333 +98,171 @@ List-Subscribe: <mailto:nvdimm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214030448.2826328-1-souravpanda@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214030448.2826328-8-souravpanda@google.com>
-Subject: [PATCH 7/7] selftests/dax: add devdax_discard tests
-From: Sourav Panda <souravpanda@google.com>
-To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org
-Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
-	shuah@kernel.org, david@kernel.org, souravpanda@google.com, 
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|CH3PR12MB8331:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0d06435c-eb15-427f-be10-08df59aedbb9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|56012099006|4143699003|11063799006|6133799003|22082099003|18002099003|261022075727099003|261028144727099003|261102123227099003|261021121427099003|261026121527099003|261009223027099003|261022105027099003|261026140227099003|261022113327099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	HVmgeNAJIWA7O9aIf6pfWwDKFzjFXzG69pZbLNdUrMzWBdxxnDfKXkaXGv4YfXcTMSZ0m++t81k0qBBgWapFSs+FWZS66395zLTXO8woqTZphjyIoMqwIX8oDwftLatuUcZohaBG1mGTdDu991kxx6B6WWjKSUPVNK4Xzg9/3ZbrVOK37RYEF9l0zDdgZ6i6qNpPjMlztwAYXk4a/1QMu7fFuo+EQ4LPIwT5xzeRnoYyjNc604qpak3YIrA02fCmP3fClJ1hZrYVJR0m8i79jhQVBGuSBPnqPYBOcX5cMbe2QLneUZceiK1i984pqUxBiRbKH/hGHm2Zm4CuG5MIBX+Hkctq9tXCXJ7CFnC1g1q2uneL09DJIyqbUgSzArp7Lsyra4RxwErEOjw2VsowUv4mPKq+SVIjQ6RxyWko7Jdr6i/uUzbdzHqgBPXAFjqUlC0DigQKH4YzkOtjNROGaZJ2PwBWyeYywr6snJe3/mR5sL+r0h1GRcXGoI1ey5wauzD5XtuDw8YXrEcYV5DXTtLm9ZJjclrT0W1ZaiAtAscMrysXKshPXcTBShaecwiyAY72vGr2x5qPI5dXcu8/JiARrnqtb1ZdnxidL4mO8HjNKsO5ie8N6/HsqTd6aA6lIt6UU9v92UaG40cM34HtU5RD4Aqon4/VmByRFMYAi4Y=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(56012099006)(4143699003)(11063799006)(6133799003)(22082099003)(18002099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021121427099003)(261026121527099003)(261009223027099003)(261022105027099003)(261026140227099003)(261022113327099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NzRkV0Y1ZktGQ01QVmEzZE5lY2ExZ09yRFV4Nmc4VmRoRDc1VklTVEtPNHhT?=
+ =?utf-8?B?T0g5K1lpWEZXZ3lYU1B0T3lrZWoxUzAveG96dzBlQmFGQXVSYURDOFNhajA1?=
+ =?utf-8?B?dzJDV2ExYnF2N1YrSk9zMGdTckJlcjlwSXRoVHhsK052VGpJTEdhK1JzVzFu?=
+ =?utf-8?B?N1V0NWNhT3JrTVhNaHl5SC9Ta2hYcGwzMXZxbUt4eVFQQnJrTlBtSFllMit0?=
+ =?utf-8?B?TGFsaklIUzN1NDZnZjNFVUhGZU5MRW8zTFZ0ZlBTZWVFZnM0R0xvY0lYeWtY?=
+ =?utf-8?B?Rk5jdHVJSWt2Vnozckk2Vm5oeXZ6U2xuQi8yWk1jYXpzK3B4dW1ZcHBEV1NF?=
+ =?utf-8?B?VmU1RXdOai9xUmsyZlV3RE9mUklTdEZEUnpsNmRZMmFpbGVTWDdQbXR4V3ps?=
+ =?utf-8?B?aDE1dWZRdldaK0k2V3pZRW1ZN01ScXNid1VzRG1tZFUzVmU0TW45SzU2aVFZ?=
+ =?utf-8?B?V3RTVkZsRkdHeWZkVlNoVVhjdldScDNxOHRUdFgvaGJxY1VDRlpGUVNJV21h?=
+ =?utf-8?B?RktFUVdrL0hwckdpZUZRcmRsdVdvSWdQam9zMUs1T1FrUE92bDVjSGp5cXFK?=
+ =?utf-8?B?UzBzb3owOGZxZndiL29ESWR0cDkvdVFIKzYxZjYycHlCV0IxSER0Uk52QWdx?=
+ =?utf-8?B?Z3B3U3llL3BhaWV3c2hvanplVTY3S0tXSlRoTEZUZ0JZU05vZXZqUUh1eHQ0?=
+ =?utf-8?B?UGFkYi9MVGJvdEJnK05WT0FQRytnV2VUcDFLSUphbGpXR2ltR1dMdmdnMWJ0?=
+ =?utf-8?B?NW9RekhkUElneUZwakNLU0drb0dyT2Jlc1dCZzFoNkNyMHdNdy9SZXpvMkF3?=
+ =?utf-8?B?VWdlNFlLeC96QTZTTUptb1pra3piTktyZzFQYXFMVEM2bmIrT3hNb0NaRUpU?=
+ =?utf-8?B?S2hIY2lrQy9NNmo2MUpWRkJEU1paMjdYSE03cDlrTC9HamhGWUZzM2J4Z3BY?=
+ =?utf-8?B?R1lmcjN5dndNcXdsNEk1QWJQNG9WT2lLcFhvc3dqSnQwMXpucXVsT3c0WFNp?=
+ =?utf-8?B?aGkwMUZCcVlqSzVMNVJwYjRQUkV4TTlnVzc4QnB1VlAyTzJkcEVJbENWc3Jx?=
+ =?utf-8?B?aUFDRkZWS2FpeXV6K2ZLZU5KN1N4T1pMcFdDdHZHQVIxZ2N5VnFzelZzNWNL?=
+ =?utf-8?B?cUdjYWtSd0E0RkFVaUw2aDJ0UU9FeGVnNXlZSUJESkVMOExuYmRkbjdNblps?=
+ =?utf-8?B?T2ZSR2k1NnQ2eFdXMlBQQU95MnJySTM3SWpiNGRIS1BvRnVBc1lLRXB0YUpn?=
+ =?utf-8?B?djZHcDFGR3FkVjkyRFB4TCtXUm9hL0FHMW5PdS9lbExiR0tkK3ErekE2Zmtx?=
+ =?utf-8?B?NHMxNjg3VGQyQjlpakNPNFJpWHd3bDdmOElpS1hLbENsMzdERGNhTUp2YU53?=
+ =?utf-8?B?UmlabUs3cGl5S2liNHYycFoxTUNhVVo4RVMySHQzRmlGKzB6OVVyNmhlTG40?=
+ =?utf-8?B?aXhwQVRnYnp4alBlVUlsZGY5REZVd2d0Y0lNRFM5c01Wb0xxb3BwQk9MTjA4?=
+ =?utf-8?B?K2REZkQxUERhMXBuSkhQNFlLbDJoODBJVFRqNlVQSFZuSEQ4UFg2TEV2ajB6?=
+ =?utf-8?B?eFRWRGpCVEJlVnJ1LzYwRTVvNjR4ek1oWFBkSFNFQTI4QUFka1p0aVFBMjdp?=
+ =?utf-8?B?LzUvU09WT3dEMHlhMmE3K0U5bGhMVGZRcHFIQVJZUjl2dUFrNmk0RXFCWHJ2?=
+ =?utf-8?B?dlpHaHVnVndHSG00WFNURERSYU1QREkyc3NPMjdpOXZOOUE5TDdkOFU4U3hF?=
+ =?utf-8?B?WnoxMzYwN3lVbmdzamdSbXU0bEE5WStPRmtBbVQyVlpaMk5OTnNrejI4N2w0?=
+ =?utf-8?B?ekJDbW5kMG5kRjM3QXRQcDNqMUpWbmhWbk10WnpKR3c2enJoTFlYeEtwM0Ry?=
+ =?utf-8?B?eVZPN2lPcmxrMlBVMXVqcE9DUytjbkRjTzRiRkd3RjBOeTRVMzVzOG5OV1V5?=
+ =?utf-8?B?TjFHbEc0RkJOWnUybEs1UThBTTdpZ3dYMlVUcmxxU0s5MGJiZHRkUjJueUxx?=
+ =?utf-8?B?bm9lUVZub1RpSExXZ2JpOTYvQ0tEUks0V291dWxoRnJ4OXZEVnFJQmhQQlkr?=
+ =?utf-8?B?ZHBBYjg3aWhQaXkvR3F2ME96YkxKWU9keXVXc1FRbHFjZHFQQXJOWjh2b2RI?=
+ =?utf-8?B?SkxmWld0a3hKOGRFY0h5a1BqK0FsRXhuUkE3R3VjTk55QWYxeXJJY0txUTJY?=
+ =?utf-8?B?WTlXMXgydTBEUzJ4MmkxbTFZV0VjLzBWSGdINHcxWHNXOFJDS3NDWmhxcHVz?=
+ =?utf-8?B?VDduM0JoYnMycU03RnJWTUIvVCtncXpueDhuV0JCT04rZXp2Z0lRekZnZUJm?=
+ =?utf-8?B?V3FSTFlla2lyaElBMjJ6SWxoeEc4ZEc0T0tzUEM5TFRxUUwzOVhYZz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0d06435c-eb15-427f-be10-08df59aedbb9
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:52:45.7831
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: OMrs+3syCFt7HdDIZpYLwIokfoeD+gHF2VcsXyc4HBTRwocfP6FBDgPnh1r7VZ4qQQ5sYcluM9iITOFLFhW3rw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8331
 
-Add a kselftest for hole punching on device-dax.  It needs a device
-whose provider supports discard.
+On 2026-12-03 at 18:49 +1100, Amit Prasad <amit@modal.com> wrote...
+> On Wed, Dec 2, 2026 at 9:41 PM <sashiko-bot@kernel.org> wrote:
+> > [Severity: High]
+> > Can a PMD-sized copy-on-write fault with a short source map commit an
+> > uninitialized 2MB CoW extent into the inode data fork when
+> > dax_iomap_copy_around() fails?
+> >
+> > In dax_fault_iter(), dax_insert_entry() associates the newly allocated
+> > destination CoW PFN and installs it into mapping->i_pages before calling
+> > dax_iomap_copy_around().  When srcmap maps less than PMD_SIZE (such as
+> > across a device-mapper target boundary), dax_iomap_direct_access() now
+> > returns -EINVAL, causing dax_iomap_copy_around() to fail with -EIO and
+> > dax_fault_iter() to return VM_FAULT_SIGBUS without copying the source
+> > data:
+> >
+> > fs/dax.c:dax_fault_iter() {
+> >     ...
+> >         *entry = dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_flags);
+> >
+> >         if (write && iomap->flags & IOMAP_F_SHARED) {
+> >                 err = dax_iomap_copy_around(pos, size, size, srcmap, kaddr);
+> >                 if (err)
+> >                         return dax_fault_return(err);
+> >         }
+> >     ...
+> > }
+> >
+> > Because dax_iomap_pmd_fault() advances the iomap iterator whenever the
+> > return value is not VM_FAULT_FALLBACK, it advances iter by PMD_SIZE on
+> > VM_FAULT_SIGBUS:
+> >
+> > fs/dax.c:dax_iomap_pmd_fault() {
+> >     ...
+> >                 ret = dax_fault_iter(vmf, &iter, pfnp, &xas, &entry, true);
+> >                 if (ret != VM_FAULT_FALLBACK)
+> >                         iter.status = iomap_iter_advance(&iter, PMD_SIZE);
+> >     ...
+> > }
+> >
+> > xfs_dax_write_iomap_end() then receives written == PMD_SIZE and calls
+> > xfs_reflink_end_cow() instead of xfs_reflink_cancel_cow_range(),
+> > remapping the uncopied CoW extent into the file and corrupting 2MB of
+> > file data (while on a failed PTE CoW fault, written is 0 so
+> > xfs_reflink_cancel_cow_range() frees the CoW block that dax_insert_entry()
+> > already installed into mapping->i_pages).
+> >
+> > The follow-up commit "fsdax: iterate over short dax_direct_access()
+> > ranges" updates dax_iomap_copy_around() to iterate over short srcmap
+> > mappings, but this commit is tagged for stable and leaves the fault error
+> > path in dax_fault_iter() and dax_iomap_pmd_fault() broken whenever
+> > dax_iomap_copy_around() fails.
+> >
+> 
+> I can reproduce, though the second patch I proposed resolves this.
+>
+> Alistair -- any opinion on cc-ing stable on that second patch? Alternatively,
 
-The test overwrites and discards data at the start of the device, so it
-only runs when the device is named with DAXDEV=/dev/daxX.Y.  Without
-DAXDEV it skips, as it does when the device cannot discard.
+My thoughts on that were it was somewhat too large/complex for stable, and that
+returning the error is ok in the sense it is just making previously incorrect
+behaviour obvious and is still a better outcome than data corruption.
 
-The test checks that bad arguments are rejected (unaligned or
-out-of-range offsets and lengths, and modes other than PUNCH_HOLE |
-KEEP_SIZE), that mmap() refuses an offset that is not aligned to the
-device, that fallocate() and madvise(MADV_REMOVE) zero exactly the
-requested range and leave its neighbours alone, and that data survives
-close() and munmap().
+> I suppose we could add a check like this in dax_fault_iter(): 
+> +       /* Fall back if the source does not map a whole PMD. */
+> +       if (pmd && write && iomap->flags & IOMAP_F_SHARED &&
+> +           dax_iomap_direct_access(srcmap, pos, size, NULL, NULL))
+> +               return VM_FAULT_FALLBACK;
+> 
+> i.e. if dax_iomap_direct_access() returns -EINVAL because of a partial PMD,
+> then ask the caller to try again falling back to PTEs.
 
-Signed-off-by: Sourav Panda <souravpanda@google.com>
+This still leaves a few cases unhandled. Specifically if the subsequent
+dax_iomap_copy_around() returns a failure for some reason it leads to the
+same problem sashiko reported as dax_fault_iter() returns something other than
+VM_FAULT_FALLBACK.
+
+Admitedly that is also a pre-existing problem, but as you can reproduce would
+you mind testing the below fix instead which should be more suitable for stable.
+
+Thanks!
+
 ---
- tools/testing/selftests/dax/.gitignore       |   2 +
- tools/testing/selftests/dax/Makefile         |   3 +-
- tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
- 3 files changed, 263 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/dax/.gitignore
- create mode 100644 tools/testing/selftests/dax/devdax_discard.c
 
-diff --git a/tools/testing/selftests/dax/.gitignore b/tools/testing/selftests/dax/.gitignore
-new file mode 100644
-index 0000000000000..33e329fbff967
---- /dev/null
-+++ b/tools/testing/selftests/dax/.gitignore
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+devdax_discard
-diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
-index 25a4f3d73a5ba..e218839319319 100644
---- a/tools/testing/selftests/dax/Makefile
-+++ b/tools/testing/selftests/dax/Makefile
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
--all:
-+CFLAGS += -Wall -O2 $(KHDR_INCLUDES)
- 
- TEST_PROGS := dax-kmem-hotplug.sh
-+TEST_GEN_PROGS := devdax_discard
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/dax/devdax_discard.c b/tools/testing/selftests/dax/devdax_discard.c
-new file mode 100644
-index 0000000000000..42ce10663bb76
---- /dev/null
-+++ b/tools/testing/selftests/dax/devdax_discard.c
-@@ -0,0 +1,259 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Selftests for device-dax fallocate() discard (drivers/dax/device.c).
-+ *
-+ * Requires a discard-capable device-dax instance (for example, a virtio-pmem
-+ * backed device-dax instance with VIRTIO_PMEM_F_DISCARD negotiated).
-+ *
-+ * The tests overwrite and discard data at the start of the device, so they
-+ * only run when the device is named explicitly with DAXDEV=/dev/daxX.Y.  They
-+ * skip when DAXDEV is unset, when the device cannot be opened, or when it
-+ * reports discard_granularity == 0.
-+ *
-+ * Semantics under test:
-+ *   fallocate(fd, PUNCH_HOLE|KEEP_SIZE, off, len)  discard
-+ *   madvise(MADV_REMOVE)                           discard through a mapping
-+ *   close() / munmap()                             preserves data (PMEM)
-+ */
-+#define _GNU_SOURCE
-+#define _FILE_OFFSET_BITS 64
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/falloc.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/stat.h>
-+#include <sys/sysmacros.h>
-+#include <unistd.h>
-+
-+#include "../kselftest_harness.h"
-+
-+#define DISCARD		(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE)
-+
-+static const char *daxdev(void)
-+{
-+	const char *p = getenv("DAXDEV");
-+
-+	return p && *p ? p : NULL;
-+}
-+
-+static int sysfs_read(int fd, const char *attr, char *buf, size_t len)
-+{
-+	struct stat st;
-+	char path[256];
-+	ssize_t n;
-+	int sfd;
-+
-+	if (fstat(fd, &st) || !S_ISCHR(st.st_mode))
-+		return -1;
-+	snprintf(path, sizeof(path), "/sys/dev/char/%u:%u/%s",
-+		 major(st.st_rdev), minor(st.st_rdev), attr);
-+	sfd = open(path, O_RDONLY);
-+	if (sfd < 0)
-+		return -1;
-+	n = read(sfd, buf, len - 1);
-+	close(sfd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = '\0';
-+	return 0;
-+}
-+
-+static long long sysfs_num(int fd, const char *attr)
-+{
-+	char buf[64];
-+
-+	if (sysfs_read(fd, attr, buf, sizeof(buf)))
-+		return -1;
-+	return strtoll(buf, NULL, 0);
-+}
-+
-+static int open_dev(void)
-+{
-+	return open(daxdev(), O_RDWR | O_CLOEXEC);
-+}
-+
-+static int all_bytes(const unsigned char *p, size_t len, unsigned char v)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	size_t i;
-+
-+	for (i = 0; i < len; i += page)
-+		if (p[i] != v || p[i + page - 1] != v)
-+			return 0;
-+	return 1;
-+}
-+
-+FIXTURE(dax)
-+{
-+	int fd;
-+	uint64_t size;		/* device size */
-+	size_t align;		/* device mapping alignment */
-+	size_t granularity;	/* provider discard granularity */
-+	size_t region;		/* test window: >= align and >= 4 * granularity */
-+};
-+
-+FIXTURE_SETUP(dax)
-+{
-+	long long gran, sz, al;
-+	uint64_t region;
-+
-+	if (!daxdev())
-+		SKIP(return, "set DAXDEV=/dev/daxX.Y to opt in (overwrites device data)");
-+	self->fd = open_dev();
-+	if (self->fd < 0)
-+		SKIP(return, "cannot open %s: %s", daxdev(), strerror(errno));
-+	gran = sysfs_num(self->fd, "discard_granularity");
-+	if (gran <= 0)
-+		SKIP(return, "%s: discard_granularity <= 0", daxdev());
-+	sz = sysfs_num(self->fd, "size");
-+	al = sysfs_num(self->fd, "align");
-+	ASSERT_GT(sz, 0LL);
-+	ASSERT_GT(al, 0LL);
-+	self->size = (uint64_t)sz;
-+	if ((uint64_t)gran > self->size / 4 || (uint64_t)al > self->size)
-+		SKIP(return, "%s: device too small for the test", daxdev());
-+	region = 4 * (uint64_t)gran;
-+	if (region < (uint64_t)al)
-+		region = al;
-+	region = (region + al - 1) / al * al;
-+	if (region > self->size || (size_t)region != region)
-+		SKIP(return, "%s: device too small for the test", daxdev());
-+	self->granularity = (size_t)gran;
-+	self->align = (size_t)al;
-+	self->region = (size_t)region;
-+}
-+
-+FIXTURE_TEARDOWN(dax)
-+{
-+	if (self->fd >= 0) {
-+		close(self->fd);
-+		self->fd = -1;
-+	}
-+}
-+
-+TEST_F(dax, invalid_arguments)
-+{
-+	size_t g = self->granularity;
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+
-+	EXPECT_EQ(fallocate(self->fd, 0, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	if (g > page) {
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, page, g), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, 0, g + page), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+	}
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size, g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size - g, 2 * g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_ZERO_RANGE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_PUNCH_HOLE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+}
-+
-+TEST_F(dax, mmap_rejects_unaligned_offset)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	void *res, *hint, *p;
-+
-+	if (self->align <= page || self->size < self->align + self->granularity)
-+		SKIP(return, "device align/size too small for unaligned offset test");
-+
-+	/* Obtain an align-aligned VA hint without relying on kernel placement. */
-+	res = mmap(NULL, 2 * self->align, PROT_NONE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(res, MAP_FAILED);
-+	hint = (void *)(((uintptr_t)res + self->align - 1) &
-+			~(self->align - 1));
-+	ASSERT_EQ(munmap(res, 2 * self->align), 0);
-+
-+	/* Page-aligned but sub-align offset must fail even with aligned VA. */
-+	p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, page);
-+	EXPECT_EQ(p, MAP_FAILED);
-+	EXPECT_EQ(errno, EINVAL);
-+	if (p != MAP_FAILED)
-+		munmap(p, self->align);
-+
-+	/*
-+	 * On align > granularity (e.g. 1 GiB align with 2 MiB discard),
-+	 * a granularity-aligned offset is still unaligned for the device's
-+	 * compound folio size and must fail.
-+	 */
-+	if (self->align > self->granularity) {
-+		p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+			 self->fd, self->granularity);
-+		EXPECT_EQ(p, MAP_FAILED);
-+		EXPECT_EQ(errno, EINVAL);
-+		if (p != MAP_FAILED)
-+			munmap(p, self->align);
-+	}
-+}
-+
-+TEST_F(dax, discard_reads_zero)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+
-+	memset(p, 0xa5, 3 * g);
-+	ASSERT_TRUE(all_bytes(p, 3 * g, 0xa5));
-+
-+	/* explicit discard of the first granularity unit */
-+	ASSERT_EQ(fallocate(self->fd, DISCARD, 0, g), 0);
-+	EXPECT_TRUE(all_bytes(p, g, 0));
-+	EXPECT_TRUE(all_bytes(p + g, 2 * g, 0xa5));
-+
-+	/* madvise(MADV_REMOVE) of the second unit goes through the same path */
-+	ASSERT_EQ(madvise(p + g, g, MADV_REMOVE), 0);
-+	EXPECT_TRUE(all_bytes(p + g, g, 0));
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xa5));
-+
-+	/* the discarded range is still usable afterwards */
-+	memset(p, 0x3c, g);
-+	EXPECT_TRUE(all_bytes(p, g, 0x3c));
-+
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+}
-+
-+TEST_F(dax, close_preserves_data)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+	int fd2;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	memset(p + 2 * g, 0xee, g);
-+
-+	ASSERT_EQ(munmap(p, self->region), 0);
-+	ASSERT_EQ(close(self->fd), 0);
-+	self->fd = -1;
-+
-+	/* Reopening must observe previously written data until discarded. */
-+	fd2 = open_dev();
-+	ASSERT_GE(fd2, 0);
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED, fd2,
-+		 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xee));
-+
-+	/* Clean up with an explicit discard. */
-+	EXPECT_EQ(fallocate(fd2, DISCARD, 2 * g, g), 0);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0));
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+	EXPECT_EQ(close(fd2), 0);
-+}
-+
-+TEST_HARNESS_MAIN
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+diff --git a/fs/dax.c b/fs/dax.c
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -1866,13 +1866,14 @@ static vm_fault_t dax_fault_iter(struct vm_fault *vmf,
+        err = dax_iomap_direct_access(iomap, pos, size, &kaddr, &pfn);
+        if (err)
+                return pmd ? VM_FAULT_FALLBACK : dax_fault_return(err);
 
+-       *entry = dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_flags);
+-
+        if (write && iomap->flags & IOMAP_F_SHARED) {
+                err = dax_iomap_copy_around(pos, size, size, srcmap, kaddr);
+                if (err)
+-                       return dax_fault_return(err);
++                       return pmd ? VM_FAULT_FALLBACK :
++                                    dax_fault_return(err);
+        }
+
++       *entry = dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_flags);
++
+        folio = dax_to_folio(*entry);
