@@ -1,104 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274727;
-	b=PJ9MCBkm5ifa3CiUa42sBF6AT8PFHh7QetvRfPe8PrMXpFpRhBnVtJt7XfM46ReQEhdh
-	 ljtM6dQsTJqbApUa54LdonA6nJFyDPtmybR51TtlNYZDVxQE7NLidBW0mNICq1KiQmMaC
-	 bi4IKDt0KMfzCPTQvqL5vowtahzUXgDjJCHID4tCOGWx2t7VW6mDQQWX6tJfigdJwDOxT
-	 fHgK+p+4E9R+Ri5PuKJS0bdv3p0kD+eAKJGwWo8CtcyOAeMoaBek37yzX+5Ljk9eoJsII
-	 FGOrVU/zGqAuTWHgrlXA05Z85Vw3n2LXCO0XU4SIfYoQIIO2NFer1GGVtzxC48zgD7w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274727;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797278061;
+	b=kDvWY4xTe3paTHi+/TLLTh5cgo9eJB144/i9v7/J7owfFmK6HX2EvpmVFZpzVZsY07mP
+	 d8FKf4cvUC92zqmlohgHRMCQBHa2kfRLxqnAnn8KiWAH27lAVMbZM13NAWVsr0Mrh9vcf
+	 3ihkEkZOA33/uLhhQ7Och96eJRwibeliySu6TQ/UT4qL/vr4NrFBv7pJEXT5oPzZEbekt
+	 3k+QON9duhJ6vPJw8LIqZsCJMGOB36vF0HjrpOvSeWlejyucb/hUCfqTyqeX+eLfN1ynX
+	 p5QB0pJf/Sfzoxrpfcz/U1p8D9Gmyo9H8lphXKCfFmyyzckAtNbvPE2W7LtC9HZa6IA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278061;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=l6WAlb7pOHTNU6IJIme2CNo6BFas44S8xhVjOhntm/4=;
-	b=uqmjeUpFry+UNR0HC7/z+gpJZb6we7XZk0HQfHDjPwm6bviLCRXUCj/2K1RtKCG0z13T
-	 yuzadin7aQGpAmUcJTACB5pD3qBWX+jFWeNtPS1xIXsMQijoAGcHJfPAeF4MCetck4+z4
-	 CpGs6TRKRQfAQZopCk2HVN4ckiAzr7r1wbsix/xrm+3ZAqfs0h0mcMi6SsGlcScHCZZ8v
-	 +/NLJKGpBEYurd5+TDAOun0pzr5hASWItQyqH/ryYx/L/tBj1nFM5atqiJ6TyxAiYcill
-	 pR8bIfI3NsNihn4w0OjZLGpBcD2o/xR5aJIPVRXo/TuBPbtQ/Iloqddo5e7egbTO0HA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+	b=iRIG2Y5PEGGQE6gulb2mkft9S8wesbJtUSQ4hNSP6DVVGdX5ZIOe5d0SXiwgmv4IQpMW
+	 zLSZSmz2jWhDf/kFUuLg8Loz9baLb/km3i9/gj5vEPBRA7wmzoqoZC6B6zNMD2jK+h9+2
+	 TQt/UF12UNyva7fvju/q3T22fJ1EvwZa0D3LTKniAFm/tC6Y7DnU73bR5E8FfqdqxdKpC
+	 5zr/OILxVnsjhCa6YvijLJcBdFPCQ2tsbOcQeoozjN4Aog23uFptX5JJ0uq6ErApUBdvq
+	 Ym+iCZyQM/AqQJ4vfrBa69CFxLIwJLmJ2SzE+2pZtK91dMki/2RkcR64TYt8ZVCZgNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SDPCB4E7;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rvHcQkkV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.52
+Received: from mail-oa1-f52.google.com (mail-oa1-f52.google.com [209.85.160.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB138606A321
-	for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 18:58:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB138606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B1A606A326
+	for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 19:54:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B1A606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SDPCB4E7
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so2330002a91.3
-        for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 10:58:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rvHcQkkV
+Received: by mail-oa1-f52.google.com with SMTP id 586e51a60fabf-4d113bb814eso387567fac.0
+        for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 11:54:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797278060; cv=none;
+        d=google.com; s=arc-20260327;
+        b=et5bmMCG39fP0/616q/KVZZ69cfkARI5iPJT4GOFLv7gNhBvLboqslTxEvZzl3bpdY
+         BpYck4sduI/bE0DN2PaTMOVv6E15tcjpOeuNH49D/5fgH36NHk4UhnVIF0xdHtjS/DJ5
+         dhrtyBL+8kmhyg4oOiUWANWM3nHdJ7PiIV2ct7czqlqoUUxPXiGSSJbWRMe6z1sBDKRj
+         aYlWYfiCeg/04mvJ3fmh1FAGXaTUynFGRM4fnj4CrJQzCwnvMehb0/dhK2kAwVpMQCEz
+         RK5F4WBGht7UgPDooxEyD2WEDajKsjOpRQ/42SmZLIaZAq4AAMu8Is9xB8zJhIosAKZJ
+         QmUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+        fh=76TmjXeDHJODUuFU7GG9QpUyURvqhUGiTDbPql/rg9c=;
+        b=XoyoNxCDTEXOSaXlsGx9vtd9uUkLjz7Gmpvj3ysk/seMXaxXHXbct6qPyv+Un4yaeB
+         56WjHtGCKEf91v1gLz/4fAkc6uhoTCEQChjfODc5uxJmpQRaUPGaOjVu3RZjIC9fAsjk
+         hXrGjAi1V/ODO0g7lk4belZviGZAd6eplOlEGFALIABX4Ej+V/GsEA1GJpFkrh0DcGs1
+         KnHXExI+ajkDGA1rNQ89bZnz8Sscveze6gwhe1mgpuMPBOlBKgmHCAjQo60IhI9hBz7w
+         r+3j7H+iArFivIoE80aYoYcxLZB84rOruqonIEHw4sJ/KiV0ksQTBvnuxot1u6/9cLCK
+         6rPw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797274726; x=1797879526; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=l6WAlb7pOHTNU6IJIme2CNo6BFas44S8xhVjOhntm/4=;
-        b=SDPCB4E7grqANTEy3CrYDkoP0sZ9TXx6PlHoFSkkFRZHtIPuCN7/rsTPnPfDHwS9Bt
-         MaVmWe9czt6hDJLspyco69riAE/nmr1I7PdZ3dF51eT28QuHJghVR8r01fQ/SqtaQLQY
-         ZRuqmoMbkD2HsSFdEl02J5O6s9dAt6je9T48DmTFUasfoPGO1oAfXkUp6eg37x9GBX0f
-         f9vv56NRey5l2T+y9luYJdZz76/h9oYmLweLUoF1ug67jl+xUnjlSa4T1uwQgkkVRD5f
-         GT7x0NQW6S73DyDCHy15uum4T+lGwweg2Iu0YCy8RYglB3vzDxuRZzaCRJ3P7NFjwAWZ
-         +yIQ==
+        d=gmail.com; s=20260707; t=1797278060; x=1797882860; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+        b=rvHcQkkVYOqpj/dUS5CCqfLeP5q2/7KkzF9SJdXrFNvMEjVJEBGfGq9a6ezJpGWDHF
+         io+wrpb31+98ZnKeE7IGUTssHNA/afOAYHMnuyYthodRNT/obgP/mSgCBp1+YFj9YgEg
+         8uexSIIH7yj/xtugQ+fYEyssWBD/V4QQEJ9ea+Qzm8svANEwC3x7D8dD2K59RgBCPZ//
+         t14FUAeOqqJD/Gj0GPSJVG8zRHswwRy6OdRORAIbauCdm9UxOeAqXsnr/z/DHfHQK5jy
+         5U8ZU9r/CjKGAlwWQcFqMzCKKJABWH586xrEMpZ4xVWb8GMPs3+Fd1sDuR2k+GxMNvCy
+         n/5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797274726; x=1797879526;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=l6WAlb7pOHTNU6IJIme2CNo6BFas44S8xhVjOhntm/4=;
-        b=ZiKiQZrRZsS4+7KI0NX2d4zsPJSsC99U9IPWGoWolkPKiyTJc5wl1uD2j3rFoXaIe4
-         vYUxrIR9AXGBx8OR0WswzkP6ZqdrYr60GHvpzRihDahvCsy8BeCwLq7Ne2QMFUmmOC+X
-         opp+OJCJeKojIFrAFY+tD4TGPbHj1MacMpe5oha03oFtYkAm9YmpsGpgRbbNuiizLfgK
-         Exv/bNmT73HLPSk1BcIX7s7mV4i9wmOX2yOO6cyMEh3sPfGNV12/9DIfAFvhKhliDDyR
-         VlUTKn2M7pGQiUrRiR9oOJV5ah1YVMRhRvJnwYGwvtTM8jYM5EsjXGcsmFhokJe0l1AS
-         tOWQ==
-X-Forwarded-Encrypted: i=1; AL+hErHEDcxQqpwKNE8O127FHBc9Tem92zKu//oEkSlbpQ5cradUXtfZau+qHMUZndbMcvKRKkXGn+g=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHndtFV+j/m7OoyJG19uyTSAHSD21dXgspJbifoN0ewg7eNXvTR
-	KENqAMDERljNqAQEcaxAPQWX0k/1NQBEVlTMseQyXS0/Petb0cV4Eayl
-X-Gm-Gg: AZFdTZeLBIwi9M9Yy6JMdM+GEXNFgRzuSInyTxVnxK6n1qbLrnn/NYzgQd+v14myUOK
-	9BfzZ7WY32LVhhpgVeJwCb40MpjMriPrSEt9ozmMllyLhqjzcX+cIJuwuFFfgK9Ix4pVmxt8+go
-	FNvyYoYklzJQHx2oiw0f5gMswbDarbErO+0huklrRAJcTYXBzl//aXiDbluYqg5QEdSeO+IVjVA
-	PjNeAqiYwLBUwGPXrM2AZexvjyNLf/joXPZDlW6LaAqfHlpudWvHG0TE0oz9PDn9fs2zkvzYErr
-	rG56A667HpdL/NN8M0jUrjc0mRTPFTVrOD2vopo7Zf78LpbAMIoRclV8U3kVEbD41r9+ehSj3+w
-	TbJlSZKWLv/OSuxVs085hQNoDljRTJLjKFQAoeeSG3hRP3rnlJZc/zqg/DzV//n2LYZeFxpCv3V
-	LUXrra1s3HGL+aLIl97cCwHMxn5/pYL+peghN5867Xby9iTBG9Moi9zR3AN61cuoK5uJX4zj43X
-	QIBBcg9/5t5BpyAYhJE31/JByx/P/56/S44eH798qQfKVl2bhrYayVVXTIDYn5vml7ps2Pj6W6c
-	fJ9HI1vw8j4lkXGw09IedzPSjXmh6mDr6sClXQIEHlmCP48OgDCpCYLkRos=
-X-Received: by 2002:a17:90b:17c6:b0:3b5:e0e9:21d2 with SMTP id 98e67ed59e1d1-3b8e9fe1bbemr5024146a91.22.1797274725813;
-        Mon, 14 Dec 2026 10:58:45 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b5583c3sm1250755a91.1.2026.12.14.10.58.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 10:58:45 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Tue, 15 Dec 2026 04:00:22 +0900
-To: Alison Schofield <alison.schofield@intel.com>
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
-	Benjamin Cheatham <benjamin.cheatham@amd.com>,
-	Gregory Price <gourry@gourry.net>,
-	Richard Cheng <icheng@nvidia.com>
-Subject: Re: [PATCH v1 10/14] cxl/extent: Enforce cross-region tag uniqueness
-Message-ID: <ayA8xn5WaNU5bka0@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-11-anisa.su@samsung.com>
- <aw3kND2j37PJowuI@aschofie-mobl2.lan>
+        d=1e100.net; s=20260707; t=1797278060; x=1797882860;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+        b=SQknlHnyGaeLXnPlWQQm+l7BvOn0eqgqBA03dC7C9tYQYa+LeVxl9w7DwyTXI5Z/Ff
+         rK7LApv6SFnjIJNlwt/nfedtxvOak2sNGRWklO9bj4E42e81hcQ0G6WfGuRCt9l4Ub1r
+         lTKXBJ+377Mh7ZMPGXv7ifor5zK8LDD8OPFH7eAJtQRI/9FI/Erwh/xnoM1031B9QtQ7
+         FLW7Ewm45fI4TRDPqteHNRVDC+2v2X0Aowl3ka36Sd0re0XPiUEonFPefer4axKeA2ov
+         xV1wtlByJUcNKUHykiLEKOwtkUQ1SgwuHWNuMLYyLmywjD6aNViZvFHNfM6F8zkrPfui
+         XcPQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcIT0HqUICqJEBtve8B1yCNKg+ky1HLFTACsJSGjHnWvj6BjPQVhokeV16LURbhVGOzKfVlss=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGnjlt6OPD/8o+bzujgCidcNHlLUwckqL3vRbh4id6gksPeCTT1
+	WIHmqHQD8mmtZQzwJVqz7zYWR0e2ZgHsxcQG3rP6qxHh5GxSDxhYwoV/KkXaX2fqVqgbWcV5rsr
+	5ldkB1E2PT8K69GAe0W8a+9SDCrvyefU=
+X-Gm-Gg: AZFdTZfpfqJCILqXjmnOPa/flt0sEe2RzPtizQH7jLtdul5NsBsBX7KRLNiB/alhy8s
+	JARBhCt4Kil4YR1gvs5lmJlRlqn3umOv1/K7zdS9cvYkVi9tFOnIxAqgDO7ClbxyK4FUh5vBVXU
+	ZVTIgXFAJBg2bz8qtohhcl5iYDU0AOufQ6t8fTul4gSG6dU/kbuA9wZtUhpzQiFmP/gt4f24bzr
+	bZ7G2oj+dyU2r34Yrl3/E1CTk8mkaP9vJnRuO+yGvH3fhJFIe4etU4scro5RGDv54a9M6dqWFhB
+	+L4tA4OwCWM7GAKkpLeGKt6kWstTStzdLP4+taCqsiKIPb/Pqynubg3Z44/gCiyqdAasarWgXOy
+	/CJj8kv2vsZT20OIlPy7lXIdzPSuP0HeUk1Zc13l/
+X-Received: by 2002:a05:6870:610a:b0:4a7:1eed:e440 with SMTP id
+ 586e51a60fabf-5064d71934bmr13216fac.42.1797278060406; Mon, 14 Dec 2026
+ 11:54:20 -0800 (PST)
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -108,187 +103,145 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw3kND2j37PJowuI@aschofie-mobl2.lan>
+References: <20261214030448.2826328-1-souravpanda@google.com>
+In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
+From: Pankaj Gupta <pankaj.gupta.linux@gmail.com>
+Date: Mon, 14 Dec 2026 20:54:08 +0100
+X-Gm-Features: Aa3M54q96tM2bYagFaWSFPwtIA8JkImyBarIzKcm17Wo_qKB19kEuUnbEOx4u6E
+Message-ID: <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
+Subject: Re: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard
+ via fallocate() / MADV_REMOVE
+To: Sourav Panda <souravpanda@google.com>
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, mst@redhat.com, jasowangio@gmail.com, 
+	eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
+	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
+	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 01:01:40PM -0800, Alison Schofield wrote:
-> On Thu, Nov 05, 2026 at 08:02:34AM +0900, Anisa Su wrote:
-> > A tag uuid identifies one allocation across all regions and memdevs,
-> > but nothing checks a new group's tag against the allocations already
-> > live on the host: cxlr_add_extent() only compares it with the chain
-> > group being assembled.  The orchestrator owns tag allocation and is
-> > responsible for global uniqueness, but if a firmware bug or other issue
-> > causes a repeated tag, the kernel should also reject it.
-> > 
-> > Add a host-wide list of live tag groups with non-null uuids.  Null uuids
-> > are skipped because untagged extents are not associated with a single
-> > logical allocation.
-> > 
-> > Check the list during tag group validation and return -EEXIST if the tag
-> > is already live on the host via cxl_tag_already_committed().  New tags
-> > are inserted to the list via cxl_tag_register(), which inserts atomically
-> > under cxl_tag_lock.
-> 
-> "is already live on the host via cxl_tag_already_committed()" reads as
-> if the tag were live via that function.  Maybe better as ...
-> 
->   Reject a group during validation if its tag is already live on the
->   host.  Register a tag when its group is allocated.
-> 
-> snip
-> 
-Reworded to your suggestion
+> Device-dax on top of virtio-pmem is a cheap way to give an application
+> in a guest a large heap.  With 1G alignment the guest spends about 4K
+> of struct page per GiB instead of 16M, the mappings are PUD entries, and
 
-> > diff --git a/drivers/cxl/core/extent.c b/drivers/cxl/core/extent.c
-> > index 334a97ab583d..4a59db823af4 100644
-> > --- a/drivers/cxl/core/extent.c
-> > +++ b/drivers/cxl/core/extent.c
-> > @@ -6,6 +6,54 @@
-> >  
-> >  #include "core.h"
-> >  
-> > +/*
-> > + * Host-wide list of live tag groups with non-null uuids: a tag uuid
-> > + * identifies exactly one allocation across all regions and memdevs.
-> > + * The orchestrator owns tag allocation; this rejects a repeated tag
-> > + * from a firmware bug or other issue.  Untagged (null uuid) extents are
-> > + * not tracked: they are not associated with a single allocation.
-> > + */
-> > +static DEFINE_MUTEX(cxl_tag_lock);
-> > +static LIST_HEAD(cxl_tag_groups);
-> > +
-> > +static int cxl_tag_register(struct cxl_dc_tag_group *grp)
-> > +{
-> > +	struct cxl_dc_tag_group *g;
-> 
-> Everywhere else in extent.c a struct cxl_dc_tag_group pointer is called
-> @group. Can cxl_tag_register() and cxl_tag_unregister() use @group too?
-> 
-Yep, replaced @grp with @group
-> 
-> > +
-> > +	if (uuid_is_null(&grp->uuid))
-> > +		return 0;
-> > +
-> > +	guard(mutex)(&cxl_tag_lock);
-> > +	list_for_each_entry(g, &cxl_tag_groups, registry_node)
-> > +		if (uuid_equal(&g->uuid, &grp->uuid))
-> > +			return -EBUSY;
-> > +	list_add_tail(&grp->registry_node, &cxl_tag_groups);
-> > +	return 0;
-> > +}
-> > +
-> > +static void cxl_tag_unregister(struct cxl_dc_tag_group *grp)
-> > +{
-> > +	if (uuid_is_null(&grp->uuid))
-> > +		return;
-> > +
-> > +	guard(mutex)(&cxl_tag_lock);
-> > +	list_del(&grp->registry_node);
-> > +}
-> > +
-> > +bool cxl_tag_already_committed(const uuid_t *tag)
-> > +{
-> > +	struct cxl_dc_tag_group *g;
-> > +
-> > +	if (uuid_is_null(tag))
-> > +		return false;
-> > +
-> > +	guard(mutex)(&cxl_tag_lock);
-> > +	list_for_each_entry(g, &cxl_tag_groups, registry_node)
-> > +		if (uuid_equal(&g->uuid, tag))
-> > +			return true;
-> > +	return false;
-> > +}
-> 
-> 
-> already_commited not really true. The list also holds groups still
-> being assembled. Wondering if this check is needed, because 
-> cxl_tag_register() arleady refuses dup tag under same lock.
-> 
-cxl_tag_already_committed() is dropped. v1 had a per-region xarray of
-extents and a host-wide list of oneline tags, which could disagree. In
-v2, that is replaced with a single list of online groups (no more
-per-region xarray).
-> 
-> > +
-> >  static struct cxl_dc_tag_group *to_dc_tag_group(struct device *dev)
-> >  {
-> >  	return container_of(dev, struct cxl_dc_tag_group, dev);
-> > @@ -15,6 +63,7 @@ static void dc_tag_group_release(struct device *dev)
-> >  {
-> >  	struct cxl_dc_tag_group *group = to_dc_tag_group(dev);
-> >  
-> > +	cxl_tag_unregister(group);
-> >  	xa_destroy(&group->dc_extents);
-> 
-> 
-> Should the tag be unregistered when the group is torn down, rather than
-> when its memory is freed? Thinking about deferred release in Patch 6.
-> 
-Yes, tags are now unregistered at teardown, rather than from the device
-release.
+This is interesting use case.
 
-> snip
-> > diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> snip
-> 
-> > @@ -1640,6 +1640,22 @@ static int cxl_validate_group(struct cxl_memdev_state *mds, const uuid_t *tag,
-> >  	struct device *dev = mds->cxlds.dev;
-> >  	struct cxl_extent_list_node *pos;
-> >  
-> > +	/*
-> > +	 * Cross-More-chain uniqueness.  A non-null tag seen in this group must
-> > +	 * not already correspond to a committed tag group anywhere on this
-> > +	 * host.  More=0 was supposed to close that allocation, and tag uuids
-> > +	 * must be unique across all regions and memdevs (the orchestrator owns
-> > +	 * assignment per spec).  Either constraint failing — same chain
-> > +	 * redelivered, or two distinct allocations colliding on the same uuid —
-> > +	 * is a firmware/orchestrator bug; reject the whole group.
-> > +	 */
-> > +	if (cxl_tag_already_committed(tag)) {
-> > +		dev_warn_ratelimited(dev,
-> > +				     "Tag %pUb: dropping group, tag already committed (firmware/orchestrator bug)\n",
-> > +				     tag);
-> > +		return -EEXIST;
-> > +	}
-> 
-> Does spec require a tag to be unique across all memdevs of a host?
-> Where is that section? If it's not 'per spec', let's say so.
-> 
-There may or may not have been an ECN in a workgroup that clarifies
-this. I'll fwd to you
+Is there host side code (QEMU or another VMM) to try this with?
+
+The RFC said the virtio side needs a spec change that would be sent
+separately. Has that been posted somewhere?
 
 Thanks,
-Anisa
-> 
-> > +
-> >  	/* Sequence-number integrity */
-> >  	if (cxl_check_group_seq(dev, tag, group, shareable))
-> >  		return -EINVAL;
-> > diff --git a/drivers/cxl/cxl.h b/drivers/cxl/cxl.h
-> > index f7d7749d704c..79f5773f8f81 100644
-> > --- a/drivers/cxl/cxl.h
-> > +++ b/drivers/cxl/cxl.h
-> > @@ -642,6 +642,8 @@ struct cxl_dax_region {
-> >   *		allocations.
-> >   * @nr_extents: live count of dc_extents in the group; the group is freed
-> >   *		when the last dc_extent device is released.
-> > + * @registry_node: anchor in the host-wide non-null-tag registry that
-> > + *		enforces tag uuid uniqueness across all regions and memdevs.
-> >   */
-> >  struct cxl_dc_tag_group {
-> >  	struct device dev;
-> > @@ -649,6 +651,7 @@ struct cxl_dc_tag_group {
-> >  	uuid_t uuid;
-> >  	struct xarray dc_extents;
-> >  	unsigned int nr_extents;
-> > +	struct list_head registry_node;
-> >  };
-> >  
-> >  bool is_dc_extent(struct device *dev);
-> > -- 
-> > 2.43.0
-> > 
+Pankaj
+
+> the guest physical layout never changes.  What it cannot do is give
+> memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
+> application has touched a page the host backs it until the device goes
+> away.
+>
+> This series lets userspace punch holes in a device-dax instance, with
+> fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
+> madvise(MADV_REMOVE), and passes them to the host through a new
+> virtio-pmem discard request.  The host frees the backing, for example by
+> punching a hole in the backing file, and the range reads back as zeroes.
+>
+>   Guest
+>   userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
+>        |
+>        v
+>   vfs           vfs_fallocate()                              [patch 5]
+>        |
+>        v
+>   device-dax    dax_fallocate()                              [patch 6]
+>        |          1. block page faults on the device
+>        |          2. zap the align-sized mappings covering the range
+>        |          3. -EBUSY if any page is still referenced
+>        v
+>   libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
+>        |
+>        v
+>   virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
+>   =====|==============================================================
+>        v
+>   Host VMM      punch a hole in the backing file
+>
+> The granularity of a discard is whatever the host can free, 2M for a
+> hugetlbfs-backed region say, and has nothing to do with the size of the
+> guest mappings.  Device-dax only has mappings of dev_dax->align, so a
+> discard zaps the entries that cover it and lets them fault back in at
+> full size.  Guest mappings are never split:
+>
+>   guest mapping   |<------------------ 1 GiB ----------------->|
+>   host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
+>                                         ^^
+>                     released to the host; zero-filled on next touch
+>
+> Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
+> to 4 add a ->discard() hook to the nd_region and the virtio-pmem request
+> behind it, patch 5 lets a character device implement ->fallocate(),
+> patch 6 is the device-dax side and patch 7 a selftest.
+>
+> Changes since the RFC:
+>
+>  - Patch 5: let every character device through instead of only those
+>    that implement ->fallocate().  One without it now gets -EOPNOTSUPP
+>    instead of -ENODEV.  (Jan Kara)
+>
+>  - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
+>    overwrites device data, so it now skips unless DAXDEV names the
+>    device.  (Sashiko)
+>
+>  - Patches 2 to 4 were one patch.  It is now split into the nd_region
+>    hook, a refactor of the request path and the new feature.  The
+>    ranges are checked in one place, nvdimm_discard(), which also
+>    refuses a read-only region.
+>
+>  - Patch 6: reject misaligned requests before taking the per-device
+>    lock for write, clear the device_dax binding flag before waiting
+>    for readers on unbind, and fail a request that the ranges of the
+>    device do not cover contiguously.
+>
+>  - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
+>    device that is too small.
+>
+>  - Rebased on current mainline.
+>
+> RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpanda@google.com/
+>
+> Sourav Panda (7):
+>   dax/device: validate mmap offset alignment against dev_dax->align
+>   libnvdimm: add a discard operation to nd_region
+>   virtio_pmem: factor request submission out of virtio_pmem_flush()
+>   virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+>   vfs: allow fallocate() on character devices
+>   dax/device: add fallocate() discard support
+>   selftests/dax: add devdax_discard tests
+>
+>  Documentation/ABI/testing/sysfs-bus-dax      |  10 +
+>  drivers/dax/bus.c                            |  42 +++
+>  drivers/dax/bus.h                            |   5 +
+>  drivers/dax/dax-private.h                    |  17 ++
+>  drivers/dax/device.c                         | 195 +++++++++++++-
+>  drivers/dax/pmem.c                           |  15 ++
+>  drivers/nvdimm/nd.h                          |   3 +
+>  drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
+>  drivers/nvdimm/region_devs.c                 |  45 ++++
+>  drivers/nvdimm/virtio_pmem.c                 |  31 +++
+>  drivers/nvdimm/virtio_pmem.h                 |   7 +-
+>  fs/open.c                                    |   3 +-
+>  include/linux/libnvdimm.h                    |  19 ++
+>  include/uapi/linux/virtio_pmem.h             |  49 +++-
+>  tools/testing/selftests/dax/.gitignore       |   2 +
+>  tools/testing/selftests/dax/Makefile         |   3 +-
+>  tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
+>  17 files changed, 818 insertions(+), 40 deletions(-)
+>  create mode 100644 tools/testing/selftests/dax/.gitignore
+>  create mode 100644 tools/testing/selftests/dax/devdax_discard.c
+>
+>
+> base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
