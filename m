@@ -1,96 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273726;
-	b=qp1HBVGKnjkjoaP0sffO1xpunSYVkMn/bXwNiNnpd0ElzD4qUzFveGF40CwM8sRrJrdj
-	 WmpMu5mjoaavSx+SqtOx93JwHby8Mbiu0SXEftFT304FYKXvG4hX9ze0xzbzp4G+/tuo4
-	 A5QBUFepL2kOUX656bLwPi6IIhaNwDkYsqZXr+UliOU7Gc0ijrHmQrqdmZqiDT+v9w6g2
-	 omhP6YUs08h3dRWVaSyn+8WIqeojg86o1RVZJdPE3rE+NTSHNVzSp5KkJULZSpXpaDYnk
-	 NFe0DCwa/EdBpSMkmS4Hvx5BpxUlrorBw4klX+B63+W0hbKeMgx/kscgT+byweqRrpA==
+	t=1797274727;
+	b=PJ9MCBkm5ifa3CiUa42sBF6AT8PFHh7QetvRfPe8PrMXpFpRhBnVtJt7XfM46ReQEhdh
+	 ljtM6dQsTJqbApUa54LdonA6nJFyDPtmybR51TtlNYZDVxQE7NLidBW0mNICq1KiQmMaC
+	 bi4IKDt0KMfzCPTQvqL5vowtahzUXgDjJCHID4tCOGWx2t7VW6mDQQWX6tJfigdJwDOxT
+	 fHgK+p+4E9R+Ri5PuKJS0bdv3p0kD+eAKJGwWo8CtcyOAeMoaBek37yzX+5Ljk9eoJsII
+	 FGOrVU/zGqAuTWHgrlXA05Z85Vw3n2LXCO0XU4SIfYoQIIO2NFer1GGVtzxC48zgD7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274727;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+Z4VZ/FSH/OoyLQrBVrLDnQeAyCbVmkY5swn3xvDCpw=;
-	b=ICl4wnZw67oFJHyWAunXMH1KRcCDyyLdX84epcEfHHb8pwlJQNlUCzOuY/MDESYZm16r
-	 7Mz81mmQ+723OTlmIt721Ppc8M0rnbqZMBfZiicc3DQAqKJsbqdZlu3cc8lWdAGMODLZs
-	 VxUVylL4uSEa9o6wGD1K4xgTLakHTvbh/0haviCKlLWEiwRidX2dQvkfsoEghct2hy57U
-	 8xhzIf1FDSyMgt5zdGrNMWtGiCLf1Wa03xMYjoTlaCgJv3EugQGtE48PF5bEl4a0xoL6t
-	 58CuL1qwURp6CsvuW/Psv0dUBDBDLfotZFjXFvQuiMHiDIL07zc39jDHhuZwP3dc9PA==
+	bh=l6WAlb7pOHTNU6IJIme2CNo6BFas44S8xhVjOhntm/4=;
+	b=uqmjeUpFry+UNR0HC7/z+gpJZb6we7XZk0HQfHDjPwm6bviLCRXUCj/2K1RtKCG0z13T
+	 yuzadin7aQGpAmUcJTACB5pD3qBWX+jFWeNtPS1xIXsMQijoAGcHJfPAeF4MCetck4+z4
+	 CpGs6TRKRQfAQZopCk2HVN4ckiAzr7r1wbsix/xrm+3ZAqfs0h0mcMi6SsGlcScHCZZ8v
+	 +/NLJKGpBEYurd5+TDAOun0pzr5hASWItQyqH/ryYx/L/tBj1nFM5atqiJ6TyxAiYcill
+	 pR8bIfI3NsNihn4w0OjZLGpBcD2o/xR5aJIPVRXo/TuBPbtQ/Iloqddo5e7egbTO0HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PoPVox0/";
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SDPCB4E7;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10491606A31F
-	for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 18:42:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10491606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB138606A321
+	for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 18:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB138606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PoPVox0/
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so4662510c88.1
-        for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 10:42:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SDPCB4E7
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so2330002a91.3
+        for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 10:58:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797273725; x=1797878525; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797274726; x=1797879526; darn=lists.linux.dev;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:date
          :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+Z4VZ/FSH/OoyLQrBVrLDnQeAyCbVmkY5swn3xvDCpw=;
-        b=PoPVox0/Ks8lpQU1KzgvBVpLRpOxuNVc+x/K6QLWP+2lVlETYTgFqTk+Sy4U6O7qrJ
-         u+HowXa2XiKFyM8+F+uh3WdoFLzQdIzCLGc5OYc9vmw4VcM0b0F0srtkrCz5NsP+wpVU
-         3dQvhImXK5rAvTkQRWKR6rxN31zPJY7cvGW0ChljKvZFdpWDo7yYQbQEwd26nTQNIZYH
-         J/jmOp75V+AVpy0XyDHhVVLY4ZXkCWpaO4btq7lMzGBcKYF/86VCfFYfGCRb7qC2V2He
-         zU0duqwSgSZNu9iIFJ4gGFAJM19v3lAggb0+4RXaCV57c+6sXv+29tsJ4BumycNRhpMr
-         ltmg==
+        bh=l6WAlb7pOHTNU6IJIme2CNo6BFas44S8xhVjOhntm/4=;
+        b=SDPCB4E7grqANTEy3CrYDkoP0sZ9TXx6PlHoFSkkFRZHtIPuCN7/rsTPnPfDHwS9Bt
+         MaVmWe9czt6hDJLspyco69riAE/nmr1I7PdZ3dF51eT28QuHJghVR8r01fQ/SqtaQLQY
+         ZRuqmoMbkD2HsSFdEl02J5O6s9dAt6je9T48DmTFUasfoPGO1oAfXkUp6eg37x9GBX0f
+         f9vv56NRey5l2T+y9luYJdZz76/h9oYmLweLUoF1ug67jl+xUnjlSa4T1uwQgkkVRD5f
+         GT7x0NQW6S73DyDCHy15uum4T+lGwweg2Iu0YCy8RYglB3vzDxuRZzaCRJ3P7NFjwAWZ
+         +yIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273725; x=1797878525;
+        d=1e100.net; s=20260707; t=1797274726; x=1797879526;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:date
          :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=+Z4VZ/FSH/OoyLQrBVrLDnQeAyCbVmkY5swn3xvDCpw=;
-        b=ovQa3eQEIbWLKYeqx94UWAIxabLcHK9qJNm7RXx+bTXoCrcTXoJFDphpwVnQLWEGc1
-         QRCUJ5c0munTWKbD2oAiDKAbc5q+CbX0MVSAaTDgW2Z4TR7TJ+PtWHnA8Mz/Z4RF9gin
-         yYPunACq3pcs0CmhASP29BcL6yybQbOZrghKg0cN/P1K8f5uxzycMN9gY3gvVqMWFqiH
-         o6msXyY1U1a7b2rfGASYH+H6cyHdtqJ7wMuWmg9EQmM/vS4zt4rRe9UVmWNO3Vw/5k62
-         55RtEUJYxmbT9owfrtBaPxr3IbjPGBhZXzjmzmLwduh48KX6KaITOF0zTN6XPJ6PY3BE
-         qTGw==
-X-Forwarded-Encrypted: i=1; AL+hErFAL60iH6Z9D0WMYinCSq18DCYNOCGZcZDtuYxuFbMm1Vd05Lp+npfhO3Hj2sWThSLyg6bPhfA=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+kb9q6aOfZSthXYpntZsh1WQOHYNf4xb4xqgLesyOQ1lloDkex
-	F0VHDM8DoOT2iyzX3avCK8KEKo7Tf4o/qx27an7drVv3aTgCF9ggZLv9WAPIF1La
-X-Gm-Gg: AZFdTZd9trx2uB13mTfuy4SOm5IV5/29B0u8T9R7ZTz9BRTLdyKoa3c85NpAGpR6WT/
-	gNN7cw3+A4qokCUkFwWL4GUbR1e2K9+WDLizDpdqi4IqtJvIvTGyA3gWTagmdYXigAHGMuHT8dE
-	ADgMOrbmaoGIiwhUtdb/1W7YHy+L6xudZwZ3yoafS3hwtaLV2MrQjPIXVICqDItyRIE6b/15cE8
-	v7QrpoGh1UL1kK7s4Jv5NpuHTio6Ci4W0+rfzlj/XPyig9Ra0YKZHGJtzx5uHHK05eqXbOmkOeK
-	VyEYXaK8Iok4bB5LjvJK2a7EThmlCjbPT0hlrnOkpGk2knTcx1hU109KiK+HmvAnJcEeFBNcvSk
-	VEBxY7G6/ADJc67chTeP5F57zHS62TubUvKelrKeRF4O6+o9k0HFXuklw6D96uDXbmjXGafMm1i
-	uLvBXUcBAlM34kh7Zg05S8dHtApUYaFoxqYulMriSg+KUhIYkspjXWuVm2vaNE7aq+7P3K9wcIv
-	hX6nA0DxhBeYap6OYYggpJxPy8rodAgHgSrJ2KmPCs+vFSwwYmKlzh9f3uU6ATmHfwltyAF6Qh9
-	+KPMqqS1CKz02ba7/l2A5LZsqorH9VST18UdCH+fBeeJr8KLLsLpuyQO1xg=
-X-Received: by 2002:a05:7022:b193:10b0:191:444:425 with SMTP id a92af1059eb24-1b6250e1e39mr4826012c88.2.1797273724762;
-        Mon, 14 Dec 2026 10:42:04 -0800 (PST)
+        bh=l6WAlb7pOHTNU6IJIme2CNo6BFas44S8xhVjOhntm/4=;
+        b=ZiKiQZrRZsS4+7KI0NX2d4zsPJSsC99U9IPWGoWolkPKiyTJc5wl1uD2j3rFoXaIe4
+         vYUxrIR9AXGBx8OR0WswzkP6ZqdrYr60GHvpzRihDahvCsy8BeCwLq7Ne2QMFUmmOC+X
+         opp+OJCJeKojIFrAFY+tD4TGPbHj1MacMpe5oha03oFtYkAm9YmpsGpgRbbNuiizLfgK
+         Exv/bNmT73HLPSk1BcIX7s7mV4i9wmOX2yOO6cyMEh3sPfGNV12/9DIfAFvhKhliDDyR
+         VlUTKn2M7pGQiUrRiR9oOJV5ah1YVMRhRvJnwYGwvtTM8jYM5EsjXGcsmFhokJe0l1AS
+         tOWQ==
+X-Forwarded-Encrypted: i=1; AL+hErHEDcxQqpwKNE8O127FHBc9Tem92zKu//oEkSlbpQ5cradUXtfZau+qHMUZndbMcvKRKkXGn+g=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHndtFV+j/m7OoyJG19uyTSAHSD21dXgspJbifoN0ewg7eNXvTR
+	KENqAMDERljNqAQEcaxAPQWX0k/1NQBEVlTMseQyXS0/Petb0cV4Eayl
+X-Gm-Gg: AZFdTZeLBIwi9M9Yy6JMdM+GEXNFgRzuSInyTxVnxK6n1qbLrnn/NYzgQd+v14myUOK
+	9BfzZ7WY32LVhhpgVeJwCb40MpjMriPrSEt9ozmMllyLhqjzcX+cIJuwuFFfgK9Ix4pVmxt8+go
+	FNvyYoYklzJQHx2oiw0f5gMswbDarbErO+0huklrRAJcTYXBzl//aXiDbluYqg5QEdSeO+IVjVA
+	PjNeAqiYwLBUwGPXrM2AZexvjyNLf/joXPZDlW6LaAqfHlpudWvHG0TE0oz9PDn9fs2zkvzYErr
+	rG56A667HpdL/NN8M0jUrjc0mRTPFTVrOD2vopo7Zf78LpbAMIoRclV8U3kVEbD41r9+ehSj3+w
+	TbJlSZKWLv/OSuxVs085hQNoDljRTJLjKFQAoeeSG3hRP3rnlJZc/zqg/DzV//n2LYZeFxpCv3V
+	LUXrra1s3HGL+aLIl97cCwHMxn5/pYL+peghN5867Xby9iTBG9Moi9zR3AN61cuoK5uJX4zj43X
+	QIBBcg9/5t5BpyAYhJE31/JByx/P/56/S44eH798qQfKVl2bhrYayVVXTIDYn5vml7ps2Pj6W6c
+	fJ9HI1vw8j4lkXGw09IedzPSjXmh6mDr6sClXQIEHlmCP48OgDCpCYLkRos=
+X-Received: by 2002:a17:90b:17c6:b0:3b5:e0e9:21d2 with SMTP id 98e67ed59e1d1-3b8e9fe1bbemr5024146a91.22.1797274725813;
+        Mon, 14 Dec 2026 10:58:45 -0800 (PST)
 Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b77c3f5e17sm2639788c88.1.2026.12.14.10.42.03
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b5583c3sm1250755a91.1.2026.12.14.10.58.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 10:42:04 -0800 (PST)
+        Mon, 14 Dec 2026 10:58:45 -0800 (PST)
 From: Anisa Su <anisa.su887@gmail.com>
 X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Tue, 15 Dec 2026 03:43:42 +0900
-To: sashiko-reviews@lists.linux.dev
+Date: Tue, 15 Dec 2026 04:00:22 +0900
+To: Alison Schofield <alison.schofield@intel.com>
 Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev
+	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Dave Jiang <dave.jiang@intel.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
+	Benjamin Cheatham <benjamin.cheatham@amd.com>,
+	Gregory Price <gourry@gourry.net>,
+	Richard Cheng <icheng@nvidia.com>
 Subject: Re: [PATCH v1 10/14] cxl/extent: Enforce cross-region tag uniqueness
-Message-ID: <ayA43gmLERGHjxN1@cxlqual>
+Message-ID: <ayA8xn5WaNU5bka0@cxlqual>
 References: <20261104230445.66625-1-anisa.su@samsung.com>
  <20261104230445.66625-11-anisa.su@samsung.com>
- <sashiko-outbox-198287@kernel.org>
+ <aw3kND2j37PJowuI@aschofie-mobl2.lan>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -103,28 +111,130 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-198287@kernel.org>
+In-Reply-To: <aw3kND2j37PJowuI@aschofie-mobl2.lan>
 
-On Wed, Nov 04, 2026 at 11:17:31PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential issue(s) to consider:
-> - [High] cxl/extent: same-chain tag group can span multiple regions in cxlr_add_extent()
-Fixed in v2
-> --
+On Mon, Nov 30, 2026 at 01:01:40PM -0800, Alison Schofield wrote:
+> On Thu, Nov 05, 2026 at 08:02:34AM +0900, Anisa Su wrote:
+> > A tag uuid identifies one allocation across all regions and memdevs,
+> > but nothing checks a new group's tag against the allocations already
+> > live on the host: cxlr_add_extent() only compares it with the chain
+> > group being assembled.  The orchestrator owns tag allocation and is
+> > responsible for global uniqueness, but if a firmware bug or other issue
+> > causes a repeated tag, the kernel should also reject it.
+> > 
+> > Add a host-wide list of live tag groups with non-null uuids.  Null uuids
+> > are skipped because untagged extents are not associated with a single
+> > logical allocation.
+> > 
+> > Check the list during tag group validation and return -EEXIST if the tag
+> > is already live on the host via cxl_tag_already_committed().  New tags
+> > are inserted to the list via cxl_tag_register(), which inserts atomically
+> > under cxl_tag_lock.
 > 
-> commit dccf3410f0df24895d72657ec87c46291cc4a6bc
-> Author: Anisa Su <anisa.su887@gmail.com>
+> "is already live on the host via cxl_tag_already_committed()" reads as
+> if the tag were live via that function.  Maybe better as ...
 > 
-> cxl/extent: Enforce cross-region tag uniqueness
+>   Reject a group during validation if its tag is already live on the
+>   host.  Register a tag when its group is allocated.
 > 
-> This commit adds a host-wide registry of live non-null tag groups protected
-> by cxl_tag_lock to enforce tag UUID uniqueness across regions and memdevs.
-> During group validation, cxl_tag_already_committed() rejects groups whose tag
-> UUID is already registered with -EEXIST.
+> snip
 > 
+Reworded to your suggestion
+
+> > diff --git a/drivers/cxl/core/extent.c b/drivers/cxl/core/extent.c
+> > index 334a97ab583d..4a59db823af4 100644
+> > --- a/drivers/cxl/core/extent.c
+> > +++ b/drivers/cxl/core/extent.c
+> > @@ -6,6 +6,54 @@
+> >  
+> >  #include "core.h"
+> >  
+> > +/*
+> > + * Host-wide list of live tag groups with non-null uuids: a tag uuid
+> > + * identifies exactly one allocation across all regions and memdevs.
+> > + * The orchestrator owns tag allocation; this rejects a repeated tag
+> > + * from a firmware bug or other issue.  Untagged (null uuid) extents are
+> > + * not tracked: they are not associated with a single allocation.
+> > + */
+> > +static DEFINE_MUTEX(cxl_tag_lock);
+> > +static LIST_HEAD(cxl_tag_groups);
+> > +
+> > +static int cxl_tag_register(struct cxl_dc_tag_group *grp)
+> > +{
+> > +	struct cxl_dc_tag_group *g;
+> 
+> Everywhere else in extent.c a struct cxl_dc_tag_group pointer is called
+> @group. Can cxl_tag_register() and cxl_tag_unregister() use @group too?
+> 
+Yep, replaced @grp with @group
+> 
+> > +
+> > +	if (uuid_is_null(&grp->uuid))
+> > +		return 0;
+> > +
+> > +	guard(mutex)(&cxl_tag_lock);
+> > +	list_for_each_entry(g, &cxl_tag_groups, registry_node)
+> > +		if (uuid_equal(&g->uuid, &grp->uuid))
+> > +			return -EBUSY;
+> > +	list_add_tail(&grp->registry_node, &cxl_tag_groups);
+> > +	return 0;
+> > +}
+> > +
+> > +static void cxl_tag_unregister(struct cxl_dc_tag_group *grp)
+> > +{
+> > +	if (uuid_is_null(&grp->uuid))
+> > +		return;
+> > +
+> > +	guard(mutex)(&cxl_tag_lock);
+> > +	list_del(&grp->registry_node);
+> > +}
+> > +
+> > +bool cxl_tag_already_committed(const uuid_t *tag)
+> > +{
+> > +	struct cxl_dc_tag_group *g;
+> > +
+> > +	if (uuid_is_null(tag))
+> > +		return false;
+> > +
+> > +	guard(mutex)(&cxl_tag_lock);
+> > +	list_for_each_entry(g, &cxl_tag_groups, registry_node)
+> > +		if (uuid_equal(&g->uuid, tag))
+> > +			return true;
+> > +	return false;
+> > +}
+> 
+> 
+> already_commited not really true. The list also holds groups still
+> being assembled. Wondering if this check is needed, because 
+> cxl_tag_register() arleady refuses dup tag under same lock.
+> 
+cxl_tag_already_committed() is dropped. v1 had a per-region xarray of
+extents and a host-wide list of oneline tags, which could disagree. In
+v2, that is replaced with a single list of online groups (no more
+per-region xarray).
+> 
+> > +
+> >  static struct cxl_dc_tag_group *to_dc_tag_group(struct device *dev)
+> >  {
+> >  	return container_of(dev, struct cxl_dc_tag_group, dev);
+> > @@ -15,6 +63,7 @@ static void dc_tag_group_release(struct device *dev)
+> >  {
+> >  	struct cxl_dc_tag_group *group = to_dc_tag_group(dev);
+> >  
+> > +	cxl_tag_unregister(group);
+> >  	xa_destroy(&group->dc_extents);
+> 
+> 
+> Should the tag be unregistered when the group is torn down, rather than
+> when its memory is freed? Thinking about deferred release in Patch 6.
+> 
+Yes, tags are now unregistered at teardown, rather than from the device
+release.
+
+> snip
 > > diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> > index a1d3e04a1e1b4..0fa501f5800c9 100644
-> > --- a/drivers/cxl/core/mbox.c
-> > +++ b/drivers/cxl/core/mbox.c
+> snip
+> 
 > > @@ -1640,6 +1640,22 @@ static int cxl_validate_group(struct cxl_memdev_state *mds, const uuid_t *tag,
 > >  	struct device *dev = mds->cxlds.dev;
 > >  	struct cxl_extent_list_node *pos;
@@ -145,59 +255,40 @@ Fixed in v2
 > > +		return -EEXIST;
 > > +	}
 > 
-> [Severity: High]
-> Can a single More-chain still create a tag group that spans multiple regions?
+> Does spec require a tag to be unique across all memdevs of a host?
+> Where is that section? If it's not 'per spec', let's say so.
 > 
-> A single DC partition on a memdev can be decoded by multiple endpoint
-> decoders attached to different regions (for example cxlr_dax0 and cxlr_dax1)
-> by selecting the same DC partition mode via cxl_dpa_set_part() and allocating
-> disjoint DPA ranges from the partition resource via cxl_dpa_alloc().
-> 
-> If a DCD Add Capacity More-chain arrives with two extents sharing the same
-> non-null tag UUID whose DPAs fall into cxled0 (in cxlr_dax0) and cxled1 (in
-> cxlr_dax1) on that same DC partition:
-> 
-> 1. In cxl_add_pending(), extract_tag_group() groups both extents together.
-> 
-> 2. In cxl_validate_group(), cxl_tag_already_committed(tag) returns false
-> because the group has not been allocated or registered in cxl_tag_groups yet,
-> and cxl_check_group_partition() returns 0 because both extents resolve to the
-> same struct cxl_dpa_partition.
-> 
-> 3. In cxl_realize_group() -> cxl_add_extent() -> cxlr_add_extent(), the first
-> extent allocates the tag group on cxlr_dax0 and registers the UUID, while the
-> second extent resolves to cxlr_dax1 and dc_extent_build() computes
-> dc_extent->hpa_range relative to cxlr_dax1->hpa_range.start.
-> 
-> 4. When cxlr_add_extent() is called for the second extent, it only checks
-> uuid_equal() and does not check whether (*group)->cxlr_dax matches cxlr_dax:
-> 
-> drivers/cxl/core/extent.c:cxlr_add_extent() {
-> 	if (*group && !uuid_equal(&(*group)->uuid, &dc_extent->uuid)) {
-> 		kfree(dc_extent);
-> 		return -EINVAL;
-> 	}
-> 
-> 	if (!*group) {
-> 		dev_dbg(&cxlr_dax->dev, "Alloc new tag group\n");
-> 		*group = alloc_tag_group(cxlr_dax, &dc_extent->uuid);
-> 		...
-> 	} else {
-> 		dev_dbg(&cxlr_dax->dev, "Append dc_extent to tag group\n");
-> 	}
-> }
-> 
-> As a result, online_tag_group() inserts the second extent into
-> cxlr_dax0->dc_extents with an HPA offset computed from cxlr_dax1, and only
-> pins and registers dc_tag_group_teardown on cxlr_dax0->dev. If cxlr_dax1 and
-> cxled1 are later torn down while cxlr_dax0 remains active, the second
-> dc_extent is not torn down and retains a dangling dc_extent->cxled pointer.
-> 
-> Should cxlr_add_extent() (or cxl_validate_group()) also verify that all
-> extents in the group resolve to the same cxlr_dax region?
-> 
-Fixed in v2: cxlr_add_extent(), now tag_group_insert_extent(), refuses an
-extent whose region differs from the group's
+There may or may not have been an ECN in a workgroup that clarifies
+this. I'll fwd to you
 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261104230445.66625-1-anisa.su@samsung.com?part=10
+Thanks,
+Anisa
+> 
+> > +
+> >  	/* Sequence-number integrity */
+> >  	if (cxl_check_group_seq(dev, tag, group, shareable))
+> >  		return -EINVAL;
+> > diff --git a/drivers/cxl/cxl.h b/drivers/cxl/cxl.h
+> > index f7d7749d704c..79f5773f8f81 100644
+> > --- a/drivers/cxl/cxl.h
+> > +++ b/drivers/cxl/cxl.h
+> > @@ -642,6 +642,8 @@ struct cxl_dax_region {
+> >   *		allocations.
+> >   * @nr_extents: live count of dc_extents in the group; the group is freed
+> >   *		when the last dc_extent device is released.
+> > + * @registry_node: anchor in the host-wide non-null-tag registry that
+> > + *		enforces tag uuid uniqueness across all regions and memdevs.
+> >   */
+> >  struct cxl_dc_tag_group {
+> >  	struct device dev;
+> > @@ -649,6 +651,7 @@ struct cxl_dc_tag_group {
+> >  	uuid_t uuid;
+> >  	struct xarray dc_extents;
+> >  	unsigned int nr_extents;
+> > +	struct list_head registry_node;
+> >  };
+> >  
+> >  bool is_dc_extent(struct device *dev);
+> > -- 
+> > 2.43.0
+> > 
