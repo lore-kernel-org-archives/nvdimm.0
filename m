@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303941;
-	b=029g6bq4wZCT9+szQqMKQIRH2eKwscobdkotz6kUkVFi9UoHamyW0vUVxs2g+30fVcyE
-	 B4XUGA9Ep5F2cXKjoKjb9qMiFj48LvYcNw0x9PiLDiVhMhe6m+NPXHFFNBtr+W5PqWhuz
-	 c1AalAt6gxrIjmM/Ge3Vw8TGfL7R2++gCzmyy0VdbN5PRh9TjjeEAFv5jOkR5ZSvtZrTR
-	 HSkpOutFfNd3aiOiQVfDEnOea8FOb/LCs7OJ1S0CXRFxqPg/cvbTQcyjWNvTveQa4w9wL
-	 G5mImRsb/uxhnuhyRGCuxR8g7RhQ581SyKxwQc2t9TqBG1YpzocAsLM3/+/Rg8o0V8g==
+	t=1797303944;
+	b=Ec4ZXH33MZ4RARjNOtAqidAGWQchva+wLOxJovL0OqW/wFP0MBcUAl/8TxjmGbXPxyYZ
+	 mGgrPaEv3VVfASfXNuCNUwwgT7ivUydwzyV4J6Q75snl/krofD0ZPzhz9ZB6nawOJDuoN
+	 b9KlSJyUJJNdeZjlc26GiQH69rZI12ufT8xEUcldHU+5VPnjRLidrPS4Ejkh7G6YeEykb
+	 hLgEFU6J8+uSGQ4lenlhOHO/4Pfyji/rcIp5rvuMbhK0xSH3lY62S2HZtJkFwCKB+euLC
+	 4vT79ncoqNC61Jf7YyTwdXv9gkObIks6t4sAn3Ojre51DOcEykQppH9tMLkoVqL1uFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303944;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/Zd2Xpv93vKukCrtAx08YCR9lraHDqh9s9nBK8od4Qc=;
-	b=LiSCAdejDm2Snie4JkQYy6zuKZ/uIe2z0p3CQG38213cyWEKWarGqSTpiGlJJ9CMScbv
-	 suhs/7HPT0XijDNokW/BmfQzZ34hGaLTyM5fRz3qKh4K8a7pWLjvgeEiT6Smq5TRXYLvJ
-	 Beo4c62rmNbsNE1gFTPHIZkVoFaCAvnuJiijMnSGPFLHxccFl0LwByU8aGNVSdyU8AP9E
-	 6KY/uhAomGuM9oIr+sbKq3kf9vweRlktfO2MSunBTkoTRX+5zWf4GZ9d0mLJ3OPdUpfmX
-	 sXctGJM/FTvK3Hh7lQWub9EikZzj9JCk+38U+iaPNO388+trGMzFGpacaKh7EEgE/hQ==
+	bh=Z8EyBkndIEKxdd5RPQkW8+OPU9XTKa40iftOq9RaS8Q=;
+	b=R1gk1nOS4sR76/bNHHnWB7tVYnglYFb5StF63sWPd7rt1mGBNpdZPTqjUXMsd5CAiEnL
+	 NSztB9HM+a83ZI5u5fB6gRgJCywB9QvzOiR9CXP0a3fA42mT3my+wM+0F48N87FJU3oRh
+	 GPTmyetqx/R2A3AgmIpC2GPw4gql6oHIzRwHMdW2eoAYhXLJJ3VIV1PR1A1sDJG+TeaPx
+	 j4tOyqMblH9rDx1Oj091Ka+huge63465z/iIMklNgTLgMxEcMuhBbYJNk8t0xGYk7tqcf
+	 dinqlen8SiOQzka3AmCKjyTHU3woGJWyUckW1YrlzKAoz4YBx8aVYFakPdZKsYSojEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDSvhfrU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GT1GEZeP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB075606A31D;
-	Tue, 15 Dec 2026 03:05:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF756606A322;
+	Tue, 15 Dec 2026 03:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDSvhfrU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D99A91F01564;
-	Tue, 15 Dec 2026 03:05:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GT1GEZeP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682311F01569;
+	Tue, 15 Dec 2026 03:05:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303941;
-	bh=/Zd2Xpv93vKukCrtAx08YCR9lraHDqh9s9nBK8od4Qc=;
+	s=k20260515; t=1797303944;
+	bh=Z8EyBkndIEKxdd5RPQkW8+OPU9XTKa40iftOq9RaS8Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZDSvhfrUGABeZUPJiK6MBix50Sd/1prZEWdHqaHpvWigFFh9A0dK7q/UHrbMrSUOl
-	 cWvdDkzoWktMHGc9NX0sk+76fAvddmvLcW8KXwosFjEcMFS0Rg4Zj763jJD3j+QQPM
-	 nFLs8hB44FRGNGstU5nFML+esmLe6z7uUyq0st3qU0ZRQvXPqy9oIeDtKLbVdFF5/5
-	 /LJIR50FwUFuehVmHhOiBKbN/Q8HLQwl0Tf9Jn3lKPfNKswP5HnSBkfxh++YkHd8Ku
-	 wighbVgkNjAz4/XNKifFUW1g1joiI8m+zWS7HmPXSILpPQTWdd+dSFO+droy9QSvps
-	 kILJJ567kuG/A==
-Message-ID: <sashiko-outbox-269886@kernel.org>
+	b=GT1GEZePqZwDVjMKWSmmZkTKGrGr+dNpjjwIJgqy3GmlRuiDQmN/UpApGafekI3vw
+	 C/qXjCrz19bdvm2tv6meHF/JDk03tifqQQOrYYKDuLLZMnAVUwS7EpHQgvuTEp1o2I
+	 0kW42TNQIB0u1R9zkgyOAzeS54R8Mo9gJ0O7xQmMz5vi0Xp+CDkXHN7m3SVvFSxi/O
+	 Gu5O/or7iZJfeN38+BDJRvDohDJS88HCgbU+WF7M8rNFKLsZ3niAQzzGSq02jqdPlU
+	 6Kj4sOT8l6baLSZ0GE4ulleU7uDgENLrq9Yv5GPix7vW0xBpLAsk7DSUlAf1/KsGRB
+	 FGSPltJ59t+Jw==
+Message-ID: <sashiko-outbox-269889@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/7] libnvdimm: add a discard operation to nd_region
+Subject: Re: [PATCH 5/7] vfs: allow fallocate() on character devices
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sourav Panda" <souravpanda@google.com>, djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org
 Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261214030448.2826328-3-souravpanda@google.com>
+In-Reply-To: <20261214030448.2826328-6-souravpanda@google.com>
 References: <20261214030448.2826328-1-souravpanda@google.com>
- <20261214030448.2826328-3-souravpanda@google.com>
+ <20261214030448.2826328-6-souravpanda@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -60,87 +60,58 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:05:40 +0000
+Date: Tue, 15 Dec 2026 03:05:43 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] libnvdimm: unlocked data race and TOCTOU on nd_region->ro in
-  nvdimm_discard()
+- [Medium] vfs: vfs_fallocate() enforces hosting fs s_maxbytes on
+  character devices
 --
 
-commit daa9f2828153e1920f49ccd3e19d91e2d21b10d7
+commit 6d13bf4529f92542a200a3e47ccb0d1a3df67cb7
 Author: Sourav Panda <souravpanda@google.com>
 
-libnvdimm: add a discard operation to nd_region
+vfs: allow fallocate() on character devices
 
-This commit adds a discard callback and discard_granularity field to
-nd_region_desc and nd_region, along with the nvdimm_discard() helper to
-validate ranges and invoke the provider's discard callback.
+This commit allows character devices to pass the file type check in
+vfs_fallocate() so drivers such as device-dax can implement ->fallocate().
 
-> diff --git a/drivers/nvdimm/region_devs.c b/drivers/nvdimm/region_devs.c
-> index 09842ca681107..f248f1f61010a 100644
-> --- a/drivers/nvdimm/region_devs.c
-> +++ b/drivers/nvdimm/region_devs.c
-
-[ ... ]
-
-> @@ -1173,6 +1178,46 @@ int nvdimm_has_flush(struct nd_region *nd_region)
-
-[ ... ]
-
-> +int nvdimm_discard(struct nd_region *nd_region, const struct range *rang=
-es,
-> +		   unsigned int nr)
-> +{
-> +	struct range region =3D {
-> +		.start =3D nd_region->ndr_start,
-> +		.end =3D nd_region->ndr_start + nd_region->ndr_size - 1,
-> +	};
-> +	u64 gran =3D nd_region->discard_granularity;
-> +	unsigned int i;
-> +
-> +	if (!nd_region->discard)
-> +		return -EOPNOTSUPP;
-> +	if (nd_region->ro)
-> +		return -EPERM;
-> +	if (!nr || nr > ND_DISCARD_MAX_RANGES || !nd_region->ndr_size)
-> +		return -EINVAL;
-> +	for (i =3D 0; i < nr; i++) {
-> +		const struct range *r =3D &ranges[i];
-> +
-> +		if (r->start > r->end || !range_contains(&region, r) ||
-> +		    !IS_ALIGNED(r->start - region.start, gran) ||
-> +		    !IS_ALIGNED(range_len(r), gran))
-> +			return -EINVAL;
-> +	}
-> +
-> +	return nd_region->discard(nd_region, ranges, nr);
+> diff --git a/fs/open.c b/fs/open.c
+> index bb484b07390ac..95ae2d2c1f075 100644
+> --- a/fs/open.c
+> +++ b/fs/open.c
+> @@ -321,7 +321,8 @@ int vfs_fallocate(struct file *file, int mode, loff_t=
+ offset, loff_t len)
+>  	if (S_ISDIR(inode->i_mode))
+>  		return -EISDIR;
+> =20
+> -	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
+> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
+> +	    !S_ISCHR(inode->i_mode))
+>  		return -ENODEV;
+> =20
+>  	/* Check for wraparound */
 
 [Severity: Medium]
-Can nvdimm_discard() race with read_only_store() and discard ranges on a
-read-only region?
+Should vfs_fallocate() enforce inode->i_sb->s_maxbytes on character
+devices?
 
-CPU0                                 CPU1
-nvdimm_discard()
-  if (nd_region->ro) /* 0 */
-  ...
-                                     read_only_store()
-                                       nd_region->ro =3D 1
-                                       device_for_each_child(...,
-                                         revalidate_read_only)
-                                       return len
-  nd_region->discard(...)  <-- discards read-only region
+Right after this check, vfs_fallocate() rejects requests where offset + len
+exceeds inode->i_sb->s_maxbytes with -EFBIG.  For a character device node,
+file_inode(file)->i_sb is the hosting filesystem's superblock rather than
+the device itself, even in drivers like dax_open() that redirect f_mapping.
 
-read_only_store() updates nd_region->ro and notifies children without
-synchronizing against active nvdimm_discard() calls.  Because
-dax_pmem_driver does not implement a notify callback for
-NVDIMM_REVALIDATE_REGION, nvdimm_discard() is the only read-only gate for
-device-dax discards, so an in-flight discard can still zero backing storage
-after sysfs marks the region read-only and returns success.
+If a device-dax node lives on a filesystem with a smaller s_maxbytes (such
+as 1 KiB-block ext2), mmap() still allows mapping above that limit via
+file_mmap_size_max(), but madvise(MADV_REMOVE) or fallocate() on those
+ranges will fail with -EFBIG before reaching the driver.
 
-The plain unlocked load of nd_region->ro here and plain store in
-read_only_store() are also a data race.
+Character devices without ->fallocate() will also return -EFBIG instead of
+-EOPNOTSUPP for offsets past the hosting filesystem's s_maxbytes.
+
+Restricting the s_maxbytes check to regular files would leave device
+capacity checks to the driver.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214030448.2826=
-328-1-souravpanda@google.com?part=3D2
+328-1-souravpanda@google.com?part=3D5
