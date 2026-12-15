@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366375;
-	b=ffOcvCX3KPO5dfwDohXYX9PgCxVs/LTqCDKLQE2lKF0uMQ32lE4l1Vktx4q2ONhHGUIi
-	 d3EhVA2Z0HH4YaZ0c1D0Qiuqd3N3b4sZxMZPOU+4aBF/6HpW7O5UBxIRplEptj8pGlqCJ
-	 /fqKoCRbwYux+R504YdGESpwAeISgyuy/eCIAXsu4GScSH9HEv+JGLuZeEVTGLL6Kb4wJ
-	 mZ1+qAkyDVfT9XJ3fcPblkn/xBH4XiuestQ3Xd36stivX434rB1C+s20ggZgQAhMaCqlq
-	 2Di++jMn0VmS75HE5vLz/2PkC8RTNQgHNhSVKjrRrcUYj/QFyYajp/Tk3SDI3MAROOw==
+	t=1797366376;
+	b=wizRYVlWx34Ua9ygEFl4MrIZ7ClbXmuWXatuaY2YsHdzr6tOPxUzFSwBvhMXDGpHZ1d7
+	 OzFTpX1ADCqplM3C6ZJLIT5nWA9Uh3JUIaUNyBXSog5nFnNtC/YAl/8RX5DBIsC3pr/m/
+	 J3inUhA3h7HXlKjyy+zkIddeGZqugMzDl8jSaxNzFlqBgUdkx8trMzp3BFz2miZjSzi4F
+	 B/Wuxc0yE3NvR3PjG+/SF6mYdy6fmh6GNV1XEFMAZzm1GmiWntaTtZ5CDlAPr5hlS6Eb4
+	 dYzdi6za5Q0MP0bzTgdnv6UGDNc46vpOmun/JKhOIqEtFV4jVL/DxJNRgXDqy/WBehQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366376;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=UG4mqxaEmLbJn321aWuTo0Lr7zmq7YaG8Z6INcPU52w=;
-	b=pWjtouZqeA80Gbp6iG5Cx2BfyyG+jC4l8+sZxgM0AX4KVblogp6eqsOCnorZUYJzBWIH
-	 1tdK2M1Lu8rpJ8iM3xGPubYK1hTW+wCXctHG9bjOoHaibmOl2F0YLQPai/0x848ovmmoC
-	 N5gZV0AnSQ0OFRPB1b0rZ4UGPTpNJndLAFFf1/DXqZXkwOHWIm3k/7Ubpu6+jhCCVu+A5
-	 b3xBtkLXVaYgzjH30n1FkrPsOQTfHoAsv2TZRoJEacplvaFGARYiEih6W1NqWFEj7TCDv
-	 1aQcTBfTptmYjvMF8SOLZwMWbJLypbJS2/dLK4SGGztBKbZxrGuAUpF38FJy9bd76uw==
+	bh=HRT6ZWQZlYKAS76fHIO05YHXjbBHIVVCrSLBJm9lreY=;
+	b=JnovmFzxWgIAarzlV1jgz/m/dC5zN2/FPmuPAR93uvbmgPP1zbwWSGV1IX8i6YArviCq
+	 8kZctCrSjI+mPOkIz9BlMQbseUIq+qYXhqigCWGMMjcplHansxLvtFlXOdP8TB28Jy7og
+	 lcD1Q13TW5MMw6e+RsiFTsFWponj7+JGTTBQWH0RM3qS8BO02DIXM660zmpfrACW8dMyN
+	 4T4bPvB4iTradZT3sfY1QDmiCp5gzivAyqROsBFhrFvVEwQsM+IzZiRbghPBMuxvRwumN
+	 qVghpgosVjt7eYM2WnGRvfmeIUt3GVDnVkaVVPQmE580VvpakfKF71ExULhI658pvlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=p5+ZYs8r;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b="d34QhrE/";
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD1F606A321
-	for <nvdimm@lists.linux.dev>; Tue, 15 Dec 2026 20:26:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD1F606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1514606A321
+	for <nvdimm@lists.linux.dev>; Tue, 15 Dec 2026 20:26:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1514606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=p5+ZYs8r
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-56026665960so14800381cf.2
-        for <nvdimm@lists.linux.dev>; Tue, 15 Dec 2026 12:26:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=d34QhrE/
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-921d556c05dso17990446d6.0
+        for <nvdimm@lists.linux.dev>; Tue, 15 Dec 2026 12:26:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797366374; x=1797971174; darn=lists.linux.dev;
+        d=gourry.net; s=google; t=1797366375; x=1797971175; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UG4mqxaEmLbJn321aWuTo0Lr7zmq7YaG8Z6INcPU52w=;
-        b=p5+ZYs8r38AqdjifMxivXegXDZ5LhAdOL10+9tHn/BB+kgbvXAZkH5Lv8mwbobrClu
-         nLAzrXHZQoXWfdTB6LinjAW1o8n6La4UdGHx325QfPUquU+CGKFZjYpxlXO9r9JAAezN
-         FNYE2ZkC7oiiaTMVLr7n28JlEIei+ERpRoMJa8rTK44OrAxtWdfvPzlczEt1JGOI9Jk1
-         b+NjeUqNXjIGgeqV/xMHuwIP7KAHdae5aYFAjoo6Vq8NWdNvALlPz8gQCS59D/f+38uu
-         W3fAPcz8MOgQx2yq3R8W+744LhFkSgTPe/Ddq5okNgIKevTaY/Lw6ooTZ/4h0BzaZHCq
-         osxA==
+        bh=HRT6ZWQZlYKAS76fHIO05YHXjbBHIVVCrSLBJm9lreY=;
+        b=d34QhrE/4Uacx/vH+mLEoYBZR1FB2THGbeoxT9IfGg018iB0+ekHUExBMOGDHYhwHF
+         XfNRFj6XemBMgecvNhqjHutBkduNBiulEhtepHTO4YED1/aOlKQxTkkS1izqKKSiDQIA
+         9bvk8Z0ohOd7oLtwzfulLXHFxtYzFajvr8ABNf9cmdJhAhQw7/j5arQsXxBYs2ycUhHN
+         5lBikEC/FhOm9/1kVaQ1V0F+gyzR3qzNQQwOBcpLIq2fz8hLPsRg5KepxSb2WAu4LdTt
+         oKqZIRmueBwpKEgOmKRIjGnCZ/oHMi+EtjYKoHCLsGCyzPEwqox2IfXlZvIztVtU+Pwl
+         mr7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797366374; x=1797971174;
+        d=1e100.net; s=20260707; t=1797366375; x=1797971175;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UG4mqxaEmLbJn321aWuTo0Lr7zmq7YaG8Z6INcPU52w=;
-        b=YOcA5ZQPXPTdTshZyZaYiCFlpu/LCBqxpJ/Gbr07HhQ3d3Ldoq/hPa4iKC1VdC/Tzo
-         Z9rv8W8eqeHV/NzH+R/PLQpRYDdplOhotObeLtXprezIUrCLQkU94nJ4MUuc6CY5gXhH
-         ayg48oJQ32K2I+HjvqB7woxmYOrlqZPBrxD1qkyMV53ZZZnb/SAb51RgahlZ4MBFlROs
-         6/E6Y3MmR4qwzbGsITKJ4Hx22PRHV7bFkiB+/tUr3kSMhHtmeWfVCRQh4zRv6gM6tmXx
-         FKKt5DSrPtpaTYqxpqoFj+qwrumUkJ6pPBBUw8xOc46n0p05fmHPuEBwPu+PSpinIY3/
-         sxlA==
-X-Gm-Message-State: AB4q+uGL0w4T3fATnQyjvdoJ33tnzFtYQmOSIIGMBewjUzecbuwaWsK/
-	8JduLPIa7Q73XgMDEVH6iUDKEaGa0wL6/cyfT6OGhZ/B/h7JvMpkBtRjaIfw5W/BOWB3aFN8s0j
-	naUiT
-X-Gm-Gg: AZFdTZfHg7336XyawCzKEHLJUVmTNII7br1B6ZXxRY8XkM+vJOjhGSaZjDjAMZnMGin
-	csJRQKn5biFMCpS+16AWVWiHgWnWD3iFVOlyAMdJWEwN9cdSZd8os3jQdEVnPctR4tpdKf0m7yk
-	TP8I3gLdbSjXwiTuirE8fRrawHi/tj4YDQ1pdj5pfh8s/qSqB5XKqA9NcEDRWaF5P/tottY6E7S
-	bA37t/TG4g1JWsPvciunBpIkwgJvP1nnsvQ+o2Jy5GQHFUZOqecxYHZGzYbNoE41KmkejS+yDoX
-	WYGR+/h3jOP4a4Lul/NANA3gWuFpA4KwG1+2xpW+6vFinpRHkVhXaSqRYcF0ERwF3mgAR8wnXZw
-	SThnkqjgPlLJULF8aJW7mbjsPXEUma8ncCx3eTW01kfC06wAtxbxDhPMBikvPWmcjQCvqHuHG/5
-	QTtz/eh7/OONwOBxaTCqi8Yq2Y7XLmUbRHOnC3nFM6ueqQXAPT9BMJmehcGMpmWws0H95A8EeGq
-	5xRA3sM+lMJnaRW+hRkWGuPBf7sc4DimqK1Tr68XIAr2gRfRT8AUHdFPGGliYMnm/rtNF7B4O2V
-	qKQEvApIv+oQKTcw3GwBXMPL8uYDy+nRfKf9ZW9kA9+Nx6zMn91+Lk7ivUmoon4mr3NBWTvfQmw
-	eZWpy6RI=
-X-Received: by 2002:a05:622a:1a96:b0:55f:2513:fa33 with SMTP id d75a77b69052e-5603dd9e4bemr9482911cf.42.1797366374019;
+        bh=HRT6ZWQZlYKAS76fHIO05YHXjbBHIVVCrSLBJm9lreY=;
+        b=OpURSVj+4DmbBthlMV4xkKXEDcyIkvE10mFib4G5htYiwnjcBe+KNnRCAZ2RevnGSN
+         BJDaWrwBRdgpP1VmDdVW4bxp+g5q4wmx3axfaESSwlcPLmpx/uZYLJtEiNUHnMvcwbs1
+         9sqXub3EoN/3ooXZ7YawXXKE5+FAeIi2MvLGqdToybcBCWK+PHCvLtmKbX/BxH8M3CLH
+         UxxtsfS4NPfji0SGHxRHYbOsWRBCfUwjAW7f/V0KL1JrGVUwHpXWCTJ5DAzCsWHdNv+r
+         C5drPMUFk9mIF+kZHnrK/HrQCQDWeVug14c7GXgIwuNFQ7pyKl8+4D3bZIp85kJXJrGH
+         JJng==
+X-Gm-Message-State: AB4q+uFBJTJHy2/V/j1s6da9ugunTtRZFlXOtnijSxF/r8nJOhoyEKTt
+	KA8XiYN2JNCAnhGL0b2NWT67HUVIJPmBeJED2/R8ADzJsBMvjnNyzVH2NQ4P88N0UOs=
+X-Gm-Gg: AZFdTZdFSDeepFaHmvX8AcSbyKgy9i7zbx4bPdler+3SIH0+CgjJGmx8MPQh6uV5xsQ
+	uPBQP7r4xoVMDz6Painpq1amb+aOiVFkm3/Io4YcyZKzaGcertXNnyt1a+swcWxcUyxm3aujrAG
+	J9K5uvhl9K1NIcA0Io9pjdeKsrE2SZtxNNpNLfpMH+/q3i9oJZKHozL9UWbeI51DHfIvsedb68q
+	GlIpEzDIfXSGHJ30I78rqgtYhV8WarEfO1q4qlZI0lDYG0U8f2XxXur/jq5Ia4mU11fHFnA6ZKq
+	ER1PvLSpI1wz3zRjSoKcXIAIXYU101K6Ab7grFvJDTm6xRQyEiCNl329w+JS4dtf8ZqY3nwBTV0
+	pwruCc8VZsOhB955QRjKvrlbDR8RCPObE3lQLiEhA8N7kkDAhVT+hxlZrmG8d3vOFGy4dQjfBBW
+	8XC0UgQTwlvieTRsaw6NKIdxRbIs4GcUNZDYgFAHU/uW/LLzqUJEjQT/TnIYXmpSE7YhKLZmTr6
+	4AvLwQk99XfRDp+1cC9FHcbYU+y9GXWwXENzyQ1S/jY0SIeOuUVxDIlVRUOOtZt+PycFSZkKuN9
+	CXsggLyO5tHjlac8D94ihcv34KpgrNh1JGw0rJH65Dk0uPSnb76bMLq+ZDH6RKBm/RlkQ71rlNK
+	Ey5VKUA==
+X-Received: by 2002:a05:6214:4a89:b0:923:d391:e113 with SMTP id 6a1803df08f44-92436a3d258mr1318936d6.26.1797366374573;
         Tue, 15 Dec 2026 12:26:14 -0800 (PST)
 Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355bda88sm2935496d6.5.2026.12.15.12.26.13
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355bda88sm2935496d6.5.2026.12.15.12.26.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:26:13 -0800 (PST)
+        Tue, 15 Dec 2026 12:26:14 -0800 (PST)
 From: Gregory Price <gourry@gourry.net>
-Date: Tue, 15 Dec 2026 15:25:50 -0500
-Subject: [ndctl PATCH v2 4/7] daxctl: unplug memory atomically when
- reconfiguring to devdax
+Date: Tue, 15 Dec 2026 15:25:51 -0500
+Subject: [ndctl PATCH v2 5/7] daxctl: report whole-device hotplug state in
+ 'daxctl list'
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-daxctl-use-dax-kmem-atomic-whole-device-v2-4-59b50af82a41@gourry.net>
+Message-Id: <20261215-daxctl-use-dax-kmem-atomic-whole-device-v2-5-59b50af82a41@gourry.net>
 References: <20261215-daxctl-use-dax-kmem-atomic-whole-device-v2-0-59b50af82a41@gourry.net>
 In-Reply-To: <20261215-daxctl-use-dax-kmem-atomic-whole-device-v2-0-59b50af82a41@gourry.net>
 To: nvdimm@lists.linux.dev
@@ -104,71 +103,93 @@ Cc: Alison Schofield <alison.schofield@intel.com>,
  "Gregory Price (Meta)" <gourry@gourry.net>
 X-Mailer: b4 0.17-dev
 
-'reconfigure-device -m devdax' on a system-ram device offlines its
-memory (with --force) and then unbinds kmem, whose remove path calls
-remove_memory() on each range. If another agent onlines a block between
-the offline and the unbind, remove_memory() fails and the range stays
-in use until reboot.
+Report daxX.Y/state as 'hotplug_state' in 'daxctl list'. The kernel
+only updates it when written, so it goes stale if blocks are toggled
+individually. Report 'inconsistent' when the blocks' online state or
+zone disagrees with it; online_memblocks, total_memblocks and movable
+show the actual state.
 
-When the kernel provides daxX.Y/state, unplug the device before the
-unbind: always with --force, and without it only when no block is
-online, keeping the refusal to reconfigure a device with online memory.
-A block onlined between that check and the unplug is offlined and
-removed with the rest rather than left behind. If the unplug fails,
-fall back to the per-block path.
+The attribute only appears when daxX.Y/state exists, so output on
+older kernels is unchanged. ('state' already reports 'disabled'.)
 
+Reviewed-by: Alison Schofield <alison.schofield@intel.com>
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- daxctl/device.c | 29 ++++++++++++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+ daxctl/json.c | 47 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
-diff --git a/daxctl/device.c b/daxctl/device.c
-index cd26de2..7dcb5e4 100644
---- a/daxctl/device.c
-+++ b/daxctl/device.c
-@@ -914,6 +914,33 @@ static int reconfig_mode_system_ram(struct daxctl_dev *dev)
- 	return dev_online_memory(dev);
- }
+diff --git a/daxctl/json.c b/daxctl/json.c
+index cf81fe6..986b695 100644
+--- a/daxctl/json.c
++++ b/daxctl/json.c
+@@ -12,6 +12,42 @@
+ #include "filter.h"
+ #include "json.h"
  
 +/*
-+ * Unplug before kmem is unbound so no agent can online a block in between.
-+ * Without --force only a fully offline device is unplugged; a block onlined
-+ * after that check is offlined by the unplug.
++ * daxX.Y/state only changes when written, so it goes stale if blocks are
++ * toggled individually. Report "inconsistent" if the blocks disagree.
 + */
-+static bool try_unplug_memory(struct daxctl_dev *dev,
-+		struct daxctl_memory *mem)
++static const char *hotplug_state(enum daxctl_kmem_state state, int online,
++		int total, int movable)
 +{
-+	const char *devname = daxctl_dev_get_devname(dev);
-+	enum daxctl_kmem_state state;
-+	int rc;
++	int all_online = total > 0 && online == total;
 +
-+	state = daxctl_dev_get_kmem_state(dev);
-+	if (state == DAXCTL_KMEM_UNKNOWN)
-+		return false;
-+	if (state == DAXCTL_KMEM_UNPLUGGED)
-+		return true;
-+	if (!param.force && daxctl_memory_is_online(mem) != 0)
-+		return false;
-+
-+	rc = daxctl_dev_set_kmem_state(dev, DAXCTL_KMEM_UNPLUGGED);
-+	if (rc < 0 && param.verbose)
-+		fprintf(stderr, "%s: unplug failed: %s\n", devname,
-+			strerror(-rc));
-+	return rc == 0;
++	switch (state) {
++	case DAXCTL_KMEM_UNPLUGGED:
++		if (total == 0)
++			return "unplugged";
++		break;
++	case DAXCTL_KMEM_OFFLINE:
++		if (total > 0 && online == 0)
++			return "offline";
++		break;
++	case DAXCTL_KMEM_ONLINE:
++		if (all_online)
++			return "online";
++		break;
++	case DAXCTL_KMEM_ONLINE_KERNEL:
++		if (all_online && movable == 0)
++			return "online_kernel";
++		break;
++	case DAXCTL_KMEM_ONLINE_MOVABLE:
++		if (all_online && movable == 1)
++			return "online_movable";
++		break;
++	default:
++		break;
++	}
++	return "inconsistent";
 +}
 +
- static int disable_system_ram_device(struct daxctl_dev *dev)
+ struct json_object *util_daxctl_dev_to_json(struct daxctl_dev *dev,
+ 		unsigned long flags)
  {
- 	struct daxctl_memory *mem = daxctl_dev_get_memory(dev);
-@@ -925,7 +952,7 @@ static int disable_system_ram_device(struct daxctl_dev *dev)
- 		return 1;
+@@ -19,6 +55,7 @@ struct json_object *util_daxctl_dev_to_json(struct daxctl_dev *dev,
+ 	const char *devname = daxctl_dev_get_devname(dev);
+ 	struct json_object *jdev, *jobj, *jmappings = NULL;
+ 	struct daxctl_mapping *mapping = NULL;
++	enum daxctl_kmem_state state;
+ 	int node, movable, align;
+ 
+ 	jdev = json_object_new_object();
+@@ -92,6 +129,16 @@ struct json_object *util_daxctl_dev_to_json(struct daxctl_dev *dev,
+ 			jobj = NULL;
+ 		if (jobj)
+ 			json_object_object_add(jdev, "movable", jobj);
++
++		state = daxctl_dev_get_kmem_state(dev);
++		if (state != DAXCTL_KMEM_UNKNOWN && num_online >= 0 &&
++		    num_sections >= 0) {
++			jobj = json_object_new_string(hotplug_state(state,
++					num_online, num_sections, movable));
++			if (jobj)
++				json_object_object_add(jdev, "hotplug_state",
++						       jobj);
++		}
  	}
  
--	if (param.force) {
-+	if (!try_unplug_memory(dev, mem) && param.force) {
- 		rc = dev_offline_memory(dev);
- 		if (rc < 0)
- 			return rc;
+ 	if (!daxctl_dev_is_enabled(dev)) {
 
 -- 
 2.56.1
