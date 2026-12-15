@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294407;
-	b=dBigawB4X22KFh4xlqCtS/25DmwdzCsQobF08sbE+y+tz8z8YgxiTsZazebVvqu0gUZB
-	 IEIoL5HASAP2Qe5WMyQe9IYHXgg8qy88dhdnD1jjW2mOUGoezZOWEKIwk9k6MGE9848cH
-	 Z6iOM7QYnRzhRtsl/nOIznqHEkFgekp6kEMbCOyQ0crmNzWc0D7XXaOH9zmbTSGPsdRww
-	 sGdCWFcLYuhgMx0DDY+M9h28oo1JCxyYc5XPQBK+uqDKRORTARkaJy44l/uRs6H224IoM
-	 BBY6dpIz+tK1bEaB9XyMYhyzm7MKcaIo//s2SblpiD/uJMx7TOS+owMvY54V7tTgiCQ==
+	t=1797295427;
+	b=mLvqWPryCzVzjKcilehaQ04Xm55i9+aURHvfGY8ZlxfMWiYzAILNFvzNVCrWcB4gde3n
+	 sbBspPkPJ5+OgUjpcWhXk1J70tUyhpXOpCpFtbeQnsY9sbJptJxlxhdA27g0gfB3+Xdt3
+	 C0o9HO4rMNYCuH2aUziKuecz5CW53TzMLb7OC0AhSYHM+qXRJuIsrTFP/dNkcU7S6sf+k
+	 Rcr4+9wNYcuHg+lNhlCk4iML42MY//su1KySdLGO6BjxlFvweU01SiFDIoIepI+t8gm3Z
+	 pg3gfd4dJSww45vPSr76nrLY4hOmRH/R1Eot9fKM18NamrrDKEQ9EU3DRiicDl9PTMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295427;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Vv6YiN3JtQieUsMhoHSw/mYZDurOIztHYrxfv7cbQGw=;
-	b=quoT9+NW8i3XfdH4gzzI0dG4C/ADrF9F795UN2WgijrMhI+Ki7vx2xSNZVugedtvGa1+
-	 h7dYT+C0KtIkT6/Q8SYfYhVL/18DAr6E8ywCo2NQGXMyNqKo2r2VedPEeySjJvGrEfWqd
-	 U1G3YNDIfgOpB9iUCW3bLPjweEa+hrE+Wyg6E0OOjP3dpjZn0kB56ZN8ux0Nn3peTeZra
-	 3sbPoxMjj+apfzO45Tnt80rl15zYVDiffeuekAqpjj1KOWMyuBMA+9Ipq3FxTDmpRyAwQ
-	 afJoAcJTtQhzOrreXJBs1A1jEsn/z8hD8WVqC0QFZuxfWKJVfGwwMv0T1GET9zg0e4g==
+	bh=UnxN1uTudNE9c05A/98ey1s1G4lquSIgNONzvXVb9vo=;
+	b=ICs2ZVvSm69z7/0fyDUugyaS2lMmptYWim9TKcf4+xtfRAZtN+gPaHO6RkB/X+EiuouK
+	 Zb97ifRtbKTuIwA4JGEzPr8vxbfiMGCb+JPiNzhIJu4tZ5jduCLn0ASOmX1G/p7QKoE68
+	 2P+Bhs6VPtXVWRUVpXgtyVWFXJJ28lLA7jG6e1gxD4jgJ+TxUd9Vtb4j+uptciwXi0usn
+	 UFKsiitsUBirQVvls1O/b140n9QvRxeSjjVCn7mK9ICaEZOVNBNm918Hfp9TwuNjCrfMY
+	 08ZnpZR2kvpqXoNje3ki4iPax0U426OFtFeKFtg2IeffB02OclSAa2OnwT6mHkVzkLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lm02chWF;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dEC+DsoY;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF101606A31F
-	for <nvdimm@lists.linux.dev>; Tue, 15 Dec 2026 00:26:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF101606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D616606A331
+	for <nvdimm@lists.linux.dev>; Tue, 15 Dec 2026 00:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D616606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lm02chWF
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38a2a394335so171774eec.1
-        for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 16:26:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dEC+DsoY
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-385c497bf94so407892eec.1
+        for <nvdimm@lists.linux.dev>; Mon, 14 Dec 2026 16:43:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797294406; x=1797899206; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797295426; x=1797900226; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Vv6YiN3JtQieUsMhoHSw/mYZDurOIztHYrxfv7cbQGw=;
-        b=Lm02chWFlNMvMauN4Q3V73vCmxddwOTwnMr1Fh6e3fDxl3RpNrlcNF8n8a+W9SqzT0
-         hQkltB8It6W75BAFcM5F06r+1TpCfoo9bV34EqsJsRYnDvZtkjsoMLrCRBFEtari5Rrf
-         yi/SySMnE70si76U2xkzbq+UAkknOkleNOw2d5nlYT4RMzmlacPOeH/y21pXQiRFMuZX
-         1TS7kpTXk2HgH6r1U2dqvLWlM9xiql4MiJGzCYiyCSYw+4texDB69kL/NiAjWSbB5sPi
-         n1dsYn81ns8X5LtcSQbOfVcLjJNiSTdSwLD/SZZpriFmWNiLswQf6xVUafi2H6hFsZLS
-         XumA==
+        bh=UnxN1uTudNE9c05A/98ey1s1G4lquSIgNONzvXVb9vo=;
+        b=dEC+DsoYdkWP89aEjHbsR6EEAEk1/XD4QgnN0+TKIKdji/yePzZ4jJohU71QEQ3PiI
+         7cHlszD80Faelq5VGOzcgJ0KWBObKQ5zuxMKSeHH02BAH/JUMXFT3X5IqwXwOuAAl/Fg
+         ATWkWQdPxSbC75shHCUoS9AK4SQNoEjyHw3vGz76kPcveazf4Gzb/Wv8tHtrKFnXfMEk
+         P5Viw+01a3SzGggQN22RERXhj9Acb6TcHAbzVNZhzs7DAuNYpFipELbOurMuK4BMieah
+         wwWLV1PPAYpEvYTxN+Jp4WoJTQw7deRrJRhmOt/NhnNXBGGS1Ty98o7h6qSoedyoYWLH
+         1J0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797294406; x=1797899206;
+        d=1e100.net; s=20260707; t=1797295426; x=1797900226;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Vv6YiN3JtQieUsMhoHSw/mYZDurOIztHYrxfv7cbQGw=;
-        b=1lHTNCz4Qoqkca6p8ay6iDAt7zLX2OLzSVb51FpuRmhdpGEi7Cw2Arzp4yubr3slX9
-         jXpB8MGbfAGFo/tGrQ3NxFoo3xWKdu9YwgGE3zHhykbc4A2XuQOr/w2xIcKHjCraLho0
-         Xf89i8I6WGUCdRu7NTDHYH60NhZ7TzUj5Q4X4y242CIt4G+VUavoasDIf7UC7hlaVuoy
-         OsYHmBGDUlPDS+QsDBZIRIwmXLeE2hcVSaQ1oi2esdOJ7ZLUo8OOshOMrvm7x2ZfvZjR
-         R6dUT0/T5305yW3VGDJjcm3FOxga+LZM6Hsfa7YoEzgcXPZ1f48qdz8r2b1fZJdCrcUe
-         pxAg==
-X-Forwarded-Encrypted: i=1; AL+hErEzEh2bTDQxpTEnkYVwwto+OWgNp10wW+YqUx0JkKvc3HYlS6brlTJV4D3QjwgZiRXK8btNix4=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8UC6O4Qm8Re6PxV7RsFcl+1y22NC5Npcbb3Z0z4Uap8cbwRmg1
-	xbkD6B6J8mFc1Z/JLsifWL+GBPDfTJr7i8BlLfCrF3wo0MrFViBD8Upi
-X-Gm-Gg: AZFdTZeyGesDbQcDNNVJcLfI0FH8Ru0o25HW1YXMp7uFQPE4IIFCAo+1ynyIe+U1CNe
-	F4phIgmpx5HcUwPXZKHzhPf9+Twg1PzcSLmd9Ad+QrgtbvNup3p86HmzJXK+gMAlq71w0b8ks8u
-	QxRrirhlLc2DcX4sK+ytyMu4ZOzONZvGbjzaR/mqw5ilOnhX61H/uW7M8AGizz9cmaV2A3WDNGI
-	qJMBWnVOO5WV7e0fO+XZlwKBpa41ltflKWD+652jG1qmyiHPbTVYx37MY9GVYJMtDm0NX/S1v1B
-	cuL4hl3tbvI7trXEMtqyCuphQ2hloj2+f0H/PVAfwZGA+dkws+Yg8nILntRbHgaW2wTJq4TyynG
-	HdEq5mD2JUjPHTMZ1zn87em/fG3B40w/zmMWgYRTkwZ90I3rAk10q8NTuOxfH5cVLdNThvJm8Se
-	deyzWRowXyV9m+u9geHVprLvURlGHoWy4vk5bWzASyz85gEvjrPUz/zMLCQCIgKwlQA828FWaBK
-	SbY45DNvFrPmWGurh+mHh9NReMTBiwjF3ud3h+YffVbjyvc9GZUfOjQhaR0i73j+kN9Mq241ue7
-	CUXRz+y4Q3pyKDNHIA0cYZ6k2+580yCSn+6MACKpjK4X7wjKVps+u0Bof3k=
-X-Received: by 2002:a05:7300:7304:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-389fc98423fmr8821292eec.32.1797294405857;
-        Mon, 14 Dec 2026 16:26:45 -0800 (PST)
+        bh=UnxN1uTudNE9c05A/98ey1s1G4lquSIgNONzvXVb9vo=;
+        b=kwLOJJD0bf8Kthpj5b6LPsnnahoaY7czyJU1NIM8rJWF3xN2K9MEpo0hb3/Nbfelbp
+         1j7Cpv6ELLF9zhitLA9NDR0gn17ydV/+ZAKCNBEsTYXdwBobyjRlb1rVIOnDd08vIaiv
+         BXYcxkAINIBCafPhKcZ8L5CuunrLxIZURvuCx9ynk6UYNujDdAkLeb8GAn6El3Q8jmuG
+         khzUl6mdFjCCpLutRpRTBJ6x0TamEBrHylFF/UVEFKF71ic2vF/jjO34oh/Gb8Sbeo1k
+         5CBpS1k8GcEwL9ZB74m5vDl+5nwXp9nwxV3LYGS5qd8cQDDEANy93eLAysxS4i7+EO7d
+         XFqA==
+X-Forwarded-Encrypted: i=1; AL+hErFGaQsbfBS60xLmxYlh7246kcXYg1esCGlqq3q8qWS0cdziJawT3+lM7KoGLsJ1JVHSfu/xWkw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEofwMc3LjYlgE4u1LqwbilFC3fWV1Qe2aN9Ob7qRcR2NqxKX9R
+	0qKkvMhf9pF1VnHM1ka9SAnMDZJtzbC/cdo1ufmGYjlpshF1lJ26+cOf
+X-Gm-Gg: AZFdTZc8tuFNUEEyx5QG0Da3Boj7lyHV2cRd6bGFfckX5T/AA2U4PVJpx38xX7Oo2D0
+	yusISS3tCYqQimzF74RLk6tWIRmxZxCG1dkepO5YIs8Jfri0HHpokNU8fTizk67B73XgB87/EWP
+	NxB1w8t4gEPM/vDFllKWHPzl5eFBZ/5lU5nt+ijT/BvPIi+AGMwmJcoXTjEXs5RfLR9DjnHglmi
+	tzOfDHetSFVt/2JMDZrqBiDiT1giWD4PgaTOx2P/lkfPB3qGO+orWx2pS8L+WakrAm3TDH9J7Au
+	yc20dI+Tq6I29l26uNZeevYwcrIzyhMobK56VWor4hB2OGEl2HdRkckkEoSxL6aW+XflTHseVrI
+	c/E5xkLAkxnAmJMcNdb0VDJ+g7jiyVnpMB3oWdZJLIoFt4PAmi/9IWi2d8mtZn7hwz2xZp2735E
+	BrWVGf8CvYmCGfU0cftHdVEw4GSdY0PTbkikwAafj6OC0BgaRyzhlYrtb7PhZWbj9XPKHrzSo2p
+	jIY03OvVwWzCx+zgDwQZq+689/kJwqvbwXia2ny8jMlmDw13yb2vz/JZVAjFXVulFasp63unBNZ
+	Ee5xwWtRJ783gErAeFwDgRzWTNlwaJeqIUN5XDaBEKrHitY0pUsy/RxW7LU=
+X-Received: by 2002:a05:7300:8193:b0:389:b0dd:7f8e with SMTP id 5a478bee46e88-38a40b54f37mr496000eec.32.1797295425861;
+        Mon, 14 Dec 2026 16:43:45 -0800 (PST)
 Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b783dc76c5sm486546c88.0.2026.12.14.16.26.42
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9ee9sm613779eec.7.2026.12.14.16.43.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 16:26:45 -0800 (PST)
+        Mon, 14 Dec 2026 16:43:45 -0800 (PST)
 From: Anisa Su <anisa.su887@gmail.com>
 X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Tue, 15 Dec 2026 09:28:21 +0900
+Date: Tue, 15 Dec 2026 09:45:21 +0900
 To: Alison Schofield <alison.schofield@intel.com>
 Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
 	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
@@ -93,11 +93,11 @@ Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
 	Benjamin Cheatham <benjamin.cheatham@amd.com>,
 	Gregory Price <gourry@gourry.net>,
 	Richard Cheng <icheng@nvidia.com>
-Subject: Re: [PATCH v1 13/14] cxl/mem: Trace Dynamic capacity Event Record
-Message-ID: <ayCJpf6meayotYjQ@cxlqual>
+Subject: Re: [PATCH v1 14/14] Documentation/cxl: Document DCD extent handling
+Message-ID: <ayCNoed9weUh-rZN@cxlqual>
 References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-14-anisa.su@samsung.com>
- <aw340jP4CUdEWisT@aschofie-mobl2.lan>
+ <20261104230445.66625-15-anisa.su@samsung.com>
+ <aw3_wmEIKteDPJ5J@aschofie-mobl2.lan>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -109,198 +109,163 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw340jP4CUdEWisT@aschofie-mobl2.lan>
+In-Reply-To: <aw3_wmEIKteDPJ5J@aschofie-mobl2.lan>
 
-On Mon, Nov 30, 2026 at 02:29:38PM -0800, Alison Schofield wrote:
-> On Thu, Nov 05, 2026 at 08:02:37AM +0900, Anisa Su wrote:
-> > From: Ira Weiny <iweiny@kernel.org>
+On Mon, Nov 30, 2026 at 02:59:14PM -0800, Alison Schofield wrote:
+> On Thu, Nov 05, 2026 at 08:02:38AM +0900, Anisa Su wrote:
+> > Add a "Dynamic Capacity Extents" section to cxl-driver.rst, describing
+> > when CXL core accepts an offered extent and when a release request
+> > is acknowledged.
 > > 
-> > CXL r4.0 section 8.2.10.2.1.6 defines the Dynamic Capacity Event Record.
-> > User space can use trace events for debugging of DC capacity changes.
+> > Update maturity-map.rst to reflect initial support for "Extent add /
+> > release event handling".  Overall DCD Support stays at [0] until the
+> > DAX layer plumbing lands and extents become usable.
+> > 
+> > Signed-off-by: Anisa Su <anisa.su@samsung.com>
+> > ---
+> >  .../driver-api/cxl/linux/cxl-driver.rst       | 181 ++++++++++++++++++
+> >  Documentation/driver-api/cxl/maturity-map.rst |   2 +-
+> >  2 files changed, 182 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/Documentation/driver-api/cxl/linux/cxl-driver.rst b/Documentation/driver-api/cxl/linux/cxl-driver.rst
+> > index 212df4fb8d63..28f6c0530c8a 100644
+> > --- a/Documentation/driver-api/cxl/linux/cxl-driver.rst
+> > +++ b/Documentation/driver-api/cxl/linux/cxl-driver.rst
+> > @@ -654,6 +654,187 @@ from HPA to DPA.  This is why they must be aware of the entire interleave set.
+> >  Linux does not support unbalanced interleave configurations.  As a result, all
+> >  endpoints in an interleave set must have the same ways and granularity.
+> >  
+> > +Dynamic Capacity Extents
+> > +========================
+> > +
+> > +A `Dynamic Capacity Device (DCD)` advertises capacity in `DC Regions`
+> > +and surfaces individual chunks of that capacity to the host as
+> > +`extents` (CXL r4.0 Section 9.13.3 "Dynamic Capacity Device (DCD)").
+> > +Linux calls a DC Region a `DC partition` (see "DPA Partitions" above)
+> > +so that "region" keeps its software meaning: a :code:`cxl_region` is
+> > +the host-side object that maps DPA into a host physical address range,
+> > +whereas a DC Region is a device-defined slice of DPA space.
+> > +
+> > +Accepting Extents
+> > +-----------------
+> > +Extents are made available to the host through DC Add events: the
+> > +device sends one or more Dynamic Capacity Event Records (CXL r4.0
+> > +Section 8.2.10.2.1.6, Table 8-229) to the host.  Each record carries
+> > +one extent, which the host may accept or reject.  A device offering
+> > +several extents sends one record per extent, chained with `More`: each
+> > +record has the `More` flag set to announce another incoming record,
+> > +until the last record, which carries `More=0` to mark the end of the
+> > +chain.
+> > +
+> > +For each record received, the host stages the offered extent on a
+> > +pending list.  When the chain closes the host knows that every extent
+> > +of this add event has arrived, and the whole pending list is validated
+> > +before anything is accepted.  A chain whose closing record does not
 > 
-> 'DC capacity' expands to 'Dynamic Capacity capacity', just write
-> dynamic capacity changes.
 > 
-oopsie, changed to "dynamic capacity changes"
+> The code validates and onlines one tag group at a time. Only the Add
+> response waits for the whole list. Should the doc say that?
+> 
+v2 describes that validation is done per tag group. The 20 second
+timeout is also dropped from documentation since its patch is dropped.
+
+> > +arrive within 20 seconds is refused as a whole: the watchdog answers
+> > +with an empty Add Dynamic Capacity Response so the device can reclaim
+> > +the offer, and the staged extents are discarded.
+> > +
+> > +From the pending list, extents that share a (non-null) tag are
+> > +extracted into a tag group so that each group can be validated as a
+> > +unit; a group that is accepted becomes a :code:`struct
+> > +cxl_dc_tag_group`.  A tag group is one logical allocation.  An untagged
+> > +extent is an allocation of its own and becomes a single-member group.
+> > +
+> > +Group-level validation (:code:`cxl_validate_group()`,
+> > +:code:`drivers/cxl/core/mbox.c`) drops the whole group if any check
+> > +fails:
+> > +
+> > +* `Host-wide tag uniqueness`: a non-null tag must not already
+> > +  correspond to a live :code:`cxl_dc_tag_group` anywhere on this host.
+> > +  The orchestrator / Fabric Manager owns tag assignment (CXL r4.0
+> > +  Section 9.13.3.1 "DCD Management by FM" and Section 7.6.7.6 "DCD
+> > +  Management Command Set for LD-FAM"); the list in
+> > +  :code:`drivers/cxl/core/extent.c` (:code:`cxl_tag_register()` /
+> > +  :code:`cxl_tag_already_committed()`) catches firmware bugs and
+> 
+> 
+> The section names a lot of static helpers and file paths that can go
+> stale. The rules themselves stay valid. Maybe describe the rules and
+> keep only the user-visible names, such as tag_groupX.Y, extentX.Y and
+> untagged?
+> 
+Removed references to static helper names and file paths. Kept generic
+terms and user-visible names (cxl_region, dax_region, tag_groupX.Y,
+etc.)
+
+> 
+> snip
+> > +* The extent's DPA range must lie within a DC partition of the memdev
+> > +  (:code:`cxl_extent_dc_partition()`).  On a sharable partition the
+> > +  extent must carry a tag; on a non-sharable one its shared extent
+> > +  sequence must be 0.
+> > +* The extent's DPA range must resolve to a CXL region via
+> > +  :code:`cxl_dpa_to_region()`.  An extent with no owning region is
+> > +  dropped, as is one whose :code:`dax_region` has not finished its
+> > +  probe-time scan or has no driver bound (see Recovery below).
+> 
+> 
+> There isn't a 'Recovery' section.
+> 
+Oopsie. Added "Recovery" section to v2 to describe the extent scan from
+cxl_dax_region_probe()
+
+> 
+> snip
+> > +Releasing Extents
+> > +-----------------
+> > +
+> > +A release may be initiated by the device (a Release Capacity event) or
+> > +by the host, for example when tearing down a region.  A host may also
+> > +issue a Release Dynamic Capacity Response not associated with any
+> > +event, an "unsolicited release", at any time (CXL r4.0 Section 9.13.3).
+> 
+> 
+> The spec calls opcode 4803h "Release Dynamic Capacity" (8.2.10.9.9.4).
+> This section says "Release Dynamic Capacity Response" four times.
+> Suggest using the spec name.
+> 
+Now uses spec name
+
+> 
+> > +The host-initiated path runs :code:`dc_tag_group_teardown()` for each
+> > +tag group of the region: it invalidates the region's cached lines,
+> > +returns the group with its own Release Dynamic Capacity Response and
+> > +unregisters its extents.  The device-initiated path goes through the
+> > +release chain in :code:`drivers/cxl/core/mbox.c`.
+> 
+> 
+> This says teardown always invalidates, but teardown releases even when
+> the invalidation fails (raised on patch 6), while the device-initiated
+> path below keeps the group when it fails (patch 11). Whichever policy
+> is chosen, update the doc to state it for both paths.
+> 
+Docs updated for device-initiated release and host-initiated (region
+teardown).
 
 > snip
 > 
-> 
-> > 
-> > Add DC trace points to the trace log.
-> > 
-> > Based on an original patch by Navneet Singh.
-> > 
-> > Signed-off-by: Ira Weiny <iweiny@kernel.org>
-> > Co-developed-by: Anisa Su <anisa.su@samsung.com>
-> > Signed-off-by: Anisa Su <anisa.su@samsung.com>
-> > Tested-by: Wonjae Lee <wj28.lee@samsung.com>
-> > Tested-by: Junhee Park <jh9934.park@samsung.com>
-> > Tested-by: Heesoo Kim <habil.kim@samsung.com>
-> > ---
-> >  drivers/cxl/core/mbox.c  |  4 +++
-> >  drivers/cxl/core/trace.h | 76 ++++++++++++++++++++++++++++++++++++++++
-> >  2 files changed, 80 insertions(+)
-> > 
-> > diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> > index a18b41ff5d23..c60c10d7bd31 100644
-> > --- a/drivers/cxl/core/mbox.c
-> > +++ b/drivers/cxl/core/mbox.c
-> > @@ -1041,6 +1041,10 @@ static void __cxl_event_trace_record(struct cxl_memdev *cxlmd,
-> >  		ev_type = CXL_CPER_EVENT_MEM_MODULE;
-> >  	else if (uuid_equal(uuid, &CXL_EVENT_MEM_SPARING_UUID))
-> >  		ev_type = CXL_CPER_EVENT_MEM_SPARING;
-> > +	else if (uuid_equal(uuid, &CXL_EVENT_DC_EVENT_UUID)) {
-> > +		trace_cxl_dynamic_capacity(cxlmd, type, &record->event.dcd);
-> > +		return;
-> > +	}
-> >  
-> >  	cxl_event_trace_record(cxlmd, type, ev_type, uuid, &record->event);
-> >  }
-> > diff --git a/drivers/cxl/core/trace.h b/drivers/cxl/core/trace.h
-> > index 64c6ce0878e2..d7b237203bb5 100644
-> > --- a/drivers/cxl/core/trace.h
-> > +++ b/drivers/cxl/core/trace.h
-> > @@ -1108,6 +1108,82 @@ TRACE_EVENT(cxl_poison,
-> >  	)
-> >  );
-> >  
-> > +/*
-> > + * Dynamic Capacity Event Record - DER
-> 
-> 
-> "DER" in this comment is the DRAM Event Record's acronym; the other
-> records use their own initials (GMER, MMER, MSER).  DCER?
-> 
-Applied "DCER"
-
-> 
-> > + *
-> > + * CXL r4.0 section 8.2.10.2.1.6 Table 8-229
-> > + */
 > > +
-> > +TRACE_DEFINE_ENUM(DCD_ADD_CAPACITY);
-> > +TRACE_DEFINE_ENUM(DCD_RELEASE_CAPACITY);
-> > +TRACE_DEFINE_ENUM(DCD_FORCED_CAPACITY_RELEASE);
-> > +TRACE_DEFINE_ENUM(DCD_REGION_CONFIGURATION_UPDATED);
-> > +
-> > +#define show_dc_evt_type(type)	__print_symbolic(type,				\
-> > +	{ DCD_ADD_CAPACITY,			"Add capacity" },		\
-> > +	{ DCD_RELEASE_CAPACITY,			"Release capacity" },		\
-> > +	{ DCD_FORCED_CAPACITY_RELEASE,		"Forced capacity release" },	\
-> > +	{ DCD_REGION_CONFIGURATION_UPDATED,	"Region Configuration Updated" } \
-> > +)
-> 
-> Inconsistent strings, suggest
-> s/Region Configuration Updated/Region configuration updated
-> 
-Changed to "Region configuration updated"
-
-> 
-> > +
-> > +TRACE_EVENT(cxl_dynamic_capacity,
-> > +
-> > +	TP_PROTO(const struct cxl_memdev *cxlmd, enum cxl_event_log_type log,
-> > +		 struct cxl_event_dcd *rec),
-> > +
-> > +	TP_ARGS(cxlmd, log, rec),
-> > +
-> > +	TP_STRUCT__entry(
-> > +		CXL_EVT_TP_entry
-> > +
-> > +		/* Dynamic capacity Event */
-> > +		__field(u8, event_type)
-> > +		__field(u16, hostid)
-> 
-> Is Host ID ever valid in any record the host receives. Table 8-229
-> defines it only for Add Capacity Response and Capacity Released, and
-> those are reported only to the FM. Drop field?
-> 
-Thanks for catching. Those 2 bytes are now reserved_1 in struct
-cxl_event_dcd:
-
-struct cxl_event_dcd {
-	struct cxl_event_record_hdr hdr;
-	u8 event_type;
-	u8 validity_flags;
-	__le16 host_id;
-	u8 updated_region_index;
-	u8 flags;
-	u8 reserved1[0x2];
-	struct cxl_extent extent;
-	u8 reserved2[0x18];
-	__le32 num_avail_extents;
-	__le32 num_avail_tags;
-} __packed;
-
-And not copied by trace
-
-> > +		__field(u8, updated_region_index)
-> > +		__field(u64, dpa_start)
-> > +		__field(u64, length)
-> > +		__array(u8, uuid, UUID_SIZE)
-> > +		__field(u16, sh_extent_seq)
-> > +	),
+> > +* The extent is resolved by :code:`cxl_resolve_extent()` to its CXL
+> > +  region and :code:`cxl_dc_tag_group`.
+> > +* An extent the host does not own is acknowledged so the device knows
+> > +  the host is not using it: its DPA range resolves to no region, to a
+> > +  region whose :code:`cxlr_dax` is not set up, or to a range that
+> > +  overlaps nothing the host owns (for example, an extent left over
+> > +  from a host crash that has not yet been re-claimed, or a duplicate
 > 
 > 
-> flags byte is missing above. That's where MORE bit is.
-> Other record tracepoints in this file record validity_flags.
+> s/re-claimed/reclaimed
 > 
-Oopsie. Flag added to trace
-> 
-> > +
-> > +	TP_fast_assign(
-> > +		CXL_EVT_TP_fast_assign(cxlmd, log, rec->hdr);
-> > +		__entry->hdr_uuid = CXL_EVENT_DC_EVENT_UUID;
-> > +
-> > +		/* Dynamic_capacity Event */
-> > +		__entry->event_type = rec->event_type;
-> > +
-> > +		/* DCD event record data */
-> > +		__entry->hostid = le16_to_cpu(rec->host_id);
-> > +		/*
-> > +		 * The Updated Region Index is only defined for Region
-> > +		 * Configuration Updated events (Table 8-229); report U8_MAX
-> > +		 * (not a valid index) for other event types where the field
-> > +		 * is reserved.
-> > +		 */
-> > +		if (rec->event_type == DCD_REGION_CONFIGURATION_UPDATED)
-> > +			__entry->updated_region_index = rec->updated_region_index;
-> > +		else
-> > +			__entry->updated_region_index = U8_MAX;
-> > +		__entry->dpa_start = le64_to_cpu(rec->extent.start_dpa);
-> > +		__entry->length = le64_to_cpu(rec->extent.length);
-> > +		memcpy(__entry->uuid, &rec->extent.uuid, UUID_SIZE);
-> > +		__entry->sh_extent_seq = le16_to_cpu(rec->extent.shared_extn_seq);
-> > +	),
-> > +
-> > +	CXL_EVT_TP_printk("event_type='%s' host_id='%d' updated_region_index='%d' " \
-> > +		"starting_dpa=%llx length=%llx tag=%pU " \
-> > +		"shared_extent_sequence=%d",
-> > +		show_dc_evt_type(__entry->event_type),
-> > +		__entry->hostid,
-> > +		__entry->updated_region_index,
-> > +		__entry->dpa_start,
-> > +		__entry->length,
-> > +		__entry->uuid,
-> > +		__entry->sh_extent_seq
-> > +	)
-> 
-> Tidy up namings...
-> sh_extent_seq in the entry, shared_extent_sequence in the output and
-> shared_extn_seq in struct cxl_extent. Make the entry fields match the
-> record fields?
-> 
-It should say "shared_extn_seq" everywhere now
+Applied.
 
 Thanks,
 Anisa
-> 
-> > +);
-> > +
-> >  #endif /* _CXL_EVENTS_H */
-> >  
-> >  #define TRACE_INCLUDE_FILE trace
-> > -- 
-> > 2.43.0
-> > 
