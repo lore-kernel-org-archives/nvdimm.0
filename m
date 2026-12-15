@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366376;
-	b=3B8h6BejyAQzFykIqaS9zqUxOLnqrbtxhTnHXfoT0pjO1KuAV7WSyiflVMxYevfCZr4M
-	 F80udaMkjemZVzBEP493oIyG4T94OUj5NWm92xRugU5rwEG7gCX3IMjh6aYAgpXPqMxM1
-	 dR/4q694UxeWMTOna9Z4PRfWiGy6mPn7Z8PORdQCu7yaTjfySD11aBN8Wy7LZDFA8fNpz
-	 Rr+dx5JiYmNWeJq2Iqs/usxmUhOxejqoltCECPzeApC02f5hFfvtPucbHMUIHY6alpcYw
-	 x+MT1eCk0iYrmAsKiIo8PVXnxteXHBwgrTsi7y5tAAndlmdJS7byfsrsukc0p0xr2Aw==
+	t=1797366377;
+	b=GUZjGEe7sa3afXRbstOaBh7vwMRdIsfODS9/uUrlypvEjlOk7nGRat+9QD9x9JOsdtv6
+	 f/PsqwJIb9u0sgyKtAonBZPelqSYTm8IFNJFqFfiWM6hh11JOV0FBd8G3qyETIBQaxDc0
+	 NEFyR0l3Vji7k2IIvyPR/doX6xeLXJ+L9oGSnLpdQ6wUR43OGb0y71kle8vyTVKE17dgg
+	 38qeWiGCtGSoSmKPPznWYWH2BgSmUgRtmfbKqgz+jXR5hyXnn+FqLE3uDyBkPeZcJ6/nY
+	 MP8EDgl7imTsJEJaF183+65QbiAigdQgvY5zHP5432uX6KGtmJmLY+36gNkyoX6f8jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366377;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=TlNX3D2pNHiZo2/SRqRf7xlD+olfZJoS0eQHNKd2s9k=;
-	b=UWs2D8z/MrIBXkIajo2eu0LnNUU/rRbngILaXg4RR+A1jRex6W2RX4AJukO6EWcAAWey
-	 Qr0mPNeCRU2Nke+mHN4rsSxP1oU2u1R8MKANENYHqmmzM/NL5/DR7H2G4m8fwP524GogS
-	 bWD2Y7oN+j4FH+q++R0mmCGdstTn0v7P+ggqfPrbUNBZD/VFaMDSVlpnwWuN2yodaAqI1
-	 Ac9/j6QreqSCunw/7sP71TKCtNNYu+QwAc8wiFGByiA9DYxuF6mx8rqETEzkygZ2cATzf
-	 pGAhc6rjqpT1FWMj0X3Mtz0YJK7YTWzUe9qSCH13MGO7g8211ZOOY+Wvz0pf7DGI3sw==
+	bh=QQzLdbtD0fvo/OyEF69O6Unff9D8kFDIlY/iugGwmvA=;
+	b=XDV0LgV1iVWZwhy3iEdCjNmLx0W+Ol1Fo8+zfzG/1TpOGR20+Q5+p9pP7twaLbuYz/i8
+	 PU6Q+XNrOg+j557mGyDQUfkwXb1fRPzFtyiSRebEmugGOKdClbvuQrgxIvPSs8RKUvTVg
+	 UH5wg3TuAQK5NrfdH353lZ7z5VDcuzKjAaMRti/T3X+CjXkW81TaSWwQM/RNYi2mH//ws
+	 aKTnK6Rw2z8Evfom7pxuHyNAelI20Mb45tU4uqhLGH1qBdDnkFOvEeTc/jy2CxVyHC5ZN
+	 sPGt1qszVTMDq8P9Mcnpd2zCAQqmyHiWhE56i6I/slmf2WrmgU4+59Sx2GUnmaRokJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=EtUh1fr2;
-	arc=none smtp.remote-ip=209.85.219.48
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=M6gDaRVP;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA0FC606A31F
-	for <nvdimm@lists.linux.dev>; Tue, 15 Dec 2026 20:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA0FC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A4F606A322
+	for <nvdimm@lists.linux.dev>; Tue, 15 Dec 2026 20:26:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90A4F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=EtUh1fr2
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-9215934a14cso10585426d6.0
-        for <nvdimm@lists.linux.dev>; Tue, 15 Dec 2026 12:26:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=M6gDaRVP
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9217fbf97fbso10371976d6.2
+        for <nvdimm@lists.linux.dev>; Tue, 15 Dec 2026 12:26:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gourry.net; s=google; t=1797366375; x=1797971175; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TlNX3D2pNHiZo2/SRqRf7xlD+olfZJoS0eQHNKd2s9k=;
-        b=EtUh1fr21rOu/NGW3RHngHn/OpFDeWKxR76osQx78PBn1od6EkBnGU5vqSf/ikavY3
-         xhLZxiIFbPKZpCOwJmgtxRKMdz20oPjJc9iMP2yp/iSJ2XclHc0ar1OyK3g/PakGGJAl
-         A9oP8K4qO1XIQYxTon/6hWmQvFB3fN3LaA82DA1uHDJX1HZDYLukapYwFMFubaeGhvJI
-         AnvAmrLmmVX5DxPvb5HeM3CqITeVJXZ5To6cNp/p78qMowIV27HrzEVZCwk37KamFgsW
-         ukJOerY2HIwdrVai4Miq0vY0HssgKL6Vtv82YXlKL+xC1w3Q1WDwYXpPMUHeUwpRYha2
-         JL/w==
+        bh=QQzLdbtD0fvo/OyEF69O6Unff9D8kFDIlY/iugGwmvA=;
+        b=M6gDaRVPpE/ZwSkZXXxHFChnlZ2HzAW3oad6aGZHl3VXj5zpK6URVozsUbRCZdv4Ie
+         A7Reu2x225gGSkvbhCXUDcfPVK7hSh0NGBktZYHtjW3l999Rr1DFW9ZlsSv31gb6OXTR
+         3yc6ESHgeVUFF4rCcf/xiBIGZAsB7av9bHFdBQCkNOuoUdvJMNaapgQOIH7INf3r6gJm
+         +gTgs6QR/US+dnub2e246VPFlGTY15n2BuScoiJ9bcTTItu6HRdwECjTRr50WFfmahw9
+         vPKCaWoVbcf+IakBm/2vmNvq/t4/of53JE4t3WW8v5v/O20PQiJcEXMBwuu+qBjVco+B
+         XGCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797366375; x=1797971175;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TlNX3D2pNHiZo2/SRqRf7xlD+olfZJoS0eQHNKd2s9k=;
-        b=nYuw9lM17kidA4F0CgzsXUvgIxp3/BY3ug+0clMuBlJNoFO3NSmwrqRSxEBiycEHII
-         icTWJHOEWV8wTKw3muf1iuC07+ZKsLYaw0k2rV4vdRZNWaHdybtjESpad2CGG2ztkQ/Y
-         mAW/cnp+2nYyS2yU0yigZk20oRBWS0aK14uwQdMlUDWDaPrFU21puvJSqtyUPeCunEEN
-         yO6ggDLLvOXKS2TJI2huIXjfTWtaVRS4vEdmo3Ibci392GYMMyYPjKLTt+9F7NmwAmfy
-         j2JHmFR/JEHX4wnI9qfrho6ctcMppr005m8gedWGv2jezrwCHNc71IJ8XDImFbKT5Ms9
-         oDsw==
-X-Gm-Message-State: AB4q+uGaOmvc1Lbxf3JVFz4yVLMklIOSbol+vFntqU08QNj/Q+hLOIgr
-	9mIrood3ElMEaE5FVMKhvw3xDsA+m9Dg5cUp3ou+zEcZUgz+IWPgai3SRI4NYlpbrX8=
-X-Gm-Gg: AZFdTZcT99g+sjOQrOIVzdL/wUx1PhbPYx/XYMfnwFmkVbiSmuPDNfcALF+ZkvVjRcm
-	rjHrSHNCtelp8c0H90jrle0sSilrg9ji6ErJkY6Uhg7JGjaQVj6vHv74gUEnqXp5XGW1WqTwryF
-	GV7nkjBAvzZySV+GYYLLqFEn8QMg+Y7ULmg3VZA1dtrf0s9H7akLBcCTj221uRaymF+SxPXUtL/
-	BbVANE7tgZ2Kqx98pK2jb0hF/AyJXj8HTYv0Bnx6MuaUk+L7trP3ZjYY8IN/XwRNjw0T5i6yeRv
-	opYhcvTe8JwceUUMeDTTecbRMUeP44rvGRkx4MxSgurzCcZsjnl6suuj7Z1PeHcTBUB+XM0Zdnm
-	vw+MiVF4CeYQ6AfLy/oZNRQqdMqhwsNiBxaV+MQvjjCC2mlhrCYd/ADRlNXkEbpXL19+6GcJyoq
-	oSEl1yd+mQrFUBMhwl/wsTUWjp2ug2jgi2ILw2DTt1WH4SEuG/iXvJcJx8Hh/x08d8LmmFH15bK
-	30H7/SVtiqueXEteXZeRm5BzMTRxgk9647+TZOSua+zYKTKKBGMuQaleg7nMCrQy3HxBXMI4QPg
-	IfsGA9KQzL7BTD/gnjRTG+M1Y5CFdTseCNg7Lv4WNswmFEtxnBRUd1rTfJtMG1e7Pe5ysU/nI3l
-	oUMW2i2A=
-X-Received: by 2002:ad4:5f4d:0:b0:923:cd59:f39 with SMTP id 6a1803df08f44-9243683af84mr2603166d6.51.1797366375076;
+        bh=QQzLdbtD0fvo/OyEF69O6Unff9D8kFDIlY/iugGwmvA=;
+        b=V684KEMJvQziXJB2Hjom4pYl9DnC4BDZNQKX/ESkZBPRrkuNG5CyIyIKfJG/+OfeG3
+         uhLQQd6bMisnoZKMA4S26/3dsUINiIMmTN4mmYnmG/KGewS47kIUiT8GzF9RYiWG+yPH
+         b9xRP48v+6tjFpeD0ZfLdrx54bCdNA+sI26MHBzi6zsa5Nmht1KINTqWSoKWoiVfqHcH
+         BGVJzCw8f2tXshw/tb8YbttNn2H5xcE7Et4Wzv2FkLHX4Lqbn49rCWUt+vkwk4tQdMv4
+         +sU1afxpTkVp4dxdzp3dTzg60OfeF6UOfzWtEn/LmmcUiTEhCljOAyivzo2i8aFwsLxm
+         Mcvg==
+X-Gm-Message-State: AB4q+uFoL4Q/k49ueHas0ep1BkTBi0mNuh7BKYfRO9W7kOgpxrs7d9E2
+	2ltI9c5Z+YAKagsVOaT63U4sIF1wL6lsj0DJA7z87B+Smhz7cF8tYybl2UJOpYKWrg0=
+X-Gm-Gg: AZFdTZeRrc1YoYKTeNYcYq9+CadJ9mYnySC8Wk3zguiSWBBs9Y5Ayoy8XSXUJQ6IxZC
+	IhHSnel/g59ez0wuJHNGO5589j+7GDVw8JgN56IHVLpPbusC9mffglKf775TtvWden3/w2dEXtw
+	RU2PO5zLl4a9XRyo7FfYRCnYhXz0f1DUgXaaCFVYlSdA8uVArp9sM2J40srcEvkW9drNM5NTOGe
+	fPt6UEv824lFd74FiJ+S6IICyeMSgUCMv0o4i56rMMhue8WJbIbmcJS2BqGFpv2OyHbWI+aFr6s
+	mujxPAcOE5rKWxfRoFQcmoOaMZvfo4KF5VhJmnikJL1XxfCD1DGHmHHUWx3i43H//beMLLUdFcV
+	4+NO15740+TazXc3PDV015b7M3tTJ6jdqskPFwmyouPD42No4+xsqNf5O3dgdzRhkz6vmNv9PZj
+	JcjVt/xEn/55cGTnpcGF7RI+JYVHxmgEf/L1/jjwZGekknfNiOkZ1awt+qK2NY7T2Rheyqb/dOm
+	FjvXgYlKHfsodn+8+x6nuSx+WdBNYJPaw0P1VNacjBzexTJmZscjFOPCzpg0r921AgJR0qiMy7X
+	FazksW7nDrTlWKIo+Aahk+TtrFHaTevh3mOaFsOEzfcmmW3TY5eZdtwzo2HehEKjazXFGVpcpQx
+	ukfn1sg==
+X-Received: by 2002:a05:6214:21e9:b0:921:dd0e:2ca4 with SMTP id 6a1803df08f44-924358f62e7mr7391256d6.36.1797366375597;
         Tue, 15 Dec 2026 12:26:15 -0800 (PST)
 Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355bda88sm2935496d6.5.2026.12.15.12.26.14
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355bda88sm2935496d6.5.2026.12.15.12.26.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:26:14 -0800 (PST)
+        Tue, 15 Dec 2026 12:26:15 -0800 (PST)
 From: Gregory Price <gourry@gourry.net>
-Date: Tue, 15 Dec 2026 15:25:52 -0500
-Subject: [ndctl PATCH v2 6/7] Documentation: describe atomic whole-device
- hotplug in daxctl man pages
+Date: Tue, 15 Dec 2026 15:25:53 -0500
+Subject: [ndctl PATCH v2 7/7] test/daxctl-devices.sh: cover dax kmem
+ whole-device hotplug state
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-daxctl-use-dax-kmem-atomic-whole-device-v2-6-59b50af82a41@gourry.net>
+Message-Id: <20261215-daxctl-use-dax-kmem-atomic-whole-device-v2-7-59b50af82a41@gourry.net>
 References: <20261215-daxctl-use-dax-kmem-atomic-whole-device-v2-0-59b50af82a41@gourry.net>
 In-Reply-To: <20261215-daxctl-use-dax-kmem-atomic-whole-device-v2-0-59b50af82a41@gourry.net>
 To: nvdimm@lists.linux.dev
@@ -103,148 +103,168 @@ Cc: Alison Schofield <alison.schofield@intel.com>,
  "Gregory Price (Meta)" <gourry@gourry.net>
 X-Mailer: b4 0.17-dev
 
-Document how online-memory and reconfigure-device use daxX.Y/state
-where available: a block that another agent onlines between daxctl's
-check and its unplug is offlined by the unplug, and a device whose
-memory cannot be added back is left unplugged. Point offline-memory at
-unplug-memory, describe 'hotplug_state' in daxctl-list, and add it to
-the sample output in daxctl-list and cxl-list.
+Add a case, run after the existing ones, that walks a system-ram
+device through daxX.Y/state: online-memory from 'offline' and from
+'unplugged', unplug-memory, and the stale states that per-block changes
+leave behind:
+
+- offline-memory leaves 'online_movable' in daxX.Y/state, 'daxctl list'
+  reports 'inconsistent', and online-memory then onlines per-block
+- a block offlined out-of-band is unplugged with the rest, and the
+  unplugged device then converts to devdax
+- with every block offlined out-of-band, 'reconfigure-device -m devdax'
+  without --force succeeds and the blocks are removed
+
+Memory block state and presence are read from /sys/devices/system/memory
+for the blocks covering the device's resource and size, rather than
+through libdaxctl. The case is skipped on kernels older than 7.3, which
+added daxX.Y/state; on newer kernels a missing attribute fails the test.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- Documentation/cxl/cxl-list.txt                     |  3 ++-
- Documentation/daxctl/daxctl-list.txt               | 24 ++++++++++++++++++++++
- Documentation/daxctl/daxctl-offline-memory.txt     |  7 ++++++-
- Documentation/daxctl/daxctl-online-memory.txt      | 12 ++++++++++-
- Documentation/daxctl/daxctl-reconfigure-device.txt | 10 +++++++++
- 5 files changed, 53 insertions(+), 3 deletions(-)
+ test/daxctl-devices.sh | 119 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 119 insertions(+)
 
-diff --git a/Documentation/cxl/cxl-list.txt b/Documentation/cxl/cxl-list.txt
-index 193860b..281a236 100644
---- a/Documentation/cxl/cxl-list.txt
-+++ b/Documentation/cxl/cxl-list.txt
-@@ -419,7 +419,8 @@ OPTIONS
-         "align":2097152,
-         "mode":"system-ram",
-         "online_memblocks":0,
--        "total_memblocks":4
-+        "total_memblocks":4,
-+        "hotplug_state":"offline"
-       }
-     ]
-   }
-diff --git a/Documentation/daxctl/daxctl-list.txt b/Documentation/daxctl/daxctl-list.txt
-index 5a6a98e..a7527e5 100644
---- a/Documentation/daxctl/daxctl-list.txt
-+++ b/Documentation/daxctl/daxctl-list.txt
-@@ -22,6 +22,12 @@ list' with no options is equivalent to:
- [verse]
- daxctl list --devices
- 
-+On kernels that support atomic whole-device hotplug, 'hotplug_state'
-+reports /sys/bus/dax/devices/daxX.Y/state for system-ram devices
-+('unplugged', 'offline', 'online', 'online_kernel' or 'online_movable'),
-+or 'inconsistent' if the device's memory blocks disagree with it (e.g.
-+after blocks were onlined or offlined individually).
-+
- EXAMPLE
- -------
- ----
-@@ -38,6 +44,24 @@ EXAMPLE
+diff --git a/test/daxctl-devices.sh b/test/daxctl-devices.sh
+index 659428d..e2043e1 100755
+--- a/test/daxctl-devices.sh
++++ b/test/daxctl-devices.sh
+@@ -67,6 +67,57 @@ daxctl_get_mode()
+ 	"$DAXCTL" list -d "$1" | jq -er '.[].mode'
  }
- ----
  
-+A system-ram device on a kernel with atomic whole-device hotplug:
-+----
-+# daxctl list --dev=dax0.0
-+[
-+  {
-+    "chardev":"dax0.0",
-+    "size":4225761280,
-+    "target_node":1,
-+    "align":2097152,
-+    "mode":"system-ram",
-+    "online_memblocks":31,
-+    "total_memblocks":31,
-+    "movable":true,
-+    "hotplug_state":"online_movable"
-+  }
-+]
-+----
++daxctl_get_hotplug_state()
++{
++	"$DAXCTL" list -d "$1" | jq -er '.[].hotplug_state'
++}
 +
- OPTIONS
- -------
- -r::
-diff --git a/Documentation/daxctl/daxctl-offline-memory.txt b/Documentation/daxctl/daxctl-offline-memory.txt
-index ba06287..caef0f2 100644
---- a/Documentation/daxctl/daxctl-offline-memory.txt
-+++ b/Documentation/daxctl/daxctl-offline-memory.txt
-@@ -41,6 +41,11 @@ to the system-ram mode. If one or more blocks are already offline, attempt to
- offline the remaining blocks. If all blocks were already offline, print a
- message and return success without actually doing anything.
- 
-+The offlined blocks remain present, and another agent (udev rules,
-+/sys/devices/system/memory/auto_online_blocks) may online them again.
-+To offline and remove the memory in one operation, see
-+'daxctl-unplug-memory'.
++# print the first and last memory block index of a dax device's range
++dax_memblock_range()
++{
++	local dev="/sys/bus/dax/devices/$1"
++	local bs start size
 +
- This is complementary to the 'daxctl-online-memory' command, and may be used
- when it is wished to offline the memory sections, but not convert the device
- back to 'devdax' mode.
-@@ -69,4 +74,4 @@ include::../copyright.txt[]
- 
- SEE ALSO
- --------
--linkdaxctl:daxctl-reconfigure-device[1],daxctl-online-memory[1]
-+linkdaxctl:daxctl-reconfigure-device[1],daxctl-online-memory[1],daxctl-unplug-memory[1]
-diff --git a/Documentation/daxctl/daxctl-online-memory.txt b/Documentation/daxctl/daxctl-online-memory.txt
-index 08b45cc..d937941 100644
---- a/Documentation/daxctl/daxctl-online-memory.txt
-+++ b/Documentation/daxctl/daxctl-online-memory.txt
-@@ -48,6 +48,16 @@ Online the memory sections associated with a device that has been converted
- to the system-ram mode. If one or more blocks are already online, print a
- message about them, and attempt to online the remaining blocks.
- 
-+If the kernel supports atomic whole-device hotplug
-+(/sys/bus/dax/devices/daxX.Y/state), a device with no memory online is
-+onlined as a whole rather than block by block. An 'unplugged' device
-+(see 'daxctl-unplug-memory') is added back and onlined in one operation.
-+A device whose blocks are present but offline is unplugged first and
-+then added back. If another agent onlines a block between daxctl's
-+check and that unplug, the unplug offlines it again. If adding the
-+memory back fails, the device is left unplugged; run
-+'daxctl-online-memory' again to retry.
++	bs=$((0x$(cat /sys/devices/system/memory/block_size_bytes)))
++	start=$(($(cat "$dev/resource")))
++	size=$(cat "$dev/size")
++	echo "$(((start + bs - 1) / bs)) $(((start + size) / bs - 1))"
++}
 +
- This is complementary to the 'daxctl-reconfigure-device' command, when used with
- the '--no-online' option to skip onlining memory sections immediately after the
- reconfigure. In these scenarios, the memory can be onlined at a later time using
-@@ -79,4 +89,4 @@ include::../copyright.txt[]
- 
- SEE ALSO
- --------
--linkdaxctl:daxctl-reconfigure-device[1],daxctl-offline-memory[1]
-+linkdaxctl:daxctl-reconfigure-device[1],daxctl-offline-memory[1],daxctl-unplug-memory[1]
-diff --git a/Documentation/daxctl/daxctl-reconfigure-device.txt b/Documentation/daxctl/daxctl-reconfigure-device.txt
-index 9c3922d..1820372 100644
---- a/Documentation/daxctl/daxctl-reconfigure-device.txt
-+++ b/Documentation/daxctl/daxctl-reconfigure-device.txt
-@@ -54,6 +54,16 @@ In case daxctl detects that there is a kernel policy to auto-online blocks
- (via /sys/devices/system/memory/auto_online_blocks), then reconfiguring to
- system-ram will result in a failure. This can be overridden with '--force'.
- 
-+On kernels with atomic whole-device hotplug
-+(/sys/bus/dax/devices/daxX.Y/state), onlining follows
-+'daxctl-online-memory': the memory that the kernel added offline is
-+unplugged and added back online in one operation. Converting a
-+system-ram device back to 'devdax' unplugs its memory (see
-+'daxctl-unplug-memory') before the device is disabled, so no other
-+agent can online a block in between. Without '--force' this is only
-+done when no block is online; a block onlined by another agent after
-+that check is offlined and removed with the rest.
++# check the device's memory blocks in sysfs, independent of libdaxctl
++# $2: 'online', 'offline' or 'removed'
++check_memblocks()
++{
++	local first last i blk
 +
++	read -r first last <<< "$(dax_memblock_range "$1")"
++	(( first <= last ))
++	for ((i = first; i <= last; i++)); do
++		blk="/sys/devices/system/memory/memory$i"
++		if [[ $2 == "removed" ]]; then
++			[[ ! -e $blk ]]
++		else
++			[[ $(cat "$blk/state") == "$2" ]]
++		fi
++	done
++}
++
++offline_memblocks()
++{
++	local first last i
++
++	read -r first last <<< "$(dax_memblock_range "$1")"
++	for ((i = first; i <= last; i++)); do
++		echo offline > "/sys/devices/system/memory/memory$i/state"
++	done
++}
++
++check_hotplug_state()
++{
++	[[ $(cat "/sys/bus/dax/devices/$1/state") == "$2" ]]
++	[[ $(daxctl_get_hotplug_state "$1") == "$2" ]]
++}
++
+ set_online_policy()
+ {
+ 	echo "online" > /sys/devices/system/memory/auto_online_blocks
+@@ -138,9 +189,77 @@ daxctl_test()
+ 	restore_online_policy
+ }
  
- THEORY OF OPERATION
- -------------------
++daxctl_test_hotplug_state()
++{
++	local daxdev first last
++
++	daxdev=$(daxctl_get_dev "$testdev")
++	test -n "$daxdev"
++
++	save_online_policy
++	unset_online_policy
++	"$DAXCTL" reconfigure-device -N -m system-ram "$daxdev"
++	if [[ ! -f /sys/bus/dax/devices/$daxdev/state ]]; then
++		echo "$daxdev: missing state attribute, kmem lacks atomic hotplug"
++		return 1
++	fi
++	check_hotplug_state "$daxdev" "offline"
++
++	# offline -> unplugged -> online_movable
++	"$DAXCTL" online-memory "$daxdev"
++	check_memblocks "$daxdev" "online"
++	check_hotplug_state "$daxdev" "online_movable"
++
++	"$DAXCTL" unplug-memory "$daxdev"
++	check_memblocks "$daxdev" "removed"
++	check_hotplug_state "$daxdev" "unplugged"
++
++	"$DAXCTL" online-memory "$daxdev"
++	check_memblocks "$daxdev" "online"
++	check_hotplug_state "$daxdev" "online_movable"
++
++	# offline-memory leaves the blocks present, so state goes stale
++	"$DAXCTL" offline-memory "$daxdev"
++	check_memblocks "$daxdev" "offline"
++	[[ $(cat "/sys/bus/dax/devices/$daxdev/state") == "online_movable" ]]
++	[[ $(daxctl_get_hotplug_state "$daxdev") == "inconsistent" ]]
++
++	# stale 'online_movable' with all blocks offline: onlined per-block
++	"$DAXCTL" online-memory "$daxdev"
++	check_memblocks "$daxdev" "online"
++	check_hotplug_state "$daxdev" "online_movable"
++
++	# one block offlined out-of-band, then unplugged with the rest
++	read -r first last <<< "$(dax_memblock_range "$daxdev")"
++	echo offline > "/sys/devices/system/memory/memory$first/state"
++	[[ $(daxctl_get_hotplug_state "$daxdev") == "inconsistent" ]]
++	"$DAXCTL" unplug-memory "$daxdev"
++	check_memblocks "$daxdev" "removed"
++	check_hotplug_state "$daxdev" "unplugged"
++
++	# an unplugged device converts to devdax
++	"$DAXCTL" reconfigure-device -m devdax "$daxdev"
++	[[ $(daxctl_get_mode "$daxdev") == "devdax" ]]
++	check_memblocks "$daxdev" "removed"
++
++	# all blocks offlined out-of-band, then converted without --force
++	"$DAXCTL" reconfigure-device -N -m system-ram "$daxdev"
++	check_hotplug_state "$daxdev" "offline"
++	"$DAXCTL" online-memory "$daxdev"
++	check_memblocks "$daxdev" "online"
++	offline_memblocks "$daxdev"
++	"$DAXCTL" reconfigure-device -m devdax "$daxdev"
++	[[ $(daxctl_get_mode "$daxdev") == "devdax" ]]
++	check_memblocks "$daxdev" "removed"
++
++	restore_online_policy
++}
++
+ find_testdev
+ setup_dev
+ rc=1
+ daxctl_test
++check_min_kver "7.3" || { reset_dev; do_skip "may lack dax kmem hotplug state"; }
++daxctl_test_hotplug_state
+ reset_dev
+ exit 0
 
 -- 
 2.56.1
