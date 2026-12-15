@@ -1,51 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.10.199.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363720;
-	b=gqOelsS4MB0CKcbGLXBbhpWWPRQ748MsenBwlk/uXk/UJXVYGU1+TaEWZLm4qBNxn4Kc
-	 Rrd8jYDv0+HS5cGlUDxVzjQ+al1otX7O511ClWapB7OCRKDu+Q1Qr2m033FGPd1l8Gjqe
-	 RvmgtMcuuKvpa9qOQcW2CKVh/vgu5XjqLp3LTan5eBZJk52Qg0I1XJofCIZjiMNgXGDWs
-	 0+Saw4tcodKMuZmBWFhwsfSSw0vWQPIbF3Um9oo+Y8vD4YcDr3WSx9lh80NNLkY/A7oAJ
-	 oll9fyxBOpVedj5y61YmUz17PWlkfluAvHjpbkIRMlwEY4UswgQvDYBbjz8g+oSr8gg==
+	t=1797364087;
+	b=3oNt6wGvXj/dr2DvGT5ePnWSuFR6lp7pSRiy7XQZ1IKsWmUoXMt8KuByTy3iQ+QJN2xp
+	 1EXKtRXJgpV2789ex//Mpa1zCq0+M35j4P7+V4uD1IfRN3H/wjicunXUjRajFzZvEdUpq
+	 8F77K/8fPjDQotD7pxwg6uyhNc+Vzbyhc9pWG4/O86SEM+5CZ2wqJseOh/jDv1Os+RUlg
+	 2yOf1qUcodLJZ4dciyp3pK5n7lMfmwRcuKessRkw2NIrLembnAR1bbYE3ctD/tLld5g7s
+	 6Xc1TR6QnLa4bOFBxQnqjCfrV6s+8d/Oy5TYAsJog30qqddlrTQaLTxfktAgT7BlPrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363720;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=3xTmeplqQ1X+8C0Jt+ICg9eF8cQ45ybIIMmOXyg7wig=;
-	b=K+lSU4sqPX2cnENjLiFIQ1LkGUgnoHJMObRX0SOzzqPAV8fjjEY1F1xmzfOqID5aTJAh
-	 IqBq0+uABWfJ08T3bgaiDh5i34orAMNYlDsx2NMkTfQnu7eg1ytQMLUbeeGLtJGlBkse+
-	 OXe5JJnehWP4tm9Dl81qIA+JQq6UkofKGtE/rQ4WLyltfNKRrgOgAdoOXUT7S2ZN/Q0ME
-	 1NxuozkiLhVLojVwq3l4d+RFQ02SGvvPD6MyfjvUoG2UDNWnR89NCroebofx2K+ix/rnR
-	 PMTI60fF8MklWxsAkl4OPD7EmNgbHwx1W+0+yOENM9aT0p64uGrW6JBBGuA/M0jr37g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364087;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0vCnhF2nkXG6yOxl46V6wPnnFcBqCmLl22vueOCNvys=;
+	b=WIPYIRJrV5KoyNmAXuDF0Y4YeKir85EMdsoWyWricbi/7d3CyySAVupc1ZKtrJeF9mcW
+	 Qyc4IgSRUAEoeXDFfIfJcv4YOkscj5qnhALMnqCNUjaBHCg1d5Z3kDtLsXk/lyJnlyAhA
+	 xo6uZQokSPl6tvXagZmFqAPTksZImaZJ7YculJthOLtRnUiXEPM0y+gW9c97uQjW/7dD/
+	 T0nzcyzVhP/Wb6yDIOp3BSjrj/b4Ap0VzrSaeHxmshFAHN7LvyDT+dVmHCd70r4nSsxIx
+	 KO4hNNHloh3fR+zMXw+BKLn6/lnXIrw6+gZXGMmiDAuTBiQ2utCEU08AncwfOMnhmhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=njh.eu;
-	spf=pass smtp.mailfrom=njh.eu;
-	arc=none smtp.remote-ip=85.10.199.6
-Received: from mail.notjusthosting.com (mail.notjusthosting.com [85.10.199.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTlCcdON;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC40A606A31D;
-	Tue, 15 Dec 2026 19:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC40A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=njh.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=njh.eu
-Received: from dynamic-2a02-3100-1ace-8b00-f606-adec-f3fd-b6f9.310.pool.telefonica.de ([2a02:3100:1ace:8b00:f606:adec:f3fd:b6f9] helo=vlap)
-	by mail.notjusthosting.com with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.89)
-	(envelope-from <v@njh.eu>)
-	id 1xdYPB-0003tT-Ap; Tue, 15 Dec 2026 20:41:45 +0100
-Date: Tue, 15 Dec 2026 20:41:44 +0100
-From: Volker Diels-Grabsch <v@njh.eu>
-To: Mimi Zohar <zohar@linux.ibm.com>, David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B48606A31F;
+	Tue, 15 Dec 2026 19:48:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTlCcdON
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AB4B1F00936;
+	Tue, 15 Dec 2026 19:48:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797364086;
+	bh=0vCnhF2nkXG6yOxl46V6wPnnFcBqCmLl22vueOCNvys=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KTlCcdONhxc54GXGNUqyAkum/bp9CXiSBLfH8iMKzt0Q9Z7cxDGYDf1Gjr1xZaots
+	 lhxsHIeTPoc4nReiW3xnvQ0Vg1epcD/RJky3WCShtNnE9d4tTDcByTVeN9XQesZKWn
+	 9Sqpi8TYNZtrAfrZ+j6+/zXPpegcrMTMXhGBPiglO6nM0vpPmLZj4rgGEqbYSwuAPC
+	 b/qKV55B4YQ6aUJIHCdU94Xtk1SunumjHYTtMDFxOEI2L7Bt5xFLUzHHtisAS53b+m
+	 Iq9yNm4Lf7kgLUnRsRPxCYDwAbqc7kqDkHfqRV6q2dNKxB2TA/ouwLmhaeKsmGZAVP
+	 tAvNm2IolYcew==
+Date: Tue, 15 Dec 2026 19:48:04 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Volker Diels-Grabsch <v@njh.eu>
+Cc: sashiko-reviews@lists.linux.dev, Mimi Zohar <zohar@linux.ibm.com>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
-	Eric Biggers <ebiggers@kernel.org>, Dan Williams <djbw@kernel.org>,
-	keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+	Dan Williams <djbw@kernel.org>, keyrings@vger.kernel.org,
 	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes) is
- unavailable
-Message-ID: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+	nvdimm@lists.linux.dev
+Subject: Re: [PATCH] KEYS: encrypted: Add soft dependency on aes
+Message-ID: <20261215194804.GB3183571@google.com>
+References: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+ <sashiko-outbox-271276@kernel.org>
+ <ayGVlxJxiM6HTS8d@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -57,127 +66,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <ayGVlxJxiM6HTS8d@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 
-init_encrypted() allocates "cbc(aes)" only to read its IV size and
-block size, and fails the module init if the cipher cannot be
-instantiated at that moment. That is the case where the modules
-providing it are neither loaded nor loadable through request_module(),
-as in an initramfs or VM image whose module set was computed from
-modules.dep: encrypted-keys has no symbol dependency on them.
+On Tue, Dec 15, 2026 at 08:31:35PM +0100, Volker Diels-Grabsch wrote:
+> Correct. aes-neonbs on arm and arm64 is registered with module_init()
+> and is only loaded through request_module() for "crypto-cbc(aes)",
+> which crypto_larval_lookup() skips once aes.ko has registered
+> cbc-aes-lib.
+> 
+> Alas, I have no arm64 setup to confirm this.
+> 
+> The suggested "pre: crypto-cbc(aes)" does work with kmod 31 and dracut
+> 060 on x86, but the review of the 6.18.y version found a second gap in
+> the list there, so I will not go on with soft dependencies.
+> 
+> v2 will remove the allocation from init_encrypted() instead: the IV
+> size and block size it reads are AES_BLOCK_SIZE for "cbc(aes)", and
+> without it the module no longer depends on the cipher being available
+> at load time.
 
-  (with CONFIG_CRYPTO_AES=m on >= v7.3)
-  (with CONFIG_CRYPTO_CBC=m on < v7.3)
+Yes, the runtime query of AES's block size using a "cbc(aes)" instance
+is very silly, since it's just the constant AES_BLOCK_SIZE (16 bytes).
+If fixing that is enough to solve this problem for now, that sounds
+good.
 
-  # echo /bin/false > /proc/sys/kernel/modprobe
-  # modprobe encrypted-keys
+(Of course, encrypted-keys will later be converted to use the AES-CBC
+library, which eliminates the problematic dynamic loading by name too.)
 
-  trusted_key: encrypted_key: failed to alloc_cipher (-2)
-
-With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
-cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
-pmem device is then unusable although no encrypted key is involved:
-
-  libnvdimm: Unknown symbol key_type_encrypted (err -2)
-
-This was found on a 6.18 VM whose initramfs lacked cbc.ko.
-
-Both sizes are AES_BLOCK_SIZE for "cbc(aes)", and encrypted.c already
-relies on that for its IV buffers and padding. Use the constant and
-drop the allocation, so that the module can always be loaded. The
-cipher is still allocated whenever a key is encrypted or decrypted. If
-it is unavailable then, only that operation fails, with:
-
-  trusted_key: encrypted_key: failed to load cbc(aes) transform (-2)
-
-Tested in QEMU (x86_64) on v7.4-rc7 and v6.18.68 with CRYPTO_CBC=m and
-with CRYPTO_AES and CRYPTO_ECB built in or modular. In the
-configurations named above, the commands fail without this patch. With
-it, encrypted-keys, libnvdimm, nd_pmem, nd_btt and virtio_pmem load
-with insmod in modules.dep order and no modprobe. Key blobs written by
-an unpatched kernel load on a patched one and the other way round.
-
-Not tested on real hardware or on other architectures.
-
-Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
-Cc: stable@vger.kernel.org
-Signed-off-by: Volker Diels-Grabsch <v@njh.eu>
----
-v2:
- - New approach and new subject (v1: "KEYS: encrypted: Add soft
-   dependency on aes"). The Sashiko reviews of v1 showed that a list of
-   soft dependencies cannot be right in general: "pre: aes" would keep
-   aes-neonbs on arm and arm64 from being loaded on demand, and the
-   6.18.y version also needed ecb (confirmed with CRYPTO_ECB=m).
-   Removing the allocation needs no such list.
- - The separate 6.18.y patch from v1 is no longer needed. Please
-   disregard it.
- - Add the missing Signed-off-by.
-
-v1: https://lore.kernel.org/r/ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu
-
-Stable: this applies to 7.3.y and 6.18.y unchanged. 6.12.y and older
-need the context adjusted.
-
-Tool use: I ran into the failure myself in a NixOS 6.18 VM, and used
-an LLM (Claude) to track this down.  The LLM then assisted me with the
-test setup to check everything in a fresh QEMU VM, and also assisted
-with the patch creation.
-
- security/keys/encrypted-keys/encrypted.c | 27 ++++--------------------
- 1 file changed, 4 insertions(+), 23 deletions(-)
-
-diff --git a/security/keys/encrypted-keys/encrypted.c b/security/keys/encrypted-keys/encrypted.c
-index fca809819f8e..1afe2d707add 100644
---- a/security/keys/encrypted-keys/encrypted.c
-+++ b/security/keys/encrypted-keys/encrypted.c
-@@ -42,8 +42,8 @@ static const char blkcipher_alg[] = "cbc(aes)";
- static const char key_format_default[] = "default";
- static const char key_format_ecryptfs[] = "ecryptfs";
- static const char key_format_enc32[] = "enc32";
--static unsigned int ivsize;
--static int blksize;
-+static const unsigned int ivsize = AES_BLOCK_SIZE;
-+static const int blksize = AES_BLOCK_SIZE;
- 
- #define KEY_TRUSTED_PREFIX_LEN (sizeof (KEY_TRUSTED_PREFIX) - 1)
- #define KEY_USER_PREFIX_LEN (sizeof (KEY_USER_PREFIX) - 1)
-@@ -80,22 +82,6 @@ module_param(user_decrypted_data, bool, 0);
- MODULE_PARM_DESC(user_decrypted_data,
- 	"Allow instantiation of encrypted keys using provided decrypted data");
- 
--static int aes_get_sizes(void)
--{
--	struct crypto_skcipher *tfm;
--
--	tfm = crypto_alloc_skcipher(blkcipher_alg, 0, CRYPTO_ALG_ASYNC);
--	if (IS_ERR(tfm)) {
--		pr_err("encrypted_key: failed to alloc_cipher (%ld)\n",
--		       PTR_ERR(tfm));
--		return PTR_ERR(tfm);
--	}
--	ivsize = crypto_skcipher_ivsize(tfm);
--	blksize = crypto_skcipher_blocksize(tfm);
--	crypto_free_skcipher(tfm);
--	return 0;
--}
--
- /*
-  * valid_ecryptfs_desc - verify the description of a new/loaded encrypted key
-  *
-@@ -989,11 +975,6 @@ EXPORT_SYMBOL_GPL(key_type_encrypted);
- 
- static int __init init_encrypted(void)
- {
--	int ret;
--
--	ret = aes_get_sizes();
--	if (ret < 0)
--		return ret;
- 	return register_key_type(&key_type_encrypted);
- }
- 
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-2.43.0
-
+- Eric
