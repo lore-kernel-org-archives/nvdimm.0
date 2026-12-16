@@ -1,86 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429239;
-	b=UoU1uRCPvDcl92p3QvA5llie06Q2ka0/h4g9j7EiQA+b/bnNkHbMaN7xgXBsHpFTH+NM
-	 J5BMaFbkaJtqmKrvegftid23/l/TJl0M+oFPKFskBGTmamvzU9SSUdnqWrMtzoswzh7k7
-	 jlAp49ZjdnHcBtUQp1aiXDpeibMEb3OxmuhL8jNxNq9HGpg0EQ+ERXc+PMFKdjSo/OR6z
-	 /7M4cM3tb7v8a1c9Tg4AeWsOndau7JaiiTAWRPbIq4OgLstiHXLRhlP4hK8muyhPZ3xcm
-	 q6BJ3PlP3jT71q9KHAOXv2jufYCqWyNfZMXUk07Usl9cV+OPeKNxsKVNbU269+AGQpw==
+	t=1797440302;
+	b=r5vGTQ4WDn/U7s++tZz5kUwfBvS2LQQT27GCPqaov7YpOQWbWLr7xke7aSdTvrLqHA1c
+	 3lgFhkap0sjxPfn54llXpxMr+wK4dyzLjUs+xEzSTCnzSOenxPO2PbVVJ6Ow5oWUXBVU8
+	 mP83IGvQPkug7B4oc5dR/GNjK7hyuOZwLJ1DA0LHwxeadgvPgbGkyfBGUugBHN0Wx5Wkm
+	 hcvgraie0b1xuo97EuqDP05BSc0h95jkgJiP/Wgu2gl+kWCe60pB6EaV3/F01hEmgpiMi
+	 UDa4p0Lwp/JmTbPr8vup2I8CEYZsY4bFm44K1/+LwGjzUfuquCvt+zySmKZe0XstqMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429239;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=u09Cx8Ragox0s0J4xLB9JXvxduwgh4Rt0CdhxBELYpI=;
-	b=16dzLDkE7xYfMZCe2afoZpxo5bD2bzZr0zpeJwgjZi0x7mEkqk9NQR8PPFwez8As1mqK
-	 T5beWwQMKWFnNMUko57YPbjo9KNSKimBlLs4mpaHBrH1UzvH55+lX9cyNSVgLl1GtzWnZ
-	 vUtljW6oMNqsRcQ7E11RCde2FNlUbuED3LmKzn506zRAGN8rAxK/xOwU8VKZW+o6V/Lu9
-	 LrpCKrKlAgKV3jsPvWJdIYdfAoxVBgdIfTu5sjAd0QbZAkcITvoqnj5CXxvqxQkJb/nte
-	 UZLLjN4SW8BzpGzaihCVwH/mprbHNDYi4N38eNzG57QsfXz7zSYmtuArM08KD0BIpBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440302;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=AdEzq5z8DcwRZCkgqTOFZLQHLDExG8iQu0HZjffWPiI=;
+	b=EtK4Pat1S/1+JY5auvX8gAf3/jWhALb2YegSmc4U2ia36VrVktD2cvtIVBykrl8F2t7z
+	 70X2XaRvZ6KFVMRJOXhCorEaQgICgc1T3qkK+r50KHlohc6cZ2U709t+B4n86sAzAqQpo
+	 kSbzUBDfrqOMdk4k9jQAqR5yKOuVBoXACFXdeCzqfE9tSBXaTO26E6Nm3p1nSZMDmVll3
+	 aDG3pnfoA2TMde3jJiramzXuFkmXER3IDrcujaqENAEwlHt61lzWX4/UdFelwl8T1zmoJ
+	 5jFP647TauH3VH8eek5ICyv6fRWNTZg3LXI85GqZOygFdKSmsQiBJd1IxxOQSy1TPOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JQtcUiLy;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70770606A326
-	for <nvdimm@lists.linux.dev>; Wed, 16 Dec 2026 13:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70770606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso2597430c88.1
-        for <nvdimm@lists.linux.dev>; Wed, 16 Dec 2026 05:53:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797429233; x=1798034033; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u09Cx8Ragox0s0J4xLB9JXvxduwgh4Rt0CdhxBELYpI=;
-        b=L1od9gKXiTYWcCyNO8Ga5sCdKSRGyTyi+rObErUjGTxLyzfVJKM1e25tpZPIBkKFzX
-         /K78TUXaN3//D7/Z3iXxagOcSD+9jk9BRppKfI8JKj3/GujETJGwNqXP2n9YDtxp/Rez
-         qiOqI3LUS8MFtvg6aOcMNJorsqKZi2S3v3f1hcLMAOEabiNVxhgfhQeBkKz+hUfa5b/i
-         zjxaqIEGS9QRO1J33YT22kSXBcCzdjOF4y1iAdlHJYNE4GkNFikHPQyZIo4HOd+ZI3Vk
-         matj24xvqW7HMrwkCX31p5d7Zso3kEr1go7eERej87KDTyu2qHXcG+0olhGzpfZNb/hP
-         R1wA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429233; x=1798034033;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u09Cx8Ragox0s0J4xLB9JXvxduwgh4Rt0CdhxBELYpI=;
-        b=tAAXc1W+IkhdHCk3GnShQ79q/nsizGwrdtWiS8Tg4vlQSqJmmTFg9cMGzMFvR3fqeH
-         SON2H/aeoEmpjJ1D7smLok4FmsZQKhscZS/8w/1kntCe5vl/1lNm9KPrJ71fQn0zBHZm
-         +6nlnFApTgoWn3uLjUTZZ7Bb3sIlaHhVq8nY6v2M2sDL2G5z+md7xZCeHjg4EYcEO+lw
-         6p6mi7mpH7UA2DGPnh53DdXzgKucwAypsR0IGvjJ8ZXWLSKsmzSIlVuHa1wnRokBWY0z
-         aV4RgFLw4q2Lt9PwA7gTIItyOvHF+Ensoymf/LrG7VU5TjEyVoTfh9cSNPZ5TcWfvDZA
-         UIbg==
-X-Forwarded-Encrypted: i=1; AL+hErHmtqORLXwyZuAlSTJjZyBO+7l1H4+2bAOlKds4ngVEHDhisTUrWDxsHEklnBnTA12vUT73juA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFAK6QjgI1WUU2e9efqbqJ/ayN/8+4VqYCKimV77eMvwOWM5mKn
-	ZPjk44l3wP/TxWok6phLNUVN2+ikIwycLkA0k3Foce4Kk/5+WvztVZgJZXB9nf2/x/M=
-X-Gm-Gg: AZFdTZfELa0vhldZ2DXC/cWPWF1afn/vpHxliX4QauobmP6mM/mX2w60v+v3Y6qtIzs
-	/R4GEpZuQjJoxB7IzMG+rn4dpDbi5OAMnk8U0Ij+wZoj1VIvktjGMKzRdGIetzNItg8Gc+WijZ6
-	xLyCVTvD9apvQi3DxWhoSpgBfADHrHS1SPoFiOHXi21qAY5JoyQfQYk955JqmoDn+2lwRm5eatQ
-	W8ditXRzt3s37mHotrTocYseYaeImtsc+fif9J9AlxipEsc3CHbS94AzBP2/Je8YELEv5O4GgNv
-	LleYjQ6ymqXKwbf91J+69P5eXw4mm8dgspNzaqup9rO1sNAJ6fnFF/Ymqz/ihbMP0lMZ90R0DSi
-	7EkGyk7uKYuKtCre9vL0YTRJUBhcB+0svQYhWXET9akdqydry7m88Caxqc7eyHku9WEcoJ4juqY
-	WLZTaC8Km8uFLhCO1MaPE8xyawys/ZX1yG2Mg4fDZrez9MVikMrjhxwex7/FTmPUa5WvcSykwjF
-	lXNy1pHZHaxWdeP7fvMb35rT4JMSnKRZ5MRh9alc9dUcXEpu7AMmbAf3uKSNiYEGf8xvhv3+Enk
-	hEL9eaUdZf6hUbSKebjurFvYhZiBRwr0OwUtUNEUtPqBQRWvXeB9pq5l/sjsk4oi2kKKYyZutV8
-	N95oNXnZs/66PjuRTC2tHLZr4kU94GVYtrrKOhfMQmChRd5vkv2LoZC0ktRaghyGzd5Wq0Q==
-X-Received: by 2002:a05:701a:cc55:20b0:167:d73a:e994 with SMTP id a92af1059eb24-1b859cca970mr2933793c88.24.1797429233401;
-        Wed, 16 Dec 2026 05:53:53 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a59c5sm11214073c88.7.2026.12.16.05.53.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 05:53:52 -0800 (PST)
-Message-ID: <f3de0730-41b5-4d61-9143-e99f032ba392@kernel.dk>
-Date: Wed, 16 Dec 2026 06:53:51 -0700
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AAEF606A320
+	for <nvdimm@lists.linux.dev>; Wed, 16 Dec 2026 16:58:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AAEF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JQtcUiLy
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGG0CfB2450430;
+	Wed, 16 Dec 2026 16:58:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=AdEzq5
+	z8DcwRZCkgqTOFZLQHLDExG8iQu0HZjffWPiI=; b=JQtcUiLyF6wGM/RfTNkRGd
+	Al25Qzfkoh7RqY8+6znmAN/yh+oR8Ipmp2/jBsX4ZBnU4Im9TB3T/xrSuds/EY6v
+	3HahNLtqSqczCUV+ZMLAiURuHaqKgz0JKTBSkKsZVpzhkyDzP1MBGbzG9lo45ELK
+	PgWD4xnUNPbt4WteydXZoEvZ+ePYlVTsP1w7lHs7WF3JC7JslRDI5zAGGyyuH40E
+	nHtyBzH/i8WIj52icIrPzYyl9fCLcQA5kyItLeZLR+luIunctQaj3EczbbRz+k92
+	Z7dW9YgHW+HncpuOKMThON31/MoVqUyKcdBTlIzvwxfYSpVtpSAW/gRjQJyjkifg
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyempuw9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 16:58:10 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFnRUg1210229;
+	Wed, 16 Dec 2026 16:58:09 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h757b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 16:58:09 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGGvFQY20120146
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 16:57:15 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5ADA75803F;
+	Wed, 16 Dec 2026 16:58:09 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DBA385804E;
+	Wed, 16 Dec 2026 16:58:07 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.182.28])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 16:58:07 +0000 (GMT)
+Message-ID: <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
+Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
+ is unavailable
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, Eric Biggers <ebiggers@kernel.org>
+Cc: Volker Diels-Grabsch <v@njh.eu>, David Howells <dhowells@redhat.com>,
+        Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+        "Serge
+ E. Hallyn" <serge@hallyn.com>, Dan Williams <djbw@kernel.org>,
+        keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+        linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+        nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <ayGvDIXL4yrTgF5U@kernel.org>
+References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+	 <20261215201803.GC3183571@google.com> <ayGvDIXL4yrTgF5U@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 11:58:07 -0500
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -90,47 +101,105 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
-To: Christoph Hellwig <hch@infradead.org>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>,
- Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>,
- kernel-tls-handshake@lists.linux.dev, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- Donald Hunter <donald.hunter@gmail.com>
-References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
- <179666322281.13885.3137418719651229732.b4-ty@b4>
- <axgM71ja7qe_czQG@linbit.com>
- <1ff5480a-a572-4ca5-bcfb-2a729e361309@kernel.dk>
- <ayKN1cY6Dqw2z1Vm@infradead.org>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <ayKN1cY6Dqw2z1Vm@infradead.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX9UZzo7LvUeim
+ tXuC4G60GBPL3H9KDpuGzS9BHf0Kk+02n5EiumdFwLJJLF/FINOvZL0O6GUguFXi8pGU4y6BIzD
+ 7/hV5O2sdTY3pMPuurXxaGQPF6GXB4o=
+X-Proofpoint-GUID: aamsIzR2spzHEFbCW4H0_uyCsavwMSW2
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b22c322 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=u84Wb7T5AAAA:8 a=cQVfS0yGuP-iQ5OmpQAA:9 a=QEXdDO2ut3YA:10
+ a=L62OA_sAz82ppCqywfiC:22
+X-Proofpoint-ORIG-GUID: aamsIzR2spzHEFbCW4H0_uyCsavwMSW2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX3X17dZAZRkiO
+ rj2xpYscP+3MhSU1t+YAOCS4I3pLjUYWrGnoFDYOR90/VzY1RakL42oO8rBVRDcy3hjzjsqkJwY
+ NQCormGjx64FyDcH7Zvc9K3oTgGLYxz+D+OMw/i3qE0CNyTivZuvbG3CU/iiDi10PRby2AyLCWd
+ XS8Cic/9ss03FYrfsUxngjgG9qVWfDpyOMlLZ97MxMvm4zwUXdPXsoEOymwqhrw+IOHs+mLPfAX
+ OHWctfYMG+HfFf2eVivFzgjmfXRABVR8w0y3CH7MhjtWcRcbCI4VAVkjggbFCMeruF7Y665Pqfn
+ TYJUaNsOe07J09EpiCGawUQcMtoRC22p4WuM0qpz5wGfIWUaGB2++HiC/CogKgXtGd7L6nbn11M
+ sOyVyRDab7u1/Hb23p8uk8tkymWkBU3FiiAH4Xt1EgHgmQENsj1sCUtEUtRKHLNFDXQ/SoU1juF
+ 5Fyg6EBD/jPdwNkfzKw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1011 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160065
 
-On 12/16/26 6:10 AM, Christoph Hellwig wrote:
-> On Tue, Dec 08, 2026 at 07:06:48AM -0700, Jens Axboe wrote:
->> Either way is fine, I'd probably prefer follow-up patches for issues in
->> the committed series, and then when you do v6 at some point we can
->> replace the series wholesale with you having folded in the fixes.
-> 
-> Eventual wholesale patches would be very useful to get a new full Sashiko
-> review.  Right now it has so many complaints that looks valid that it's
-> hard to track.
+On Tue, 2026-12-15 at 23:20 +0200, Jarkko Sakkinen wrote:
+> On Tue, Dec 15, 2026 at 08:18:03PM +0000, Eric Biggers wrote:
+> > On Tue, Dec 15, 2026 at 08:41:44PM +0100, Volker Diels-Grabsch wrote:
+> > > init_encrypted() allocates "cbc(aes)" only to read its IV size and
+> > > block size, and fails the module init if the cipher cannot be
+> > > instantiated at that moment. That is the case where the modules
+> > > providing it are neither loaded nor loadable through request_module()=
+,
+> > > as in an initramfs or VM image whose module set was computed from
+> > > modules.dep: encrypted-keys has no symbol dependency on them.
+> > >=20
+> > >   (with CONFIG_CRYPTO_AES=3Dm on >=3D v7.3)
+> > >   (with CONFIG_CRYPTO_CBC=3Dm on < v7.3)
+> > >=20
+> > >   # echo /bin/false > /proc/sys/kernel/modprobe
+> > >   # modprobe encrypted-keys
+> > >=20
+> > >   trusted_key: encrypted_key: failed to alloc_cipher (-2)
+> > >=20
+> > > With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
+> > > cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
+> > > pmem device is then unusable although no encrypted key is involved:
+> > >=20
+> > >   libnvdimm: Unknown symbol key_type_encrypted (err -2)
+> > >=20
+> > > This was found on a 6.18 VM whose initramfs lacked cbc.ko.
+> > >=20
+> > > Both sizes are AES_BLOCK_SIZE for "cbc(aes)", and encrypted.c already
+> > > relies on that for its IV buffers and padding. Use the constant and
+> > > drop the allocation, so that the module can always be loaded. The
+> > > cipher is still allocated whenever a key is encrypted or decrypted. I=
+f
+> > > it is unavailable then, only that operation fails, with:
+> > >=20
+> > >   trusted_key: encrypted_key: failed to load cbc(aes) transform (-2)
+> > >=20
+> > > Tested in QEMU (x86_64) on v7.4-rc7 and v6.18.68 with CRYPTO_CBC=3Dm =
+and
+> > > with CRYPTO_AES and CRYPTO_ECB built in or modular. In the
+> > > configurations named above, the commands fail without this patch. Wit=
+h
+> > > it, encrypted-keys, libnvdimm, nd_pmem, nd_btt and virtio_pmem load
+> > > with insmod in modules.dep order and no modprobe. Key blobs written b=
+y
+> > > an unpatched kernel load on a patched one and the other way round.
+> > >=20
+> > > Not tested on real hardware or on other architectures.
+> > >=20
+> > > Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Volker Diels-Grabsch <v@njh.eu>
+> >=20
+> > Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+>=20
+> Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Right, but we get wholesale patches start of every cycle when the new
-and updated batch goes in. Mid-cycle, follow-up patches are easier to
-deal with for me, and easier on the mailing list too rather than get a
-new big dump of patches.
+With this patch, encrypted-keys can load even when "cbc(aes)" isn't availab=
+le at
+init time, and cipher allocation happens later when encrypting or decryptin=
+g a
+key. However, if a system loads encrypted-keys and then enables
+kernel.modules_disabled=3D1 before those crypto modules are loaded (and the=
+y
+aren't built in), wouldn't "cbc(aes)" remain unloaded =E2=80=94 potentially=
+ breaking
+existing setups when an encrypted key is actually used?
 
--- 
-Jens Axboe
+thanks,
+
+Mimi
+
+>=20
