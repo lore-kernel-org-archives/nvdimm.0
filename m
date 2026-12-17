@@ -1,55 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526377;
-	b=Xefqm8GQ2QwtdaC/S+YxJ1RiUev+GK4xVBafTUuUvcsdrnxkAftsSGceoNZO+3kETu+P
-	 OwbObKECUc3q+knkd2r7QOT8cCN6WUcIniWpeL5uAaIpGTyAEUAy9jYt+YtPtHqyrrf5p
-	 yg6xIdoY2rZgu8hfNdSUCoaiy3EdBG+lVmwEHHN243pfwIEwrvk9MbewAcEFQp6uxqmgr
-	 BNUdntK+sp5DtjY+Z5a9TJGemNOYPZeowZHyek7XwJaa+v8b9ppVmqfeeIinGK6A9i/j3
-	 qTuoA+YnMnQaZH6KzAYW5h/fQ9caozQVevjg2qJOQb16QEZVsTFLemkEBKlF2SLe0zQ==
+	t=1797538052;
+	b=UqpKifzt/dats1q/yAXt4qvZ1wEc179t7dP0j2qDZKFhDfye+opLIKtTxBkuVMAfTsMt
+	 iTHchoNBj0Z5zvj/qBUYXs/wphJKOOAEHkcPyLKRjjLHROmt2vD4MNP+dES+CidxJnS9q
+	 /qRmw+hEPOckr5kChC41aJMyltaIcHOTu2OwRMIsoCDCKQT1rODzikjCbVaiUmTUP89Qd
+	 LlP/0wIOR6/s+aNYIh2yoYtG4F7wkyJIf1WEKY3cnzl64lyjD6SuhNlQ2afq30RAJE/Jp
+	 rRom0o4EZfdtVl9RrhsEYUH8CaMy+JzXQx4S+V7jWdSWrFHD+k/n9qNlf3s4LB9R0Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538052;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AhvbrQMxSVa9nqNnlbxsxDeN3Nr7djZZx2X2k2Y9oc0=;
-	b=Ft8gMdiBghdR/box481hmx8bhfJZQujQ7/d72cjSrFTcxMpMsQNXW6RDZT75QKklSSbO
-	 X4+E6wJ8NYWM1lZesCwVGKQ94MhHEKsbDD4GEtHdTatCOQEpf26E1G6ZfZXmfcSroYFE3
-	 VcFwy2AwoVtPAGas7zaSo8dlji5NBxFJhTLd0SHVTuQLPtP+ydMg7Ph8RUP1X1w/5/VP1
-	 H9xX+QcV/ovYgK49gp0DhJJ8wZjBk8iyU2th5pGn2W9MHGP+JANJ3y390EteglMh6u+q6
-	 3BfZQriQDoO0L21TZ/C+UvcDD8ZdGY0J3lavajnA4GEDHijbz0MkQKhyHC7iwREk4Bw==
+	bh=UkbApr7zb6aCXk1EI9VWoi4BITAIHkspAcIA1RVReq8=;
+	b=ax+CDo5MNejr+eYCqj12rSAUS5vSv/Jb7QiEpI56/JpP8dcSkKUEXGbVY2LCRMkz5mbI
+	 3siL26bTVyTrjiidJjRavdSDaC50FxX7dhQBsJ2qPsRC3BrSdRYpsICpiYTF/cLibnM3G
+	 lSrRXEDpeieJosX2CqZbupMuMkrcehDuQnEqxbcSabdM2jLQ7gV4IjNAzY5AikeRFwpts
+	 B3XDgvUbLdQAzhMCPRDdUWs4hk5cUky+LicV+SJnBTnupIw0v3f9R7dA/BWrJ/0DAUb5G
+	 vo3EJZncBnkOQWLNGdVXRbqpLRe5hiqZJtwNqga2mjRiZ/nf3A2JdnHww3eo/Cqdlzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="efP41d/g";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY+SiyN+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89FB7606A33C;
-	Thu, 17 Dec 2026 16:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC51606A31D;
+	Thu, 17 Dec 2026 20:07:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efP41d/g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E032C1F00AF8;
-	Thu, 17 Dec 2026 16:52:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY+SiyN+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209861F000D9;
+	Thu, 17 Dec 2026 20:07:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526377;
-	bh=AhvbrQMxSVa9nqNnlbxsxDeN3Nr7djZZx2X2k2Y9oc0=;
+	s=k20260515; t=1797538052;
+	bh=UkbApr7zb6aCXk1EI9VWoi4BITAIHkspAcIA1RVReq8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=efP41d/g1hEmJRUvtuh3kyrokUoEHxrfTBYrpHJUGwwaRY/RY/q1q8Fa8QmbQL3TU
-	 6TE98tegh/CUPXUCua5Hu9d3huv05VHCVuvXV6Ph6zQ6tiiEBEwmQxRCAJCmF4Cu1U
-	 D+YIT7HikrbFD+uGuodDs0cgJHr7Ucrns77m8jyWEv1nGQS6WNJPJC5BcCryA6+4Vd
-	 qAu+8XTX7e5XRdFooKtZ9RRUYV1/CFVZPDpHkfeCVNWSAD8nbyKwD4XlKI72Q7mfbm
-	 YjNkSMdMlo5qz6c2lxd26RhQhGrzlNG/3kmijHTi/sw9/uqyBfwPfMcKhJ9DjXNuJ5
-	 iqr8g77dcyn7A==
-Message-ID: <sashiko-outbox-275703@kernel.org>
+	b=mY+SiyN+LC/WXUGWoe10MF7f91mf+SSnPHfx6jnjWGp0pneVjiYB5ZfCPmJFhoQd9
+	 cpSu3hyArcZxVqXqolTUzBSgb8D0aQ3jbZbLyxcnih0QmdUTQka4wpElxP64ncOM9v
+	 /lnmX17r9AB/rx7FF9/RobOzDKFjxFiPNqdBePKs5jTwzDdd27oeBRTNJWsKpelp17
+	 250hQ+8Ynsdj10Qk0PoCSjfs7FqzGAsv+nCTZVHdE1xIXGlfCVF6/3/qyCk61/cfGI
+	 mBf7b7KrWj6aKcP01eAvamJvPJVr+8cZjUA4wXvV67W/diGw7ZznEIaViy/YGHXfjt
+	 kark0oeV0nspg==
+Message-ID: <sashiko-outbox-276117@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 13/14] virtio_pci: support VIRTIO_F_DMB
+Subject: Re: [PATCH for 7.6 05/26] mm/memfd_luo: mark restored memfd folio
+ rmappable
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jasper Wise" <jaspwise@amazon.co.uk>
-Cc: virtualization@lists.linux.dev, dri-devel@lists.freedesktop.org, nvdimm@lists.linux.dev, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261217161924.1174113-14-jaspwise@amazon.co.uk>
-References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
- <20261217161924.1174113-14-jaspwise@amazon.co.uk>
+To: "Zi Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Johannes Weiner" <hannes@cmpxchg.org>,
+ =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Hugh
+ Dickins" <hughd@google.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
+ Salvador" <osalvador@suse.de>, "Alistair Popple" <apopple@nvidia.com>, "Balbir
+ Singh" <balbirs@nvidia.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Barry
+ Song" <baohua@kernel.org>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Byungchul
+ Park" <byungchul@sk.com>, "Dev Jain" <dev.jain@arm.com>, "Gregory Price" <gourry@gourry.net>, "Harry
+ Yoo" <harry@kernel.org>, "Jann Horn" <jannh@google.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Kiryl
+ Shutsemau" <kas@kernel.org>, "Lance Yang" <lance.yang@linux.dev>, "Matthew
+ Brost" <matthew.brost@intel.com>, "Nico Pache" <nico.pache@linux.dev>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Rakie Kim" <rakie.kim@sk.com>, "Rik van Riel" <riel@surriel.com>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Usama Arif" <usama.arif@linux.dev>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, "Pratyush
+ Yadav" <pratyush@kernel.org>, "Pasha Tatashin" <tatashin@kernel.org>, dsterba@suse.cz
+In-Reply-To: <20261216-add_pg_folio-v1-5-ee31b3b253a3@nvidia.com>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+ <20261216-add_pg_folio-v1-5-ee31b3b253a3@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -61,72 +77,58 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 16:52:56 +0000
+Date: Thu, 17 Dec 2026 20:07:29 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] virtio_pci: vp_get_shm_region() does not verify IORESOURCE_MEM
-  BAR
+- [Medium] mm/memfd_luo: call page_rmappable_folio() on unfrozen folio
 --
 
-commit a269ce07ed894048ac211888d6fc7b5bac10666c
-Author: Alexander Graf <graf@amazon.com>
+commit cd077d435727e4964839ee786fded0cbf4cc16f6
+Author: Zi Yan <ziy@nvidia.com>
 
-virtio_pci: support VIRTIO_F_DMB
+mm/memfd_luo: mark restored memfd folio rmappable
 
-This commit enables VIRTIO_F_DMB negotiation for modern virtio-pci devices
-with a coherent Device Memory Buffer and implements the get_dmb_shm_id
-config operation.
-
-Link: https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspwis=
-e@amazon.co.uk/
-
-> diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_p=
-ci_modern.c
-> index b9a19f504feb3..fdfea71b8a012 100644
-> --- a/drivers/virtio/virtio_pci_modern.c
-> +++ b/drivers/virtio/virtio_pci_modern.c
-
-[ ... ]
-
-> @@ -384,6 +407,31 @@ static void vp_transport_features(struct virtio_devi=
-ce *vdev, u64 features)
-
-[ ... ]
-
-> +	if (IS_ENABLED(CONFIG_VIRTIO_DMB) &&
-> +	    (features & BIT_ULL(VIRTIO_F_DMB)) &&
-> +	    (features & BIT_ULL(VIRTIO_F_VERSION_1)) &&
-> +	    vp_dmb_mem_type_supported(vp_dev))
-> +		__virtio_set_bit(vdev, VIRTIO_F_DMB);
->  }
-
-[Severity: High]
-Can accepting VIRTIO_F_DMB here allow a malicious or non-conforming device =
+This commit calls page_rmappable_folio() on folios restored by
+kho_restore_folio() in memfd_luo_retrieve_folios() before inserting them in=
 to
-corrupt host memory by pointing its shared memory capability at an I/O port
-BAR?
+the shmem page cache.
 
-Neither virtio_pci_find_shm_cap() nor vp_get_shm_region() checks that the B=
-AR
-has IORESOURCE_MEM set.  If a device exposes an assigned IORESOURCE_IO BAR =
-in
-VIRTIO_PCI_CAP_SHARED_MEMORY_CFG, vp_get_shm_region() returns its I/O port
-base address as region->addr.
+> diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+> index 6b68220275ebe..52051dfb5d53e 100644
+> --- a/mm/memfd_luo.c
+> +++ b/mm/memfd_luo.c
+> @@ -441,6 +441,7 @@ static int memfd_luo_retrieve_folios(struct file *fil=
+e,
+>  			err =3D -EIO;
+>  			goto put_folios;
+>  		}
+> +		folio =3D page_rmappable_folio(&folio->page);
 
-Unlike other virtio_get_shm_region() callers, virtio_dmb_init() treats a
-request_mem_region() failure as advisory and passes region.addr to memremap=
-().
-On x86, an I/O port base such as 0x8000 overlaps low System RAM, so memrema=
-p()
-returns a direct-map pointer that virtio_dmb_op_alloc() zeroes with memset(=
-).
+[Severity: Medium]
+Can a concurrent PFN walker observe this folio before page_rmappable_folio()
+finishes setting it up?
 
-Checking (pci_resource_flags(pci_dev, bar) & IORESOURCE_MEM) in
-virtio_pci_find_shm_cap() or vp_get_shm_region() would reject I/O BARs befo=
-re
-they reach virtio_dmb_init().
+kho_restore_folio() calls kho_init_folio(), which sets the head page refcou=
+nt
+to 1 with relaxed set_page_count(page, 1).  Calling page_rmappable_folio()
+afterwards leaves the folio unfrozen without a release barrier, breaking the
+contract from commit "mm: mark folios rmappable before unfreezing them":
+
+CPU0                                 CPU1
+memfd_luo_retrieve_folios()
+  kho_restore_folio()
+    kho_init_folio()
+      set_page_count(page, 1)
+                                     __damon_get_folio()
+                                       folio_try_get()  <-- missing flags
+  page_rmappable_folio(&folio->page)
+
+A speculative PFN walker such as __damon_get_folio() can acquire a reference
+before PG_large_rmappable (and later PG_folio across subpages) is published.
+Keeping the folio frozen until page_rmappable_folio_unfreeze() runs would
+close this window.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217161924.1174=
-113-1-jaspwise@amazon.co.uk?part=3D13
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_fol=
+io-v1-0-ee31b3b253a3@nvidia.com?part=3D5
