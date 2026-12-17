@@ -1,122 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498798;
-	b=XSXhURyhLzKe/us18K+gsIufw/z76ObfHl4cJhFQZP0+PMxD9VkMDa/+k72XrC0Za+1S
-	 XS2Qqpm0BZPL6qSCT1HyNq38FbDS6jtMSqdJ7Yibtr1CWm/KVw+I0MGK+j3+EpJkyjcQi
-	 oEUsjvOlAj8uAT9++6kqAV5owslYbmGScJxAxCjJU/6axPL++Fm/ZWVjjgRIcCM6DjQLz
-	 Ltx8+d/pbjJNjEAjGLWyM3Wy72xAoyMCA0/5nCen0Olhv+iczKoQmUfhyYzAxC4M5B4W5
-	 a58j4gsart+9tesMzBdSeMrXYIHsTlZ7SbevsE1MstGuACI4Y0HSJZvTF/O5aUFMgdA==
+	t=1797499573;
+	b=lqhOuNpUowZooRxZBCahzNZgm0GcQ4qKYr/muQMv57s5IdpywIpduBFVDwdi2MNctrol
+	 hLpfy4XrYONy6yQpqFodXTvsyWQiMlB2ddmvOaeabg0F+2uLs2Ltqogj3IH5OexOGE6IR
+	 p+RW/lQG2GaDoHlVe7rRWl+gb94YdtLmQs1dFqV/l2caTClcHVewOj6gi595iAvywXvSB
+	 A3f9mbX1T69gx2c1C7+T7u/vepwztlpspOt0XFS4MrmS4eXS0pAVwMm7iL5mKiVspphpf
+	 pZnP8sMldgLqeNAoXTrQtK2Z+gOY2PQnbq+cnPXf5m6hlnxhltOoveQJEqUmwXRGoZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498798;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=npDgGfoCRD7v1jThRA30oAr9yoMae2uSmiJsJiMgfhw=;
-	b=wCv4nSPBTiDBSQiXoI5u3MES6S6N7rx7FqYN7B68S+Xq/vyzNE/gSSx4LpjKjS8yT7p/
-	 4DNHj9rDMSJAEYah/JqughGi/N4uz6cIbjhu6h+AKv55vaCkxBDw2w7r4Tx2NvMvLYcpJ
-	 aVgq18WDisoFNic3fpqSyds0GxJW21dBwoiponznj0fp5zQ0WDXC/FsOm1FyjKvE4Omyi
-	 pP291JGE23nXUnBmBIyUjoYjJZ3rjVZgRlcUVjGIZ3UT26IRdVpw8hiU7b3rrApEe/i8s
-	 KQlon+eLaf34VbZf+BkQaQRyqspyx12Fqsnts/j9kIjNWeBpRkk5yz0WtLCnUXTzurw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499573;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=j6NLOwlDma3EdOK+wqXQz1pw9YT5U24C7t29Hf+9jok=;
+	b=S8PEu+vE3B4CaaT2S1k01OBPdSnb597Z7ZbuY42hrxn+veHBoc1qDmNao5InSACg3pax
+	 b7c20ACoiTYbsn3/yyTLJIu8eor0Ww1Q/5+mzHRrgZktQ5dzlHMgIV1vz5dk/JSQeUsjN
+	 wILl5Zau2GG/QybPVXr8B+rFnCRTHS38AhIXqTkvMQtkofVaSpnGVyX6fYeiPWpAh7XyV
+	 PkWNj4f8LglxDMVExEf7eFE0rCfkKHja9Wr8llFcpPJGYslBHh2t6Ku2X5S5RTsmPRb1s
+	 CCszxSFda7yBZ4+Iznbx2+fmH2gPnKfRCNkAVZz+oE67NgzQ97A5wrA/VVSkqkCNVRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eplC3C2s;
-	arc=none smtp.remote-ip=115.124.30.111
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	dmarc=none header.from=semi.ac.cn;
+	spf=pass smtp.mailfrom=semi.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.21
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE78A606A31D
-	for <nvdimm@lists.linux.dev>; Thu, 17 Dec 2026 09:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE78A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eplC3C2s
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797498795; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=npDgGfoCRD7v1jThRA30oAr9yoMae2uSmiJsJiMgfhw=;
-	b=eplC3C2sZjE1A0epRDsAJ1nbBSHvVNb01AXbb8Gtsx76DI1yWQINoCRMl6hwunwkV8dUR3K2Ff/u8vEGpyO9x1jCW/aFzMdShnOEIdVsh3LQQsVC7ZuorObcYOHwNfPMxHbiRWe1F+HE23e4a2DHiXS3M0iF8+lWUgznSftad3o=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R691e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=87;SR=0;TI=SMTPD_---0XHbE8LX_1797498788;
-Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XHbE8LX_1797498788 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 17:13:11 +0800
-Date: Thu, 17 Dec 2026 17:13:07 +0800
-From: YinFengwei <fengwei_yin@linux.alibaba.com>
-To: Zi Yan <ziy@nvidia.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Hugh Dickins <hughd@google.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Alistair Popple <apopple@nvidia.com>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Barry Song <baohua@kernel.org>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
-	Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
-	Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Nico Pache <nico.pache@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
-	Rakie Kim <rakie.kim@sk.com>, Rik van Riel <riel@surriel.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
-	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
-	linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
-	linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
-	Phillip Lougher <phillip@squashfs.org.uk>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
-	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Dan Williams <djbw@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Yoshinori Sato <ysato@users.sourceforge.jp>,
-	Rich Felker <dalias@libc.org>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Lyude Paul <lyude.paul@maintainer.cc>
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-Message-ID: <ayOno1uFQGmStsxV@U-V2QX163P-2032.local>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA336606A31D
+	for <nvdimm@lists.linux.dev>; Thu, 17 Dec 2026 09:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA336606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
+Received: from localhost.localdomain (unknown [159.226.228.94])
+	by APP-01 (Coremail) with SMTP id qwCowAAn7u2jqiNr250uAA--.19808S2;
+	Thu, 17 Dec 2026 17:26:03 +0800 (CST)
+From: Gaobin Huang <huanggaobin23@semi.ac.cn>
+To: nvdimm@lists.linux.dev,
+	linux-cxl@vger.kernel.org
+Cc: djbw@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	vishal@kernel.org,
+	John@Groves.net,
+	junho.cha@xcena.com,
+	benjamin.cheatham@amd.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [RFC PATCH] dax: allocate a fresh cdev per device_dax probe
+Date: Thu, 17 Dec 2026 17:25:50 +0800
+Message-Id: <20261217092550.1333360-1-huanggaobin23@semi.ac.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -126,22 +58,164 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qwCowAAn7u2jqiNr250uAA--.19808S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxtw1xGw18Zr4DKFy3Kr17Wrg_yoW7tF43pF
+	W7XFy5trWDGr4vkwn7ZFy8uFyayFn7C3yrGryjgFWa9r15X34jgFySgFyjyFWYkrWxJF4Y
+	qr45Wa48uFnrWaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWlnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
+	ylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GF
+	Wl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
+	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7V
+	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42
+	IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUgIPSDUUUU
+X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiCRMEDGsjhNWUjgAAsR
 
-Hi,
+dev_dax_probe() reuses the struct cdev embedded in struct dax_device
+(via dax_inode(dax_dev)->i_cdev) and calls cdev_init() on every bind:
 
-On Wed, Dec 16, 2026 at 03:02:51PM -0500, Zi Yan wrote:
-> This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
-> "mm/page-flags: remove PG_private") to identify pages belonging to
-> non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
-> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
-> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+	inode = dax_inode(dax_dev);
+	cdev = inode->i_cdev;
+	cdev_init(cdev, &dax_fops);
 
-For pages inserted via vm_insert_page(), memory_failure() can locate the mapping
-task through rmap. Why are these pages being filtered out here? Thanks.
+Unlike a one-shot device creation path, a dev_dax instance on the dax
+bus can be unbound and rebound across its lifetime (for example,
+reconfiguring a device via daxctl or unbind/bind).  If userspace holds
+an open file descriptor on /dev/daxX.Y when device_dax is unbound:
 
-Regards
-Yin, Fengwei
+  1. cdev_del() unmaps the cdev and drops the driver reference
+     (kref 2 -> 1), leaving cdev alive and still linked on
+     devtmpfs_inode->i_cdev.
+  2. Rebinding device_dax runs cdev_init() on the same cdev, which
+     memsets the live struct cdev, resets kref back to 1, clears
+     cdev->list without purging the cached inode link, and leaks the
+     previous parent kobject reference.
+  3. A subsequent unbind drops kref 1 -> 0; closing the original fd
+     then triggers refcount_t underflow and saturates cdev->kobj.kref:
+
+	refcount_t: underflow; use-after-free.
+	WARNING: lib/refcount.c:28 at refcount_warn_saturate+0x95/0xe0
+	Call Trace:
+	 kobject_put+0x232/0x360
+	 cdev_put+0x33/0x50
+	 __fput+0x583/0x5b0
+
+  4. Because the saturated kref bypasses kobject_get_unless_zero() in
+     cdev_get(), a subsequent open()/mmap() on the unbound /dev/daxX.Y
+     reaches dax_open(), where dax_get_private() returns NULL (since
+     DAXDEV_ALIVE was cleared), leaving filp->private_data == NULL and
+     causing a kernel NULL-pointer dereference Oops in __check_vma()
+     via dax_mmap_prepare().
+
+Allocate a fresh dynamic cdev with cdev_alloc() on each probe so an
+older cdev held open by userspace remains untouched until its final
+close frees it via cdev_dynamic_release().  Retrieve dev_dax in
+dax_open() from the cdev's pinned parent kobject (&dev_dax->dev.kobj)
+and fail with -ENXIO if dax_get_private() returns NULL.
+
+Note that drivers/dax/fsdev.c uses the same embedded cdev_init()
+pattern in fsdev_dax_probe() (with fsdev_dax_from_file() calling
+inode_dax()) and should be audited alongside this fix.
+
+Fixes: 9567da0b408a ("device-dax: Introduce bus + driver model")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
+---
+RFC notes (not for commit message):
+- Tested against the unbind -> bind -> unbind -> close -> open/mmap
+  sequence on standard CXL RAM dev_dax in KVM (5/5 fresh boots: 0
+  refcount warnings, 0 Oopses, open on unbound device returns -ENXIO;
+  2/2 fresh boots: post-rebind open/mmap/read/write works cleanly).
+  Minimal shell/Python reproducer is available privately on request.
+- drivers/dax/fsdev.c:380-389 (fsdev_dax_probe()) uses the same
+  embedded cdev_init() pattern (and fsdev_dax_from_file() calls
+  inode_dax()).  Before sending a non-RFC series covering both
+  device.c and fsdev.c, could you advise whether you prefer:
+    (A) cdev_alloc() per probe in both device.c and fsdev.c (note:
+        while an old device_dax fd stays open, devtmpfs_inode->i_cdev
+        remains cached on the old cdev, so open() would also need to
+        check the active driver if rebound to fsdev_dax), or
+    (B) tying cdev initialization/registration to dev_dax creation once
+        (e.g. cdev_device_add() in devm_create_dev_dax()) and gating
+        open() on the bound driver?
+- Related recent thread: Junho Cha's "dax/device: Fail open of a
+  disabled device" [1] adds the !dev_dax -> -ENXIO check in dax_open()
+  for the disabled-device second-open Oops.  This RFC addresses the
+  separate unbind -> rebind -> unbind refcount_t underflow / UAF caused
+  by re-initializing the still-live embedded cdev via cdev_init(), and
+  can be rebased onto [1] if it lands first.  Cc'ing Junho and Ben
+  given the overlapping dax_open() / unbind-while-open discussion.
+
+  [1] https://lore.kernel.org/nvdimm/20261209-junhomax-fix-dax-open-disabled-device-v1-1-e00f57ea93b7@xcena.com/
+
+Tooling note:
+Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
+assistant helped draft the initial analysis, patch, and changelog;
+I reviewed all code changes and verified the fix under KASAN+LOCKDEP
+in KVM.
+
+ drivers/dax/device.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/dax/device.c b/drivers/dax/device.c
+index e52f488..d269f3b 100644
+--- a/drivers/dax/device.c
++++ b/drivers/dax/device.c
+@@ -332,9 +332,13 @@ static const struct address_space_operations dev_dax_aops = {
+ 
+ static int dax_open(struct inode *inode, struct file *filp)
+ {
+-	struct dax_device *dax_dev = inode_dax(inode);
++	struct dev_dax *dev_dax =
++		to_dev_dax(kobj_to_dev(inode->i_cdev->kobj.parent));
++	struct dax_device *dax_dev = dev_dax->dax_dev;
+ 	struct inode *__dax_inode = dax_inode(dax_dev);
+-	struct dev_dax *dev_dax = dax_get_private(dax_dev);
++
++	if (!dax_get_private(dax_dev))
++		return -ENXIO;
+ 
+ 	dev_dbg(&dev_dax->dev, "trace\n");
+ 	inode->i_mapping = __dax_inode->i_mapping;
+@@ -382,7 +386,6 @@ static int dev_dax_probe(struct dev_dax *dev_dax)
+ 	struct dax_device *dax_dev = dev_dax->dax_dev;
+ 	struct device *dev = &dev_dax->dev;
+ 	struct dev_pagemap *pgmap;
+-	struct inode *inode;
+ 	struct cdev *cdev;
+ 	void *addr;
+ 	int rc, i;
+@@ -435,14 +438,19 @@ static int dev_dax_probe(struct dev_dax *dev_dax)
+ 	if (IS_ERR(addr))
+ 		return PTR_ERR(addr);
+ 
+-	inode = dax_inode(dax_dev);
+-	cdev = inode->i_cdev;
+-	cdev_init(cdev, &dax_fops);
++	cdev = cdev_alloc();
++	if (!cdev)
++		return -ENOMEM;
++
++	cdev->ops = &dax_fops;
+ 	cdev->owner = dev->driver->owner;
+ 	cdev_set_parent(cdev, &dev->kobj);
+ 	rc = cdev_add(cdev, dev->devt, 1);
+-	if (rc)
++	if (rc) {
++		cdev->kobj.parent = NULL;
++		kobject_put(&cdev->kobj);
+ 		return rc;
++	}
+ 
+ 	rc = devm_add_action_or_reset(dev, dev_dax_cdev_del, cdev);
+ 	if (rc)
+-- 
+2.34.1
 
