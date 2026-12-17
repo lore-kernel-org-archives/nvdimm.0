@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797488352;
-	b=GeJ55KTEDxrQX+GfAbACDdIiyNkfeIq/e/8sDLlemR+M7z4Evo8y09f3GFc58bDS/Vfx
-	 2bPF5HOp/j4sHKN2XRjXFYyMS2pzBOgNEhcQxwMAsMiNSAKERcq+F6Jf/4S8eFResMJfQ
-	 qeH1+gkl9MnG6+3NSEG/v3MAquTQ8zA/tX4FJz+6/EN9DPyBN8wLlqUGhx+9rSYGvK2Ir
-	 prGhhb1VjVBsF30OTsqB28ELVXpDOeuyJG395FwpKEeZheOtC3AluYo6NZCJ7TsdXBaoe
-	 7BHuH1/eK2WKAbOxBEhv8zcNKPqBs1SYj48VOdQKjEkBzj4JSO5MHRvnR+UgcqkOLlQ==
+	t=1797488843;
+	b=UgTCBZRKH2+oidXgI6pCYMKj+vJ1Xbrhfd7/YCH2FO1Edwy9FxJla1gAv/YjBsCs65Tx
+	 8Yaq4Lct/eLjNLfvI0iOMAdn/45OzVVvl1sJS5XC0FeRsIdO6yh1DcXdkj7g5V5d9c/ih
+	 h+ERxamWBMsrdq39Ae22C1Fvb4sV90cWoLk2jfLZGMl9SedXlPF4TjYv5+v6TSwifGco+
+	 ZLYO+ntZ6x4rcoyX3JKVO62uPGgkYgPcXAXwT9gI06qpG0dKwLa1Qjj05Sovm6xd5PUza
+	 yY8RAGosZVIsiXNxWb8boL/VUO+rYfFpk6ry+c+5HhN7Zc1y3BADIHp1orNOJOvCrQQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488843;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
-	b=aT9m2rVMx3XoE1x4rKJScxNzC3G5tBH+A6anFzkdbElcyXXES/gW43VgBLK9J0jqhFY3
-	 zpJK0TseFQ9mcPeob8vA3YML8rNOZpM28RjBCqpSMKPevZ1FmF+N1K06Rain56cOpRDcm
-	 AWf/GZChyhVTJ9d5MUIWOae7D6YsV6M7I8gIjU0cpqfvzGG6d8taApUMLJXkTODk200br
-	 qTUq/2d4qzy7L5HPZJE0gms1yYOLT/sSjzgO5gg+xBEV15PJ8H42TNZogEKPInRji8vr2
-	 o6u8r7/EJ6oalDSUzoPDpuAqfbvhsGwL0gdcB1yPdSra/vtN4QyQeEGKOXFVAm8d39Q==
+	bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
+	b=hoZiMGrWx+xkmO6tUPulVsPKkrwwD/C+XpmYlt2GpYwil84oWrQ1KHmALg2Yv0LRoqSZ
+	 lllzKRHckImrU0iwgyfxfw9Z5N6tODV+4VON2PSsNDQG2jg3Zb52uuBfZhS8Xtb7LKqDE
+	 JRiusgBkSwmS5TVosJHWp2PnBXlqi/LS7dMQ/AhzZg2uTYe4BOX0Ix63/Sc4mSyHzbkGe
+	 hun8p6kC2J28bRd1YzbzUziIF6xFkStBxuSIb2V9OhIOu6Yvu7imvv/Qgv4JsjzdKeskR
+	 ydBTYf9TXPlAlA8hFnRwTLSbHoAaK2GHz23oXHesfcS/s+caBRw+iuuRaECedxxat2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lz9hGWhi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KNgxmr2m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8897F606A326
-	for <nvdimm@lists.linux.dev>; Thu, 17 Dec 2026 06:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8897F606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9E9606A31D
+	for <nvdimm@lists.linux.dev>; Thu, 17 Dec 2026 06:27:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C9E9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lz9hGWhi
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-56020306a65so167491cf.1
-        for <nvdimm@lists.linux.dev>; Wed, 16 Dec 2026 22:19:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797488351; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KNgxmr2m
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-56020306a65so169331cf.1
+        for <nvdimm@lists.linux.dev>; Wed, 16 Dec 2026 22:27:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797488842; cv=none;
         d=google.com; s=arc-20260327;
-        b=pAXcDn4xMfT4WXUjI1uZ3Mr3LWTBQGXdMFqEzIgbgoXt8E/eLStJCJ5GdN4aIKAXDc
-         UsO4l4LogokL6NHtFXpxNwCUrqkcPIb9L0ILK6ZllPUAEWvnsgF8OinSiDdpMyEhCRNt
-         oEor28gCmdvewLqY459692r44li7aMk5alVIWF5SRzdMiY972NfaCJOp+wZ6Ryws+kvz
-         YyFOpPHwYGKd79Cj5tmFVqkTOzPwU5gQ5GcmUi3xYnS1imHErDtU4COgSVEYR1P8Sb4V
-         ksndMyhdpHlG/9mUyPFNEpczTfGZUXnUPybDPVrrsvPbtFNNqZ+dsrm6HL5s78LkoTZN
-         p5Kg==
+        b=D6c5bnacV8od0wYImMNgyQ2D/G8RbjaXhuU4rtlmFLA1a8QiBS1LI6AX9G1+iqe42Z
+         /KVKeLkOnL0zGby7lmLQ+fo+4QyqPTY/aTDbq/Q1XDnvLYe7f/kxq/6u9m4HYfUNF/l8
+         J8ObWsZk69z8TmNcxinBfCYs5hTtxhpHqVfZ72YitH6mwyRSVgjUxVWoV7LONcYhhYw5
+         wNHwVsfW4Hb96YM5Ptij1p/a2jQyzhQJTGGx2rgj5q5TIgX4vY8JWKHxwd4JS8T9RpM1
+         T1t6ZO8wDfDpS0Q26KElhE1QBbaAc9yVfueQWiUq6Rods/HhggnNdxmE9FznUKyssilr
+         24gQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
-        fh=jle7v/yM+UqJkqGVdx6Z+JMobVHHlUqCxk0DrZ2ZinY=;
-        b=oYyU8QearbHQPQF6VWVLbSk3p2F70QwSwJbwiFVhe5rwN6OyBkAS+9ltrjphBZbqvh
-         T4V82WHrQ5Fy+8pUTGYdWlTMxavkHZs6px+7LnruV9YldHocjofFVMJaz2Q7CSB/CcQU
-         Z8JP7x+JwXg69gq+r3a1jUTC8mjkGahySPUS6/Au8WuERwrwyHyFFe6c0voJUhtbcUBN
-         t9tQu6+xve2ffeyuOudl8xRnTFlihJG/FAQ+ccnhnc0L0uPLfx7KPjo5Ny9B/cIcmZgx
-         P1ZubEl/XLuuTlfPLvYmeLKreCY3X50ifAxD4oAxJx6ZnIqk8egYrtiNgMlafU+tZP/2
-         +5hw==;
+        bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
+        fh=HyzjcZ5hF+4Fjw8p+J9vJClm//kGiYkkb0pDWDW4ZKA=;
+        b=DhH2/06B1lMUxasa6F3EQiMoAYf3Fxc8HHkFRC7Kpz0gow1yJ9U/WoBKN8YL2/jszr
+         Jb7N4rABiW2hgzZS1Idiz7CIcZx71g43e9TNYEOXD5y2ENqimH3mkj2BAbRxI8qXq0Pk
+         YNhSCRpcUp7rAsSDlNJghHgYAVKtypqS7Bk6Nv5B+Q5+dwIJElaQB6ZYMrnhC3utXece
+         mgh+zR6j7IpTbgNz4cOk+YQM+IJG+rLqlagmkU+25WJmQ9FHroRtp1REmfrnW+Pg6QTx
+         O4kHsky32gmoXW9O+CroNjJPSZg4T+3wSNN/aIy5tkVVKaXzwQ7IRWso7JuT36YoISgk
+         n5QQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797488351; x=1798093151; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797488842; x=1798093642; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
-        b=Lz9hGWhibqKHjJnuxZ91hYo/nQbkNNr6lriwYYoNGFu630bEeJBYX+AVW44oZqFB9g
-         9RnzSU2hUDFK45St72f/1F5KqeBYDSBH/xivrqEEoD6xyiztiYueAZlfBSc9xy65EiQC
-         nBn78/d8a26e8HIWiV5p1afdawo2RwEkQyYbzeygCgth5H7iHgwRROu642zHYBwBmcAP
-         pa9GCdbKL4jabkZQldodup0Z424YG+cRM8leRBeJzWNdCUMH8AnfhjmZaiz1VhJCu4uc
-         msA+fZqmUyuBOy3KrEhOno4sUshc3YWxZf6/S/FvfccVTv+dPB3lK7Gsy2uL+2XPUUfr
-         nVjQ==
+        bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
+        b=KNgxmr2mQa0mlRXtOLgEbdfvYKW37Kqykctb/FIss0gWrnL2MlEGq4Zr6uVaZ8TvOy
+         v/kaxXNImuNZXmu2c3BspbBsnipS2vMaLbZxAANX8AyN4iLE9V9Q3DiZBBA077v8THuJ
+         CHsUPktmAdi6vfZtIPuaf5Xbk651lMOq6xDNiB7+D2VdvYh2Lut2s+igehCiM/3z6ILq
+         +SpLD9cdRwNzHT/p/NFZHuowIPLotOJp38Z4K0yEo+I3eZUl2Bq3/7IMLSoogYX1J3pD
+         s2Ex1NGL/vTPesM3QMi3S9sosF2jMsHpbgwy8vd7sAbGeHnUYXFmA9nVU/DmuVFoo3gZ
+         4Tyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797488351; x=1798093151;
+        d=1e100.net; s=20260707; t=1797488842; x=1798093642;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
-        b=ZbaRw23chWupZ24BjUIlZfOxcJt/EQIqXC9g+9Drmhf+57ClaR5i0CaGzxFurI5DLU
-         vZiE/LWCSElHdYHsUp7uSPUld2qI6sUUfBlv1MVW/swjqrRup7G42mmrlZ67/5SSQf8H
-         kNCUxKFDvQMblxD7ErDmn6MJNAMK0VViLvrNDzcoOaNJS7+Lb70eSkf6ARyGSx1sjNO9
-         0o5IKdo+qce01whK2cOLK3hl/se5AED/JFOMKh459BabnAeioejmuV3WV6RTdWEQB+u4
-         O/LPDqt2nuWLk1EEkWUfcwp3WIKzuF1Xmad1ZOfsanBcFWrgty/QTdk+xaOjI9ir7cSY
-         m2+w==
-X-Forwarded-Encrypted: i=1; AL+hErFDuqw92n13cCRf9DkULj6Nlj8VG8gMrPEEOl2vGgyDZ391it8Hn7Pu+mAFpqiUHOI4XrJ9WjU=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG0jhLkSrA0T1M7A8xdcnhBjBC1i6FzQPhrMTeWSbBwFfdZJjn+
-	FC4OIn3Jjklv8sh7ObBJbEwIEYr5iN1XRzmpmkk2alT0busnaAgbvgLjDLuyJqf0jRbMO71G0X7
-	WEePRrjpGgRlB+M6FuqK3nLWrh6TDdlu8j5qjDsnY
-X-Gm-Gg: AZFdTZdnTVFh9XO5xDCoyrunBlzmuwJzHfashSCZWzXO1dOOQl9E/4CYoM4MLbKsuIR
-	BXVGkTffH5WgXlGZH0cVjlLVsGCvycxRnCCKu9giyBuWQ1BrirkIbSg1auRGp8zv9ffIGfCaN/b
-	rf6BxY6JF2c20dE0qnc0RFZiB3E1gqV4QeTxZqps+YNZ+0OS7N9sawwxMciFMkE51Zlfd0Tkrda
-	Vtq/H8SImrK0aug7IE//r1lBQkEYwAc9UBMB8fTaD5PAjKqN90W/Wm/RPXb+UiFobMj3EoAflhp
-	kgFvlhsdbtYX4pF90ksDGnDSPrcGfG0cdNNSz+wUX3qv8BJFD0vszGw2Qe8XeiHv7nCKsV9I1Qa
-	Vil7hLkDEdSsrae36WVQLt67vJLhRCzrJW36XSvwdvqO/vPYQ8Sn4cP2Ko3ZDtAvlgsK2KWztn2
-	8DNsfQGbAVcr9QmiS3gxtGSTUGC0aEa0/2KKj/S8S7TJkXppE=
-X-Received: by 2002:a05:622a:408e:b0:55e:3713:54d6 with SMTP id
- d75a77b69052e-5604aef3253mr6924801cf.28.1797488350769; Wed, 16 Dec 2026
- 22:19:10 -0800 (PST)
+        bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
+        b=J1dyGwRfS59JsErqRHKNWXJptcH4O48/WwzFEeBhFhYuRBVaNjUiUKyF5Dpb94P+As
+         cRIYhsWviQvdmBCuZv+JtMf3HJ0PX8TwvnKm0ABKuLztdYs79IvOyQ2FIQv12+AGlGRJ
+         oP/Ca9P6guZNq9EHnJr2TOjOhU8VJVOiBYezNtkGXUbAjOYbU9DtSwuUlKo4Yb6XD0NL
+         wJqm7wxMqlPFbsvEulWt2WB42SqLYSfYQG10xBjoMnzK8nbRear+sVNQ/VCLiglT12ij
+         toghrma35VWM2VqDd+fnqzyuXNEqkrk5obFb855sjo7Cpt0NgHkUK0Kw0MxQYD1xezaV
+         d8EA==
+X-Forwarded-Encrypted: i=1; AL+hErFH1XlM+ZmrFT5hm++r/OzuKWA4eko7TiL8ioYPWioEQGtaND9mpNt16slAKfTt9tNIBsuOafk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFZHaqbvJiUVHCZxg6oglGTyiILirxSNZBe93SwE9yNrCgmp1aH
+	CIN2II2VahtuKAGsjCl43NUKhDww4Qbd9QEKyUCW+YLaR6dgO0wgXkOMA3vTOuyttRokVn4Qis4
+	iyYkEotmoNKc5IbkUKMeJOjAXZaEuuIbEC4DhqTo5
+X-Gm-Gg: AZFdTZeBtBVuPqHTqaE5SYbxTi+1Ed9Z6JZh9Ukk4P8zA4tuJiFS1Zqa9rXv5wXlW3m
+	4AG1QaSyntbTFOOI7Ow7ndJQk9KwglEgwrZvqiLzX8mqMCJINgzcHWy38rTtxlGNRRnWMLAwwth
+	LCd0PNfi+qzl+WrevY0OXq1bKxk8JlFbbWqlefJaz7WcNZxzCNX+WmqHMQMOoQ8pLfg0lGdQo4P
+	xgPqHpKG/c+suyH1DSFmOhoOwO6kbadKF+rYgf7qBwOnksZDm//DDjKRO+HyGV4CGFmz5unEemI
+	mkCWEVQB5MvyNPsS7Kp9CjsU0/DK1fdcQjD97R+Ft34+62LqSZoj2OliCMVvuz6OrFsZAj3tqwA
+	0DI6XRt19/3gQ7aIxbFTLfGfsiz2YwTA1OHP0ur0B8hD1Jeu7+y6pzh+lkz7fNcE22rM8gwEmH4
+	8kDpfeuQLVS2FG5ciC7dr2jPAppzbetijwj1MQ+XSSK6m3JZ1CKZoiSM4jvjs8ASGCVcbP
+X-Received: by 2002:a05:622a:5592:b0:560:2907:1a80 with SMTP id
+ d75a77b69052e-5604a1c03d2mr7489861cf.8.1797488841892; Wed, 16 Dec 2026
+ 22:27:21 -0800 (PST)
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -105,174 +105,91 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214030448.2826328-1-souravpanda@google.com> <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
-In-Reply-To: <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
+References: <20261214030448.2826328-1-souravpanda@google.com>
+ <20261214030448.2826328-6-souravpanda@google.com> <sashiko-outbox-269889@kernel.org>
+In-Reply-To: <sashiko-outbox-269889@kernel.org>
 From: Sourav Panda <souravpanda@google.com>
-Date: Wed, 16 Dec 2026 22:18:59 -0800
-X-Gm-Features: Aa3M54qFqSjVAO2twF4q2IOeoN1dC94a0cH6xdqMxgNTVCPePf8D-h4nEaaOjNU
-Message-ID: <CANruzcSRf7KGq7fJEJs70EOL3mSwztW4oj6TfDEdZE0K+wVCEw@mail.gmail.com>
-Subject: Re: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard
- via fallocate() / MADV_REMOVE
-To: Pankaj Gupta <pankaj.gupta.linux@gmail.com>
+Date: Wed, 16 Dec 2026 22:27:10 -0800
+X-Gm-Features: Aa3M54orp5QOt8cXYMSLfbyz80qV50ZkBHz-7r9iUZnkxdxb27Geko1w64Ont68
+Message-ID: <CANruzcQFt3U5emrAM5fDN840sO7Jdp6iR5A4uJrJO7TysKSnYQ@mail.gmail.com>
+Subject: Re: [PATCH 5/7] vfs: allow fallocate() on character devices
+To: sashiko-reviews@lists.linux.dev
 Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, mst@redhat.com, jasowangio@gmail.com, 
-	eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
-	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org, iweiny@kernel.org, jack@suse.cz, 
+	xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org, 
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 11:54=E2=80=AFAM Pankaj Gupta
-<pankaj.gupta.linux@gmail.com> wrote:
+On Mon, Dec 14, 2026 at 7:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> > Device-dax on top of virtio-pmem is a cheap way to give an application
-> > in a guest a large heap.  With 1G alignment the guest spends about 4K
-> > of struct page per GiB instead of 16M, the mappings are PUD entries, an=
-d
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] vfs: vfs_fallocate() enforces hosting fs s_maxbytes on
+>   character devices
+> --
 >
-> This is interesting use case.
-
-Thanks for reviewing Pankaj.
-
+> commit 6d13bf4529f92542a200a3e47ccb0d1a3df67cb7
+> Author: Sourav Panda <souravpanda@google.com>
 >
-> Is there host side code (QEMU or another VMM) to try this with?
+> vfs: allow fallocate() on character devices
 >
-
-Yep I had it locally, now posted it as a QEMU RFC:
-
-https://lore.kernel.org/qemu-devel/20261217042552.1929711-1-souravpanda@goo=
-gle.com/
-
-Other than that, I have been testing with CHV.
-
-> The RFC said the virtio side needs a spec change that would be sent
-> separately. Has that been posted somewhere?
->
-> Thanks,
-> Pankaj
->
-
-Here you go:
-https://lore.kernel.org/all/20261215034222.3075178-1-souravpanda@google.com=
-/
-
-Thanks a lot for your review.
-
-> > the guest physical layout never changes.  What it cannot do is give
-> > memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
-> > application has touched a page the host backs it until the device goes
-> > away.
-> >
-> > This series lets userspace punch holes in a device-dax instance, with
-> > fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
-> > madvise(MADV_REMOVE), and passes them to the host through a new
-> > virtio-pmem discard request.  The host frees the backing, for example b=
-y
-> > punching a hole in the backing file, and the range reads back as zeroes=
+> This commit allows character devices to pass the file type check in
+> vfs_fallocate() so drivers such as device-dax can implement ->fallocate()=
 .
+>
+> > diff --git a/fs/open.c b/fs/open.c
+> > index bb484b07390ac..95ae2d2c1f075 100644
+> > --- a/fs/open.c
+> > +++ b/fs/open.c
+> > @@ -321,7 +321,8 @@ int vfs_fallocate(struct file *file, int mode, loff=
+_t offset, loff_t len)
+> >       if (S_ISDIR(inode->i_mode))
+> >               return -EISDIR;
 > >
-> >   Guest
-> >   userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
-> >        |
-> >        v
-> >   vfs           vfs_fallocate()                              [patch 5]
-> >        |
-> >        v
-> >   device-dax    dax_fallocate()                              [patch 6]
-> >        |          1. block page faults on the device
-> >        |          2. zap the align-sized mappings covering the range
-> >        |          3. -EBUSY if any page is still referenced
-> >        v
-> >   libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
-> >        |
-> >        v
-> >   virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
-> >   =3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >        v
-> >   Host VMM      punch a hole in the backing file
+> > -     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
+> > +     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
+> > +         !S_ISCHR(inode->i_mode))
+> >               return -ENODEV;
 > >
-> > The granularity of a discard is whatever the host can free, 2M for a
-> > hugetlbfs-backed region say, and has nothing to do with the size of the
-> > guest mappings.  Device-dax only has mappings of dev_dax->align, so a
-> > discard zaps the entries that cover it and lets them fault back in at
-> > full size.  Guest mappings are never split:
-> >
-> >   guest mapping   |<------------------ 1 GiB ----------------->|
-> >   host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
-> >                                         ^^
-> >                     released to the host; zero-filled on next touch
-> >
-> > Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
-> > to 4 add a ->discard() hook to the nd_region and the virtio-pmem reques=
-t
-> > behind it, patch 5 lets a character device implement ->fallocate(),
-> > patch 6 is the device-dax side and patch 7 a selftest.
-> >
-> > Changes since the RFC:
-> >
-> >  - Patch 5: let every character device through instead of only those
-> >    that implement ->fallocate().  One without it now gets -EOPNOTSUPP
-> >    instead of -ENODEV.  (Jan Kara)
-> >
-> >  - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
-> >    overwrites device data, so it now skips unless DAXDEV names the
-> >    device.  (Sashiko)
-> >
-> >  - Patches 2 to 4 were one patch.  It is now split into the nd_region
-> >    hook, a refactor of the request path and the new feature.  The
-> >    ranges are checked in one place, nvdimm_discard(), which also
-> >    refuses a read-only region.
-> >
-> >  - Patch 6: reject misaligned requests before taking the per-device
-> >    lock for write, clear the device_dax binding flag before waiting
-> >    for readers on unbind, and fail a request that the ranges of the
-> >    device do not cover contiguously.
-> >
-> >  - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
-> >    device that is too small.
-> >
-> >  - Rebased on current mainline.
-> >
-> > RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpa=
-nda@google.com/
-> >
-> > Sourav Panda (7):
-> >   dax/device: validate mmap offset alignment against dev_dax->align
-> >   libnvdimm: add a discard operation to nd_region
-> >   virtio_pmem: factor request submission out of virtio_pmem_flush()
-> >   virtio_pmem: add VIRTIO_PMEM_F_DISCARD
-> >   vfs: allow fallocate() on character devices
-> >   dax/device: add fallocate() discard support
-> >   selftests/dax: add devdax_discard tests
-> >
-> >  Documentation/ABI/testing/sysfs-bus-dax      |  10 +
-> >  drivers/dax/bus.c                            |  42 +++
-> >  drivers/dax/bus.h                            |   5 +
-> >  drivers/dax/dax-private.h                    |  17 ++
-> >  drivers/dax/device.c                         | 195 +++++++++++++-
-> >  drivers/dax/pmem.c                           |  15 ++
-> >  drivers/nvdimm/nd.h                          |   3 +
-> >  drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
-> >  drivers/nvdimm/region_devs.c                 |  45 ++++
-> >  drivers/nvdimm/virtio_pmem.c                 |  31 +++
-> >  drivers/nvdimm/virtio_pmem.h                 |   7 +-
-> >  fs/open.c                                    |   3 +-
-> >  include/linux/libnvdimm.h                    |  19 ++
-> >  include/uapi/linux/virtio_pmem.h             |  49 +++-
-> >  tools/testing/selftests/dax/.gitignore       |   2 +
-> >  tools/testing/selftests/dax/Makefile         |   3 +-
-> >  tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
-> >  17 files changed, 818 insertions(+), 40 deletions(-)
-> >  create mode 100644 tools/testing/selftests/dax/.gitignore
-> >  create mode 100644 tools/testing/selftests/dax/devdax_discard.c
-> >
-> >
-> > base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
-> > --
-> > 2.98.0.rc1.278.g4ba0cf19fe-goog
-> >
+> >       /* Check for wraparound */
+>
+> [Severity: Medium]
+> Should vfs_fallocate() enforce inode->i_sb->s_maxbytes on character
+> devices?
+>
+> Right after this check, vfs_fallocate() rejects requests where offset + l=
+en
+> exceeds inode->i_sb->s_maxbytes with -EFBIG.  For a character device node=
+,
+> file_inode(file)->i_sb is the hosting filesystem's superblock rather than
+> the device itself, even in drivers like dax_open() that redirect f_mappin=
+g.
+>
+> If a device-dax node lives on a filesystem with a smaller s_maxbytes (suc=
+h
+> as 1 KiB-block ext2), mmap() still allows mapping above that limit via
+> file_mmap_size_max(), but madvise(MADV_REMOVE) or fallocate() on those
+> ranges will fail with -EFBIG before reaching the driver.
+>
+> Character devices without ->fallocate() will also return -EFBIG instead o=
+f
+> -EOPNOTSUPP for offsets past the hosting filesystem's s_maxbytes.
+>
+> Restricting the s_maxbytes check to regular files would leave device
+> capacity checks to the driver.
+
+That no longer applies in upcoming v2.  Following Christian's review
+it goes back to letting through only character devices that implement
+fallocate(), so the others get -ENODEV before this check. See:
+
+https://lore.kernel.org/linux-mm/20261214-punkrock-befruchten-wahlgang-bd0d=
+71b822a2@brauner/
+
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214030448.28=
+26328-1-souravpanda@google.com?part=3D5
