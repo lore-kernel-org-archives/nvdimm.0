@@ -1,54 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.105
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489316;
-	b=238uP5DSpwn4XOVsOIyo4O5IO47HpeVeTuk7WW9E4eEiXM/Yo4f0jVHSFR438rRkRvDD
-	 pUeZH7CZk+72NWOd0j3iJtwa7a5lo1IlBolJlW/YXMy17MyHz5lOql7yLBG+NOaZu4OJu
-	 1xGom6gzwXtcLTUb/gyBFmoDkbMjduz/PMzVRuj4mDForzicM1vKY7YpurdlGmmvr2TVP
-	 wYyNhwUuFmCjJE5evUwyEye8Ig+noAsUzpw4zjhAGi+DG/v9twd6CRc2DFtxe/JWxnBtc
-	 GqqpYKvuCUgbmlRtYblBUVY7hLGtePM2ywdB99whXFnPU7d80K0NlJXM7rW40OBK5JA==
+	t=1797498798;
+	b=XSXhURyhLzKe/us18K+gsIufw/z76ObfHl4cJhFQZP0+PMxD9VkMDa/+k72XrC0Za+1S
+	 XS2Qqpm0BZPL6qSCT1HyNq38FbDS6jtMSqdJ7Yibtr1CWm/KVw+I0MGK+j3+EpJkyjcQi
+	 oEUsjvOlAj8uAT9++6kqAV5owslYbmGScJxAxCjJU/6axPL++Fm/ZWVjjgRIcCM6DjQLz
+	 Ltx8+d/pbjJNjEAjGLWyM3Wy72xAoyMCA0/5nCen0Olhv+iczKoQmUfhyYzAxC4M5B4W5
+	 a58j4gsart+9tesMzBdSeMrXYIHsTlZ7SbevsE1MstGuACI4Y0HSJZvTF/O5aUFMgdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489316;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=u9nwdL4HxTo2QquakblGDJvqUCv5WPgnogdr6p9LAsM=;
-	b=m9FpRE7HhlO8RJHHAP8uC+TGWlT7qchAddEV4s0SLHKp2Lu6dajfIAoIbZ0zM0WA4v1d
-	 Od6BJfET5zyZVT/KLM9iYLABgwHocUT0xVX4/rI0kw207KuOkpCJqEudI9TAoZ9QRMEYf
-	 153j/zMoURjt56mkaBdS2ZpGrMgFWDy5IlLkbTMslkTXrOaY9tPvI868rBhQX3nFPtdUv
-	 aP/s2dO17GsOyG5DpTgRqjIMZAIDSZiadWsX75UKfBij+OTVKK3tp7O+ONrfnaX06vOFN
-	 X/y0/00/mxFDQbTS58xEn/xiPSobJBkutOiFQyErSj53AIhugqrAnnM65kCjYHiH/lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498798;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=npDgGfoCRD7v1jThRA30oAr9yoMae2uSmiJsJiMgfhw=;
+	b=wCv4nSPBTiDBSQiXoI5u3MES6S6N7rx7FqYN7B68S+Xq/vyzNE/gSSx4LpjKjS8yT7p/
+	 4DNHj9rDMSJAEYah/JqughGi/N4uz6cIbjhu6h+AKv55vaCkxBDw2w7r4Tx2NvMvLYcpJ
+	 aVgq18WDisoFNic3fpqSyds0GxJW21dBwoiponznj0fp5zQ0WDXC/FsOm1FyjKvE4Omyi
+	 pP291JGE23nXUnBmBIyUjoYjJZ3rjVZgRlcUVjGIZ3UT26IRdVpw8hiU7b3rrApEe/i8s
+	 KQlon+eLaf34VbZf+BkQaQRyqspyx12Fqsnts/j9kIjNWeBpRkk5yz0WtLCnUXTzurw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ddXKRF18;
-	arc=none smtp.remote-ip=95.215.58.105
-Received: from mta1.migadu.com (out-105.mta1.migadu.com [95.215.58.105])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eplC3C2s;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EAD606A320
-	for <nvdimm@lists.linux.dev>; Thu, 17 Dec 2026 06:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8EAD606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE78A606A31D
+	for <nvdimm@lists.linux.dev>; Thu, 17 Dec 2026 09:13:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE78A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ddXKRF18
-X-Envelope-To: nvdimm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=u9nwdL4HxTo2QquakblGDJvqUCv5WPgnogdr6p9LAsM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797489313; v=1; x=1798094113;
- b=ddXKRF18o/6arP0PyW7xWqRVpOObJP0nySc98LQrl3+q4bc/EJJ3OPM08UM6gwYPyUdjMjJ+
- vlP2JwJ1yEbaEh4wsWGFilK2vA4OxDQyB1/5xtZp+BbIg2rOP5rn3TrJk3a6qK68LiNuz45/kYX
- Yx1Er5qv/g6OUlvM9TAr33Co=
-X-Envelope-To: nvdimm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id e951989d497cf85f;
-	Thu, 17 Dec 2026 06:35:12 +0000
-X-Mizu-Trace-ID: e951989d497cf85f
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eplC3C2s
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797498795; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=npDgGfoCRD7v1jThRA30oAr9yoMae2uSmiJsJiMgfhw=;
+	b=eplC3C2sZjE1A0epRDsAJ1nbBSHvVNb01AXbb8Gtsx76DI1yWQINoCRMl6hwunwkV8dUR3K2Ff/u8vEGpyO9x1jCW/aFzMdShnOEIdVsh3LQQsVC7ZuorObcYOHwNfPMxHbiRWe1F+HE23e4a2DHiXS3M0iF8+lWUgznSftad3o=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R691e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=87;SR=0;TI=SMTPD_---0XHbE8LX_1797498788;
+Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XHbE8LX_1797498788 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 17:13:11 +0800
+Date: Thu, 17 Dec 2026 17:13:07 +0800
+From: YinFengwei <fengwei_yin@linux.alibaba.com>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Hugh Dickins <hughd@google.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Alistair Popple <apopple@nvidia.com>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Barry Song <baohua@kernel.org>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+	Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+	Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Nico Pache <nico.pache@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+	Rakie Kim <rakie.kim@sk.com>, Rik van Riel <riel@surriel.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+	linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+	linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
+	Phillip Lougher <phillip@squashfs.org.uk>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Felix Kuehling <Felix.Kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Dan Williams <djbw@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Yoshinori Sato <ysato@users.sourceforge.jp>,
+	Rich Felker <dalias@libc.org>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Lyude Paul <lyude.paul@maintainer.cc>
+Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
+ and their pages
+Message-ID: <ayOno1uFQGmStsxV@U-V2QX163P-2032.local>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -57,52 +125,23 @@ List-Subscribe: <mailto:nvdimm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 2/3] dax/bus: fix device name leak in
- __devm_create_dev_dax() error paths
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <e1980fb12d61ed42c35d427384240da068e20f7c.1797170921.git.ritesh.list@gmail.com>
-Date: Thu, 17 Dec 2026 14:34:58 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- nvdimm@lists.linux.dev,
- linux-cxl@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pavithra Prakash <pavrampu@linux.ibm.com>,
- linuxppc-dev@lists.ozlabs.org,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <D3CEC3AF-C5D9-422A-9952-768D03817352@linux.dev>
-References: <cover.1797170921.git.ritesh.list@gmail.com>
- <e1980fb12d61ed42c35d427384240da068e20f7c.1797170921.git.ritesh.list@gmail.com>
-To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
 
+Hi,
 
+On Wed, Dec 16, 2026 at 03:02:51PM -0500, Zi Yan wrote:
+> This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
+> "mm/page-flags: remove PG_private") to identify pages belonging to
+> non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
+> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
+> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
 
-> On Dec 13, 2026, at 23:07, Ritesh Harjani (IBM) =
-<ritesh.list@gmail.com> wrote:
->=20
-> __devm_create_dev_dax() calls device_initialize() and dev_set_name()
-> before it allocates the initial range, the pgmap copy and the =
-dax_device.
-> When one of those three steps fails, the err_range, err_pgmap and
-> err_alloc_dax exits free the dev_dax with kfree(). The name that
-> dev_set_name() allocated belongs to the embedded kobject and is only
-> freed when the last reference is dropped with put_device(), so it is
-> leaked.
->=20
-> While at it, let's improve the error handling and route every failure =
-to
-> err_put, after the device_initialize() is called.
->=20
-> Fixes: c2f3011ee697 ("device-dax: add an allocation interface for =
-device-dax instances")
-> Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+For pages inserted via vm_insert_page(), memory_failure() can locate the mapping
+task through rmap. Why are these pages being filtered out here? Thanks.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
-Thanks.
+Regards
+Yin, Fengwei
 
