@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480807;
-	b=tBMQc9VsV7hva01rYg+8tMF2PGDQ9ywCankk6zCQKAJqpjNcRUwFOQmWtWw8QAAARwOU
-	 n7V/am368TFTNpuvo/vbToJ8wG6r+5VqqeTs7NkdH/CAQikVMmO3PRAWbdAcVBae2btOr
-	 ZEVjKAUnK0hGYyXZJpRTpfcxOhF+d/nA9j006meCJ+IBA9LZOpbEifJ+sjr9Gv7fKWAyb
-	 1G1vz65awbC3Vlmyt1ZPOUCIvT5GetrAr6p+qTOrakUv8pjNg0v9gkldC8NoXUVCw9Zm0
-	 eY8ttbwzwVplCfxHohjluDyjSl7f8ZxbZawGuYvuMsLFyFhzFu7FaL5D5/cQrehoCcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480807;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
-	b=hY6o7jWEN7dgwEzTGn83lLG2DrwQW4cs6tSy0K+whLkvTGawcpRx6VNZxJWiKW1tW+cI
-	 0xPs5NYEabiHgYrL98DcDvsYIbYAxLhfx38pq4g0okIOAeKZFcwuOD5XqxXosIJPqV5cq
-	 bNBY4qDEHhxwjJoP+66RMVbTf7xl8u668eqHz+cOT77e0h1CTMmDbsivYNj9aBnRSNfRa
-	 LP77yjGeIxcq8DIlv4pBTK+2+MDmHFwGC0iEfbfhPlnDv+in9zc9wP61rrqpQybaUsiDz
-	 9MkJ68E519MpxoYi2SM06WFDPaAYwqfz9QArWzpBmbX6IANPliw1vbQrWqnDYRy/6Bw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VNEht9RJ;
-	arc=none smtp.remote-ip=91.218.175.197
-Received: from mta0.migadu.com (out-197.mta0.migadu.com [91.218.175.197])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797488352;
+	b=GeJ55KTEDxrQX+GfAbACDdIiyNkfeIq/e/8sDLlemR+M7z4Evo8y09f3GFc58bDS/Vfx
+	 2bPF5HOp/j4sHKN2XRjXFYyMS2pzBOgNEhcQxwMAsMiNSAKERcq+F6Jf/4S8eFResMJfQ
+	 qeH1+gkl9MnG6+3NSEG/v3MAquTQ8zA/tX4FJz+6/EN9DPyBN8wLlqUGhx+9rSYGvK2Ir
+	 prGhhb1VjVBsF30OTsqB28ELVXpDOeuyJG395FwpKEeZheOtC3AluYo6NZCJ7TsdXBaoe
+	 7BHuH1/eK2WKAbOxBEhv8zcNKPqBs1SYj48VOdQKjEkBzj4JSO5MHRvnR+UgcqkOLlQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488352;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
+	b=aT9m2rVMx3XoE1x4rKJScxNzC3G5tBH+A6anFzkdbElcyXXES/gW43VgBLK9J0jqhFY3
+	 zpJK0TseFQ9mcPeob8vA3YML8rNOZpM28RjBCqpSMKPevZ1FmF+N1K06Rain56cOpRDcm
+	 AWf/GZChyhVTJ9d5MUIWOae7D6YsV6M7I8gIjU0cpqfvzGG6d8taApUMLJXkTODk200br
+	 qTUq/2d4qzy7L5HPZJE0gms1yYOLT/sSjzgO5gg+xBEV15PJ8H42TNZogEKPInRji8vr2
+	 o6u8r7/EJ6oalDSUzoPDpuAqfbvhsGwL0gdcB1yPdSra/vtN4QyQeEGKOXFVAm8d39Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lz9hGWhi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C99606A326
-	for <nvdimm@lists.linux.dev>; Thu, 17 Dec 2026 04:13:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C99606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8897F606A326
+	for <nvdimm@lists.linux.dev>; Thu, 17 Dec 2026 06:19:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8897F606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VNEht9RJ
-X-Envelope-To: nvdimm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797480804; v=1; x=1798085604;
- b=VNEht9RJVvSDxZpXJ9nTCORkwPighlRSqoYf1oEW7hsZQmm/yF7O45DMML+0z1qOu6/GUo3o
- 4AEbYucT2/ksL2jXeHRFjb7lIL0KaiC3OA8RbVKLSpOX+bnWb7AtcU+az8YKcwpjf2N/+4M5Zvh
- u9ScctVvsW2D0EuXuF2GBvqk=
-X-Envelope-To: nvdimm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 931437447141a998;
-	Thu, 17 Dec 2026 04:13:23 +0000
-X-Mizu-Trace-ID: 931437447141a998
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lz9hGWhi
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-56020306a65so167491cf.1
+        for <nvdimm@lists.linux.dev>; Wed, 16 Dec 2026 22:19:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797488351; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pAXcDn4xMfT4WXUjI1uZ3Mr3LWTBQGXdMFqEzIgbgoXt8E/eLStJCJ5GdN4aIKAXDc
+         UsO4l4LogokL6NHtFXpxNwCUrqkcPIb9L0ILK6ZllPUAEWvnsgF8OinSiDdpMyEhCRNt
+         oEor28gCmdvewLqY459692r44li7aMk5alVIWF5SRzdMiY972NfaCJOp+wZ6Ryws+kvz
+         YyFOpPHwYGKd79Cj5tmFVqkTOzPwU5gQ5GcmUi3xYnS1imHErDtU4COgSVEYR1P8Sb4V
+         ksndMyhdpHlG/9mUyPFNEpczTfGZUXnUPybDPVrrsvPbtFNNqZ+dsrm6HL5s78LkoTZN
+         p5Kg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
+        fh=jle7v/yM+UqJkqGVdx6Z+JMobVHHlUqCxk0DrZ2ZinY=;
+        b=oYyU8QearbHQPQF6VWVLbSk3p2F70QwSwJbwiFVhe5rwN6OyBkAS+9ltrjphBZbqvh
+         T4V82WHrQ5Fy+8pUTGYdWlTMxavkHZs6px+7LnruV9YldHocjofFVMJaz2Q7CSB/CcQU
+         Z8JP7x+JwXg69gq+r3a1jUTC8mjkGahySPUS6/Au8WuERwrwyHyFFe6c0voJUhtbcUBN
+         t9tQu6+xve2ffeyuOudl8xRnTFlihJG/FAQ+ccnhnc0L0uPLfx7KPjo5Ny9B/cIcmZgx
+         P1ZubEl/XLuuTlfPLvYmeLKreCY3X50ifAxD4oAxJx6ZnIqk8egYrtiNgMlafU+tZP/2
+         +5hw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797488351; x=1798093151; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
+        b=Lz9hGWhibqKHjJnuxZ91hYo/nQbkNNr6lriwYYoNGFu630bEeJBYX+AVW44oZqFB9g
+         9RnzSU2hUDFK45St72f/1F5KqeBYDSBH/xivrqEEoD6xyiztiYueAZlfBSc9xy65EiQC
+         nBn78/d8a26e8HIWiV5p1afdawo2RwEkQyYbzeygCgth5H7iHgwRROu642zHYBwBmcAP
+         pa9GCdbKL4jabkZQldodup0Z424YG+cRM8leRBeJzWNdCUMH8AnfhjmZaiz1VhJCu4uc
+         msA+fZqmUyuBOy3KrEhOno4sUshc3YWxZf6/S/FvfccVTv+dPB3lK7Gsy2uL+2XPUUfr
+         nVjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797488351; x=1798093151;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
+        b=ZbaRw23chWupZ24BjUIlZfOxcJt/EQIqXC9g+9Drmhf+57ClaR5i0CaGzxFurI5DLU
+         vZiE/LWCSElHdYHsUp7uSPUld2qI6sUUfBlv1MVW/swjqrRup7G42mmrlZ67/5SSQf8H
+         kNCUxKFDvQMblxD7ErDmn6MJNAMK0VViLvrNDzcoOaNJS7+Lb70eSkf6ARyGSx1sjNO9
+         0o5IKdo+qce01whK2cOLK3hl/se5AED/JFOMKh459BabnAeioejmuV3WV6RTdWEQB+u4
+         O/LPDqt2nuWLk1EEkWUfcwp3WIKzuF1Xmad1ZOfsanBcFWrgty/QTdk+xaOjI9ir7cSY
+         m2+w==
+X-Forwarded-Encrypted: i=1; AL+hErFDuqw92n13cCRf9DkULj6Nlj8VG8gMrPEEOl2vGgyDZ391it8Hn7Pu+mAFpqiUHOI4XrJ9WjU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uG0jhLkSrA0T1M7A8xdcnhBjBC1i6FzQPhrMTeWSbBwFfdZJjn+
+	FC4OIn3Jjklv8sh7ObBJbEwIEYr5iN1XRzmpmkk2alT0busnaAgbvgLjDLuyJqf0jRbMO71G0X7
+	WEePRrjpGgRlB+M6FuqK3nLWrh6TDdlu8j5qjDsnY
+X-Gm-Gg: AZFdTZdnTVFh9XO5xDCoyrunBlzmuwJzHfashSCZWzXO1dOOQl9E/4CYoM4MLbKsuIR
+	BXVGkTffH5WgXlGZH0cVjlLVsGCvycxRnCCKu9giyBuWQ1BrirkIbSg1auRGp8zv9ffIGfCaN/b
+	rf6BxY6JF2c20dE0qnc0RFZiB3E1gqV4QeTxZqps+YNZ+0OS7N9sawwxMciFMkE51Zlfd0Tkrda
+	Vtq/H8SImrK0aug7IE//r1lBQkEYwAc9UBMB8fTaD5PAjKqN90W/Wm/RPXb+UiFobMj3EoAflhp
+	kgFvlhsdbtYX4pF90ksDGnDSPrcGfG0cdNNSz+wUX3qv8BJFD0vszGw2Qe8XeiHv7nCKsV9I1Qa
+	Vil7hLkDEdSsrae36WVQLt67vJLhRCzrJW36XSvwdvqO/vPYQ8Sn4cP2Ko3ZDtAvlgsK2KWztn2
+	8DNsfQGbAVcr9QmiS3gxtGSTUGC0aEa0/2KKj/S8S7TJkXppE=
+X-Received: by 2002:a05:622a:408e:b0:55e:3713:54d6 with SMTP id
+ d75a77b69052e-5604aef3253mr6924801cf.28.1797488350769; Wed, 16 Dec 2026
+ 22:19:10 -0800 (PST)
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -57,218 +104,175 @@ List-Subscribe: <mailto:nvdimm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
-Date: Thu, 17 Dec 2026 12:12:45 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>,
- Oscar Salvador <osalvador@suse.de>,
- Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>,
- Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>,
- Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>,
- Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>,
- Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org,
- amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev,
- linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org,
- linux-doc@vger.kernel.org,
- Phillip Lougher <phillip@squashfs.org.uk>,
- Pratyush Yadav <pratyush@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>,
- David Sterba <dsterba@suse.com>,
- Chris Mason <mason@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Dan Williams <djbw@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>,
- Jan Kara <jack@suse.cz>,
- Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>,
- Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Pasha Tatashin <tatashin@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>
+MIME-Version: 1.0
+References: <20261214030448.2826328-1-souravpanda@google.com> <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
+In-Reply-To: <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
+From: Sourav Panda <souravpanda@google.com>
+Date: Wed, 16 Dec 2026 22:18:59 -0800
+X-Gm-Features: Aa3M54qFqSjVAO2twF4q2IOeoN1dC94a0cH6xdqMxgNTVCPePf8D-h4nEaaOjNU
+Message-ID: <CANruzcSRf7KGq7fJEJs70EOL3mSwztW4oj6TfDEdZE0K+wVCEw@mail.gmail.com>
+Subject: Re: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard
+ via fallocate() / MADV_REMOVE
+To: Pankaj Gupta <pankaj.gupta.linux@gmail.com>
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, mst@redhat.com, jasowangio@gmail.com, 
+	eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
+	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
+	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
- <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
-To: Zi Yan <ziy@nvidia.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
+On Mon, Dec 14, 2026 at 11:54=E2=80=AFAM Pankaj Gupta
+<pankaj.gupta.linux@gmail.com> wrote:
+>
+> > Device-dax on top of virtio-pmem is a cheap way to give an application
+> > in a guest a large heap.  With 1G alignment the guest spends about 4K
+> > of struct page per GiB instead of 16M, the mappings are PUD entries, an=
+d
+>
+> This is interesting use case.
 
+Thanks for reviewing Pankaj.
 
-> On Dec 17, 2026, at 12:03, Zi Yan <ziy@nvidia.com> wrote:
->=20
-> On 16 Dec 2026, at 22:20, Muchun Song wrote:
->=20
->>> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
->>>=20
->>> This series uses the PG_folio page flag (reserved by commit =
-b26c65bedbff4
->>=20
->> Hi Zi Yan,
->>=20
->> I'd like to understand the semantics of the PG_folio page flag, both
->> currently and in the future.
->>=20
->> Judging by its name, my impression is that it marks whether a page =
-(or
->> a contiguous memory block) is part of a folio. I understand that's =
-not
->> what it does today =E2=80=94 it seems more narrowly scoped. Is the =
-intent that
->> it will become a general "this page belongs to a folio" marker in the
->> future, or will it remain a specialized flag for a specific subset of
->> folios?
->=20
-> I want to clarify the definition of =E2=80=9Cfolio=E2=80=9D first. =
-folio was added by
-> willy to represent a chunk of memory managed as a whole (order-0 or
-> compound pages), but as willy converted more and more struct page,
-> we discovered that the initial definition of folio is too broad and
-> wanted to limit it to only rmappable memory, i.e., anonymous memory
-> and pagecache memory and give other kinds of folio different names.
-> More details can be found at: =
-https://kernelnewbies.org/MatthewWilcox/Memdescs.
->=20
-> To answer your question, PG_folio is going to identify rmappable =
-memory
-> only. For other types of pages, we are planning to have different
-> structs for them. For example, we already have struct slab and
-> struct ptdesc, where the former can be a compound page. There will be
-> more struct page types coming.
+>
+> Is there host side code (QEMU or another VMM) to try this with?
+>
 
-Thank you very much for sharing.
+Yep I had it locally, now posted it as a QEMU RFC:
 
->=20
->>=20
->>> "mm/page-flags: remove PG_private") to identify pages belonging to
->>> non-hugetlb rmappable folios, and stops calling into rmap for =
-user-mapped
->>> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
->>> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
->>>=20
->>> It is on top of mm-next-2026-12-16.
->>>=20
->>> It is almost the end of the year, but I would like to push this out, =
-so
->>> that people are aware of the fundamental changes in MM.
->>>=20
->>> Happy New Year! :)
->>>=20
->>> Background and design
->>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->>>=20
->>> User-mapped driver/kernel pages have no anon_vma or page-cache =
-mapping for
->>> reverse-mapping walks; calling into rmap only maintains mapcount,
->>> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
->>> rmappable-folio invariants in rmap (see the TODO in
->>> __folio_rmap_sanity_checks() in the base tree).
->>>=20
->>> For ordinary buddy-allocated folios, PG_folio is set at allocation =
-time in
->>> page_rmappable_folio() on every page of a non-hugetlb rmappable =
-folio
->>=20
->> This is really frustrating. HugeTLB is getting singled out for =
-special
->> treatment again. I haven't looked deeply into the code =
-implementation, so
->> I just wanted to ask: can't we really unify this?
->=20
-> It is the other way around. HugeTLB has its own code path in rmap =
-code,
-> that is why it does not get PG_folio. HugeTLB even does not have
-> PG_large_rmappable set in current code base, so a lot more effort will
-> be required to bring PG_folio, which can be seen as PG_rmappable for
-> any order, to hugetlb.
->=20
-> There were discussions on removing hugetlb special code and merging =
-hugetlb
-> into core-mm, but none got into real code changes. Adding PG_folio
+https://lore.kernel.org/qemu-devel/20261217042552.1929711-1-souravpanda@goo=
+gle.com/
 
-This is a wonderful vision.
+Other than that, I have been testing with CHV.
 
-> to hugetlb in current code base would add more !folio_test_hugetlb()
-> checks in core-mm.
+> The RFC said the virtio side needs a spec change that would be sent
+> separately. Has that been posted somewhere?
+>
+> Thanks,
+> Pankaj
+>
 
-Again, this is really frustrating.
+Here you go:
+https://lore.kernel.org/all/20261215034222.3075178-1-souravpanda@google.com=
+/
 
->=20
-> Why do you want hugetlb to get PG_folio?
+Thanks a lot for your review.
 
-Just curious. Because as you said PG_folio is meant to rmappable memory, =
-but
-hugetlb is also rmappable.
-
-Thanks.
-
->=20
->=20
-> Best Regards,
-> Yan, Zi
-
-
+> > the guest physical layout never changes.  What it cannot do is give
+> > memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
+> > application has touched a page the host backs it until the device goes
+> > away.
+> >
+> > This series lets userspace punch holes in a device-dax instance, with
+> > fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
+> > madvise(MADV_REMOVE), and passes them to the host through a new
+> > virtio-pmem discard request.  The host frees the backing, for example b=
+y
+> > punching a hole in the backing file, and the range reads back as zeroes=
+.
+> >
+> >   Guest
+> >   userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
+> >        |
+> >        v
+> >   vfs           vfs_fallocate()                              [patch 5]
+> >        |
+> >        v
+> >   device-dax    dax_fallocate()                              [patch 6]
+> >        |          1. block page faults on the device
+> >        |          2. zap the align-sized mappings covering the range
+> >        |          3. -EBUSY if any page is still referenced
+> >        v
+> >   libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
+> >        |
+> >        v
+> >   virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
+> >   =3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >        v
+> >   Host VMM      punch a hole in the backing file
+> >
+> > The granularity of a discard is whatever the host can free, 2M for a
+> > hugetlbfs-backed region say, and has nothing to do with the size of the
+> > guest mappings.  Device-dax only has mappings of dev_dax->align, so a
+> > discard zaps the entries that cover it and lets them fault back in at
+> > full size.  Guest mappings are never split:
+> >
+> >   guest mapping   |<------------------ 1 GiB ----------------->|
+> >   host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
+> >                                         ^^
+> >                     released to the host; zero-filled on next touch
+> >
+> > Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
+> > to 4 add a ->discard() hook to the nd_region and the virtio-pmem reques=
+t
+> > behind it, patch 5 lets a character device implement ->fallocate(),
+> > patch 6 is the device-dax side and patch 7 a selftest.
+> >
+> > Changes since the RFC:
+> >
+> >  - Patch 5: let every character device through instead of only those
+> >    that implement ->fallocate().  One without it now gets -EOPNOTSUPP
+> >    instead of -ENODEV.  (Jan Kara)
+> >
+> >  - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
+> >    overwrites device data, so it now skips unless DAXDEV names the
+> >    device.  (Sashiko)
+> >
+> >  - Patches 2 to 4 were one patch.  It is now split into the nd_region
+> >    hook, a refactor of the request path and the new feature.  The
+> >    ranges are checked in one place, nvdimm_discard(), which also
+> >    refuses a read-only region.
+> >
+> >  - Patch 6: reject misaligned requests before taking the per-device
+> >    lock for write, clear the device_dax binding flag before waiting
+> >    for readers on unbind, and fail a request that the ranges of the
+> >    device do not cover contiguously.
+> >
+> >  - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
+> >    device that is too small.
+> >
+> >  - Rebased on current mainline.
+> >
+> > RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpa=
+nda@google.com/
+> >
+> > Sourav Panda (7):
+> >   dax/device: validate mmap offset alignment against dev_dax->align
+> >   libnvdimm: add a discard operation to nd_region
+> >   virtio_pmem: factor request submission out of virtio_pmem_flush()
+> >   virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+> >   vfs: allow fallocate() on character devices
+> >   dax/device: add fallocate() discard support
+> >   selftests/dax: add devdax_discard tests
+> >
+> >  Documentation/ABI/testing/sysfs-bus-dax      |  10 +
+> >  drivers/dax/bus.c                            |  42 +++
+> >  drivers/dax/bus.h                            |   5 +
+> >  drivers/dax/dax-private.h                    |  17 ++
+> >  drivers/dax/device.c                         | 195 +++++++++++++-
+> >  drivers/dax/pmem.c                           |  15 ++
+> >  drivers/nvdimm/nd.h                          |   3 +
+> >  drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
+> >  drivers/nvdimm/region_devs.c                 |  45 ++++
+> >  drivers/nvdimm/virtio_pmem.c                 |  31 +++
+> >  drivers/nvdimm/virtio_pmem.h                 |   7 +-
+> >  fs/open.c                                    |   3 +-
+> >  include/linux/libnvdimm.h                    |  19 ++
+> >  include/uapi/linux/virtio_pmem.h             |  49 +++-
+> >  tools/testing/selftests/dax/.gitignore       |   2 +
+> >  tools/testing/selftests/dax/Makefile         |   3 +-
+> >  tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
+> >  17 files changed, 818 insertions(+), 40 deletions(-)
+> >  create mode 100644 tools/testing/selftests/dax/.gitignore
+> >  create mode 100644 tools/testing/selftests/dax/devdax_discard.c
+> >
+> >
+> > base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
+> > --
+> > 2.98.0.rc1.278.g4ba0cf19fe-goog
+> >
