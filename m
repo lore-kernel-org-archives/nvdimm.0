@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797808614;
-	b=lVwiiSaSdxNxg1xlWwBD+ZMNne9Rf9VxXlY+lKfH9d3qGHx6YtvNsfiwqSatTM2ciyTV
-	 pGr7dOlpxFg9n8mEvKtHgVImEoNy+lEC63CpoTURDfvCgwij0YCzeC1/nbzOS+Ltzz/6I
-	 YK6dxjTn6ASiZ7ZNl2K83QQ6so4H7FA7/Cu+HxZqtcpLEDyrMtk/23dpcOL2v+IfR5ofB
-	 DyWxPOsOPIjNrqGBr+10kVaBie9+t0KGJnNrvjdKBmOfQaGFCVgtxABm3P8U9mMWAUn/Z
-	 yAn6QTq/bUsw6g2Ve/Bus92mvvNh7F9ibSvI3rj/lunuexicOu8zV4eVltL3hva3SRg==
+	t=1797808621;
+	b=WywJg+Xthw7h67WchQf5bHArQfD7cRECerq8cEzqpVnQqW9j8lzhMzztkt5b5X4UnpLS
+	 UAgzxPfA7iB1XEDkBkuDwOIe89CPEHfUmH4I3o+MQr5gy1j+Kkp72AgVVLI8Nib7AL3e5
+	 BlPoDiNXyIXeDGyQcSGIwEHFJ+a7W82EkBqCFgHZ77XXYJTTJk+zgXdepQGPJ1DPLIxFH
+	 ABt2S81I/N9RMvk6v/hEstEK6ywspM2+Qbj/YCNBef3o3BCvIntX/7VSPmoAw+Or0GqS/
+	 z/BtoEg2pv5Ab53Q5F1no2o/RZGW5m/wnHzw7epRT/oa0tvCDUbnNeHI0/fJ0TZs06A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797808614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808621;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=i/xj/2dPpilIRnKCzcKsSzEDOSqGGdgalV0LNuN0hoY=;
-	b=vN31xo5pvjwRA18CtpoB5xZiQQLPc7awOngdlY4j9faHdwuIwndNrhHvIAR+5S7xDiUh
-	 Apz0oGrHFzZYznjkH3yc9D98t33deVM3E8tf8e7C9Orf5F499WPOqLhaGUUKxRacH34od
-	 uHEG9wO/dX92Zh1RL5wxq71qn5ECDuIzZSw693oSdc1CugDvDRPch2gtJtIH6Z5IcfBXz
-	 36AYGxYNsiz461yN/jN3EWQymJAHaNc477wTbGPoQcVeAcolr9h2zfc/S5TnwTSd55kxz
-	 odSwmBrooS77KWzr9Xu2qYjq19y2MDWEbWVnntAj3oqelpPrQVPxhlqZaTU8jXnX3fQ==
+	bh=kFn42XhqgeK/vB9pHKD+Eysbb/Sd2ZP2vMLe1WR3bjU=;
+	b=tErn0J+ALlNcXU00SrYbMOsIMuxgcak6WUL2HlttjUnk24ZcZN9zuavtlx2p3BrlNa2/
+	 XTYuFTZXtKh/oMbr5ObxULdGrnK1hF0e9H9aFdJjO5UFMXlaLejr/839Cqj4jfTLJhBI8
+	 Yhr4LOqgijY2kVyHQr/lA7HSVnD0MRmo6HDXYz/CVtPPiSrulJatqBaqNv541aSSNeIcC
+	 YwI05x6zlfLywncRfHfFvbHy5UqJh3RuvZTEAGuCVwrcXUNxYyxhhOwhPGqW/6QQmp72E
+	 qETP6AJp+JQDgX1IjuJI90+LLJlJ08eMcpbXJHV5s+ryMOCL4aV1C0Vz+u4djPeuiFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6OxQIJ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC7ahzHz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 492C5606A31A;
-	Sun, 20 Dec 2026 23:16:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77461606A336;
+	Sun, 20 Dec 2026 23:17:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6OxQIJ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29BE41F000D9;
-	Sun, 20 Dec 2026 23:16:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC7ahzHz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54EA91F000DA;
+	Sun, 20 Dec 2026 23:16:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797808613;
-	bh=i/xj/2dPpilIRnKCzcKsSzEDOSqGGdgalV0LNuN0hoY=;
+	s=k20260515; t=1797808621;
+	bh=kFn42XhqgeK/vB9pHKD+Eysbb/Sd2ZP2vMLe1WR3bjU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H6OxQIJ5oJog0o9yFaUPb8m/vkZTsiSF18g6Nd0m7F0f4UIs7dCF9ZN8nWRO7Kuse
-	 EbAM5UXpfi/ts6cRgxv/muMprmlCEnAVE4dVCP73tlaNZ2oavj5Iq5fiEcb66jAn0l
-	 dLZVIFlWLHAYhWysQLuOYmMbTyXC+p27CaezFXGmZOQu6dCYMYOJkREbbXbWRU5wsZ
-	 uMPVFMH/ZeI5EOoA4bzPJj9H7EIkCA/x8yMzoA1lYDj5fw6cAxkr90NybzLn5m4uRW
-	 Ox3EUIAKxIt8b6Hk/yNMRObpRp2EPJrGwFpJDsjRfU7/nLlS+W5kdkjVZ3SHRTDTKa
-	 Wx8pfYoCdbmWA==
+	b=CC7ahzHzx1PBo4yOjnrg/vxKjmV6jeUXgI7EAqxcNctUhE3HTKfCQ/CY3OzPZA6Pt
+	 lupVcWKjZ142LyNgrnZIQgie/ijYfr547GhYfmJq+bkycMg+YwyJSwSffy/JKf6BiB
+	 7pHISSrhgoVZFWA8pKTd5ULSLKeW5yHqz562ojSs/876aqegUK9EunzRO3j9OR75+T
+	 WHkgTNtK5UgSS/L0eh42WFMenMoU/GaPko9f5j8oir6tdk5s1TmKTsb4GdJqSHguoB
+	 F9hpRb+5hmmOw3/xtCeRnJfjreh0IdsgI/o3gIjVh4DhG8PBjwLybDT/rG/IGjNCi3
+	 eeh615h+1DAcA==
 From: Danilo Krummrich <dakr@kernel.org>
 To: gregkh@linuxfoundation.org,
 	rafael@kernel.org,
@@ -78,9 +78,9 @@ Cc: driver-core@lists.linux.dev,
 	netdev@vger.kernel.org,
 	xen-devel@lists.xenproject.org,
 	iommu@lists.linux.dev
-Subject: [PATCH 04/10] gpio: aggregator: Allow untainted use of driver_override
-Date: Mon, 21 Dec 2026 00:15:48 +0100
-Message-ID: <20261220231616.2142382-5-dakr@kernel.org>
+Subject: [PATCH 05/10] bus: simple-pm-bus: Allow untainted use of driver_override
+Date: Mon, 21 Dec 2026 00:15:49 +0100
+Message-ID: <20261220231616.2142382-6-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
 References: <20261220231616.2142382-1-dakr@kernel.org>
@@ -95,28 +95,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The GPIO Aggregator can serve as a generic driver for GPIO-operated
-devices described in DT. Userspace can bind such a device to the driver
-via driver_override without adding its compatible string to
-gpio_aggregator_dt_ids[].
+Commit 98e96cf80045 ("drivers: bus: simple-pm-bus: Add support for
+probing simple bus only devices") added an early return to
+simple_pm_bus_probe() for devices matched via driver_override.
 
-Set .support_driver_override to restore the manual binding procedure
-documented in Documentation/admin-guide/gpio/gpio-aggregator.rst.
+As the comment explains, this lets userspace bind simple-pm-bus to
+transparent buses whose compatible strings are not listed in
+simple_pm_bus_of_match.
+
+Set .support_driver_override to restore this binding path.
 
 Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
 Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 ---
- drivers/gpio/gpio-aggregator.c | 1 +
+ drivers/bus/simple-pm-bus.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpio/gpio-aggregator.c b/drivers/gpio/gpio-aggregator.c
-index dbf5115edceb..39d85693ba0e 100644
---- a/drivers/gpio/gpio-aggregator.c
-+++ b/drivers/gpio/gpio-aggregator.c
-@@ -1660,6 +1660,7 @@ static struct platform_driver gpio_aggregator_driver = {
- 		.name = DRV_NAME,
- 		.groups = gpio_aggregator_groups,
- 		.of_match_table = gpio_aggregator_dt_ids,
+diff --git a/drivers/bus/simple-pm-bus.c b/drivers/bus/simple-pm-bus.c
+index 535658ba5e4b..e2bbe0110952 100644
+--- a/drivers/bus/simple-pm-bus.c
++++ b/drivers/bus/simple-pm-bus.c
+@@ -159,6 +159,7 @@ static struct platform_driver simple_pm_bus_driver = {
+ 		.name = "simple-pm-bus",
+ 		.of_match_table = simple_pm_bus_of_match,
+ 		.pm = pm_ptr(&simple_pm_bus_pm_ops),
 +		.support_driver_override = true,
  	},
  };
