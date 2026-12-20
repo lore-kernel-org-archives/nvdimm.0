@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797808621;
-	b=WywJg+Xthw7h67WchQf5bHArQfD7cRECerq8cEzqpVnQqW9j8lzhMzztkt5b5X4UnpLS
-	 UAgzxPfA7iB1XEDkBkuDwOIe89CPEHfUmH4I3o+MQr5gy1j+Kkp72AgVVLI8Nib7AL3e5
-	 BlPoDiNXyIXeDGyQcSGIwEHFJ+a7W82EkBqCFgHZ77XXYJTTJk+zgXdepQGPJ1DPLIxFH
-	 ABt2S81I/N9RMvk6v/hEstEK6ywspM2+Qbj/YCNBef3o3BCvIntX/7VSPmoAw+Or0GqS/
-	 z/BtoEg2pv5Ab53Q5F1no2o/RZGW5m/wnHzw7epRT/oa0tvCDUbnNeHI0/fJ0TZs06A==
+	t=1797808628;
+	b=4SfhSPk7/zM4On1hXwlgh3Z12ehZI8+VqZh8pH24QX816fQgpk6cP+ZSdg7Mv7eS6pWj
+	 zYZY3ShoRlRgbKtVWm2VFUANXQ3t8eHAd8KpHGfVF+/o8CvQvYlkdV9GclzBp7WYN9yMf
+	 h/pVXhwbAP5C0ndBCNilcojlde5kVHdLYTPTx6uT7fezF/jkdSqOqIszKWMnxARuDiMUE
+	 gqKBK9fuwjcJFK+28Mtuc2XLnlg59Tpz/Mv9DbzNkytirmZOFR0vG3peo6EnjarKG5RMZ
+	 t34MiBdjU2YtEq+9xz8osZvJe/X09+M5C1Im5MsK9YIxtVa9EMaGQWVQL+Q4DIis44Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797808621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808628;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kFn42XhqgeK/vB9pHKD+Eysbb/Sd2ZP2vMLe1WR3bjU=;
-	b=tErn0J+ALlNcXU00SrYbMOsIMuxgcak6WUL2HlttjUnk24ZcZN9zuavtlx2p3BrlNa2/
-	 XTYuFTZXtKh/oMbr5ObxULdGrnK1hF0e9H9aFdJjO5UFMXlaLejr/839Cqj4jfTLJhBI8
-	 Yhr4LOqgijY2kVyHQr/lA7HSVnD0MRmo6HDXYz/CVtPPiSrulJatqBaqNv541aSSNeIcC
-	 YwI05x6zlfLywncRfHfFvbHy5UqJh3RuvZTEAGuCVwrcXUNxYyxhhOwhPGqW/6QQmp72E
-	 qETP6AJp+JQDgX1IjuJI90+LLJlJ08eMcpbXJHV5s+ryMOCL4aV1C0Vz+u4djPeuiFA==
+	bh=zknUmw1lf4YoXko5/xrP+/k5m14XmhbL4pdRkF+OA+g=;
+	b=dT+QuTDqkWVXlkrXU3qcLq2wJ+RAvy5V0auq9kzTvmXp0Ky4P1Gos0zDrdUfREbq3XZ5
+	 6o70tIPKjHV5g2v92MOz/dGSZ7RzmM4DuOV11hXdGdzsaPlYWPMYNt5YjtrJeVd2waqf/
+	 8+kDO07kLyc0qpDkfXUaSf1Su2m9Vmw07PGxuq63TXh8nC93IlXx3qljP+fqKls+Np7gQ
+	 H+P3BFvmIvGGL1nZeknTPGu+U2fj2+jyZGVMzeaveDvUGcsNvUXZH89m2FQu70EhKfXeI
+	 EdO4vcKwSRG7ZMRJmg08aXiJbsgG+xBNPfKZmfoB2GHvFZ31YVjdn3CNWEza4hoFNcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC7ahzHz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFcigPTs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77461606A336;
-	Sun, 20 Dec 2026 23:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F36606A33B;
+	Sun, 20 Dec 2026 23:17:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC7ahzHz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54EA91F000DA;
-	Sun, 20 Dec 2026 23:16:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFcigPTs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8019B1F000D9;
+	Sun, 20 Dec 2026 23:17:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797808621;
-	bh=kFn42XhqgeK/vB9pHKD+Eysbb/Sd2ZP2vMLe1WR3bjU=;
+	s=k20260515; t=1797808628;
+	bh=zknUmw1lf4YoXko5/xrP+/k5m14XmhbL4pdRkF+OA+g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CC7ahzHzx1PBo4yOjnrg/vxKjmV6jeUXgI7EAqxcNctUhE3HTKfCQ/CY3OzPZA6Pt
-	 lupVcWKjZ142LyNgrnZIQgie/ijYfr547GhYfmJq+bkycMg+YwyJSwSffy/JKf6BiB
-	 7pHISSrhgoVZFWA8pKTd5ULSLKeW5yHqz562ojSs/876aqegUK9EunzRO3j9OR75+T
-	 WHkgTNtK5UgSS/L0eh42WFMenMoU/GaPko9f5j8oir6tdk5s1TmKTsb4GdJqSHguoB
-	 F9hpRb+5hmmOw3/xtCeRnJfjreh0IdsgI/o3gIjVh4DhG8PBjwLybDT/rG/IGjNCi3
-	 eeh615h+1DAcA==
+	b=GFcigPTs1rTc0oeqqaGPC1jud7oiVsHFub3LeSxLlOXduCihvJSxiV6FFhvMO2432
+	 G6wtspDrbr6koKkqc79vcGcBYrN7mFvDsuqUK9/oVASWAw1tPGZz0VPy3mmUHWlniH
+	 z64xg37Vx+3LqR0mRTkZnC744Rny1yxuGqdE8PcylflzqCl7s31V/sYP81DfAux2IN
+	 o8tTC6YXjl6TyhJxiAA/vyfwffg7kuiTo/BDGZiVPpkkYbYXXMV/OIC3thEwTx5A4B
+	 /TRD7Ll/FCJ5l2+8M3DMyikYwL5C5nOpIbamNlIQNw04xfazEk13ccUD9qQqgZWrFJ
+	 1TKHJOOQAHdcw==
 From: Danilo Krummrich <dakr@kernel.org>
 To: gregkh@linuxfoundation.org,
 	rafael@kernel.org,
@@ -78,9 +78,9 @@ Cc: driver-core@lists.linux.dev,
 	netdev@vger.kernel.org,
 	xen-devel@lists.xenproject.org,
 	iommu@lists.linux.dev
-Subject: [PATCH 05/10] bus: simple-pm-bus: Allow untainted use of driver_override
-Date: Mon, 21 Dec 2026 00:15:49 +0100
-Message-ID: <20261220231616.2142382-6-dakr@kernel.org>
+Subject: [PATCH 06/10] vdpa: Allow untainted use of driver_override
+Date: Mon, 21 Dec 2026 00:15:50 +0100
+Message-ID: <20261220231616.2142382-7-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
 References: <20261220231616.2142382-1-dakr@kernel.org>
@@ -95,34 +95,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 98e96cf80045 ("drivers: bus: simple-pm-bus: Add support for
-probing simple bus only devices") added an early return to
-simple_pm_bus_probe() for devices matched via driver_override.
+Commit 539fec78edb4 ("vdpa: add driver_override support") added
+driver_override so userspace can choose which vDPA driver binds to a
+device. Without an override, vdpa_dev_match() matches all vDPA drivers
+and the first one to probe successfully binds.
 
-As the comment explains, this lets userspace bind simple-pm-bus to
-transparent buses whose compatible strings are not listed in
-simple_pm_bus_of_match.
+Neither vhost_vdpa nor virtio_vdpa opted in, so the driver core now
+rejects matches via driver_override for both drivers by default.
 
-Set .support_driver_override to restore this binding path.
+Set .support_driver_override for both drivers to restore explicit driver
+selection.
 
 Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
 Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 ---
- drivers/bus/simple-pm-bus.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/vhost/vdpa.c         | 1 +
+ drivers/virtio/virtio_vdpa.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/drivers/bus/simple-pm-bus.c b/drivers/bus/simple-pm-bus.c
-index 535658ba5e4b..e2bbe0110952 100644
---- a/drivers/bus/simple-pm-bus.c
-+++ b/drivers/bus/simple-pm-bus.c
-@@ -159,6 +159,7 @@ static struct platform_driver simple_pm_bus_driver = {
- 		.name = "simple-pm-bus",
- 		.of_match_table = simple_pm_bus_of_match,
- 		.pm = pm_ptr(&simple_pm_bus_pm_ops),
+diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+index c912ac40ca37..44efe17b297e 100644
+--- a/drivers/vhost/vdpa.c
++++ b/drivers/vhost/vdpa.c
+@@ -1761,6 +1761,7 @@ static void vhost_vdpa_remove(struct vdpa_device *vdpa)
+ static struct vdpa_driver vhost_vdpa_driver = {
+ 	.driver = {
+ 		.name	= "vhost_vdpa",
 +		.support_driver_override = true,
  	},
- };
- 
+ 	.probe	= vhost_vdpa_probe,
+ 	.remove	= vhost_vdpa_remove,
+diff --git a/drivers/virtio/virtio_vdpa.c b/drivers/virtio/virtio_vdpa.c
+index f9559b6b2e0b..47b745ff2a49 100644
+--- a/drivers/virtio/virtio_vdpa.c
++++ b/drivers/virtio/virtio_vdpa.c
+@@ -534,6 +534,7 @@ static void virtio_vdpa_remove(struct vdpa_device *vdpa)
+ static struct vdpa_driver virtio_vdpa_driver = {
+ 	.driver = {
+ 		.name	= "virtio_vdpa",
++		.support_driver_override = true,
+ 	},
+ 	.probe	= virtio_vdpa_probe,
+ 	.remove = virtio_vdpa_remove,
 -- 
 2.56.1
 
