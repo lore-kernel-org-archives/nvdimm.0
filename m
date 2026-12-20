@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797808599;
-	b=OsUSiTRtu3wGiSlRXetoExgLEdyKtAo7hkQE2nMqRC31LA11j12lcZkSmPh6PHP4JdCb
-	 Lbnl5Qm2NapLsxT0tDsmAIx0D3YweIPDzy2FXZ49L3DERUR4AE5ri8ovIGa62WEGmZ7oN
-	 4l0Lmmac7Wg9MsgpyDKfA/6+7j0MjQgX/tnv6PqGj6O2Ltfc1TWHWYusWwRiLAVNADiTV
-	 Yd6S++yrJrAlAeh/mtCAMunGYMIhj48LqFoVbm9lCBxC/8IvLD9++/94u66NGoqgyPt3d
-	 nYJX7gUQobUhVDb5wt8fT+jdneM84O71/ZpgunJ6wMsXWNMa8ReQGR2oBSktpv/3skw==
+	t=1797808607;
+	b=JMQEbKGsakcWqMY0siS7jCS3B0VGpxSRjIqfe9BXfMwtkUa2MZzyyraEiaqU96S7t6fQ
+	 56W5aYtZ2s8YAGcrTKv4ikObUE45JJSifdO73VOhpbrat9dLqUXD8Wojc0BTXsCp76UXw
+	 5Neuuo9moNq7rLJEDC/a7riO/tsI2EQW6Sqh52hsQvvZpruSbpghW5HAqOxZU6PhHejWY
+	 daxSzx6MuLFZnmq7vUT2QX+pPAHcNcGyGDsQJ1U6+xzHT6rhNt1Zb/36+NHBoyHoFFaqH
+	 Yt/28fXt47NOKj6hzThn9apVHdRiy3QXbGx32l/m7uPN1YDZKrAGFqFJkBUKAqHj5mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797808599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808607;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lEKRRTi7WhJyU9vVxg4RzQRmiNrSfPiWuKBA5Ysbk+0=;
-	b=oAXpXHRLlp9A+EhiBqdajSv24DkKyK4Co4JPAqAFUJHzgWCyHGRikTOw2GcXBIJoI7se
-	 VylnvN1hCazoENFSUifGlv8Y7ykkFO7A69BAGz7b4L85Zc8uBX1WBYcF5K2Dlr2kq0aAn
-	 PnAbRcfIBuFpRDAmTNP9EX1HjyD1xxp+cSIZ2RlZ466L/igoQQHkm8eH76/cHk0Dg6MyN
-	 r6Yasd6oerxmYPHesGrqiVFfh/JvabaFqfze2WHd+Zuw9LM89CMI0IO8BYWEnK8bmhQH8
-	 K+z/M6cgK+/u9PUHgTvl/AMq6l3zoyQnY75H81GD2HyTPSBMsi9ezZkpeqPc/XIW4Ew==
+	bh=Ih0cj1IZyHt42C5R6+mfK5a/QdZpfxOfPmju5S6RBVY=;
+	b=YQwD2HluNatVP+w5oLuxONEjn18TGutr2Hl9+puqHDkY3xqxl3fA+uKucPFNFCscbJh3
+	 WQP6J6k9rl5L1tyiwP0yR7FgGYcCJ89wCCc/P/WKTa2Zc9TLwYCRi3qcZeilUmLkfnlMa
+	 0o6xs8kcRgV1ZX/WqrCK+RIyewQJD5UdKQQbRpBXcZVzEKIya2a10VAA7UDJkCibWJM8S
+	 ZTOx5CH1BLbEaWvRUwn6/3K3y7CDJM6S6bFcqsMDIxKU1WKuQ8NyPenL3RQe7hN/rOHKr
+	 LfzmnloTmMYAvdd+axb/ZEEME/6ruBzrkQB7zIy+X7ZydNGhxqKyyvoVcHh1vnCFGNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Km5gnUN6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kulXKTk2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F83606A33F;
-	Sun, 20 Dec 2026 23:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E157E606A337;
+	Sun, 20 Dec 2026 23:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Km5gnUN6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C631A1F000DA;
-	Sun, 20 Dec 2026 23:16:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kulXKTk2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F140A1F000DA;
+	Sun, 20 Dec 2026 23:16:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797808599;
-	bh=lEKRRTi7WhJyU9vVxg4RzQRmiNrSfPiWuKBA5Ysbk+0=;
+	s=k20260515; t=1797808606;
+	bh=Ih0cj1IZyHt42C5R6+mfK5a/QdZpfxOfPmju5S6RBVY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Km5gnUN6w3yUawoCcSw4niUylw7MyJ+9l1rVjDZnEOMnqFim86Xh4N1/syA1Q9rGk
-	 uO6DCjrLv/9F37taXQgiUUBf2/Q5Mkku7bxuc2E4UmdiGDAaXm4N9egrcnjaOfRVjZ
-	 kb221bGPTJfC8f7KVAceHq4g9IMPzTS901epps7YaUxeKvnqvQBqaTf4GFD9qRcvuK
-	 14RVa5T2HHze2khvkXVjsCHfuK2D+L0P13VCvbxRAYAW864zQ0p5EzvIfQVTE9vlJx
-	 8podFw/ULJGGL2mCqHCDoyxpoYuQTchUygZHRc/yjmj2nwFRk2Dh7Lv6ETV5w2LAHm
-	 6eOVGJ1bzNDkw==
+	b=kulXKTk27dmQyBmaUJ2wuX3pjGJ+1FWgP394CuWJaZ24YllzGmOlvoT9kdTab8LET
+	 rcsRMc0wzKf9hvvfvQzJfxF1YlZX6ea7ioilvzJgsCwwH3rvPlgHQN8lU7PHwFRgf4
+	 3I0+J9qyNSxYK6sDqfuqGUBx67alHw+tyqAoZnCOWtF7CC23ZAfagM3tw5p/NAQwlt
+	 tahamUhDx+HIGovZEg+iRzYzqyiCZ9Za4Si0SEd+QOkIUJA7bIu2mQsVI6BFQ/5tlI
+	 QcLXr5dSN2djcBpoRdeRkSjcOBNlA7x6oC9dpj1WZelLoZXnRcOq4egzOdZoAbo7iG
+	 WMmCUKZgHcyyg==
 From: Danilo Krummrich <dakr@kernel.org>
 To: gregkh@linuxfoundation.org,
 	rafael@kernel.org,
@@ -78,9 +78,9 @@ Cc: driver-core@lists.linux.dev,
 	netdev@vger.kernel.org,
 	xen-devel@lists.xenproject.org,
 	iommu@lists.linux.dev
-Subject: [PATCH 02/10] docs: driver-model: document driver_override restrictions
-Date: Mon, 21 Dec 2026 00:15:46 +0100
-Message-ID: <20261220231616.2142382-3-dakr@kernel.org>
+Subject: [PATCH 03/10] nvdimm: ramdax: Allow untainted use of driver_override
+Date: Mon, 21 Dec 2026 00:15:47 +0100
+Message-ID: <20261220231616.2142382-4-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
 References: <20261220231616.2142382-1-dakr@kernel.org>
@@ -95,45 +95,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If a driver has not opted in, device_match_driver_override() now returns
-0 by default even if the driver name matches.
+RAMDAX relies on driver_override to bind to e820_pmem and pmem-region
+devices, as documented in the CONFIG_RAMDAX help text.
 
-Document how drivers opt in, the allow_driver_override boot parameter
-and when an override taints the kernel and the driver module.
+Neither device matches the driver by name. RAMDAX has no platform ID
+table and only uses ramdax_of_matches in ramdax_probe_of(), after the
+platform bus has already matched the device.
+
+Set .support_driver_override to restore both binding paths without
+requiring the allow_driver_override boot parameter.
 
 Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
 Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 ---
- Documentation/driver-api/driver-model/binding.rst | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/nvdimm/ramdax.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/driver-api/driver-model/binding.rst b/Documentation/driver-api/driver-model/binding.rst
-index fa0888c2b3b9..168cd2b1ef30 100644
---- a/Documentation/driver-api/driver-model/binding.rst
-+++ b/Documentation/driver-api/driver-model/binding.rst
-@@ -109,6 +109,12 @@ a device's ``driver_override`` sysfs attribute.  When set, only a driver
- whose name matches the override will be considered during binding.  This
- bypasses all bus-specific matching (OF, ACPI, ID tables, etc.).
- 
-+By default, only drivers that set ``.support_driver_override = true``
-+in their ``struct device_driver`` can match via an override.  Passing
-+``allow_driver_override`` on the kernel command line permits overrides
-+for drivers that have not opted in.  Such matches taint the kernel
-+and the driver's module, if any, with ``TAINT_DRIVER_OVERRIDE`` (``Z``).
-+
- The override may be cleared by writing an empty string, which returns
- the device to standard matching rules.  Writing to ``driver_override``
- does not automatically unbind the device from its current driver or
-@@ -140,8 +146,8 @@ its own matching, using ``device_match_driver_override()``::
-   }
- 
- ``device_match_driver_override()`` returns > 0 if the override matches
--the given driver, 0 if the override is set but does not match, or < 0 if
--no override is set at all.
-+the given driver and is allowed, 0 if the override is set but does not
-+match or is denied, or < 0 if no override is set at all.
- 
- Additional helpers are available:
+diff --git a/drivers/nvdimm/ramdax.c b/drivers/nvdimm/ramdax.c
+index e76fca736d76..4965bff9b6b4 100644
+--- a/drivers/nvdimm/ramdax.c
++++ b/drivers/nvdimm/ramdax.c
+@@ -272,6 +272,7 @@ static struct platform_driver ramdax_driver = {
+ 	.remove = ramdax_remove,
+ 	.driver = {
+ 		.name = "ramdax",
++		.support_driver_override = true,
+ 	},
+ };
  
 -- 
 2.56.1
