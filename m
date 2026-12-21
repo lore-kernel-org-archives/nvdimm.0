@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797895075;
-	b=kfTzDGgxXkhCr+BWIDGT7KLB7LMInZiIy5dosMdDn37WRNCmMYtUz0Btf6UHMa68SyUs
-	 pHH/u03j+o02XPmx/59Z3XiQ/ASrKr+wp85jX5OxObwWPVrANs3jGe86MMwEwxfcc5YmI
-	 xp40WFvnDaY+Hr3LMERF9i16fDTRrcXqQmsZSSWi2+5RBIA2OYn+pTPWkeEb7Ay0XkkMb
-	 hf//tirhOGo2bnt7DeaCNk55FihzC1j4f41frC75NBp+/deNkrXA6QNOH7s2USEIaGr0h
-	 ZwmBx0ZZ1AJxxvkBEY8m7RyyDuW1r+CiBMnfz8M60y4MfOubkZ8Cioy9Ng1Q0wkTpZA==
+	t=1797895076;
+	b=0dXU77aPhDn51zbKIoRzcWp0eCiHwIbXbKvGioayXHfimeZDElMYxxz7xEYe49+hmn1d
+	 +wExJsFcnZ31ZfIYeFofEU1zuiTxbwqRe150bu4IVzQC3TmPrD4ssRTX9MnrPG3U9Z0/F
+	 +rXuFBElQsrNz4kCEEAY0qwpruWr4WmbHsyFEhdPSZe7H2ZD/nouvx879hj4wY35ExZhy
+	 wCB2Y+WMuZbKrm+aHBL5iz1n/Kh4TnQjAF4D/Zxuep/A4Qy/hnZU5zB+9WOZcNGEEThyC
+	 gtCc9or0GjcvXmitGbSuOQbWYu0vcGdEN5xEHDYVkCCFeVw3YTghO37GCCHwhrYToLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895076;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZcS9FWkjVyprMOySMwhqRnPWxpuop+UW4Q9/DA1J7o8=;
-	b=lg3JT6qVc9tlA4ob2TcU/QEr6iTm5PJ7UA5VHnCjmfRYptPLnywHRhgO2yM/O+iTNjLP
-	 bpm6nyIlYhxQMavAWssDqMINqEbi9GbEGiNWkhEQJSzjmvGRj6jGq4APlDbHrQKMX0jge
-	 2pAVm+oeu96OuqTDwpl2p+GHxqMRzeIEC4gO0cjh+JIoDcV6BZO+cboGBiFhE00VBqJ31
-	 BeIEfAWapv6ILWDZKwVvYx7GpWEnmaZjz1plWjJXC5BFK/mQe+/A6MIFq7ZZ3ApamanYw
-	 IuLyev/hT7eNw9VSET+NbNNkA09qsFt6u5Hcy+A7ZHwfzpy8YPG0o/aD4hyOhYWjdZA==
+	bh=LiSP4sIV/mNa1B8gn7ZJG4mFhgG7D47KSufW7hgzotQ=;
+	b=OPW29Rjj1ypSjvn0//l6i7ccVdnm56ZJrtLbFDRsgf+3BjxKUYgq9RWXRCnJfgm4H7EF
+	 NbO0GHZ1JpPU74rDoYuQ8jWm3KOQ5MkNrCk2z1e5LfRFjJs/jFEJLHvwWyCGp+XIxVMT4
+	 fhIUvCIQxKMyrGJi7hcnjTIOFEf+toKu5x8e6qZpvcrJcfOmLoV3C3WY1jzldF5DNGJXJ
+	 eaKhfjRQMszFq2LvTgJgGfLjHJLE/AxOI+MNByD9mpYD+I/mewWrGwmhB4ph+Pq0HZVgh
+	 csqduLNNV7jpHwm8AWKmf2CZG5y6GNyRWYqwC92uHM6690xXhBtiuTMfh6oqFr2D/qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Raw5duB4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkbnZrET;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C0B6606A68B;
-	Mon, 21 Dec 2026 23:17:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DFC606A699;
+	Mon, 21 Dec 2026 23:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Raw5duB4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 018731F000DC;
-	Mon, 21 Dec 2026 23:17:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkbnZrET
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5CC81F000D9;
+	Mon, 21 Dec 2026 23:17:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797895075;
-	bh=ZcS9FWkjVyprMOySMwhqRnPWxpuop+UW4Q9/DA1J7o8=;
+	s=k20260515; t=1797895076;
+	bh=LiSP4sIV/mNa1B8gn7ZJG4mFhgG7D47KSufW7hgzotQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Raw5duB4ZfZb/pquqPucXFurJfeBMTeZzNJBn3ZqDgd3ORsKqAmnM9+gCTdrzcXgn
-	 vwOkeh51uhMsp1sLnFHriEYaDz7iG7Dhe5W9W9RB1mQl7D80nEHOS79P5XwlxS8+JU
-	 rexo0+DLkK2Iz7c+OG2umiWl2ttuY6lD6yj3ubG9v4gp91U8Lt7k9IbNEZ0D0G8VRD
-	 z1O5VWOUhXUjmYLXhQfhveeJXAihToO1g9JJoph7qlhN4WYi+4uXFXE7fJg1gvu8aO
-	 MLfsSyd9BZ5HsLbFOiccxdEIYxwkulXRJcE31kYqv5LWXjfzodTSHWT2G6Jt9aA53u
-	 IEC5/xRmTYIQg==
-Message-ID: <sashiko-outbox-283470@kernel.org>
+	b=bkbnZrETS7VzlPVOjC6hJraWj3yLPstiXIsB6v3rrcgAAK8lcnEtccq+Z93GEeb52
+	 QWxNkExC+NovZldGRgumKILoHe503+lS3CG3oWtFljZqzs8R4PIGAzOYiS/xXl9Jnj
+	 AQkpMFIgdEvZUf0ZrE+bJ3Wu7E8jAccl2Fz5EpekD5te1d5oNBkHHN+3iQ4tLifcta
+	 sgZPyrRoss73i/BWjdx2O5aVJZ4GSTkYbuWRgc2W7Kwp7LDwLKu4kSrjOoUbFt4yTp
+	 g59yYAGijCIakbaHJSqmwRpP1f6UcJb5ELO79ziFibZEjmPtdijEhbPs1TlWbluaCx
+	 h2v/1Snk8SQ1g==
+Message-ID: <sashiko-outbox-283475@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/10] bus: simple-pm-bus: Allow untainted use of
- driver_override
+Subject: Re: [PATCH 10/10] spi: Fix driver matching for devices created via
+ new_device
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Danilo Krummrich" <dakr@kernel.org>
 Cc: linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261220231616.2142382-6-dakr@kernel.org>
+In-Reply-To: <20261220231616.2142382-11-dakr@kernel.org>
 References: <20261220231616.2142382-1-dakr@kernel.org>
- <20261220231616.2142382-6-dakr@kernel.org>
+ <20261220231616.2142382-11-dakr@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -62,143 +62,69 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 23:17:54 +0000
+Date: Mon, 21 Dec 2026 23:17:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] bus: simple-pm-bus: mutable driver_override check in
-  simple_pm_bus_remove()
-- [High] bus: simple-pm-bus: NULL drvdata deref in runtime PM callbacks
-- [Medium] bus: simple-pm-bus: TOCTOU on driver_override in
-  simple_pm_bus_probe()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] spi: partial match check in spi_match_device() leaves dead code
+  and asymmetry
 --
 
-commit 67dfdc36968d14eef032d4f611f120e831eb5015
+commit 4e97e9919b4ea9e75ae31267bf62bba72b01d42d
 Author: Danilo Krummrich <dakr@kernel.org>
 
-bus: simple-pm-bus: Allow untainted use of driver_override
+spi: Fix driver matching for devices created via new_device
 
-This commit sets .support_driver_override =3D true on simple_pm_bus_driver
-so userspace can bind simple-pm-bus to devices via driver_override
-without tainting the kernel or setting allow_driver_override.
+This commit allows SPI drivers whose name matches the device modalias
+(and SPI ID table, if present) to bind when driver_override is set,
+without requiring .support_driver_override.
 
-> diff --git a/drivers/bus/simple-pm-bus.c b/drivers/bus/simple-pm-bus.c
-> index 535658ba5e4bc..e2bbe01109522 100644
-> --- a/drivers/bus/simple-pm-bus.c
-> +++ b/drivers/bus/simple-pm-bus.c
-> @@ -159,6 +159,7 @@ static struct platform_driver simple_pm_bus_driver =
-=3D {
->  		.name =3D "simple-pm-bus",
->  		.of_match_table =3D simple_pm_bus_of_match,
->  		.pm =3D pm_ptr(&simple_pm_bus_pm_ops),
-> +		.support_driver_override =3D true,
->  	},
->  };
+> diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
+> index 8a06fb4e309a9..11fa7c919f6fd 100644
+> --- a/drivers/spi/spi.c
+> +++ b/drivers/spi/spi.c
 
-[Severity: High]
-Can opting into driver_override corrupt runtime PM state when
-driver_override is changed between probe and remove?
+[ ... ]
 
-simple_pm_bus_probe() skips dev_set_drvdata() and pm_runtime_enable()
-when device_has_driver_override() is true, but simple_pm_bus_remove()
-re-checks the mutable driver_override attribute instead of drvdata:
+> @@ -561,7 +558,16 @@ static int spi_match_device(struct device *dev, cons=
+t struct device_driver *drv)
+>  	const struct spi_driver	*sdrv =3D to_spi_driver(drv);
+>  	int ret;
+> =20
+> -	/* Check override first, and if set, only use the named driver */
+> +	/*
+> +	 * new_device sets both the modalias and the override to the driver
+> +	 * name. If the driver already matches, the override only restricts
+> +	 * driver selection; it does not force an otherwise invalid match.
+> +	 */
+> +	if (streq(spi->modalias, drv->name) &&
+> +	    (!sdrv->id_table || spi_match_id(sdrv->id_table, spi->modalias)))
+> +		return !device_driver_override_excludes(dev, drv);
+> +
+> +	/* Otherwise, check the override before normal bus matching. */
+>  	ret =3D device_match_driver_override(dev, drv);
+>  	if (ret >=3D 0)
+>  		return ret;
 
-drivers/bus/simple-pm-bus.c:simple_pm_bus_remove() {
-    ...
-	if (device_has_driver_override(&pdev->dev) || data)
-		return;
+[Severity: Low]
+Should spi_match_device() run the full normal bus match before checking
+driver_override, instead of hoisting only the drv->name =3D=3D spi->modalias
+case?
 
-	dev_dbg(&pdev->dev, "%s\n", __func__);
+Hoisting only the drv->name check leaves OF, ACPI, and other id_table
+matches behind device_match_driver_override().  On a DT device matching
+ti,dac124s085, setting driver_override to dac124s085 works, whereas
+ti-dac082s085 is rejected despite matching via of_match_table and id_table.
 
-	pm_runtime_disable(&pdev->dev);
-}
+This also duplicates spi_match_id() and makes the trailing
+strcmp(spi->modalias, drv->name) =3D=3D 0 always return 0, since reaching it
+implies !sdrv->id_table and the early check already handled matching names.
 
-If userspace binds a device via driver_override and clears
-driver_override before unbinding, simple_pm_bus_remove() calls an
-unbalanced pm_runtime_disable(), raising dev->power.disable_depth from
-1 to 2.  Because pm_runtime_reinit() does not reset disable_depth,
-runtime PM stays permanently disabled for later drivers on that device.
-
-Conversely, setting driver_override on a normally bound simple-pm-bus
-device before unbinding causes simple_pm_bus_remove() to skip
-pm_runtime_disable().  Concurrent runtime PM work can then race with
-device_unbind_cleanup() while pm_runtime_reinit() leaves disable_depth
-at 0:
-
-CPU0 (unbind)                     CPU1 (pm_runtime_work)
-__device_release_driver()
-  simple_pm_bus_remove()
-    /* skips pm_runtime_disable */
-  device_unbind_cleanup()
-    devres_release_all(dev)
-      /* frees bus, bus->clks */
-                                  rpm_suspend()
-                                    simple_pm_bus_runtime_suspend()
-                                      bus->clks  <-- use-after-free
-
-Checking !dev_get_drvdata(&pdev->dev) in simple_pm_bus_remove() or using
-devm_pm_runtime_enable() would avoid both mismatches.
-
-[Severity: High]
-Will simple_pm_bus_runtime_suspend() and simple_pm_bus_runtime_resume()
-dereference a NULL bus pointer when bound via driver_override?
-
-When simple_pm_bus_probe() returns early for driver_override, drvdata
-stays NULL.  Unlike simple_pm_bus_suspend() and simple_pm_bus_resume(),
-the runtime PM callbacks do not guard against a NULL bus:
-
-drivers/bus/simple-pm-bus.c:simple_pm_bus_runtime_resume() {
-	struct simple_pm_bus *bus =3D dev_get_drvdata(dev);
-	int ret;
-
-	ret =3D clk_bulk_prepare_enable(bus->num_clks, bus->clks);
-    ...
-}
-
-If simple-pm-bus is bound via driver_override to a platform device that
-already has runtime PM enabled (or rebound after the skipped
-pm_runtime_disable() sequence above), unbinding calls
-__device_release_driver() -> pm_runtime_get_sync() and triggers a NULL
-pointer dereference.
-
-Adding an if (!bus) return 0 check to both runtime PM callbacks would
-prevent this crash.
-
-[Severity: Medium]
-Is there a race between driver_override matching and
-simple_pm_bus_probe() that can cause platform_data type confusion?
-
-bind_store() calls driver_match_device() before device_driver_attach(),
-and driver_override_store() only takes dev->driver_override.lock without
-device_lock(dev):
-
-CPU0 (bind_store)                 CPU1 (driver_override_store)
-driver_match_device()
-  device_match_driver_override()
-    /* matches simple-pm-bus */
-                                  __device_set_driver_override(dev, "")
-                                    dev->driver_override.name =3D NULL
-device_driver_attach()
-  ...
-    simple_pm_bus_probe()
-      device_has_driver_override()
-        /* false */
-      match =3D of_match_device()
-        /* NULL, falls through */
-      of_platform_populate(..., dev_get_platdata(dev), ...)
-        of_dev_lookup()  <-- type confusion on platform_data
-
-Because simple_pm_bus_probe() only checks if (match && match->data), a
-NULL match falls straight into full initialization and casts arbitrary
-dev->platform_data to const struct of_dev_auxdata *.  On an OF platform
-device with child nodes and unrelated platform_data (such as OMAP
-ti,sysc devices), of_dev_lookup() reads out of bounds and dereferences
-auxdata->compatible as a string pointer.
-
-In the reverse direction, setting driver_override between match and
-probe on a genuine simple-pm-bus device silently skips clock setup,
-pm_runtime_enable(), and of_platform_populate().
+Factoring normal SPI matching (OF, ACPI, id_table, or drv->name) into a
+helper, returning !device_driver_override_excludes(dev, drv) on a match,
+and falling back to device_match_driver_override(dev, drv) > 0 otherwise
+would treat all natively matching drivers uniformly and drop the dead code.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220231616.2142=
-382-1-dakr@kernel.org?part=3D5
+382-1-dakr@kernel.org?part=3D10
