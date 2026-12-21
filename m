@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831488;
-	b=LfVL8zRCaeW6xaLFXyMUoWjOMAhNr+L+K38virwbnxMK3FMCuqXeDXVNY8zSZ9oKQ9+k
-	 /1b8BxGtkuUOxFQtkvF4KFPkhsqF8iKiMj38MJtqoveQuhcCL3mzYgvlDJYC6NkKODP8k
-	 8nZKJFuaxHcbuuzkUIgdGPvB4Nw72/KJH1WaOT0hUjZEpGKUDaUFW1P9a2DQn+F1HGJLZ
-	 o+ZL9cve42lMltdwMzLPOybm5uzS0GYP62G73MA64gPEpXHNbrdrHzLgnZ956Mc17VxZ8
-	 uOoLtFPJM3Soqh/XTQAm6b7eBJ6Yj2bFbjZ3JMphh85W3cH40eKRMUAiJhCwIeuhN9Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831488;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MAo+ZR0sNRBErs/vLvcPjQC2mLsVEopC81JicLdtrhs=;
-	b=HZEHAj5YPFoj8VJlHoQUqSJtoZOXBqhWMV1Wj35qDYmWCJ6gaJvK0CaoRVosKEFvh2Ue
-	 /2winTuw0QqDrPXHKP+qKTaqfn39tEsVdm5ylhl6GZLq6pBePZ5iITw2sn/wkeE7btKtu
-	 iYp7k3hkeGh/KHdO8DJoCUw4+PVBuiW89YXDUZWHsXYkHnYlShKSSgVJHG6XvSCl3krCM
-	 azb5/HL1XmRjzyMu0QopVAktsRWwyKAug6ucjZrYRfewk0T4JCnA4d3xMC7Mvs8u/ylrV
-	 S5TdSPTcJwMsQkRRdZb0RmMLzfAdnmB9EVKLXS64RaTQebYPdT+1GK1fO4NRQcrn+uQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FeeAaU/n";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797847633;
+	b=4XWzPjVh7rUFOoqQHrO5vOKR65LZnWcPRMlFS3eGQ7zr8x3MzmOsKr9DxaLTvM5lHULr
+	 Unbzy4EJzI+GB69vt1uZS1KEuE0VJ7m5z92qlhrI4Ffx12zQYujJODyI5cMCr454WUyej
+	 /rWVrN+S6Me3f+za0Wh9uxCClynpHGaB/+EkIZQU3mWS7P+sQe01aQIn4C3qM8NlNYcZP
+	 /2LRkli2btSmPYrKncQ1DtCNmpboDfmTPQF9G+zOenP3EZoUdA/GpujBDIur1CSMjUhCX
+	 H29OkLY66rIgBM1OyPG+Lv9XTcbXleJmYlqdoOAN7fdVMj7taurK8ziGVBSzzEkJZ+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847633;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=egAWL6slSXmJ5771VmBcQKLj9fzWMSDFdvp5fJbtrBw=;
+	b=1ob9pGs2SECPLjXQqJuHTK0aj/h4MBfFT/LctiQwM2upjlgLg6sPED3bBhR2M41SVpDY
+	 6wNUxVc4ws9ILL7W2kPnhIafT3sVAm1SpCncHKn//o0SPz8+pw3CSWI6ko0bH7ZffrXOp
+	 B19CzgvkTtPfzhOnQhukElsc6wOu1YTx+7prXA2ANiO9E9HQwf80NFjZ1KJE8++ThAIhH
+	 hIv9WmPh1p/SzF0zxVY70jQiAlR7QfDaNgQ+X6HzhDZ7YH/o4FfAJ8QOV6Dh0mBwMo7Xn
+	 TbAaTwhwPUpOmk+8CXeksGdiQ5ChswGYOa4YdSqsQnTiW0PLxKfDDxMVSufqDv6otpQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fbp8JdRl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D2A606A333
-	for <nvdimm@lists.linux.dev>; Mon, 21 Dec 2026 05:38:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0F9606A31A;
+	Mon, 21 Dec 2026 10:07:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FeeAaU/n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B3701F000DB;
-	Mon, 21 Dec 2026 05:38:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fbp8JdRl
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797847632;
+	b=i/E4mrw3XnaziQzZy3Te7+1I/KqGAxGIzPZkjTYtmJFagVCQ4P+MKzQscKg0J+RXHtVe
+	 YZrFc0o1ka6xAxrRLHhxxyWX89bkLoXpRuK7r4Dssx2MCtjSkOM2KH/pxh7uItOzJy19P
+	 s6FZfbgqrwrrAA764L9vvmkX12aRwY8B9/U16kSPujKOuV6zcp4X76y5/GIzrpELK4awm
+	 WcxLHtLpS7MJvcykTnpsIN+SBH2dPUbdl4AFd6qvgFvK2cfJbjX8lOUMLhc0mA8Xl+TmS
+	 wIjbOUd3QxOMjmSti6HM6N78NCyVO8i4zpQx4NFiNC/dzOMb7+IijkOZ6A1ZpQ56DGg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797847632;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=egAWL6slSXmJ5771VmBcQKLj9fzWMSDFdvp5fJbtrBw=;
+	b=l2mEm4A1MaPXFCvIoQjzal2ebVqNvIK3QughZucHkWa6XLQQLJ6Jf+1KfpUGCvy/uAvF
+	 tRDiNlu/6ZuAuKxgxsrcxJ+HH9yobjbGaEe5VlsCQ4nfRGsU8VnqUeUrup4r+8hWxNFV5
+	 tbPetg3Si8eDDd09XMFoc6uipgo1J/zkUbe9v6s7Q1/xMxH4hruIBHPKUG8ZqXkn5X/wS
+	 wGQMdvHQG7vihd3Xpe2LsPNuxBY5Ygq3GbMQ3EAd0jM9WD/20voS+0gUFQRozfmx/lh9h
+	 /8/C/Z3GRlGmbqqPyJvYpssSRZr8mSG2bMuJv2FoNEZecYpmVym6iEcvAQpppWvrszw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4306D1F000D9;
+	Mon, 21 Dec 2026 10:07:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797831488;
-	bh=MAo+ZR0sNRBErs/vLvcPjQC2mLsVEopC81JicLdtrhs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FeeAaU/nuSWiKyGCr9mrv+sKUJUkbIvPz+/mMA5y/0E4xR1Ez1zdNCK5TDBYrx7xl
-	 x0usIgqF21PCfS8WxEI/i3lZT3/lgjblQFZy2ffyZao1rKwSwtRfmW/yzvt2f0HNqp
-	 s29Wujv3XfRGnnSbTTMuA4aOIsAL8G34JwVOS5xpXUn77w39RH1Ut6EjpCXmdqQUnp
-	 9/3YdiguE2iESz0GHNoqzC3wyuBo8o11Frt4VppMaE4PWWOLfH49G18GgGeslVXJZv
-	 NTBHWuJWGSBhXW3eFTYQ+C9zZuWJQ9TYmPrYSHbakHV9fx6KdD+w/m1Ed4rD/aZs4B
-	 B9iKK8bx6rurQ==
-Message-ID: <sashiko-outbox-280983@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] nvdimm/bus: never run nd_async_device_unregister()
- inline
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Keqin Zhang" <2024302183046@whu.edu.cn>
-Cc: nvdimm@lists.linux.dev
-In-Reply-To: <179782980660.186134.17638367655845171366@whu.edu.cn>
-References: <179782980660.186134.17638367655845171366@whu.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797847632;
+	bh=egAWL6slSXmJ5771VmBcQKLj9fzWMSDFdvp5fJbtrBw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Fbp8JdRlQAuHyg/ReYAMr30L4K7aNb2tjdP1hccUEmlWfjT6pN/pZwNuzb9r9+RNF
+	 H20eAjMRip+PrmveGeUcMbPHJQFJjXHLGaL0KyOaphBzFGcvyJ8aM8NrwInGTSQg2v
+	 OiUo1enO2N6S0XJwSFwcgTfnfFet4H5vFZIZy+CYpONRgfg9XYt1r9XNDafOQRah+U
+	 y3vWMkm0AuvLSy4qXcEUMYrFVl0ZJsWRPJq+6rheBy/G4Hi3XNHdAjzN7fkmkFG7kY
+	 /aQPVFXZkdPmceSpFdhJHI+1Y+go2lNeWlJXDnBJ3yUFfzAmIKMH7DZKagp81HCBeK
+	 G8w8mWcHGUaNw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C876D56157;
+	Mon, 21 Dec 2026 10:07:11 +0000 (UTC)
+From: Shubhakar Gowda via B4 Relay <devnull+shubakargowdaps.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 10:07:10 +0000
+Subject: [PATCH RFC] ACPI: NFIT: core: Finish the tracked scrub once ARS is
+ idle
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -60,105 +83,188 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 05:38:08 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-nfit-ars-scrub-spa-v1-1-37bde524e16e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMMQ6DMAwAv4I81xKxAgNrpT6ga9UhJAbcIUU2V
+ EiIv5O24510t4OxCht01Q7KHzF55wLuUkGcQh4ZJRUGqql1RA7zIAsGNbSoa482ByTPPnnX1Ck
+ 2UMJZeZDtN33A/XaF51/a2r84Lt8dHMcJoj65LHsAAAA=
+X-Change-ID: 20261221-nfit-ars-scrub-spa-24e4d4150dc5
+To: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Ira Weiny <iweiny@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Len Brown <lenb@kernel.org>
+Cc: nvdimm@lists.linux.dev, linux-acpi@vger.kernel.org, 
+ Shubhakar Gowda <shubakargowdaps@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797847631; l=6805;
+ i=shubakargowdaps@gmail.com; s=20261221; h=from:subject:message-id;
+ bh=SvyC5hrG0aoITAiLMuYQQ0Kh88xrLdqCzVJ94RML0AE=;
+ b=oLBZUMD+vIPCLqu2exAyUqs05IugAetDN5s/xYThCGJeOeOKDxCaI6xsXqDElnvwwMUBBfICE
+ gK68IGoVhX3Ay+1w969gKjwryDg8t+KnTuwYDlaF+bJ/iyjI/ZEdjJX
+X-Developer-Key: i=shubakargowdaps@gmail.com; a=ed25519;
+ pk=XDfsxk/9EW/oYTxPllKS5sE2KyGwxHXWXFJQAO3cpq4=
+X-Endpoint-Received: by B4 Relay for shubakargowdaps@gmail.com/20261221
+ with auth_id=1947
+X-Original-From: Shubhakar Gowda <shubakargowdaps@gmail.com>
+Reply-To: shubakargowdaps@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] nvdimm/bus: nvdimm_bus_exit() destroys nd_async_wq after
-  bus_unregister()
-- [Low] nvdimm: unnecessary WQ_MEM_RECLAIM on nd_async_wq in
-  nvdimm_bus_init()
---
+From: Shubhakar Gowda <shubakargowdaps@gmail.com>
 
-commit 2068f9971ed7a4f85693b3f202aa3ddcc92de306
-Author: Keqin Zhang <2024302183046@whu.edu.cn>
+A short scrub is started with ND_ARS_RETURN_PREV_DATA, which per ACPI
+(Start ARS, Flags Bit[1]) makes the firmware "return data from a
+previous scrub, if any, without starting a new scrub". ARS is system
+scope and only the results of the most recent scrub are kept, so the
+data returned can belong to a different SPA range than the one that was
+requested. ars_complete() however only completes the scrub tracked in
+acpi_desc->scrub_spa if the range reported by ARS Status overlaps and
+covers that SPA, and otherwise leaves scrub_spa set.
 
-nvdimm/bus: never run nd_async_device_unregister() inline
+On a platform with NVDIMM-N and two SPA ranges ("platform A") the
+firmware is busy with its own ARS at nfit init time, so the scrubs are
+deferred to acpi_nfit_scrub() and the long scrub of range 1 is retried
+on -EBUSY once a second for about six minutes. Afterwards the short
+scrubs run and ARS Status keeps returning range 2 (64G), the last
+scrub, even for the short scrub of range 1:
 
-This commit moves ND_ASYNC device unregistration from nd_async_domain onto
-a dedicated WQ_UNBOUND | WQ_MEM_RECLAIM workqueue using
-GFP_KERNEL | __GFP_NOFAIL so it never falls back to synchronous inline
-execution, and flushes that workqueue in nd_synchronize().
+  ARS: range 1 ARS start short (0)    <- scrub_spa = range 1
+  (ARS Status: range 2, 64G, status 0)
+  ARS: range 2 ARS start short (0)    <- WARN, scrub_spa still range 1
+  nd_region region1: scrub start while range 1 active
+  WARNING: drivers/acpi/nfit/core.c:__acpi_nfit_scrub+0x37a/0x3a0 [nfit]
 
-> diff --git a/drivers/nvdimm/bus.c b/drivers/nvdimm/bus.c
-> index 45b7d756e39a0..044af67e27eba 100644
-> --- a/drivers/nvdimm/bus.c
-> +++ b/drivers/nvdimm/bus.c
+so the next ars_start() trips dev_WARN_ONCE() (fatal with panic_on_warn),
+and the NVDIMM_REVALIDATE_POISON notification for range 1's region is
+never sent.
 
-[ ... ]
+__acpi_nfit_scrub() only reaches ars_complete_all() when the status
+query returned neither -EBUSY nor -ENOSPC, i.e. ARS is idle and any
+scrub started by the kernel is over. Finish the still-tracked scrub at
+that point, with the same bookkeeping and notification as
+ars_complete() (factored out into ars_finish()), instead of carrying it
+over to the next ars_start().
 
-> @@ -1286,9 +1302,14 @@ int __init nvdimm_bus_init(void)
->  {
->  	int rc;
-> =20
-> +	nd_async_wq =3D alloc_workqueue("nd_async", WQ_UNBOUND | WQ_MEM_RECLAIM,
-> +				      0);
-> +	if (!nd_async_wq)
-> +		return -ENOMEM;
+Testing:
+ - Platform A: 3 module reload cycles of 7 minutes each with the stock
+   nfit and 3 with this patch, plus three cold boots of the stock kernel
+   (warning after 346, 348 and 378 seconds). The warning reproduced in
+   every stock run and in none of the patched runs.
+ - Platform B (NVDIMM-N, 12 ranges) and platform C (2 ranges) do not
+   reproduce it with the stock module. On platform B ARS Status reports
+   the requested range for each short scrub (debug trace, including the
+   deferred path on a module reload while the firmware ARS was busy), so
+   ars_complete() matches every range. With this patch platform B still
+   starts and completes each of its 12 ranges exactly once. The patch
+   was not run on platform C.
+ - Platform B with a test shim in ars_get_status() that overwrites the
+   reported range with a fixed one, to emulate firmware returning a
+   single global previous result (the real platform B firmware does
+   not): stock nfit warned in 2/2 runs, this patch in 0/2. This is an
+   emulation of the firmware behaviour, run against the real ARS
+   commands.
+ - ndctl unit tests on nfit_test (v7.0 base): results identical with
+   and without this patch. clear, pmem-errors, inject-error and
+   btt-errors fail identically on both in the VM used (mount failure
+   and EIO on write where clear-on-write is expected), align is skipped.
+ - checkpatch --strict clean. Not tested on other firmware or with
+   panic_on_warn.
 
-[Severity: Low]
-Does nd_async_wq need WQ_MEM_RECLAIM?
+This patch and its analysis were produced with the help of an AI coding
+assistant (Devin), which also ran the hardware and nfit_test runs
+described above on lab machines.
 
-WQ_MEM_RECLAIM permanently spawns a dedicated rescuer kthread and subjects
-device_unregister() in nd_async_device_unregister() to reclaim
-flush-dependency checks.
+Link: https://access.redhat.com/kb/6929751
+Fixes: d3abaf43bab8 ("acpi, nfit: Fix Address Range Scrub completion tracking")
+Signed-off-by: Shubhakar Gowda <shubakargowdaps@gmail.com>
+---
+Sending as RFC: I could reproduce this on one platform only. The other two
+I tried report the requested range for short scrubs and never hit it; one
+of them was checked with a test shim that emulates the first platform's
+behaviour. The explanation in the commit message comes from debug traces
+and the ACPI Start ARS / Query ARS Status description. I have not tested
+panic_on_warn.
 
-nd_async_wq cannot guarantee memory-reclaim forward progress anyway:
-nd_device_unregister() allocates with GFP_KERNEL | __GFP_NOFAIL before
-queue_work(), and nd_synchronize() flushes nd_async_domain first.
+A smaller alternative would be to only clear acpi_desc->scrub_spa at the
+same place (8 added lines). It silences the warning as well but does not
+send NVDIMM_REVALIDATE_POISON for the unmatched range, so I preferred
+finishing the scrub through the common helper. Happy to switch if you
+prefer the smaller change.
+---
+ drivers/acpi/nfit/core.c | 34 +++++++++++++++++++++++++---------
+ 1 file changed, 25 insertions(+), 9 deletions(-)
 
-Allocating nd_async_wq with WQ_UNBOUND alone still prevents inline
-execution without the unused rescuer kthread.
+diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
+index 591d26083..36630faab 100644
+--- a/drivers/acpi/nfit/core.c
++++ b/drivers/acpi/nfit/core.c
+@@ -2434,13 +2434,27 @@ static int ars_get_status(struct acpi_nfit_desc *acpi_desc)
+ 	return cmd_rc;
+ }
+ 
++static void ars_finish(struct acpi_nfit_desc *acpi_desc,
++		       struct nfit_spa *nfit_spa)
++{
++	struct nd_region *nd_region = nfit_spa->nd_region;
++	struct device *dev;
++
++	acpi_desc->scrub_spa = NULL;
++	if (nd_region) {
++		dev = nd_region_dev(nd_region);
++		nvdimm_region_notify(nd_region, NVDIMM_REVALIDATE_POISON);
++	} else {
++		dev = acpi_desc->dev;
++	}
++	dev_dbg(dev, "ARS: range %d complete\n", nfit_spa->spa->range_index);
++}
++
+ static void ars_complete(struct acpi_nfit_desc *acpi_desc,
+ 		struct nfit_spa *nfit_spa)
+ {
+ 	struct nd_cmd_ars_status *ars_status = acpi_desc->ars_status;
+ 	struct acpi_nfit_system_address *spa = nfit_spa->spa;
+-	struct nd_region *nd_region = nfit_spa->nd_region;
+-	struct device *dev;
+ 
+ 	lockdep_assert_held(&acpi_desc->init_mutex);
+ 	/*
+@@ -2470,13 +2484,7 @@ static void ars_complete(struct acpi_nfit_desc *acpi_desc,
+ 	} else
+ 		return;
+ 
+-	acpi_desc->scrub_spa = NULL;
+-	if (nd_region) {
+-		dev = nd_region_dev(nd_region);
+-		nvdimm_region_notify(nd_region, NVDIMM_REVALIDATE_POISON);
+-	} else
+-		dev = acpi_desc->dev;
+-	dev_dbg(dev, "ARS: range %d complete\n", spa->range_index);
++	ars_finish(acpi_desc, nfit_spa);
+ }
+ 
+ static int ars_status_process_records(struct acpi_nfit_desc *acpi_desc)
+@@ -2852,6 +2860,14 @@ static unsigned int __acpi_nfit_scrub(struct acpi_nfit_desc *acpi_desc,
+ 	}
+ 
+ 	ars_complete_all(acpi_desc);
++	/*
++	 * ARS is idle (-EBUSY and -ENOSPC returned above), so a scrub started
++	 * by the kernel is over even if its results could not be matched to
++	 * ->scrub_spa: a short scrub (ND_ARS_RETURN_PREV_DATA) may return the
++	 * results of an earlier scrub of a different range.
++	 */
++	if (acpi_desc->scrub_spa)
++		ars_finish(acpi_desc, acpi_desc->scrub_spa);
+ 	list_for_each_entry(nfit_spa, &acpi_desc->spas, list) {
+ 		enum nfit_ars_state req_type;
+ 		int rc;
 
-[ ... ]
+---
+base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
+change-id: 20261221-nfit-ars-scrub-spa-24e4d4150dc5
 
-> @@ -1329,5 +1352,6 @@ void nvdimm_bus_exit(void)
->  	unregister_chrdev(nvdimm_bus_major, "ndctl");
->  	unregister_chrdev(nvdimm_major, "dimmctl");
->  	bus_unregister(&nvdimm_bus_type);
-> +	destroy_workqueue(nd_async_wq);
->  	ida_destroy(&nd_ida);
->  }
+Best regards,
+--  
+Shubhakar Gowda <shubakargowdaps@gmail.com>
 
-[Severity: Medium]
-Can destroy_workqueue(nd_async_wq) running after
-bus_unregister(&nvdimm_bus_type) leak devices and subsys_private on module
-unload?
 
-During bus teardown, a concurrent size_store() on an unbound child can win
-kill_device() and queue nd_async_device_unregister().  nd_region_remove()
-then sees kill_device() return false and skips nd_synchronize(), letting
-nvdimm_bus_unregister() finish with work still queued:
-
-CPU0 (teardown / unload)          CPU1 (sysfs store)
-nvdimm_bus_unregister()
-  ...
-  nd_region_remove()
-                                  size_store()
-                                    nd_device_unregister(child, ND_ASYNC)
-                                      kill_device(child) -> true
-                                      queue_work(nd_async_wq, ...)
-    device_for_each_child()
-      nd_device_unregister(..., ND_SYNC)
-        kill_device(child) -> false
-        return
-nvdimm_bus_exit()
-  bus_unregister(&nvdimm_bus_type)
-  destroy_workqueue(nd_async_wq)
-    /* drains nd_async_device_unregister() on kworker */
-    device_unregister(child)
-      bus_remove_device(child)
-        bus_to_subsys() =3D=3D NULL  <-- skips klist_del() / subsys_put()
-
-After bus_unregister(), bus_to_subsys() returns NULL and
-bus_remove_device() returns early without calling klist_del() or
-subsys_put().  That leaks the child, its parent region and bus, and
-subsys_private with a dangling sp->bus pointer into unloaded module memory.
-
-Destroying nd_async_wq after driver_unregister(&nd_bus_driver.drv) and
-before class_unregister(&nd_class) and bus_unregister(&nvdimm_bus_type)
-ensures pending work drains while the bus is still registered.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179782980660.186134=
-.17638367655845171366@whu.edu.cn?part=3D1
