@@ -1,94 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868532;
-	b=cCLJuEza+9jfiYWao1FI+prXCTBruaT/ZexeIBH0u9bKsatioTZVRQdkp+Q/lxh+sRZY
-	 sxPufonnd5JTHo3XuBwckzN/1lI1KFczjs6+QAAg0sPEuUz/ogTQg6xPNJ9jENYezRhvL
-	 8MRXCJMQzZrQTS+eemHtSZeATyJ77EPxkcMsLNZhR+IxUc5Ue/mV0lS7MYr656+v2bn+y
-	 349fXkbb4jrWb7fbaqoaiErv65l0/YavksnYBrCaq6IUJooGXt1ho4Qp8NwS8OzMNiDUb
-	 TCBgKfKAWAYvMCz34eAYQlQhYfMdv8Q8kIHA67Qo0uEE6nhw1rcCCj6qp3Cu6O6g74g==
+	t=1797895075;
+	b=EZ+HJDm9QzhjbLrkSDdWeCsFo8DYbbWFTIeeNQcXynM+IJF1iwdiOdjnCg+2EoJmBYMr
+	 vxNU97wTJ3eCBfIwRIyieME2zEB1RFdrGmyWVEsuozQDHHOqRzhwR8bkkJ938x0DG3Bir
+	 dnSjAV5zhkKLC7kNLfTbD7tM/4J7pvMplvtXvwIRSRsiu+/sT3XrQr27y/+wBr/XCbsyG
+	 pp2fhBzr/ipZ/S0RHc6PcLYT6xhx8ScmIPRVVVscVEcjkItf4K2UxoLBQ8OSm533FOfu/
+	 yksir9rgr06iF3e/hrdOVzA7ktZI2foJJAKwY5A/2QjMiPBzXHBs0oqVxABf7PgZkfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868532;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mEBH9E3FnJiFilOxrhvZ+xc2D0Wnm/vjXh495iNowEM=;
-	b=vrZe/W5e6IMnpOJN5YB6Eq7y19rWs941CXOrL5c6AVmR9tQmAHGfz+079zE6TAW+eVX+
-	 Ru6B2Dps9Dkv4T2UFoSQVvv/A4Z12YyCA1dDv9Mm6XR3hNzc4WI5pbt4BVuOTd0XXVUo9
-	 AKGgxo+HJ8boQN+nEM/32JiOnnLptXXdkyLXkpafbrpHR5cIJJh3cpijXcqmElfP5Dd/0
-	 +oHVap3fUNBAu8wCoRx54nLyZpw4ADVNRazxbNJ0ZheXV09egUVsKm1vn09z+FL6SjL/j
-	 O3vwiOjQ/uu3H2//EcmEpOTSzKMOPhN7TMlOrWgWdZzMabK4gB3/QqQ5zA6rsXYeMmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895075;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hp6vWN+O5G6yn8GIBarOuRmfB9yYBQd+X+//0QFrpwY=;
+	b=qsbF2NEZsPWXoz4qG52Ldi40rqTBz8gM7ou6fnB/QEBbF3PH/ajaRM+F9/mnvvXM+EgE
+	 CaYm3/Hn17sZ/3f01N8glFqS+UqG1af8+srzPqLPApYwCZili3Q6b9qYFqg7kANJEv1oW
+	 uYI6OyeATLPbNx9xkx4/pYGSCRKXJAi6S6t6tcZBENPsyxPOQ4K+2CESAqIfovpbl7emX
+	 ZyNBpZqZCFepG+KJH8896OrmNnmNy8heBEHeR6o2DqQ6zTeP+FpxaWFiWIQREUkZt4JRW
+	 ayRMOkoZS0JPHzI9/afXu5PNjyXOn44dslOLphXRJvopldy8tvKA68/o6xXmSwUV8ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s98HwkLq;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CT1HpPKf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA84606A333
-	for <nvdimm@lists.linux.dev>; Mon, 21 Dec 2026 15:55:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA84606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4252606A33E;
+	Mon, 21 Dec 2026 23:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s98HwkLq
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38ac0618b8fso1828002eec.1
-        for <nvdimm@lists.linux.dev>; Mon, 21 Dec 2026 07:55:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797868531; x=1798473331; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mEBH9E3FnJiFilOxrhvZ+xc2D0Wnm/vjXh495iNowEM=;
-        b=s98HwkLqwEEHKk2C99UNSopSLT3x59VGFllEFQp2L7h5FsNpPo9WGgZng/Jtsw1FRN
-         u3oyiNPJ7zRSqqJEMaAlfgqxoPEdgmPP8OFbN/ENsP1NAZ0fxa94V39hlyKM3CQ9ceLo
-         8qoeVD2a0vseRNY5fNeZzCMRfViskWFApMXZ26bpf2oINozwe8gQOsQuSduEIPaMq1v2
-         /Ep8IoriBJU+GQwwNRA6jTQX7Hz8VaAesiaUc/xGXO5yr1JQRrhaXkw2C/dHixg3Xu6V
-         bPbWFLZQm5vQ8Eq7isWRlEdxTuQ0XMiaU7AxUotVaSq2FG1kh9D6ixlx/TnMeJQn9iuV
-         Ui1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797868531; x=1798473331;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mEBH9E3FnJiFilOxrhvZ+xc2D0Wnm/vjXh495iNowEM=;
-        b=rkSwStZNRCVwxduVQH2Z91q/NmG2Ao+ohKoINPKRLTtGdPhU7ljmB3Uts0zB9sccG+
-         1IK86A2kkNCZbD27CdkoyTuEgLThqzoJkWlSezbw0NaPI8uuH8tB5HOZcXGipT0KinIW
-         y3CrWNZrnHOkORu1DStRopo9zI7YrCjuc6HGsPFqu11iRh7IGDr1h4i4XTU3iXM5NcKl
-         69670ijuB8/LJCUJcNN/BlZnMGq9ELL9Iyxt0UChciXDIPgIObr4wEOTSBECCIykWA0y
-         d0VxUrtJFx9dDuP8yTvH0+F8DpK9UXd25f/Bo/S/RG5RhiYPLCXuCWlZIdgakXpLPhj4
-         wU0w==
-X-Forwarded-Encrypted: i=1; AL+hErGy5CN/RydWuBjz+w5Tb5A+kM5m2kbpuyJLHmYP6kpclu5SHx45O3gNmxA097M/83nJ92bU/O4=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHvfa+udTPo3Vz5VsQQsIxBesCStSJVaq9l0ed7IvyFbYe3j3HB
-	woQ/hsaUYY9F7Lu6+zNvh5NzSYxm8gegEgjsqsQvM4gk8UHTCJ4RN8za
-X-Gm-Gg: AZFdTZfmZ3KWkuUI543kG7yeJXl4cFsGXEAdkgEP3heGw59co1aKdS/XkSgQi5JMQqV
-	BNFX5ppOMZTSpOUzvTqcH8dzGs3K3Bquq6HidWTkM2CcsE3DubgM5g3Z0qDFiWfa1XvdC63Mp0U
-	yQIBC0btgu2tTEd0CP4nHKha4wtZ2HSlmLPPmb1/idKBZUbhNsVeKWOvmEGpYhj86Fd8+2IqXxC
-	Tp+5oMi51IZprnTO58yPNBo4lQAFrhFRjyeUr1uTWPZTI0uoeUPRXMrHDa5HuYZmzztYhcanVwx
-	uzrkbIGPtluA4uff9VrMu3Fe/xb4ffL1VWZcatoPrTNu8Y0HKYV1T1AtJ46Dkantp8AHyXhF4ms
-	l98RMIRfY43kyS149xbNFZYqYHQHmNTpVIfX+6IRqbjChOpY9gkGz3DBJAt+SgjLfpE7fKj9Xy2
-	8Z8BL8PobmBOCbYiEZX5C6eaX89WsZgisrntsQKb0hW85u22zYu9WkPm4BbE//MVQoirMTJ+86k
-	J+bQUWpLj12C4lHHx901sxwRl1jcS18I5EPdGNAMB32Alb1r8SnHxhS5dXyk5XGzNQrZ0RhQKLF
-	WGwjqsCnu58m4AXj32HSV2sLXQwpqY+8WhHNqVMzoWbF0PLKEQW1ORAd73HqyOY6ZBW5KofNXFl
-	akj8TXW1aFpYCVVl8h9vfLfc4PC0M6jGbN9CWfQ==
-X-Received: by 2002:a05:7301:3806:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-38a9c838aa6mr10595277eec.0.1797868530936;
-        Mon, 21 Dec 2026 07:55:30 -0800 (PST)
-Received: from ub-linux711.fyre.ibm.com ([170.225.223.17])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c3413sm25919728eec.29.2026.12.21.07.55.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:55:30 -0800 (PST)
-From: Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
-To: djbw@kernel.org,
-	vishal.l.verma@intel.com,
-	dave.jiang@intel.com
-Cc: ira.weiny@intel.com,
-	nvdimm@lists.linux.dev,
-	Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
-Subject: [PATCH] nvdimm: document @len in nd_uuid_store() kernel-doc
-Date: Mon, 21 Dec 2026 07:55:17 -0800
-Message-ID: <20261221155518.209153-1-chelsyratnawat2001@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CT1HpPKf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321DC1F000D9;
+	Mon, 21 Dec 2026 23:17:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797895074;
+	bh=hp6vWN+O5G6yn8GIBarOuRmfB9yYBQd+X+//0QFrpwY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CT1HpPKfQbBRaCMSVgKXFEHucGnEScT7hJsskcx45Jm1AtOa+v0gC5A2bfUFAjn55
+	 9gF/EO+csoCFr3EQPXV8PUxbNZm/rSZjvEZJ81rIlNrosOw+C9+elT8PnlaYyxlzAY
+	 62K40UEofdhyFbufK27gaMvgjig3Nqrp2lYB8nllXBbqFP53jV6wXF7Hj+RVwv0DTN
+	 OBbOAv0HT0Dcp34QGnZ6vgoVDog0axthfPKadQ784+lqz8nGJqDux5c2lCQJfln4Fm
+	 /895PU5JVesoeJmTDjdLFLi4iO7PZpBtwYKLga39F+JfMzb4ONIlw6Ujknm8qAL0WI
+	 hy9l2muLNcU5w==
+Message-ID: <sashiko-outbox-283469@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 04/10] gpio: aggregator: Allow untainted use of
+ driver_override
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Danilo Krummrich" <dakr@kernel.org>
+Cc: linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261220231616.2142382-5-dakr@kernel.org>
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <20261220231616.2142382-5-dakr@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -98,35 +62,93 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 23:17:53 +0000
 
-scripts/kernel-doc warns that a parameter of nd_uuid_store() is not
-described:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] gpio: aggregator: platform_data UAF/type confusion in
+  gpio_aggregator_probe()
+- [Medium] gpio: aggregator: wrong -ENODEV on non-DT override in
+  gpio_aggregator_probe()
+--
 
-Warning: drivers/nvdimm/core.c:219 function parameter 'len' not
-described in 'nd_uuid_store'
+commit b0adbfab17a9872c78335ba75957151d3fbc45bc
+Author: Danilo Krummrich <dakr@kernel.org>
 
-Add the missing @len description. The parameter is currently unused.
+gpio: aggregator: Allow untainted use of driver_override
 
-No functional change.
+This commit sets .support_driver_override =3D true on
+gpio_aggregator_driver so userspace can bind platform devices to it via
+driver_override without tainting the kernel or passing
+allow_driver_override.
 
-Signed-off-by: Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
----
- drivers/nvdimm/core.c | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/drivers/gpio/gpio-aggregator.c b/drivers/gpio/gpio-aggregato=
+r.c
+> index dbf5115edceb0..39d85693ba0e3 100644
+> --- a/drivers/gpio/gpio-aggregator.c
+> +++ b/drivers/gpio/gpio-aggregator.c
+> @@ -1660,6 +1660,7 @@ static struct platform_driver gpio_aggregator_drive=
+r =3D {
+>  		.name =3D DRV_NAME,
+>  		.groups =3D gpio_aggregator_groups,
+>  		.of_match_table =3D gpio_aggregator_dt_ids,
+> +		.support_driver_override =3D true,
+>  	},
+>  };
 
-diff --git a/drivers/nvdimm/core.c b/drivers/nvdimm/core.c
-index 34bd886c04a6..7144b0227a01 100644
---- a/drivers/nvdimm/core.c
-+++ b/drivers/nvdimm/core.c
-@@ -210,6 +210,7 @@ EXPORT_SYMBOL_GPL(to_nvdimm_bus_dev);
-  * @dev: container device for the uuid property
-  * @uuid_out: uuid buffer to replace
-  * @buf: raw sysfs buffer to parse
-+ * @len: length of @buf
-  *
-  * Enforce that uuids can only be changed while the device is disabled
-  * (driver detached)
--- 
-2.43.0
+[Severity: High]
+Can binding an arbitrary platform_device via driver_override cause a
+use-after-free or type confusion on dev->platform_data in
+gpio_aggregator_probe()?
 
+drivers/gpio/gpio-aggregator.c:gpio_aggregator_probe() {
+    ...
+	meta =3D dev_get_platdata(&pdev->dev);
+	if (meta && meta->init_via_sysfs)
+		init_via_sysfs =3D true;
+    ...
+}
+
+Only devices created by gpio_aggregator_new_device_store() carry
+struct gpio_aggregator_pdev_meta in dev->platform_data.  For example,
+mdio_mux_gpio_probe() in drivers/net/mdio/mdio-mux-gpio.c stores a
+devm-allocated struct in dev.platform_data without clearing it on remove.
+
+Unbinding that device frees the allocation in device_unbind_cleanup()
+while leaving dev->platform_data dangling, so rebinding it via
+driver_override triggers a slab use-after-free read on
+meta->init_via_sysfs.
+
+On platform devices with foreign platform_data (such as leds-gpio), this
+instead causes type confusion and an invalid _Bool load under
+CONFIG_UBSAN_BOOL.
+
+Should gpio_aggregator_probe() verify that the device was created by
+gpio-aggregator before dereferencing dev_get_platdata()?
+
+[Severity: Medium]
+Does gpio_aggregator_probe() misclassify non-DT platform devices bound
+via driver_override as configfs devices and break deferred probing?
+
+drivers/gpio/gpio-aggregator.c:gpio_aggregator_probe() {
+    ...
+			if (!init_via_sysfs && !dev_of_node(dev) &&
+			    descs[i] =3D=3D ERR_PTR(-EPROBE_DEFER)) {
+				pr_warn("Deferred probe canceled for creation via configfs.\n");
+				return -ENODEV;
+			}
+    ...
+}
+
+For an ACPI, software-node, or board-file platform device bound via
+driver_override, both !init_via_sysfs and !dev_of_node(dev) hold.  When a
+GPIO provider is not yet ready, -EPROBE_DEFER is converted into -ENODEV
+with a spurious configfs warning instead of deferring probe.
+
+Should configfs deferral cancellation check an explicit marker for
+configfs-created devices instead of inferring it from !init_via_sysfs &&
+!dev_of_node(dev)?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220231616.2142=
+382-1-dakr@kernel.org?part=3D4
