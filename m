@@ -1,63 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857788;
-	b=JogHbZkKGhwssEhriZLUNW6Ev+m3Cljtl3cWVNBrcLD7SLJEgnYcHY7DuySqxhSZIwif
-	 gZ9dyzKRK8Nd9GsPrqNuz0ddK1fWAO2pf4YS1SsCwb7ZYRUzrFGKvqzLFCsu8aYqOv9+0
-	 sVNmGHQ6hmT+vvx/iJZJz3wElJFs8+zMrMI3ipu1MXSccrdRIjo/v8jwYPQUkvr8yBjFW
-	 TXKQSmT++06dhtRxjUqeBgvAnDW7xkSsgK69MjLLPJ7KTI/NaO1Nm7dLwRKVSBbhJxQhc
-	 s7iSOClmILOjsKsEN3UvX/hXRLQFVpr5tQuVLIdp3QBhy4MDKeYDtskkywa0xPdKX+w==
+	t=1797868532;
+	b=cCLJuEza+9jfiYWao1FI+prXCTBruaT/ZexeIBH0u9bKsatioTZVRQdkp+Q/lxh+sRZY
+	 sxPufonnd5JTHo3XuBwckzN/1lI1KFczjs6+QAAg0sPEuUz/ogTQg6xPNJ9jENYezRhvL
+	 8MRXCJMQzZrQTS+eemHtSZeATyJ77EPxkcMsLNZhR+IxUc5Ue/mV0lS7MYr656+v2bn+y
+	 349fXkbb4jrWb7fbaqoaiErv65l0/YavksnYBrCaq6IUJooGXt1ho4Qp8NwS8OzMNiDUb
+	 TCBgKfKAWAYvMCz34eAYQlQhYfMdv8Q8kIHA67Qo0uEE6nhw1rcCCj6qp3Cu6O6g74g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857788;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MmlYTtHnY9wlI52kdZauSCEd0k871bgpw9gdu+LGyyo=;
-	b=J4vu68JfaiqKy1SnUIbL4mIb7JtWl1UUHmDObxgJpaviQFhkGCCF4PIQZ5L0ZlhSIaKo
-	 FjM/XbVyUxtsqv8rboJkF+h8NIwZ+/jqTiJ/petUQXtWnjGCd/n4p4JZadZV+ABUoVVHD
-	 C/ufSTyys7N/fnMU4JC5nGXi/TciXsgUq5h2e0fMNQyYdSBBE14GbBMv94cipWY6AcL4a
-	 HqzZnglTwQat/SLK1F/vTemDZH+3iQBkNLfCeYBlMbe7iuuEW47owluWfiOwZ+SF6Nhc3
-	 g0EDn8NFy5GVRFHnXnNcYdXMOc7vr2Z+XO3WCCAM4Om8E291MMRu2ftVM8tHcIOsq4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868532;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mEBH9E3FnJiFilOxrhvZ+xc2D0Wnm/vjXh495iNowEM=;
+	b=vrZe/W5e6IMnpOJN5YB6Eq7y19rWs941CXOrL5c6AVmR9tQmAHGfz+079zE6TAW+eVX+
+	 Ru6B2Dps9Dkv4T2UFoSQVvv/A4Z12YyCA1dDv9Mm6XR3hNzc4WI5pbt4BVuOTd0XXVUo9
+	 AKGgxo+HJ8boQN+nEM/32JiOnnLptXXdkyLXkpafbrpHR5cIJJh3cpijXcqmElfP5Dd/0
+	 +oHVap3fUNBAu8wCoRx54nLyZpw4ADVNRazxbNJ0ZheXV09egUVsKm1vn09z+FL6SjL/j
+	 O3vwiOjQ/uu3H2//EcmEpOTSzKMOPhN7TMlOrWgWdZzMabK4gB3/QqQ5zA6rsXYeMmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TJFAIxof;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C73E606A31A
-	for <nvdimm@lists.linux.dev>; Mon, 21 Dec 2026 12:56:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C73E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s98HwkLq;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA84606A333
+	for <nvdimm@lists.linux.dev>; Mon, 21 Dec 2026 15:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA84606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TJFAIxof
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s98HwkLq
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38ac0618b8fso1828002eec.1
+        for <nvdimm@lists.linux.dev>; Mon, 21 Dec 2026 07:55:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=MmlYTtHnY9wlI52kdZauS
-	CEd0k871bgpw9gdu+LGyyo=; b=TJFAIxof+8ns162D24KVWXxlPyM9TvX31sE1d
-	dnYlFYdNUHjSbOvE8xNjeLjIO1r8vf2a/1PeGHTlMBLDUkIwLirw5tH46FSiwdzD
-	NXdgkhfJbTkzVM/AfJWQGK5mSibNJkvOkan+psPi+XA6gsZHoZv1Y7gCk8b/lYck
-	biFuF8=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgCXzxr2ISlrOjyLAA--.47188S2;
-	Mon, 21 Dec 2026 20:56:22 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAHtFnxISlrhXMxAQ--.46896S2;
-	Mon, 21 Dec 2026 20:56:18 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>
-Cc: Ira Weiny <iweiny@kernel.org>, nvdimm@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v2] nvdimm/bus: never run nd_async_device_unregister() inline
-Date: Mon, 21 Dec 2026 20:56:11 +0800
-Message-ID: <179785777145.243232.2582849879419517359@whu.edu.cn>
-In-Reply-To: <179782980660.186134.17638367655845171366@whu.edu.cn>
-References: <179782980660.186134.17638367655845171366@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=gmail.com; s=20260707; t=1797868531; x=1798473331; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mEBH9E3FnJiFilOxrhvZ+xc2D0Wnm/vjXh495iNowEM=;
+        b=s98HwkLqwEEHKk2C99UNSopSLT3x59VGFllEFQp2L7h5FsNpPo9WGgZng/Jtsw1FRN
+         u3oyiNPJ7zRSqqJEMaAlfgqxoPEdgmPP8OFbN/ENsP1NAZ0fxa94V39hlyKM3CQ9ceLo
+         8qoeVD2a0vseRNY5fNeZzCMRfViskWFApMXZ26bpf2oINozwe8gQOsQuSduEIPaMq1v2
+         /Ep8IoriBJU+GQwwNRA6jTQX7Hz8VaAesiaUc/xGXO5yr1JQRrhaXkw2C/dHixg3Xu6V
+         bPbWFLZQm5vQ8Eq7isWRlEdxTuQ0XMiaU7AxUotVaSq2FG1kh9D6ixlx/TnMeJQn9iuV
+         Ui1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797868531; x=1798473331;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mEBH9E3FnJiFilOxrhvZ+xc2D0Wnm/vjXh495iNowEM=;
+        b=rkSwStZNRCVwxduVQH2Z91q/NmG2Ao+ohKoINPKRLTtGdPhU7ljmB3Uts0zB9sccG+
+         1IK86A2kkNCZbD27CdkoyTuEgLThqzoJkWlSezbw0NaPI8uuH8tB5HOZcXGipT0KinIW
+         y3CrWNZrnHOkORu1DStRopo9zI7YrCjuc6HGsPFqu11iRh7IGDr1h4i4XTU3iXM5NcKl
+         69670ijuB8/LJCUJcNN/BlZnMGq9ELL9Iyxt0UChciXDIPgIObr4wEOTSBECCIykWA0y
+         d0VxUrtJFx9dDuP8yTvH0+F8DpK9UXd25f/Bo/S/RG5RhiYPLCXuCWlZIdgakXpLPhj4
+         wU0w==
+X-Forwarded-Encrypted: i=1; AL+hErGy5CN/RydWuBjz+w5Tb5A+kM5m2kbpuyJLHmYP6kpclu5SHx45O3gNmxA097M/83nJ92bU/O4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHvfa+udTPo3Vz5VsQQsIxBesCStSJVaq9l0ed7IvyFbYe3j3HB
+	woQ/hsaUYY9F7Lu6+zNvh5NzSYxm8gegEgjsqsQvM4gk8UHTCJ4RN8za
+X-Gm-Gg: AZFdTZfmZ3KWkuUI543kG7yeJXl4cFsGXEAdkgEP3heGw59co1aKdS/XkSgQi5JMQqV
+	BNFX5ppOMZTSpOUzvTqcH8dzGs3K3Bquq6HidWTkM2CcsE3DubgM5g3Z0qDFiWfa1XvdC63Mp0U
+	yQIBC0btgu2tTEd0CP4nHKha4wtZ2HSlmLPPmb1/idKBZUbhNsVeKWOvmEGpYhj86Fd8+2IqXxC
+	Tp+5oMi51IZprnTO58yPNBo4lQAFrhFRjyeUr1uTWPZTI0uoeUPRXMrHDa5HuYZmzztYhcanVwx
+	uzrkbIGPtluA4uff9VrMu3Fe/xb4ffL1VWZcatoPrTNu8Y0HKYV1T1AtJ46Dkantp8AHyXhF4ms
+	l98RMIRfY43kyS149xbNFZYqYHQHmNTpVIfX+6IRqbjChOpY9gkGz3DBJAt+SgjLfpE7fKj9Xy2
+	8Z8BL8PobmBOCbYiEZX5C6eaX89WsZgisrntsQKb0hW85u22zYu9WkPm4BbE//MVQoirMTJ+86k
+	J+bQUWpLj12C4lHHx901sxwRl1jcS18I5EPdGNAMB32Alb1r8SnHxhS5dXyk5XGzNQrZ0RhQKLF
+	WGwjqsCnu58m4AXj32HSV2sLXQwpqY+8WhHNqVMzoWbF0PLKEQW1ORAd73HqyOY6ZBW5KofNXFl
+	akj8TXW1aFpYCVVl8h9vfLfc4PC0M6jGbN9CWfQ==
+X-Received: by 2002:a05:7301:3806:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-38a9c838aa6mr10595277eec.0.1797868530936;
+        Mon, 21 Dec 2026 07:55:30 -0800 (PST)
+Received: from ub-linux711.fyre.ibm.com ([170.225.223.17])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c3413sm25919728eec.29.2026.12.21.07.55.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 07:55:30 -0800 (PST)
+From: Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
+To: djbw@kernel.org,
+	vishal.l.verma@intel.com,
+	dave.jiang@intel.com
+Cc: ira.weiny@intel.com,
+	nvdimm@lists.linux.dev,
+	Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
+Subject: [PATCH] nvdimm: document @len in nd_uuid_store() kernel-doc
+Date: Mon, 21 Dec 2026 07:55:17 -0800
+Message-ID: <20261221155518.209153-1-chelsyratnawat2001@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -67,177 +98,35 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgCXzxr2ISlrOjyLAA--.47188S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW3XFy5GF1rCFyUAF43tr43ZFb_yoW7Wr17pF
-	45Ja45KrW8Xr4DWa1rua1DZFyfKw18GF13Z34Ig3s093s8JFyvq3yvvFy2yFZ5u3y7CF40
-	vrW5Jrs3CFWUAr7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkFb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
-	rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
-	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
-	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIx
-	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2
-	jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jdqXLUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGsn9OU23wAAsw
+Content-Transfer-Encoding: 8bit
 
-nd_device_unregister(dev, ND_ASYNC) is called from sysfs store paths
-(such as size_store() and nd_namespace_store()) while holding both
-device_lock(dev) and nvdimm_bus->reconfig_mutex via nvdimm_bus_lock().
-It currently queues nd_async_device_unregister() via
-async_schedule_domain(), which allocates an async_entry with GFP_ATOMIC
-and falls back to running the callback synchronously inline when
-allocation fails or pending async work exceeds MAX_WORK.
+scripts/kernel-doc warns that a parameter of nd_uuid_store() is not
+described:
 
-If async_schedule_domain() falls back to synchronous execution,
-nd_async_device_unregister() calls nvdimm_bus_lock(dev) while
-reconfig_mutex is already held, triggering an immediate recursive
-self-deadlock (reproduced in QEMU with GFP_ATOMIC slab failure injection
-and lockdep enabled).
+Warning: drivers/nvdimm/core.c:219 function parameter 'len' not
+described in 'nd_uuid_store'
 
-Queue ND_ASYNC unregistration onto a dedicated WQ_UNBOUND workqueue
-using GFP_KERNEL | __GFP_NOFAIL so unregistration never falls back to
-inline execution, flush that workqueue in nd_synchronize(), and destroy
-it in nvdimm_bus_exit() after driver_unregister() and before
-class_unregister() and bus_unregister().
+Add the missing @len description. The parameter is currently unused.
 
-Fixes: 4d88a97aa9e8 ("libnvdimm, nvdimm: dimm driver and base libnvdimm device-driver infrastructure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+No functional change.
+
+Signed-off-by: Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
 ---
-Hi maintainers,
+ drivers/nvdimm/core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thank you for the feedback on v1.  Here is v2 addressing the review
-comments.  Please let me know if you have any further suggestions.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
-Changes in v2:
-- Destroy nd_async_wq in nvdimm_bus_exit() after
-  driver_unregister(&nd_bus_driver.drv) and before class_unregister() and
-  bus_unregister(), preventing work items queued by a racing sysfs store
-  from running after the bus and class are torn down.
-- Drop WQ_MEM_RECLAIM from alloc_workqueue("nd_async", WQ_UNBOUND, 0),
-  since GFP_KERNEL | __GFP_NOFAIL allocation does not provide memory
-  reclaim forward-progress guarantees.
- drivers/nvdimm/bus.c | 35 +++++++++++++++++++++++++++++------
- 1 file changed, 29 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/nvdimm/bus.c b/drivers/nvdimm/bus.c
-index 45b7d756e39a..fca359bea10d 100644
---- a/drivers/nvdimm/bus.c
-+++ b/drivers/nvdimm/bus.c
-@@ -11,6 +11,7 @@
- #include <linux/blkdev.h>
- #include <linux/fcntl.h>
- #include <linux/async.h>
-+#include <linux/workqueue.h>
- #include <linux/ndctl.h>
- #include <linux/sched.h>
- #include <linux/cpu.h>
-@@ -476,10 +477,17 @@ static int nvdimm_bus_match(struct device *dev, const struct device_driver *drv)
- }
- 
- static ASYNC_DOMAIN_EXCLUSIVE(nd_async_domain);
-+static struct workqueue_struct *nd_async_wq;
-+
-+struct nd_async_work {
-+	struct work_struct work;
-+	struct device *dev;
-+};
- 
- void nd_synchronize(void)
- {
- 	async_synchronize_full_domain(&nd_async_domain);
-+	flush_workqueue(nd_async_wq);
- }
- EXPORT_SYMBOL_GPL(nd_synchronize);
- 
-@@ -497,9 +505,12 @@ static void nd_async_device_register(void *d, async_cookie_t cookie)
- 		put_device(parent);
- }
- 
--static void nd_async_device_unregister(void *d, async_cookie_t cookie)
-+static void nd_async_device_unregister(struct work_struct *work)
- {
--	struct device *dev = d;
-+	struct nd_async_work *aw = container_of(work, struct nd_async_work, work);
-+	struct device *dev = aw->dev;
-+
-+	kfree(aw);
- 
- 	/* flush bus operations before delete */
- 	nvdimm_bus_lock(dev);
-@@ -555,7 +566,9 @@ void nd_device_unregister(struct device *dev, enum nd_async_mode mode)
- 	bool killed;
- 
- 	switch (mode) {
--	case ND_ASYNC:
-+	case ND_ASYNC: {
-+		struct nd_async_work *aw;
-+
- 		/*
- 		 * In the async case this is being triggered with the
- 		 * device lock held and the unregistration work needs to
-@@ -565,10 +578,13 @@ void nd_device_unregister(struct device *dev, enum nd_async_mode mode)
- 		if (!kill_device(dev))
- 			return;
- 
-+		aw = kmalloc_obj(*aw, GFP_KERNEL | __GFP_NOFAIL);
-+		aw->dev = dev;
-+		INIT_WORK(&aw->work, nd_async_device_unregister);
- 		get_device(dev);
--		async_schedule_domain(nd_async_device_unregister, dev,
--				&nd_async_domain);
-+		queue_work(nd_async_wq, &aw->work);
- 		break;
-+	}
- 	case ND_SYNC:
- 		/*
- 		 * In the sync case the device is being unregistered due
-@@ -1286,9 +1302,13 @@ int __init nvdimm_bus_init(void)
- {
- 	int rc;
- 
-+	nd_async_wq = alloc_workqueue("nd_async", WQ_UNBOUND, 0);
-+	if (!nd_async_wq)
-+		return -ENOMEM;
-+
- 	rc = bus_register(&nvdimm_bus_type);
- 	if (rc)
--		return rc;
-+		goto err_bus;
- 
- 	rc = register_chrdev(0, "ndctl", &nvdimm_bus_fops);
- 	if (rc < 0)
-@@ -1318,6 +1338,8 @@ int __init nvdimm_bus_init(void)
- 	unregister_chrdev(nvdimm_bus_major, "ndctl");
-  err_bus_chrdev:
- 	bus_unregister(&nvdimm_bus_type);
-+ err_bus:
-+	destroy_workqueue(nd_async_wq);
- 
- 	return rc;
- }
-@@ -1325,6 +1347,7 @@ int __init nvdimm_bus_init(void)
- void nvdimm_bus_exit(void)
- {
- 	driver_unregister(&nd_bus_driver.drv);
-+	destroy_workqueue(nd_async_wq);
- 	class_unregister(&nd_class);
- 	unregister_chrdev(nvdimm_bus_major, "ndctl");
- 	unregister_chrdev(nvdimm_major, "dimmctl");
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+diff --git a/drivers/nvdimm/core.c b/drivers/nvdimm/core.c
+index 34bd886c04a6..7144b0227a01 100644
+--- a/drivers/nvdimm/core.c
++++ b/drivers/nvdimm/core.c
+@@ -210,6 +210,7 @@ EXPORT_SYMBOL_GPL(to_nvdimm_bus_dev);
+  * @dev: container device for the uuid property
+  * @uuid_out: uuid buffer to replace
+  * @buf: raw sysfs buffer to parse
++ * @len: length of @buf
+  *
+  * Enforce that uuids can only be changed while the device is disabled
+  * (driver detached)
 -- 
 2.43.0
 
