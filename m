@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904318;
-	b=kQHEchuJuzUb6PF4bK/QiVKVkgDF84QdHWJCyXLP725V3WNlS3s2Snr4DghtYBBnaDRo
-	 XD6JlQuCgb44z6CQcrtr4iNEq/+rkdPnu0XmnbmvWaV2NUPkVQKTUvqnzsWG7DXUsd1mY
-	 yL7cAhSoICG+3DMGsVCix7Sz4BBhELGA3WD6BMoLXfaGrBgyWgNZiePBjzy/9iwM+WBBt
-	 RFvxFHEmDZXyl0R4gFI7t8g7h7fxNdTvmKJi8o/NgbCvjx91FSaE/+JpPiXl3aC6dXqjB
-	 zeSPgmNMZ1OxfvI8MsTCyz7/z0WGQaJD+PVr5N3/q+wtFR/NgJ9JbV2jo6lcHx4OR2g==
+	t=1797905069;
+	b=lztvpc40AbHkQ4x37FOHbMWnHDLdAz6eBxSXGXkWJNAJV01irNb8lFm9v+oDg559iQmB
+	 2pgslX4zPY3PLPOn9pfOGcap+i52HhC+c1N1SyVYJq3Y/u61ZUESIO5k65HMuzR6uI35h
+	 HtKQC7J3RRdue8f29sOBH2/pdtQ8dGB/jLgOYq4ZCnzWjSoUJgPoWusg3QbYxp2xqSbXp
+	 QK6praw0fzh4/9HDOOQ0wr2SWoLcjyeGOfBX7haTKuzyLPxPaHhEDf8/sTa7L7PeC5mot
+	 nHYP3S0Guf9qehvYPJQnry9NRMCaSMIxefdF+RIJfq9tFP+tngmliGdMdCzeVhTz82A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904318;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=gC2Jkzia32MLk8joD0qcTHguZUh5XNiU+De9ZLOGuoE=;
-	b=Pv/zDWlFFQjflyONv7mW3WYnDAeD8/7PkCcjrETMp45z7sLpWULTyREXRUBoMCj3syFA
-	 s04uHQhtR+rKwrN+xf1GyNJSVAiTpnh/3zRPSwoQeCsCS6NymELBmsSevBjx+ZLoSC8RG
-	 xjeRPp8qzMaIoIN9VKFyvFb8jYG1yYd6AIHO7+EAmmcarr/58ZCO/8WgTAb6s857Y6PwO
-	 7ZvADUX9eIdD/MBe56Eue6dO30F2DFMUyI8MubMYSqgIOLfOBHAtOuHjzB8Wv+GFq1yw1
-	 /nE0aOH9SGp9Qs0hTRTTgerJmttWRPeDiYjcHDLSukpP+DzScy0SfZOLHyspJrKYoag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797905069;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=B2XN2fBQrU/Rme9Fq2b9IFsrv9k8C/H6BbC1aeHaJ8M=;
+	b=ZTDXyivv+QeGNnT6mDvOYpoxw3qZxpU9FLjGPruzyl9zxX2h6bDc343CQBCywFT1qyzH
+	 u5kUQYCiNKQ44MloqF4wmLC6i3ExPDfp07c7LSR8oen3az+542frV+97PuulpMqQHqggQ
+	 so2jkgKHREQQP3zuztACqZSMDFygcuBphtFgD8GuEqLmhy38Yz9no9GjqT0ZRBJhW9GxF
+	 g+b3uUWWQjOf/+hyj6ZI4yEnN7DHgkMY/gFU9jPNr5Ka8dn/YIr7A0IU6VZ0BPEmrEhxI
+	 i3j5WAxFEC5QZcacOU/LkKboCMdjkc7HBDjIYkMFCzaatIILNA8g0yC2OrFF/Kjidyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=semi.ac.cn;
-	spf=pass smtp.mailfrom=semi.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.21
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDCHUtxJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D80606A31A
-	for <nvdimm@lists.linux.dev>; Tue, 22 Dec 2026 01:51:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9D80606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
-Received: from localhost.localdomain (unknown [159.226.228.94])
-	by APP-01 (Coremail) with SMTP id qwCowAAn8O+x1ylrlGeJAA--.61410S2;
-	Tue, 22 Dec 2026 09:51:53 +0800 (CST)
-From: Gaobin Huang <huanggaobin23@semi.ac.cn>
-To: nvdimm@lists.linux.dev
-Cc: djbw@kernel.org,
-	vishal@kernel.org,
-	dave.jiang@intel.com,
-	alison.schofield@intel.com,
-	iweiny@kernel.org,
-	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] libnvdimm/bus: flush async registration before kill_device() in ND_SYNC
-Date: Tue, 22 Dec 2026 09:51:43 +0800
-Message-Id: <20261222015143.80524-1-huanggaobin23@semi.ac.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C946D606A31A;
+	Tue, 22 Dec 2026 02:04:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDCHUtxJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88EAB1F000D9;
+	Tue, 22 Dec 2026 02:04:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797905069;
+	bh=B2XN2fBQrU/Rme9Fq2b9IFsrv9k8C/H6BbC1aeHaJ8M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WDCHUtxJ8sxULF9gi5USC69MUG555p9wuld9oxBgVRHq/Bo+FASobDUaItWSnWUUD
+	 nbL00NGjZGMBUBDHRnoi75WdPASX5SSx6NXtL44jtN8viWC9v5ABYe1NYSP9ddkP21
+	 Lxb5A/fJO8HbCByoXi9/06o8aSP09BWbFZylRvEBpR1ysUrCa+Ok1c+yi4g3esHGwu
+	 HRYgbLmWTmOSZElEGabxAQyMr10zG9PgKDdrRYOzj39RJck5LjTjMKy6Fpm4pbGEnO
+	 gfcS/YxSdk8j0HTDSMONlEdAVcT07qTf7G2b7acTXBhu4XHO5C79eavSvA0aqw7umb
+	 BtHccfH8LMGwA==
+Message-ID: <sashiko-outbox-283609@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] libnvdimm/bus: flush async registration before
+ kill_device() in ND_SYNC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gaobin Huang" <huanggaobin23@semi.ac.cn>, nvdimm@lists.linux.dev
+Cc: linux-cxl@vger.kernel.org
+In-Reply-To: <20261222015143.80524-1-huanggaobin23@semi.ac.cn>
+References: <20261222015143.80524-1-huanggaobin23@semi.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -56,118 +60,100 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qwCowAAn8O+x1ylrlGeJAA--.61410S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGrWUCryUZrWktr43WFWDtwb_yoW5Zw15p3
-	45Ja45GrWvgr4kua1xZrWxZFyru3WIkw4rZrWrt34Ikr95Jr90yrWFqFW7Xay8ArW7CF10
-	vr9xtrsYkr4UArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6w4l42xK82IYc2Ij64vIr41l4I8I3I
-	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
-	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
-	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
-	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJbIYCTnIWIevJa73UjIFyTuYvjxUgYFCDUUUU
-X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiBgUJDGsp1fEGYwAAsF
+Date: Tue, 22 Dec 2026 02:04:29 +0000
 
-nd_device_register() schedules device_add(dev) asynchronously on
-nd_async_domain after device_initialize(dev), leaving dev->p == NULL
-until nd_async_device_register() runs device_add().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] libnvdimm/bus: missing nd_synchronize() after kill_device() in
+  ND_SYNC
+--
 
-In nd_device_unregister(..., ND_SYNC), kill_device(dev) is currently
-called before nd_synchronize():
+commit 217ca5a56a023ad77f616f8381ea3a02ec1d566b
+Author: Gaobin Huang <huanggaobin23@semi.ac.cn>
 
-	device_lock(dev);
-	killed = kill_device(dev);
-	device_unlock(dev);
+libnvdimm/bus: flush async registration before kill_device() in ND_SYNC
 
-	if (!killed)
-		return;
+This commit moves nd_synchronize() before kill_device() in the ND_SYNC
+path of nd_device_unregister(), guards kill_device() on dev->p, and only
+calls nd_synchronize() again when kill_device() returns false.
 
-	nd_synchronize();
-	device_unregister(dev);
+> diff --git a/drivers/nvdimm/bus.c b/drivers/nvdimm/bus.c
+> index 45b7d756e39a0..3189c5826a8e4 100644
+> --- a/drivers/nvdimm/bus.c
+> +++ b/drivers/nvdimm/bus.c
+> @@ -571,21 +571,23 @@ void nd_device_unregister(struct device *dev, enum =
+nd_async_mode mode)
+>  		break;
+>  	case ND_SYNC:
+>  		/*
+> -		 * In the sync case the device is being unregistered due
+> -		 * to a state change of the parent. Claim the kill state
+> -		 * to synchronize against other unregistration requests,
+> -		 * or otherwise let the async path handle it if the
+> -		 * unregistration was already queued.
+> +		 * Flush any pending async registration so dev->p is
+> +		 * initialized before kill_device() inspects it. Hold a
+> +		 * reference across nd_synchronize() in case a concurrent
+> +		 * ND_ASYNC unregistration releases @dev.
+>  		 */
+> +		get_device(dev);
+> +		nd_synchronize();
+> +
+>  		device_lock(dev);
+> -		killed =3D kill_device(dev);
+> +		killed =3D dev->p ? kill_device(dev) : false;
+>  		device_unlock(dev);
+> =20
+> -		if (!killed)
+> -			return;
+> -
+> -		nd_synchronize();
+> -		device_unregister(dev);
+> +		if (killed)
+> +			device_unregister(dev);
+> +		else
+> +			nd_synchronize();
+> +		put_device(dev);
 
-If a parent tears down a newly created region or child device before
-nd_async_device_register() has executed device_add() (for example,
-binding and immediately unbinding a CXL PMEM cxl_region, which calls
-cxlr_release_nvdimm() -> nvdimm_region_delete()), kill_device()
-unconditionally dereferences dev->p->dead while dev->p is still NULL:
+[Severity: High]
+Can omitting nd_synchronize() on the killed path let pending async child
+registrations run after device_unregister(dev) tears down the parent?
 
-	BUG: KASAN: null-ptr-deref in kill_device+0x4b/0xa0
-	Read of size 1 at addr 0000000000000108 by task sh/103
-	Call Trace:
-	 kill_device+0x4b/0xa0
-	 nd_device_unregister+0x58/0xc0
-	 nvdimm_region_delete+0x26/0x30
-	 devres_release_all+0xfb/0x150
-	 cxlr_release_nvdimm+0x73/0xb0
+Between nd_synchronize() and device_lock(dev), dev->p->dead is still false,
+so a concurrent probe can queue new work onto nd_async_domain before
+kill_device() blocks further probes:
 
-Flush pending async registrations with nd_synchronize() before calling
-kill_device(dev), holding a temporary device reference across the
-synchronization in case a concurrent ND_ASYNC unregistration releases
-the device.  Also guard kill_device() on dev->p in case asynchronous
-device_add() failed before initializing dev->p, and synchronize again
-if another thread already claimed the kill state via ND_ASYNC so
-ND_SYNC still returns only after unregistration completes.
+CPU0                                 CPU1
+nd_device_unregister(..., ND_SYNC)
+  nd_synchronize()
+                                     device_lock(dev)
+                                     nd_region_probe()
+                                       nd_region_register_namespaces()
+                                         async_schedule_domain(...)
+                                     device_unlock(dev)
+  device_lock(dev)
+  kill_device(dev) -> true
+  device_unlock(dev)
+  device_unregister(dev)
+    nd_region_remove()
+      device_for_each_child(...)     /* misses pending async child */
+    device_del(dev)
+                                     nd_async_device_register()
+                                       device_add(child)  <-- parent gone
 
-Fixes: 8aac0e233891 ("libnvdimm/bus: Prevent duplicate device_unregister() calls")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
----
-Tooling note:
-Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
-assistant helped draft the initial analysis, patch, and changelog;
-I reviewed all code changes and verified the fix under KASAN+LOCKDEP
-in KVM.
+Because device_add() only links a child into parent->p->klist_children
+after bus_probe_device(), device_for_each_child() in nd_region_remove()
+misses any unflushed async child registrations.
 
- drivers/nvdimm/bus.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+Those children then register against a torn-down parent, leaving orphaned
+devices, leaking the parent nd_region reference, and risking a NULL pointer
+dereference or use-after-free when child probe accesses cleared drvdata or
+freed provider resources.
 
-diff --git a/drivers/nvdimm/bus.c b/drivers/nvdimm/bus.c
-index 45b7d75..3189c58 100644
---- a/drivers/nvdimm/bus.c
-+++ b/drivers/nvdimm/bus.c
-@@ -571,21 +571,23 @@ void nd_device_unregister(struct device *dev, enum nd_async_mode mode)
- 		break;
- 	case ND_SYNC:
- 		/*
--		 * In the sync case the device is being unregistered due
--		 * to a state change of the parent. Claim the kill state
--		 * to synchronize against other unregistration requests,
--		 * or otherwise let the async path handle it if the
--		 * unregistration was already queued.
-+		 * Flush any pending async registration so dev->p is
-+		 * initialized before kill_device() inspects it. Hold a
-+		 * reference across nd_synchronize() in case a concurrent
-+		 * ND_ASYNC unregistration releases @dev.
- 		 */
-+		get_device(dev);
-+		nd_synchronize();
-+
- 		device_lock(dev);
--		killed = kill_device(dev);
-+		killed = dev->p ? kill_device(dev) : false;
- 		device_unlock(dev);
- 
--		if (!killed)
--			return;
--
--		nd_synchronize();
--		device_unregister(dev);
-+		if (killed)
-+			device_unregister(dev);
-+		else
-+			nd_synchronize();
-+		put_device(dev);
- 		break;
- 	}
- }
--- 
-2.34.1
+Calling nd_synchronize() unconditionally after device_unlock(dev), before
+checking killed, would preserve both the pre-kill flush for dev->p and the
+post-kill drain before device_unregister(dev).
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222015143.8052=
+4-1-huanggaobin23@semi.ac.cn?part=3D1
