@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798093341;
-	b=U4uf3IJwjkdGoqPU08fnieOXlVx55qB3m1KOZHDu1J4zJghu8YgG2X+xyGB/JPWQxTu9
-	 2yNiYN//4pdQEJ9Ou8hlqRdxaroUctC8O00WPCp8H/AaelyPvR09hN4JkOczyeNM4Ga9H
-	 vDXtKjPWTvXGs5vLzS6zBm31iT2kqks8xqZosktlHuht5eO4SmzAz1v+sgTJcZ6YACSHt
-	 x6hY3+/k++KHEMff3GOQ1iV7JPE4vhyPFSTwZLsLyqlRfwU+n2kmccRpQVw6lSqLYAbUT
-	 PppwQ8RFQ8w+EUwu7YaIRf6SftEEmt215Zla2gQL0v3th7nhIEoivOaO0vDIlgCLG6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093341;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dMSOgA2DGoiWukZREF/sE+U9GAjsDuJzEyKRFiAMtNw=;
-	b=nT5ykA8TS3AZx7WzBvtUvdV+iPtv5wMEpRr3FzBrvGvWarHkWTnMHixLCftvLFGCc3xA
-	 i4+wjykVFKjRW9KLTerEuRag5gtvXcT+FoPb7FZWctxalal9cYprKTSDl0asb7HI6Pibu
-	 NS0cXqDC0NtAwrEnTmH8TiYk4rMuNivFWtdqDW2GHfgy7JlCcKz25QlRngZ3RRkob4oAU
-	 58Mq8BEqyGB6FM5B912x8+sp0IdI/Va8njKG0g+zpKTzV581CPz9Up3AMEsmYqcjk4DB8
-	 XtbXmw0I5V1SweC2H9TWiGah75DrgSj+aTBmI0Ho5fmyEsIqq+M3MWaZmnH5UEUUBWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOqHDqJD;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798094965;
+	b=VFQwONraPDaZEer9mkZk7/pL2NBKbJE1iG5lpPVkT7lmQUBXwHfZd6zPGSOGk7S16Mgn
+	 zz6VY4gUxFFiTRZlbb0w7qTV/dKRf/1Dd2JfgwJrqOJHMzwcaEwLws2cmAVMxJlDnED5W
+	 WfSpUR4zNBSKUEOVXVOR2L7zW110iy7AzA1Hllxq2J3czjVb0o/EpKpTwaglAELBZkZFk
+	 DwrSIfOSn85W/tG47yfucd91l1eVNSP25C9JQ8tRtsI9f/xXGis9RhQvbTwYqbQqGg7xw
+	 /3HKW4oocOLEmp+WImeXnkZrHqqJbGCaGOQFF/BsVDB8pagNhBajeaFTe/pSe3dpXJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798094965;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DR4x0ubBJpeN4iBH9auTluc7eBIJjhQHoPR4BgOwSS0=;
+	b=krVLFuRqp7qo5ssBrrYNwPF0b67xY18QcVJcX+eyBV02XwC0Hew9Yd1qv5jgTd5Am6p/
+	 c/RMqdjS54HM+XHjdzaLhJeYHw/aLB2ZRASlNSg1WOYMCe2R+KGQk71gAXY7A097Ijpe+
+	 M+9DZS7QSkxgoVwFdI+eSsHkGjVYm0BHZZgds4JV67DXP4W72sIsBxmIZa1bieelQIJNS
+	 S2tj9oZrrlfP7KRl1owlhT2Bjg92ZhZS4nwG719LO2XAONzM0tEE3QZ2pOQjVvvM1V7F0
+	 G1CgZXuUBBobSIO4kK8Er5bfL8tFpCL2kNx3Gy/CN012jgbej/AyZTW2bE0EYgEHEbA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKYPkUfu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7608606A31A;
-	Thu, 24 Dec 2026 06:22:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34882606A31A;
+	Thu, 24 Dec 2026 06:49:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOqHDqJD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331B21F000DA;
-	Thu, 24 Dec 2026 06:22:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKYPkUfu
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798094964;
+	b=w17Rcm2w4izSgTmWzdFjSwDLsZyJR+awy85mjPzTBPshlm5+W02UHbkhv+Iz9Sd9d7oT
+	 bZ23fjH2PMW1CQ5kPmQLfHr4jQEogeuB/MdphVrOGTcL4DfkCHR0cpxzKrp/KEejQWMNC
+	 S/25+LfxqPVLScKkZVxFBbsiSjV2GcIBpsuKmgG5B312Hr/wKBC6sLbUUr1gnBMc3u5y/
+	 DGsnhTZGwDhyOBgFbDTPMRu3QT9LC/6GW+DZJDCbyrVFVSIQuyVc9DnOT2rkbdug32LoI
+	 j0MPXZTALjdwBz2nJ40jMiKb+DzZnEP5EhgSeEgx4uKPJnVqN1TktTSlKQmvfQ9Hjmg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798094964;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DR4x0ubBJpeN4iBH9auTluc7eBIJjhQHoPR4BgOwSS0=;
+	b=ndCNxGssqmXddu8gS3YcM+9RSMQjJSK7EI0UwzUgu6XEIQ3hqVsRCeIxRtZsjcFsjrGr
+	 CiZhoHjikA8Xu3IcdYBiXlCPo46mzzqSioVX+ChL5Mr9s15Tr48aAJjjG3qgdZjCPAw9y
+	 KTG+x8uWgcz2uZ2Te+t1LVXJgfMZA3nrTqE4aPLXou6G5arRK/DnkWnfDgK1Vki8Getfe
+	 58waY0PMF+uJekmal287AQTGrxbqDtXwIJsgX7WWp9GuiWClbvgbQx8FA0UuSpfQ386Zl
+	 tRtBZOW6juW220Siv01aSTzd9P/Y9zC0CXUIzLVRJr1wCmKTwjrZgcC0C4IpTlAIwnw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1306C1F000D9;
+	Thu, 24 Dec 2026 06:49:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798093341;
-	bh=dMSOgA2DGoiWukZREF/sE+U9GAjsDuJzEyKRFiAMtNw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hOqHDqJDjV5Dcz3cMQc0U8VjEf5MQF+UYkexphLirw504zawOZywLg4b6b6dexKB2
-	 yhLzFk9Z9ZkbAZrvQJiHLBE8Z0/ctOhJRHMqNz71jGn+DPT3hjJirfHJKXhzIvkn0i
-	 Xr6wpTSlx6uXxrkNitc37EgRHMfb7n40xsusUSR4qNYMg9A+kkDOBFSv/KE/xNHP/c
-	 S1iG+JM95zD5p/n0of1A+yBcRBtSI6GPsPNKLUdreCz71MN7M6zPT5fsREIHMMerQp
-	 NafDs+ctkQHMBS7wQFF5sI6uJShSoiyjMEGMQ3QnrVEz2xcGI+3EmgVAkTe8Qx3Eiy
-	 ij3LELUVCx55A==
-Message-ID: <sashiko-outbox-286931@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6] fuse: avoid touching torn-down DAX pages on inode
- eviction
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>
-Cc: nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org
-In-Reply-To: <20261224060536.83920-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261224060536.83920-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798094964;
+	bh=DR4x0ubBJpeN4iBH9auTluc7eBIJjhQHoPR4BgOwSS0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=BKYPkUfuPjxWPC0jNireezc9N01fjw5+E85Ro9sFPjy2SwxUspAbvQID4lAxywKh2
+	 LgDtLSqJb93CDtAnCE9f8fm5exMZXGb3FfohhuXbBvT5i5hMgsWQ5Pb38OKUqt4Jrt
+	 QL1cFsXp5zdqCRCsW9kb43NHNt/Oe90icS0W+EakLpWg2dy40yTRHltzZXSriM8+os
+	 EltT+9vYS+auP9tKq0klEeROexmu8cuJ9Olnirs8JVMDt4MpSQmo/ltQow1cTPJsW+
+	 QlQoLYQrubiYxhjhb79ASnFcGZmsESIJwOs3nbvyPalfN0M7RKYAhUXGIUumGIJVNk
+	 QLijas325FOhA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 99BE2573C2;
+	Thu, 24 Dec 2026 06:49:23 +0000 (UTC)
+From: Shubhakar Gowda via B4 Relay <devnull+shubakargowdaps.gmail.com@kernel.org>
+Date: Thu, 24 Dec 2026 06:49:19 +0000
+Subject: [PATCH RFC v2] ACPI: NFIT: core: Finish the tracked scrub once ARS
+ is idle
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -60,239 +83,235 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:22:20 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-nfit-ars-scrub-spa-v2-1-ca7450026645@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX4Xs2TW0AiaeTEh8AK+GQ2kXWCM/6
+ QLREN7dgneP32RmvgWEPJPAJVrA08zCfRdAHyKwjelqQnaBQcc6U1or7Coe0XhBsX4qUQaDOqH
+ EJSqNnU0hDAdPFb/30wfcbzkUv1Cm8kl23O62WsMy9v6zq2e1l/9ZZoUKT+fSURqEKqNr3Rp+H
+ W3fQrGu6xeVouVwywAAAA==
+X-Change-ID: 20261221-nfit-ars-scrub-spa-24e4d4150dc5
+To: Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal@kernel.org>, Dan Williams <djbw@kernel.org>, 
+ Ira Weiny <iweiny@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Len Brown <lenb@kernel.org>
+Cc: nvdimm@lists.linux.dev, linux-acpi@vger.kernel.org, 
+ Shubhakar Gowda <shubakargowdaps@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798094962; l=9002;
+ i=shubakargowdaps@gmail.com; s=20261221; h=from:subject:message-id;
+ bh=cp35B1qS25bBmJacHxPmg4Nc8lazbmtNoSN13zfqCog=;
+ b=y4TFM0Wz93Vcjq7C666+i54ntCABLc2AQnC0Bx813E/oMdTBbLypJp5V1/+5DLl630fjCPLze
+ SezgMz7egwMAHv5EoN2OxwScFCv+cg+nJS50SLVKhheHf51hTSM6oIt
+X-Developer-Key: i=shubakargowdaps@gmail.com; a=ed25519;
+ pk=XDfsxk/9EW/oYTxPllKS5sE2KyGwxHXWXFJQAO3cpq4=
+X-Endpoint-Received: by B4 Relay for shubakargowdaps@gmail.com/20261221
+ with auth_id=1947
+X-Original-From: Shubhakar Gowda <shubakargowdaps@gmail.com>
+Reply-To: shubakargowdaps@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] fuse: undefined FUSE_IS_EXTMAP_DAX() in fuse_evict_inode()
-  breaks build
-- [Medium] fs/dax: lockdep_assert_irqs_disabled() under xas_lock_irq()
-  breaks PREEMPT_RT
-- [Medium] fs/dax: global dax_fsdev_active adds PMD spinlock contention
-  to all FS-DAX
-- [Medium] dax: uncached rebound/dead pgmaps cause per-entry xas_pause()
-  eviction storm
-- [Medium] dax: O(M * R) scan in dax_pgmap_cache_find() and OOM grow
-  thrashing
---
+From: Shubhakar Gowda <shubakargowdaps@gmail.com>
 
-commit 5f4a222680a181302ea8d3149efe57dfbc4b3ea4
-Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+A short scrub is started with ND_ARS_RETURN_PREV_DATA, which per ACPI
+(Start ARS, Flags Bit[1]) makes the firmware "return data from a
+previous scrub, if any, without starting a new scrub". ARS is system
+scope and only the results of the most recent scrub are kept, so the
+data returned can belong to a different SPA range than the one that was
+requested. ars_complete() however only completes the scrub tracked in
+acpi_desc->scrub_spa if the range reported by Query ARS Status overlaps
+and covers that SPA, and otherwise leaves scrub_spa set.
 
-fuse: avoid touching torn-down DAX pages on inode eviction
+On a platform with NVDIMM-N and two SPA ranges the firmware is busy
+with its own ARS at nfit init time, so the scrubs are deferred to
+acpi_nfit_scrub(). Afterwards Query ARS Status keeps returning range 2
+(64G), the last scrub, even for the short scrub of range 1:
 
-This commit adds dax_break_layout_final_fsdev() for FUSE extent-map DAX
-inodes so eviction acquires a live dev_pagemap reference and checks
-PGMAP_FSDEV_DAX before touching folios, avoiding faults on torn-down
-vmemmap.  It also drops the unbind folio-state reset in fsdev_dax and
-serializes fsdev folio state updates with striped PMD-hashed spinlocks
-gated by a static key.
+  ARS: range 1 ARS start short (0)    <- scrub_spa = range 1
+  (ARS Status: range 2, 64G, status 0)
+  ARS: range 2 ARS start short (0)    <- WARN, scrub_spa still range 1
+  nd_region region1: scrub start while range 1 active
+  WARNING: drivers/acpi/nfit/core.c:__acpi_nfit_scrub+0x37a/0x3a0 [nfit]
 
-> diff --git a/fs/dax.c b/fs/dax.c
-> index 9d161d7ef3ef7..eb2fde6e87f28 100644
-> --- a/fs/dax.c
-> +++ b/fs/dax.c
+so the next ars_start() trips dev_WARN_ONCE() (fatal with
+panic_on_warn), and NVDIMM_REVALIDATE_POISON is never sent for the
+region of range 1.
 
-[ ... ]
+__acpi_nfit_scrub() only gets past its -EBUSY and -ENOSPC checks when
+ARS is not running anymore, so a scrub started by the kernel is over
+even if its results could not be matched to scrub_spa. Finish the
+tracked scrub at that point, with the same bookkeeping and notification
+as ars_complete() (factored out into ars_finish()), instead of carrying
+it over to the next ars_start().
 
-> @@ -478,11 +525,18 @@ static void dax_associate_entry(void *entry, struct=
- address_space *mapping,
->  				unsigned long address, bool shared)
->  {
->  	unsigned long size =3D dax_entry_size(entry), index;
-> +	spinlock_t *lock =3D NULL;
->  	struct folio *folio;
-> =20
->  	if (dax_is_zero_entry(entry) || dax_is_empty_entry(entry))
->  		return;
-> =20
-> +	if (static_branch_unlikely(&dax_fsdev_active)) {
-> +		lockdep_assert_irqs_disabled();
-> +		lock =3D dax_folio_lock_for_pfn(dax_to_pfn(entry));
-> +		spin_lock(lock);
-> +	}
+Only do so if the status query succeeded (or reported that no ARS has
+run yet). On any other error nothing is known about the state of ARS, so
+leave scrub_spa alone as before. This also makes ars_complete_all()
+redundant, as it could only ever act on scrub_spa: remove it.
+ars_complete(), which still checks the reported range, is kept for the
+synchronous short scrub in ars_register().
 
-[Severity: Medium]
-Will lockdep_assert_irqs_disabled() fire a WARN_ON_ONCE on
-CONFIG_PREEMPT_RT kernels?
+This patch and its analysis were produced with the help of an AI coding
+assistant (Devin).
 
-All callers of dax_associate_entry(), dax_disassociate_entry(), and
-dax_evict_fsdev_entry() only hold xas_lock_irq(), which on PREEMPT_RT
-acquires a sleeping rt_spin_lock() without disabling hardware IRQs.
-With CONFIG_LOCKDEP enabled, every DAX entry association, disassociation,
-or fsdev eviction will trigger a lockdep warning.  Asserting
-lockdep_assert_held(&mapping->i_pages.xa_lock) checks the caller lock
-contract without breaking PREEMPT_RT.
+Fixes: d3abaf43bab8 ("acpi, nfit: Fix Address Range Scrub completion tracking")
+Signed-off-by: Shubhakar Gowda <shubakargowdaps@gmail.com>
+---
+Still sending as RFC: I could reproduce this on one platform only. The
+other platform I tried reports the requested range for short scrubs and
+never hits it; it was checked with a test shim that emulates the first
+platform's behaviour. The explanation in the commit message comes from
+debug traces and the ACPI Start ARS / Query ARS Status description. I
+have not tested panic_on_warn or other firmware.
 
-[ ... ]
+A smaller alternative would be to only clear acpi_desc->scrub_spa at the
+same place (8 added lines). It silences the warning as well but does not
+send NVDIMM_REVALIDATE_POISON for the unmatched range, so I preferred
+finishing the scrub through the common helper. Happy to switch if you
+prefer the smaller change.
+---
+Changes in v2 (thanks to the automated sashiko review of v1):
+- Only finish the tracked scrub when the status query succeeded or
+  returned -EAGAIN (no ARS this boot). Other query errors (-EIO, -ENOMEM)
+  do not show that ARS is idle, so the scrub is not finished there.
+  v1 could send NVDIMM_REVALIDATE_POISON and drop scrub_spa while a scrub
+  was still running.
+- Removed ars_complete_all(): it could only ever act on scrub_spa, so it
+  is redundant next to the new check. ars_complete(), which still checks
+  the reported range, is kept for the synchronous short scrub in
+  ars_register().
+- Added lockdep_assert_held() to ars_finish().
+- Dropped the Link: tag (not publicly readable) and moved the test
+  results out of the commit message.
+- Rebased onto current mainline.
 
-> @@ -499,18 +553,31 @@ static void dax_associate_entry(void *entry, struct=
- address_space *mapping,
->  		folio->mapping =3D mapping;
->  		folio->index =3D index;
->  	}
-> +
-> +	if (lock)
-> +		spin_unlock(lock);
->  }
-> =20
->  static void dax_disassociate_entry(void *entry, struct address_space *ma=
-pping,
->  				bool trunc)
->  {
-> +	spinlock_t *lock =3D NULL;
->  	struct folio *folio;
-> =20
->  	if (dax_is_zero_entry(entry) || dax_is_empty_entry(entry))
->  		return;
-> =20
-> +	if (static_branch_unlikely(&dax_fsdev_active)) {
-> +		lockdep_assert_irqs_disabled();
-> +		lock =3D dax_folio_lock_for_pfn(dax_to_pfn(entry));
-> +		spin_lock(lock);
-> +	}
+Testing. The shim is a test-only module parameter that overwrites the
+range reported by Query ARS Status, to emulate firmware that returns one
+global previous result (the real firmware of platform B does not):
+- Platform A (2 ranges, reproduces on stock): module reload and cold boot
+  cycles. Stock: "scrub start while range 1 active" in 3/3 runs (200 s
+  after reload). v2: 0/4 runs, all ranges started and completed, scrub
+  idle at the end (455-645 s).
+- Platform B (12 ranges) with the shim: stock warned (1/1), v2 did not
+  (0/1; 26 scrubs started and 25 completed when the 30 minute window
+  ended). With the shim plus an injected -EIO from Query ARS Status while
+  a scrub is tracked, v2 sent no completion while the error lasted,
+  exactly like stock; the warning that stock gives when the next range is
+  started follows as before.
+- nfit_test in a VM (PROVE_LOCKING), one boot per case, same test hooks:
+    case             stock           v1                 v2
+    no error         6/6 complete    6/6 complete       6/6 complete
+    range mismatch   WARN, 0 compl.  6/6, no WARN       6/6, no WARN
+    -EIO while busy  WARN, 0 compl.  6 compl. DURING    0 compl., WARN
+                                     the error (wrong)  (same as stock)
+  After clearing the error and requesting a rescan, v2 behaves like
+  stock.
+- ndctl v84 unit tests on nfit_test, stock vs v2: identical results.
+  create, inject-smart, monitor, label-compat, max_extent_ns, track-uuid,
+  sector-mode, btt-check, rescan-partitions, pfn-meta-errors and
+  btt-pad-compat pass; clear, pmem-errors, inject-error, btt-errors,
+  nfit-security and daxdev-errors fail identically on both in the VM
+  used; libndctl, dsm-fail and ack-shutdown-count-set are skipped.
+- W=1 build of drivers/acpi/nfit clean, checkpatch --strict clean.
+- Link to v1: https://patch.msgid.link/20261221-nfit-ars-scrub-spa-v1-1-37bde524e16e@gmail.com
+---
+ drivers/acpi/nfit/core.c | 50 ++++++++++++++++++++++++++++--------------------
+ 1 file changed, 29 insertions(+), 21 deletions(-)
 
-[Severity: Medium]
-Can binding a single fsdev_dax device add global PMD-granularity spinlock
-contention to every other FS-DAX filesystem on the host?
+diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
+index 81f6a825f5d..6e1344a97ff 100644
+--- a/drivers/acpi/nfit/core.c
++++ b/drivers/acpi/nfit/core.c
+@@ -2434,13 +2434,29 @@ static int ars_get_status(struct acpi_nfit_desc *acpi_desc)
+ 	return cmd_rc;
+ }
+ 
++static void ars_finish(struct acpi_nfit_desc *acpi_desc,
++		       struct nfit_spa *nfit_spa)
++{
++	struct nd_region *nd_region = nfit_spa->nd_region;
++	struct device *dev;
++
++	lockdep_assert_held(&acpi_desc->init_mutex);
++
++	acpi_desc->scrub_spa = NULL;
++	if (nd_region) {
++		dev = nd_region_dev(nd_region);
++		nvdimm_region_notify(nd_region, NVDIMM_REVALIDATE_POISON);
++	} else {
++		dev = acpi_desc->dev;
++	}
++	dev_dbg(dev, "ARS: range %d complete\n", nfit_spa->spa->range_index);
++}
++
+ static void ars_complete(struct acpi_nfit_desc *acpi_desc,
+ 		struct nfit_spa *nfit_spa)
+ {
+ 	struct nd_cmd_ars_status *ars_status = acpi_desc->ars_status;
+ 	struct acpi_nfit_system_address *spa = nfit_spa->spa;
+-	struct nd_region *nd_region = nfit_spa->nd_region;
+-	struct device *dev;
+ 
+ 	lockdep_assert_held(&acpi_desc->init_mutex);
+ 	/*
+@@ -2470,13 +2486,7 @@ static void ars_complete(struct acpi_nfit_desc *acpi_desc,
+ 	} else
+ 		return;
+ 
+-	acpi_desc->scrub_spa = NULL;
+-	if (nd_region) {
+-		dev = nd_region_dev(nd_region);
+-		nvdimm_region_notify(nd_region, NVDIMM_REVALIDATE_POISON);
+-	} else
+-		dev = acpi_desc->dev;
+-	dev_dbg(dev, "ARS: range %d complete\n", spa->range_index);
++	ars_finish(acpi_desc, nfit_spa);
+ }
+ 
+ static int ars_status_process_records(struct acpi_nfit_desc *acpi_desc)
+@@ -2810,17 +2820,6 @@ static int ars_register(struct acpi_nfit_desc *acpi_desc,
+ 	return acpi_nfit_register_region(acpi_desc, nfit_spa);
+ }
+ 
+-static void ars_complete_all(struct acpi_nfit_desc *acpi_desc)
+-{
+-	struct nfit_spa *nfit_spa;
+-
+-	list_for_each_entry(nfit_spa, &acpi_desc->spas, list) {
+-		if (test_bit(ARS_FAILED, &nfit_spa->ars_state))
+-			continue;
+-		ars_complete(acpi_desc, nfit_spa);
+-	}
+-}
+-
+ static unsigned int __acpi_nfit_scrub(struct acpi_nfit_desc *acpi_desc,
+ 		int query_rc)
+ {
+@@ -2851,7 +2850,16 @@ static unsigned int __acpi_nfit_scrub(struct acpi_nfit_desc *acpi_desc,
+ 				query_rc);
+ 	}
+ 
+-	ars_complete_all(acpi_desc);
++	/*
++	 * ARS is idle (-EBUSY and -ENOSPC returned above), so a scrub started
++	 * by the kernel is over even if its results could not be matched to
++	 * ->scrub_spa: a short scrub (ND_ARS_RETURN_PREV_DATA) may return the
++	 * results of an earlier scrub of a different range. Do not do this
++	 * if the status query itself failed, as then nothing is known about
++	 * the state of ARS.
++	 */
++	if (acpi_desc->scrub_spa && (!query_rc || query_rc == -EAGAIN))
++		ars_finish(acpi_desc, acpi_desc->scrub_spa);
+ 	list_for_each_entry(nfit_spa, &acpi_desc->spas, list) {
+ 		enum nfit_ars_state req_type;
+ 		int rc;
 
-Because dax_fsdev_active is a single global static key, probing one
-fsdev_dax device forces dax_associate_entry() and
-dax_disassociate_entry() to acquire dax_folio_state_locks[] on every
-XFS, ext4, EROFS, and virtiofs page fault, truncation, and eviction, even
-though dax_evict_fsdev_entry() ignores pagemaps without PGMAP_FSDEV_DAX.
+---
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+change-id: 20261221-nfit-ars-scrub-spa-24e4d4150dc5
 
-Hashing pfn >> PMD_ORDER into 256 global buckets collapses all 512 4KB
-pages of a 2MB region onto one spinlock and collides unrelated inodes and
-NUMA nodes under xas_lock_irq(), degrading scalability under parallel 4KB
-fault or eviction workloads.
+Best regards,
+--  
+Shubhakar Gowda <shubakargowdaps@gmail.com>
 
-[ ... ]
 
-> +static void dax_pgmap_cache_add(struct dax_pgmap_cache *cache,
-> +				struct dev_pagemap *pgmap)
-> +{
-> +	if (cache->overflow && !dax_pgmap_cache_grow(cache)) {
-> +		cache->entries[cache->nr++] =3D cache->overflow;
-> +		cache->overflow =3D NULL;
-> +	}
-> +	if (!dax_pgmap_cache_grow(cache)) {
-> +		cache->entries[cache->nr++] =3D pgmap;
-> +		return;
-> +	}
-> +
-> +	/*
-> +	 * Under OOM with >DAX_PGMAP_CACHE_INLINE distinct fsdev_dax devices,
-> +	 * keep @pgmap in the single overflow slot so the current entry (and
-> +	 * any busy wait on it) still retains its pagemap reference cleanly.
-> +	 */
-> +	if (cache->overflow)
-> +		put_dev_pagemap(cache->overflow);
-> +	cache->overflow =3D pgmap;
-> +}
-> +
-> +static struct dev_pagemap *
-> +dax_pgmap_cache_find(struct dax_pgmap_cache *cache, unsigned long pfn)
-> +{
-> +	unsigned int i;
-> +
-> +	if (cache->overflow && pgmap_pfn_valid(cache->overflow, pfn))
-> +		return cache->overflow;
-> +	for (i =3D 0; i < cache->nr; i++) {
-> +		if (pgmap_pfn_valid(cache->entries[i], pfn))
-> +			return cache->entries[i];
-> +	}
-> +	return NULL;
-> +}
-
-[Severity: Medium]
-Can dax_pgmap_cache_find() scale poorly under xas_lock_irq() for inodes
-spanning multiple DAX devices or multi-range pagemaps?
-
-Every DAX entry linearly scans cache->entries[] from index 0 with no
-last-hit shortcut, and pgmap_pfn_valid() loops over pgmap->nr_range on
-each entry.  For a multi-device or multi-range extent map, this turns
-eviction into O(N * M * R) work with IRQs disabled for up to
-XA_CHECK_SCHED entries at a time.
-
-In addition, when dax_pgmap_cache_add() runs under OOM with
-cache->overflow already set, it calls dax_pgmap_cache_grow() (GFP_KERNEL)
-twice back-to-back on every stripe switch beyond slot 4 even though the
-first failure leaves cache->nr =3D=3D cache->cap.
-
-[ ... ]
-
-> +	pgmap =3D dax_pgmap_cache_find(cache, pfn);
-> +	if (!pgmap) {
-> +		pgmap =3D get_dev_pagemap(pfn);
-> +		if (!pgmap)
-> +			return DAX_FSDEV_EVICT_DONE;
-> +		/*
-> +		 * Acquire PGMAP_FSDEV_DAX published with smp_store_release()
-> +		 * in fsdev_dax_probe() after memremap_pages() and probe-time
-> +		 * folio reset have initialized all ranges and struct pages.
-> +		 * Defer put_dev_pagemap() until after xas_unlock_irq().
-> +		 */
-> +		if (!(smp_load_acquire(&pgmap->flags) & PGMAP_FSDEV_DAX) ||
-> +		    READ_ONCE(pgmap->type) !=3D MEMORY_DEVICE_FS_DAX ||
-> +		    !pgmap_pfn_valid(pgmap, pfn)) {
-> +			*put_pgmap =3D pgmap;
-> +			return DAX_FSDEV_EVICT_DONE;
-> +		}
-
-[ ... ]
-
-> +			scanned++;
-> +			if (put_pgmap || !(scanned % XA_CHECK_SCHED)) {
-> +				xas_pause(&xas);
-> +				xas_unlock_irq(&xas);
-> +				if (put_pgmap) {
-> +					put_dev_pagemap(put_pgmap);
-> +					put_pgmap =3D NULL;
-> +				}
-> +				if (!(scanned % XA_CHECK_SCHED))
-> +					cond_resched();
-> +				xas_lock_irq(&xas);
-> +			}
-
-[Severity: Medium]
-Does leaving rejected or torn-down pagemaps uncached cause an eviction
-storm when an fsdev_dax device is unbound or rebound?
-
-When a device is rebound to another driver (such as device_dax), every
-DAX entry misses dax_pgmap_cache_find(), calls get_dev_pagemap(), fails
-the PGMAP_FSDEV_DAX check, and sets put_pgmap.  That triggers
-xas_pause() (resetting xas->xa_node to XAS_RESTART), xas_unlock_irq(),
-put_dev_pagemap(), and xas_lock_irq() on every single entry instead of
-once per XA_CHECK_SCHED entries.
-
-This turns O(N) sequential leaf iteration into O(N log N) XArray root
-re-walks with per-entry lock and refcount cycles.  Torn-down devices
-returning NULL from get_dev_pagemap() similarly repeat the full cache
-scan and global pgmap_array lookup on every entry.
-
-> diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-> index af6d9e0af190b..ac29f9e72091f 100644
-> --- a/fs/fuse/inode.c
-> +++ b/fs/fuse/inode.c
-> @@ -145,7 +145,9 @@ static void fuse_evict_inode(struct inode *inode)
->  	/* Will write inode on close/munmap and in all other dirtiers */
->  	WARN_ON(inode_state_read_once(inode) & I_DIRTY_INODE);
-> =20
-> -	if (IS_DAX(inode))
-> +	if (FUSE_IS_EXTMAP_DAX(inode))
-> +		dax_break_layout_final_fsdev(inode);
-> +	else if (IS_DAX(inode))
->  		dax_break_layout_final(inode);
-
-[Severity: High]
-Where is FUSE_IS_EXTMAP_DAX() defined?
-
-This patch does not define FUSE_IS_EXTMAP_DAX() in fs/fuse/fuse_i.h or
-elsewhere, so builds with CONFIG_FUSE_FS enabled fail to compile.
-Other FUSE call sites distinguish extent-map DAX from virtiofs DAX with
-IS_DAX(inode) && !FUSE_IS_VDAX(inode).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224060536.8392=
-0-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
