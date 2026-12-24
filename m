@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114889;
-	b=LAnQzo1wH397mys5dNTOnyNbytz6lpPbEFwLYodmMSNNB22L7Big7KPociJVuFTcHfyZ
-	 gUaxvX0pcv2xmaRbCSWBQCbh48Eh5OmZqflJW05O7LIAKQ2bMcNWvEjyelfZ+Xl+pTKtI
-	 HwbxS+sqbN6VnmBITMw9Octt6yyAlN12dDIP3ACmAcgLvI3BQKZdCXMxmI3lCUQSlwESJ
-	 Z0dKftnzZbUR2byO2fRu4LqCgM3Qcn3wUyKlzjpB6iVFmgyjsObSTaH7hBok+06zGoetF
-	 jI+kpRaWPMZ3XRmPQbU3sjKUy/TDSOMprl+WeO/65qoCBWYM5Q2nyWWn1Ig6SmMxKDg==
+	t=1798143688;
+	b=d8fDi+vnBuW8UOf87/2ynuxQ6kCmekc+JVmKizzzlIy/RjwTrqpZr4tMxXw4ILS4Yrsm
+	 IzMfvbS3gdfhPvTXJ89T4kQuy1QoCS0iW+sZmAwqtgjOOamlmUL/IwUjs53a7po17yqpA
+	 6sJhlG271P6lsIHRvo4jW5+7TuMVeBK9a3aAEh2AduqVq23MeODLgZ8JpA9GHum6Gg6PN
+	 BUh2NS5ul2lv05gkmnCponFMoFGXFoAH4S4RP+5SjqJAmTEhAvpNg2HA2OaOQjq5PHU80
+	 g4HaUpyBRBfQN/ovzfQVZp57RMzNqKKHMtp0tXToJFBajsHPowYwEkzpc5aYIBnUa4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114889;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=66WGbkg82L1fAS6fuH+NprUiih8SrvL5A/ISAJQa2ak=;
-	b=PxJMPd+PwflJIclSX9vy1+3JeURHjqsKy6Mhh6r4xUbXB0FtjExPmDYrYzjaSZxbxDgp
-	 RdOdY4pUjRkLpv9tlaXzboJTyPim19WcDSakyT8B69DNhG2m4WonfO8jk0m5UU9d6OHVe
-	 OeMbg1ORriRie6Mm6LEkjJ9CJ/H110++sKQxs4/pdem06sqWice0Wf/+/TcHoCl3HEly7
-	 HzX35HKyfQkFHBj3V9q9F5nr+j7a8mfXDLLHSKF1OQz9mrmYE3GSFJ3XoPE0DVvaIolC7
-	 9jC9LIxZzTmO3D2UxgjA0XCTGRUO/oBnvfgdj7sCPrNVbZFeKBCmR54CKmfGt2fMlqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798143688;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=O3SJR8x3Y0JxewEB9Vv9cS5dNTxCpgRb4wE2VR62Jt4=;
+	b=jIKXSaCuh6KRDcIg9P+xng5OjnDNJwRyvn4Xw+ckoZImp6x2fsMBbtV+KFXQzKo3UKXP
+	 kC5rx64blo9zGwMfpYq0FJC9C/pqHosorA+/3AbbQQ2lueuryLrk8jQygQ1+XQnPm9yn8
+	 7+M/94pV2l5DuZuJ6mPO4lQEaURb3H/hpJimKvzOnKbVwYKwin9Sk4R4mSahlJo1VTPEH
+	 Eo83q5scisnzLI1o1iLd0W9MO2qO7ITBi9D4N9b5ghKBJPuB7O8ayn74nSVsisFijcmF1
+	 EY0YmqCcNh15VVHSqHtFxBibKkV3Mb7EaU7h6HoJ16wc6RBB3T94/ONs6bnc2Mk1byg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zq+5huYA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=YTGOcS89;
+	arc=none smtp.remote-ip=212.227.15.14
+Received: from mout.web.de (mout.web.de [212.227.15.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E59FC606A31A;
-	Thu, 24 Dec 2026 12:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E27606A31A
+	for <nvdimm@lists.linux.dev>; Thu, 24 Dec 2026 20:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64E27606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zq+5huYA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C2C1F000D9;
-	Thu, 24 Dec 2026 12:21:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114888;
-	bh=66WGbkg82L1fAS6fuH+NprUiih8SrvL5A/ISAJQa2ak=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Zq+5huYA8mSPPiXcrabwKe8UfytQVcSOtSRKMsgqikLsRk1Ol4DrrvtPCVU+ZL6/q
-	 UjRgj90TOKPVjLn1eVX3DaBf73aDURdzEDPtEOMq4eQdE2b2Ws7nNxy2mkk+r22Bam
-	 6fmswy87PvNAoKqT+aO4p6x/bahEb90Wm5GpmfHGJfp5Fi6gp2EYYgpl6mwS1vDpcM
-	 ik8DnyMgfpdkQp9RQJgOIE2ZtgmV64+xfuzVAozVNB5Hvv6aUmV+qYo4klEvZIrKq7
-	 OgwZ7qF4MQ6hzF/Yryo9xI4Hg3oLwZLlg9RD6dTvLjW13fCG/prsvoUDClZuyC6l7u
-	 csfYwAyEXvqYg==
-Message-ID: <sashiko-outbox-287304@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12] fuse: revoke extmap DAX mappings on device removal
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>
-Cc: nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org
-In-Reply-To: <20261224115811.91895-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261224115811.91895-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=YTGOcS89
+DKIM2-Signature:  i=1; m=1; t=1798143685;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PG52ZGltbUBsaXN0cy5saW51eC5kZXY+;
+ d=web.de;
+ s=s29768273:rsa-sha256:fitU+KWD8D4tNo0CV6PUGnFyve58
+   pJHKCmRz1bRbopl8dD0yn/54xu9ge+6JNIhBf4/Hs8iLPYvlXb0VfkOSLmhA0WjsaDqz1xwQDnL
+   djo5mXpnWLVjlTIng/k+yehW0hSNn1E7dLeT4PZDEWmxYT45RSFJgwNfVEFepvx9Lusl2Pj0xYy
+   je/06GR1FGSUKRPtctubwM1PHUV78D+Jis38H4zyPVGIYjcpd71WTbLEPXVmx50kzVGhgK9J8e9
+   SqiXXfeYg69z3M7FRAfRaEqcuc6/7lnOCHc5ybvA1ew6HMk7pziISXV0/dRLbYvzM/2gj0YaDjk
+   37FXXniMLkoXYA==;
+Message-Instance:  m=1;
+ h=sha256:
+   JC2dSfpKAXgg38Wzj2GD8Fko0+Nvv0sernuQ0c5uk7o=:
+   ruiO0zX/Soh7jghgTffVsC5pA4gKvOm/Axd6Xi9TInM=,
+  sha512:
+   JELtX7gtp1QkDRDrW+q6mDyVusLqEyCXi9cFZWHmiVuZTqueD/520s/eYDpVqxlTSthrgsfInbRNrjWu055iAw==:
+   QmxQHR5MjA3CsW4RDF7LdU7lc3hXzndBzWXrUplrFOynVtdJkYx0n2PePlWiWZOgrMY5xopnFXKrZ4Xyt8vT1w==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798143670; x=1798748470; i=markus.elfring@web.de;
+	bh=O3SJR8x3Y0JxewEB9Vv9cS5dNTxCpgRb4wE2VR62Jt4=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=YTGOcS894ZtBFMCpwh0o/SUw80mkmY52ETvSEm2EXrEYWMU0YVmCjOXbu+6M//Xu
+	 16P6Jpjchtvyn75qP1cNP0k0JLCuTBCCnX7rA4mNYDEru7IdufW8FYoCOgTtAF0OV
+	 AaZPn72dJISfUIocMj/RXJDUpHtf40XI72Z2HZ9zpJzlzQ49K/tajfNpP53JOcYB1
+	 bOeRfQiE33cYcvz8zfO+YIk4Og/DWeh7tneWd6JUp4QhjwAVwShGbeoWPWLCooMR5
+	 LWSzcv0NxLLWDt+Ts8Ml8Pk7wjLiZH4awBcmipARMZJhtYjEFrRxWesJZ8AAVpTO8
+	 5LOn2L2zxU4XjTYrRg==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1MqqTV-1yBR5T2D6P-00m5fg; Thu, 24
+ Dec 2026 21:21:10 +0100
+Message-ID: <e2fe9edc-97d6-4575-87f6-a885aff92366@web.de>
+Date: Thu, 24 Dec 2026 21:21:06 +0100
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -59,469 +79,151 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:21:27 +0000
+User-Agent: Mozilla Thunderbird
+To: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>, fuse-devel@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ nvdimm@lists.linux.dev, Amir Goldstein <amir73il@gmail.com>,
+ Miklos Szeredi <miklos@szeredi.hu>
+Cc: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, LKML <linux-kernel@vger.kernel.org>,
+ kernel-janitors@vger.kernel.org,
+ Alison Schofield <alison.schofield@intel.com>, Dan Williams
+ <djbw@kernel.org>, Dave Jiang <dave.jiang@intel.com>, Jan Kara
+ <jack@suse.cz>, John Groves <jgroves@micron.com>,
+ Vishal Verma <vishal.verma@intel.com>, Matthew Wilcox <willy@infradead.org>
+References: <20261224092216.7588-1-zhuruofan.zrf@alibaba-inc.com>
+Subject: Re: [PATCH v10] fuse: avoid touching torn-down DAX pages on inode
+ eviction
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261224092216.7588-1-zhuruofan.zrf@alibaba-inc.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:ZS4y/Qj/JMq78dpPv90oW9tPGfd6O2FYu5JCNoh8fe+POg8ojl4
+ zctMbfJX11bPynD8RrgRTbE9S/CU7vmlemUeJQ/3DBjAnOFx291sBU8jvxGLpOiO0lpRbQ1
+ /coihJlkPcSR69oasoJAcq8ltqgUIpoV7T2R2iQogaxkG/iyFFCgGjBnrTz6pzPubed7gu6
+ h8SlIIiw9j4BMmF0cRmjw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:8+BhPRGHI14=;yC7IJY+epPIV8u8IUSkO+JEEoGh
+ ZTmcGaD0nnJ44ZNdipkrGEVC/EKl8cOE23tsLP7rg6sXpE5KlxJhrpBmpowcuP5WqCPydlVW/
+ ykY3aioxK9HTH45k+iw9DMc5R3evgSBSxwHfOFJIXtHv0TLP7odpIxv36/8h9r3vpQXrQqaQl
+ nclAJI/W4SeEjk2Sga6TLgs8v89a98qHzMdfDeOoBpz91V/7UmNfVLcP86u3lH7SG/BXPYX6J
+ BryuUMbSqa6WJ+toOp0t17xUQNuPf6y3mVWCdEnayZnCU7OzQMHUn5GsqnIZLCdy3lNFkNSvS
+ wHYVfPMebFVrIPCrxG609DFyOz1pVJe8s6/QTAQstzruGqYd2esgxTLPITSC8ptCHjw09NcLi
+ 2tU8f00GdwHVH9VICeB5F6kF0uCIyyxkxL+zSoI8yLJ+LdoRa7TQ3C0cxhOsKWVJ70aUDbgPS
+ w3eAlw2TbRqLpnmfShyrAUkV6GXLP5JBYIPqFRh+r7P9QVyvZQhuxqz/mvyPtWiiLuadYmNHt
+ UARAA9/AKQvMtPzDKbrZRTe7/whaC+SqpSg+uJuspqHB4zsdHUc7/v60boRD/wLFr71oBOx/l
+ x0UgTvcKlDq13eXdPIpEm0da2Xx2cUCsrTZ9bo+2V9I6O8oA0hpeFgPaS56g1P7xWGDtcU3O5
+ Yzu3GrA5WE+RzZ4zfPhaYgwYrMRsqZGdYARc2t3vBQmZMapNoCan+yDVNpu5gm3q57lvnF/vp
+ zGIw5MvjVjVpMF4ZEnqnjZKEGZKQqCHXWvDFX0GxZNLKnsBDVtenb3ya0ZVAmkddXbeGUfe6Y
+ a25gk5ev0i7h80nvYhhmjqndtIa9YS+EL7ZZjOvdbSBK3vlqIfcOtBSouHkmNayGEynmmCJ6w
+ pckSosFEKkA0rl3L96+4xXZze6UxjMF/95mny/rAUew8BZwvGWkh/s+3Lr+ENzNPpDwrNDakP
+ yW0djNpmpEVm1lTw6jvSLW3dxicek5Aui9rKRyFPeoFzvUF7oOLEywfjhmWFjGMDQhWC+coLM
+ gVt/cfbZTfMFUHwDam1hMFAqUzlHQ3/rgBAZrh+/e97SQHLuEfwLgWwA/5wKLpuzTcOguBDkW
+ JcC2py6o62AV+pWE+GtKt6pQLmW25CTmm0uOBPdhwncfvD0e6P4WsXTF7ZHufUP8r/Qf8c/Vk
+ F+UqPfOF2Y2u/R4jEcuNHMs0X97UDzKbDQ5o2eQUWB+oBJZjXjV28Xzn9Qb/Rm/i2np3sXviK
+ AQ8hNw2150deMT8XVRqWF4odO9L4znAYPD8KrbZlNc3MrIQznSUDvTYsO/Sw6jQ20PNpQHQa1
+ ZLrR4aQrfYPkIY4ObR+TbW9xPWTwpz8Km5nDLZk1HcfdlzjpMWjhFdbC1Njcdd9chJS/6GOB+
+ ND1PGBGPAGYzH6ELDCPH5LTmGsI8rgISb5MGDXvwwj4+SQusNBefb4strztKOmh+Jcj8ZIwZz
+ lW/qe9EkG3cR/uRM3/sL4mSc+Yvsh5ab2mED36nBlSEOYJG4vLZn09xEbc+5UjbbUhtM3bicT
+ nNNHOYyymvK/BAG9IswmmjQOebHnruhOukKJWdNBC8t6Pw/pVuOfOkChQIabd9FBLILmXTQ7m
+ RpEjWYzUj5Q6dnXRrOG9v7axpO1b0V6AQuPd7wfASOT1Wi0o/Pcx9piGbZlE77lHEPf+wcK8G
+ 8XknCe5C7AgL5jdRTyVHe6Z6If/1owAgMsuNxhZE7ssg4lF9MwmjCpYd69suQp3u3t+S7oTPC
+ WtxCHODg6lp6L/RN1t8WHj8rybprtJewZuvJBobdloDJ7k/JZN6TC/DP+Fp8PUjdgk3xYS/ef
+ P1/IXGTSGXnMTbQ9jpGN6YuWTj5sPONU6slzas762fnqph0nLW/dCKHECqz2VC2v9LOR7/LJF
+ e0fVsDID5Eqdx3Vc/UCfQ6t6KNaEaqP4loO30jn9FbLo6bYevHFllaq/rLoWFfq6HN9FrLqME
+ EZ9jx3Ug8Xi7iY6uhVg3kF4KaMP08tCtsJX+uWWY4khLGw2+AJjD7r7fN5qNXmR0GQ/LhbmcU
+ 2zqsm+fj1W3YNp4lFEijvlL/WgcLbxzm6I017j2TRQeRC1PcLTaA3o+vQA5KZuBBsWOcdT0eo
+ 8HZRVeYLFGHAG5JoHuHhHXTYyUhcsPLSk1XS++FLFkA93omzbPH1sQ1NH4upTAeivcDIN41tl
+ 5EJUOLcIaXqZYRQVc377ajbD2SX7GYR4NXr32FQBFPqGh3oXK5O4Qmkl/vhoJJTwwnRK6cn/7
+ rn1tq3a/bxynmFS95VXYe11WO8b83pn1TvEckjsQRwg5hqk64/5PuVzoZ506n37kjsmj9Umru
+ CkIJ9ZAZFbIULPfKqJq/HVrW+vC2eAz1MQdTAnsV2mUxh86Hp+JLN+ky3ToAMqglWWu4mSanX
+ 8ET8Rnlu7s3pv8jKzqW3YEnImT1zMjJ7NeMM1Cd92Zotk3O4rU/kh2C9c149TFZgpRkX3bF0q
+ qeROAl3jJFLz1RmNRLDZeOOEYFzRxpCQrkP5WmmcjSI3hRTREZlFavqdJxk6Kqy2r9hEiLBd2
+ aQdEFeG7voQYbuUNl5w7VkcoMTQL1KSXm9XaubkzO8OUKPlFx4EBRIxbe/lROyFOlN5kiqW0R
+ EHpgOJG889cQfwalw811OacI4JxL2PvhyhGLhwUDsg63758NXs1Q8Aqz+CErb+zPT5XZDFVwa
+ 0IL+2BXpaMFaqaQZZJj5NLqZkpNyQzkWZik98FcKBAJ/c+MsplWE1m1chSWDcJkaF6qoy1F30
+ lKMjLfVkT4CWeQSVSjbny5tbVWGiFqecLmtyHQNrXYqkFvI9liIgIww+Wr9yVBeCEyajYiiVx
+ qmE8Yy6imkWz+srV2cVt6dwZZL8Hp+qWeadbP73Mjnxr+NPvieP4qJtVQvfQLbIzVJ6bnbN8E
+ IrwtoWxIMod7cBJ+Ct8h7gXjsB11hK/+ttEfqV3D1LyUKjBqygnKUrvLw54yQdxtQNxfJgTcI
+ cfFkQEDdIDI1costiwuRU4VrH+x2RQKobaiYOVjvSUkkADnE5J8NV8CVKuQ6apF2uMGt7DP6r
+ t2a3m4+a4i0RJBQPTmcC1lAqr6LSbbRtKB2/F3MTqE0yZ86Gbpi9xjPWDE3ZjwrN5/VkkyWPA
+ 4ibx3F8yIeQmaYUiOqUaI9bGhO1OdOLgO1UxAMFCOldEhs1UMixv7Vxedeh20JgzJP1WPs1W5
+ FVEzle/V/65aEkIGu9c5O9G4qg1rkL39+KFMS+DQVANn5TJITV5Ga8Q402Am8YyOou3iOWQGh
+ V9gF9Drgul0hn22AS5vSKQJW/s30w5LNL9XZY10tcIL5GA2cLnB23jvgt78rr6auneQERWcCS
+ bZ0UEUwrMBeeYVTfjmdWRxHchwUQZA/EGQxAjI5TFmAJa5JClMnWvixro5XCw1o0jM0W7Zxyf
+ VfYvABbTM6l8tDNZQ1Q6YyUC9eJ5haEvSnqy/bDXNqQ4m0RM9VxnH+cylrx6hEI63p3zY4hjV
+ 83Ogxnu5ZQSAFsaLltVmMHOPBCxI+HpBLah4VVAHUJ1L7e2HUV5NAqYsFyk4i6v3rYfuapUcg
+ 0E/z9siNEvLgeGyJXboon//rQo5dqyER+TbzgykZDf5OLcx3hfhrUpclEQNmBRd4UVDCNEXnW
+ OcGsx4PcAi8jlnKtoOBMavIEvHSQebFT1LaXTycBb5+gmskYa+6jghcy2XT/81CuYG6lqzIO2
+ D23bSI0e9i9dKByelWTi910qAY0exyM8kQklQmoNHszF+9FEhXNdOloIA9eACSKmowOv+g52w
+ o3GLcHT1WUvUoEFtQC8IaORN65YpgsfgLwq/EHXknqFZDOl8yLdD/1WZOv58+732ZeB/bmUR2
+ OC7QdGcZbfour5fVGcSxscB+Iiu2F7Obk9GRIb1aVnjgoi4be3EyoGnbdrKo8mLLEKKyjYK1k
+ e6YqDWt+2yeR3tEdEIFfaPY5I57fA4he1WxqEF/4cz5GZmxPV2PplRX+TuAPNCn22dbl/omzo
+ qWX7pUdobtC4KHfjPQBTqrMyWioD77R4OBe2qFUtmkzJ5iV45v65gm1aWch8HaEAe8QUCgela
+ sfqAmFaVnDaXe50mM/0vRADZKHI1Zk2lmFh4uH2FLDAhoiE/pLLRW/DuFhn3kbBThRXezMyPn
+ tX1lQqFQeWmEGEHi4c07qtXSbJ0G5mCFHERXSq4AJ6RMjjpCJpBL03vRp6ZMYiqGZPSMzKMVr
+ q7TPVHTVmtoqt8v1p0XcavzSSvCaNhntxuYEnRAlOQNGfYSfzr3iUqEt86WleJTrn0tfgd6iu
+ 5OE/5Sabvt91I3C/bldzdxh9Y3zgQiUuJXYGpshvK/UsRzSw+klE4HoljNYd49NLSJfxVE0ne
+ ot2fGuzh07PzWo9pe2FlWv0iIbOHCW+gdTa7Xs9AoExVV5jFiIVVIv0xCi2LxFJOMp7vicUVT
+ ZexInTtSqcPHFMMVapuPeH2Jq4dS2FrBu+wiBUABzdf4vUFV5gCROdIQgMs9TB6XQKko9d4zo
+ Z7UKNhHH0aIT3nvHehm0eUBi7s0HdSQdg0Pqfe/bozT4C+PAIeWL4ecpFCo4St/UgUprAHzoX
+ TvGe3okTpMzVXgclVCDakGfveENiUtWkFIaTxqE5VXKYaS8VG2T50FBrSF32ktYqipP3nBP93
+ 2KlbxWcOqGjC5UEi4o0CZMU/PiXNaXoPh8QHPFAmf09qIDpKmVfe30D2sB/xL+uILzQn0oItG
+ xwCJtK8o59SRGgX+jO563GJzOn/Fkhr/aHhS/mi7YIoGTj8qtS8gP6MWBVZk9MjdoF+H21Zl3
+ xz8R1WySJBbR/oW0OMBWH3TL3vmaP0+q1VBh3FdZbeeM/FpvwKe1O3iqJIXHYV+MY6MG9Ix9X
+ Re5k/FpokAUJw62y4PnwxxruxHqoCk4NxyaD8Sh+1FyrIghhOhgjoRMdTAbF4VV4H1RimsFAa
+ 3l6PYC5kBsA7ipn0MQ9LCIAwTeoCYw6OS5yyjI5HKLyI6zvDDF4Ug2izFUMYSZjQxgKrQRSfx
+ yzzZbF7p0bU+T7a8Bm1IEU6UgrhrZtuWH8cDiT2TtomTnCZS905aFzQIQTfw8DOwP0p1pyNeX
+ 4tqihR4U+RGyzZIKHG5UrYj3E1XxQSegBx4/70CKk2rmIcGUUGKVGWudMvlm83LmqgxyY1n2B
+ 5dGt11tv9XtuyzKa8NdPaMZKv06L5VFB94WpHJRs1aGbSaaK2Qfe+JtSvaRLmyOIScCtPW5Y2
+ EP0E+/pQQJi+Gn7inA/7OdmPt0Y6RupkfuRL5VideVYly8luv7H8HPzBGUsp+il6PnKWSfnre
+ Bpt23pIwkNqRWjwVk4PdEbBpKbNdWmu3a8Ohs0VVOsMoqrgGMkFvyopf3huPE31u1R8n4wWUD
+ 73OpoMvylTY1efW69BSM7oruuBNg2SZlWJ45xP3q5t/hOjhF+5EI18zJzhqm+sFUpaOpJoHdT
+ Y7AXGZ8yPfRKXqTn8uaeHwdvdKc2Tb+rIi/dtilA4vk0H2YvJxEomMIDEmDhbEoAzDVaxzz9d
+ puaUaW/zG6UqgL9UIq7TMWoJ0oqRpQvh6VsjVWh0s9P73SwqhENNS23qgliNyjLo0xDqiXNI4
+ mdLjSqt/uRwjYWwXswoqR5Q0uKdCmV1oabwUG4LSK4QxPwguUrB7VGymxlNv3uF9PkN2bkxs9
+ /EKTMSyv/+o124/mBi7+JQN39cRsSmACvWKyWw4roHGEKpG/3LkH+saQG/TJu0IJkMoJsB4vf
+ S4UMHwq3W8EV5VhyeTPEbGjzcwdg/JwF11cx2rZEYTgKmUUnxF9p89eyaCU4Xx9dvP3sMfWem
+ tRKRNgBcXEfUWlznkV9MHuHwTlrtBNW9+GfD0ZvoX7Rv31NrMo9ptP/BrOH1fINAo3ZKIWYbo
+ itztyAxR+hEn4Y4JpCUKGqsbTsl6QWXdsLmsEgQYqtdJhyEMv7OcAUezdhQ24swhe6+OnRZs+
+ MdmzV0I5BzcZrdiybcSM+MGQzqEMNuvlzsFPUxa1hNLc7knpZGx5URJZRwptUsa0/u0MQbMU8
+ EN6VFcKPYnP6mpIr1sBxPRJblg1V53MTlDPepERGo0uek7ZLcvECIA2N2Eq1fVHGaBOMneyeI
+ lHi/DWlBbbJBNDwZt7Ga5weSxJViaeKgm9nb2WQCPqeyQsWjwim20fOMFsg+U+Al5l6k7II8M
+ ly6L1riMlD6h0YGg7cbmU2PSzUEiph1xgXO5ypp5VIOF3+Cw7XLkNPF/j2CzJQp5mJpPI3yaA
+ dGZktViy3OPxd3gVrAch0cB7u5zFkaNpGEh5XYKzKmf9BPgffRgChYQl90jzAYJYRzV7FekTk
+ J7JbFEnmgEI3WF2K/k5Cno98FJTzx/Y7H0LMFZNLsbp+XJih4euAaYJ/rRM6qUTNWZLaZWa18
+ h7s78OCqvdCz/Aho5KJyR63lGU3OX/h5+fpfWHw369nkP3Y0fuq/rx2CVVzqYd/vdeGAbu21n
+ YxZjzzT45nI+mYCaQM/7yYV5+A1+Qrh/yNncx3Uge9y1Gkso1RYnzPXInC7f0g6Q0nGsYFs+6
+ 3ffrNcJJB6+I5iXiaayKd4hkHBID87wdmtLLawTLU/Mdb2NQRdaL9Od8PfKDad4nd/TYhSQn0
+ qYqoXAknERmqYpy9ksX2xM6/PiNagUGxNixiRoz2iYqDsZx9R8ZQXIvqlOVwx72Ffl6x9nJEq
+ 2XJhtJlDfYZx46CVBIqBVugs/wsn0nMT31Scq/PqSUlt3hXZsN6dgQV+oY+y+Uft4me4BJ07I
+ KQ1v3lgs+Rd7MRxLwb0QLXgBXjpB3Vw515/+1lC09hFsLPdKoxewgQVIXt3EhTLBsj1bNWfND
+ QWUNRbE+jnqgi+KfFZJ44Kgnf0Kc0elLVyIo8WQwvCI3azfQzta1Xzn9Dq3opz7YUNPfr7nYP
+ Gj0QoqnDAS4KEt5V2Z00qRRYAXZnuu7RTZfbVf9uxNidqRN/1vxJbnmTHoDvhDr80go0oD4m+
+ ZF+yYLTRGY9UmX7Hdp/BngNVq4mVj3iLWHhftKtS0xPxMQnv1xZJPQ7sLhPppaUfzZJasCF0U
+ UUxbZNddReU203iCue1RnuKjuNUsnu7eDGWumX63URI0Y3xXaxG5CWOdFSeQ7/3hxLvnwLYJE
+ 7lXiiXT9wlVslGOXTkOFOzkjO5xzINrU0wDlqqymeQ8JVfgwSTX8Zx6NlIQuXqQ3UhDXML29Q
+ YRzTmttA5mc4uQ+D0GbtcvpXF9al+eHm821AAERSayNlIbqduur09bpZydpGcBZQvPcCOkFPr
+ BlT44Q9+kdHPVOcI76Qhw2qIRss2Aiw9CPNKgb+rPyWRiuCayZe7YEbXRMLA4rtbUI3YeMECz
+ x7NoUUoB6XqU4+a8MMX7GDLR
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] fuse: unprivileged GUP pins permanently hang
-  fuse_ext_map_dax_break_range()
-- [High] fuse: FUSE_I_DAX_STALE_MAP causes full-inode DAX revocation and
-  livelock
-- [Medium] fuse: self-deadlock in fuse_backing_close_64() with
-  write/splice page pins
-- [Medium] fuse: ordering race between fuse_backing_queue_dax_free() and
-  flush
-- [Medium] fuse: missing async fs_put_dax() flush on dev release and
-  backing close
-- [Medium] fuse: striped extmap reopen allocates and runs O(D^2) scans
-  under spinlock
-- [Medium] fuse: unbatched per-extent DAX revocation causes TLB
-  shootdown IPI storms
-- [Medium] fuse: connection-wide fc->dax_inodes_lock serializes DAX
-  opens and evictions
-- [Medium] fuse: submount unmount race can skip fuse_dax_flush_conn()
-- [Low] fuse: fuse_backing_dax_free_work() wakes flushers before
-  module_put()
---
-
-commit 71b8889788321daebd125cdea0d45eda8c1a977e
-Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-
-fuse: revoke extmap DAX mappings on device removal
-
-This commit replaces the global dax_srcu hold across ->notify_failure() in
-drivers/dax/super.c with per-device holder tracking, and adds per-device
-extmap-DAX inode tracking and revocation in fs/fuse/ so mappings are torn
-down before a DAX device's vmemmap is released.
-
-> diff --git a/fs/fuse/backing.c b/fs/fuse/backing.c
-> index 6f454a40adc5f..445da9175637b 100644
-> --- a/fs/fuse/backing.c
-> +++ b/fs/fuse/backing.c
-
-[ ... ]
-
-> @@ -10,16 +10,149 @@
-
-[ ... ]
-
-> +	spin_lock(&fuse_dax_free_lock);
-> +	list_del_init(&dax->free_entry);
-> +	atomic_dec(&fuse_dax_free_count);
-> +	spin_unlock(&fuse_dax_free_lock);
-> +	wake_up_all(&fuse_dax_free_waitq);
-> +
-> +	WARN_ON_ONCE(!list_empty(&dax->inodes) ||
-> +		     !list_empty(&dax->revoking_inodes) ||
-> +		     !list_empty(&dax->evicting_inodes) ||
-> +		     !list_empty(&dax->shared_refs) ||
-> +		     !list_empty(&dax->shared_revoking) ||
-> +		     !list_empty(&dax->shared_evicting));
-> +	kfree(dax);
-> +	kfree_rcu(fb, rcu);
-> +	module_put(THIS_MODULE);
-> +}
-
-[Severity: Low]
-Can waking fuse_dax_free_waitq before module_put(THIS_MODULE) cause an
-immediate rmmod fuse after final umount to fail transiently with -EBUSY?
-
-fuse_dax_flush_conn() returns as soon as dax->free_entry is removed, so
-umount can return to userspace before this worker drops its module
-reference.  Since fuse_fs_cleanup() drains fuse_dax_wq before
-rcu_barrier(), releasing the module reference after fs_put_dax() and
-fuse_conn_put() but before removing dax->free_entry avoids this race.
-
-> +
-> +static void fuse_backing_queue_dax_free(struct fuse_backing *fb,
-> +					bool revoke_dax)
+=E2=80=A6
+> +++ b/fs/dax.c
+=E2=80=A6
+> +static void dax_fsdev_evict_idle_fn(struct work_struct *work)
 > +{
-> +	struct fuse_dax_backing *dax =3D fb->dax;
+> +	int seq;
 > +
-> +	lockdep_assert_held(&fuse_dax_free_lock);
-> +
-> +	WRITE_ONCE(fb->dax_error, true);
-> +	if (revoke_dax && refcount_inc_not_zero(&dax->fc->count)) {
-> +		dax->revoke_fc =3D dax->fc;
-> +	} else {
-> +		dax->revoke_fc =3D NULL;
-> +		/*
-> +		 * fc->count is already 0 (e.g. fuse_backing_files_free()
-> +		 * prior to call_rcu(&fc->rcu, delayed_release)); clear
-> +		 * dax->fc before returning so a concurrent
-> +		 * fuse_dax_notify_failure() under rcu_read_lock() never
-> +		 * dereferences a freed fuse_conn.
-> +		 */
-> +		WRITE_ONCE(dax->fc, NULL);
-> +	}
-> +
-> +	INIT_WORK(&dax->free_work, fuse_backing_dax_free_work);
-> +	list_add_tail(&dax->free_entry, &fuse_dax_free_list);
-> +	atomic_inc(&fuse_dax_free_count);
-
-[Severity: Medium]
-Can fuse_dax_flush_conn() observe fuse_dax_free_count =3D=3D 0 and return
-early while fuse_backing_queue_dax_free() is still queuing work for the
-same connection?
-
-CPU0 (backing teardown)           CPU1 (final umount)
-fuse_backing_queue_dax_free()
-  refcount_inc_not_zero(&fc->count)
-                                  fuse_mount_destroy()
-                                    fuse_conn_put(fc)  /* count > 0 */
-                                  fuse_dax_flush_conn()
-                                    atomic_read(&fuse_dax_free_count) =3D=
-=3D 0
-                                    return;  <-- skips wait
-  list_add_tail(&dax->free_entry, ...)
-  atomic_inc(&fuse_dax_free_count)
-
-Even if atomic_inc(&fuse_dax_free_count) were moved above
-refcount_inc_not_zero(), fuse_dax_flush_conn() reads fuse_dax_free_count
-without fuse_dax_free_lock or a pairing barrier, so weakly ordered CPUs
-can still reorder the check.  umount can then return while fs_put_dax()
-and module_put(THIS_MODULE) are still pending, causing immediate DAX
-device reuse or rmmod to fail with -EBUSY.
-
-[ ... ]
-
-> @@ -106,21 +278,45 @@ int fuse_backing_close_64(struct fuse_conn *fc, u64=
- backing_id)
-> =20
->  		err =3D rhashtable_remove_fast(&fc->backing_64_ht, &fb->hash_node, fus=
-e_backing_prm);
->  		WARN_ON(err);
-> +#if IS_ENABLED(CONFIG_FS_DAX)
-> +		if (fb->type =3D=3D FUSE_BACKING_DAXDEV && fb->dax)
-> +			dax_free_id =3D fb->dax->free_id;
-> +#endif
->  	}
->  	fuse_backing_put(fb);
-> +#if IS_ENABLED(CONFIG_FS_DAX)
-> +	if (dax_free_id)
-> +		wait_event_interruptible(fuse_dax_free_waitq,
-> +					 !fuse_dax_free_id_pending(dax_free_id));
-> +#endif
-
-[Severity: Medium]
-Can this wait self-deadlock if the /dev/fuse write or splice buffer
-resides on a DAX page belonging to the backing being closed?
-
-fuse_notify_backing_remove() calls fuse_backing_close_64() without first
-calling fuse_copy_finish(cs), so cs->pg stays pinned from
-fuse_copy_fill() across wait_event_interruptible().  On the splice()
-path, fuse_dev_splice_write() also holds all pipe_buffer page references
-in bufs[] until fuse_dev_do_write() returns:
-
-/dev/fuse writer                  kworker (fuse_dax_wq)
-fuse_dev_do_write()
-  fuse_copy_fill()  /* pins DAX page in cs->pg */
-  fuse_notify_backing_remove()
-    fuse_backing_close_64()
-      fuse_backing_put(fb)  -----> fuse_backing_dax_free_work()
-      wait_event_interruptible()     fuse_ext_map_dax_revoke()
-                                       dax_break_layout()
-                                         wait_page_idle()  <-- waits on cs-=
->pg
-
-Until signaled, the writer stalls and holds up fuse_backing_dax_free_work(),
-any subsequent unmount in fuse_dax_flush_conn(), and device unbind in
-kill_dax().
-
-> diff --git a/fs/fuse/ext_map.c b/fs/fuse/ext_map.c
-> index 0c55440a67085..4d5502c265415 100644
-> --- a/fs/fuse/ext_map.c
-> +++ b/fs/fuse/ext_map.c
-
-[ ... ]
-
-> @@ -376,3 +472,655 @@ int fuse_ext_map_populate(struct fuse_conn *fc, str=
-uct fuse_notify_backing_map_o
-
-[ ... ]
-
-> +bool fuse_ext_map_dax_need_attach(struct fuse_inode *fi,
-> +				  struct fuse_backing *fb)
-> +{
-> +	if (!fb || fb->type !=3D FUSE_BACKING_EXTMAP || !fb->nr_dax_devs)
-> +		return false;
-> +
-> +	if (!FUSE_IS_EXTMAP_DAX(&fi->inode))
-> +		return false;
-> +
-> +	/* O(1) lockless fast path for single-device extmap already owning @fi.=
- */
-> +	if (fb->nr_dax_devs =3D=3D 1 &&
-> +	    READ_ONCE(fi->dax_owner) =3D=3D fuse_ext_map_dax_dev(fb, 0))
-> +		return false;
-> +
-> +	return true;
+> +	mutex_lock(&dax_fsdev_evict_mutex);
+=E2=80=A6
+> +	WRITE_ONCE(dax_fsdev_evicting.active, false);
+> +	mutex_unlock(&dax_fsdev_evict_mutex);
 > +}
+=E2=80=A6
 
-[Severity: Medium]
-Does returning true whenever fb->nr_dax_devs > 1 regress every reopen of
-a striped extmap-DAX inode into heap churn and an O(D^2) scan under
-spinlocks?
+Would you become interested to apply a statement like =E2=80=9Cguard(mutex=
+)(&dax_fsdev_evict_mutex);=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
 
-When the last fd on a striped inode closes, fuse_inode_uncached_io_end()
-clears fi->fb while keeping the fuse_dax_inode_ref entries on
-fi->dax_entry.  Every later reopen with the same fb drops fi->lock,
-allocates nr_dax_devs + 1 pool refs in fuse_ext_map_dax_prepare_attach(),
-re-acquires fi->lock and fc->dax_inodes_lock, runs
-fuse_dax_shared_has_ref() for each device (O(D^2) list visits, up to
-~930k visits at FUSE_MAX_EXTENTS), uses none of the pool, and frees all
-of the allocations.  First attach of a fresh multi-device inode hits the
-same O(D^2) scan even though fuse_ext_map_collect_dax_devs() already
-deduplicated fb->dax_devs[].
-
-[ ... ]
-
-> +void fuse_ext_map_dax_inode_detach_map(struct fuse_inode *fi)
-> +{
-> +	if (READ_ONCE(fi->dax_owner) =3D=3D FUSE_DAX_OWNER_SHARED &&
-> +	    !mapping_empty(&fi->inode.i_data))
-> +		set_bit(FUSE_I_DAX_STALE_MAP, &fi->state);
-> +}
-
-[Severity: High]
-Does unconditionally setting FUSE_I_DAX_STALE_MAP on last close permanently
-defeat selective per-range revocation and allow livelock on striped
-extmap-DAX inodes?
-
-fuse_open() skips invalidate_inode_pages2() for IS_DAX(inode), so DAX
-XArray entries remain in inode->i_data after close, and nothing clears
-FUSE_I_DAX_STALE_MAP when the inode is reopened with the exact same
-extent map.  When one device A fails or is removed,
-fuse_ext_map_dax_revoke_shared_inode() sees FUSE_I_DAX_STALE_MAP and
-falls back to fuse_ext_map_dax_break_range(inode, 0, LLONG_MAX, true).
-
-That unmaps healthy sibling device B extents and triggers cross-CPU TLB
-shootdowns on them.  Worse, while fuse_wait_dax_page() drops
-filemap_invalidate_lock(), concurrent faults on healthy device B succeed
-in fuse_ext_map_iomap_begin() because only device A has dax_error set,
-so continuous faults and GUP pins on device B can livelock
-dax_break_layout() and stall kill_dax() or fuse_dax_wq indefinitely.
-
-[ ... ]
-
-> +static void fuse_ext_map_dax_break_range(struct inode *inode,
-> +					 loff_t start, loff_t end,
-> +					 bool clear_stale_map)
-> +{
-> +	filemap_invalidate_lock(inode->i_mapping);
-> +	if (!mapping_empty(inode->i_mapping)) {
-> +		while (dax_break_layout(inode, start, end,
-> +					signal_pending(current) ?
-> +					NULL : fuse_wait_dax_page)) {
-> +			/*
-> +			 * dax_break_layout() only fails with -ERESTARTSYS when
-> +			 * signal_pending(current) is set while a page is still
-> +			 * pinned.  Device removal cannot abort with live DAX
-> +			 * entries, so drop invalidate_lock to let multi-page
-> +			 * GUP holders make progress and sleep uninterruptibly
-> +			 * before rechecking.
-> +			 */
-> +			filemap_invalidate_unlock(inode->i_mapping);
-> +			schedule_timeout_uninterruptible(1);
-> +			filemap_invalidate_lock(inode->i_mapping);
-> +		}
-> +	}
-> +	if (clear_stale_map)
-> +		clear_bit(FUSE_I_DAX_STALE_MAP, &get_fuse_inode(inode)->state);
-> +	filemap_invalidate_unlock(inode->i_mapping);
-> +}
-
-[Severity: High]
-Can an unprivileged local user permanently hang DAX device unbind, FUSE
-unmount, and backing close in D-state here?
-
-A user with read access to an extmap-DAX file can mmap() it and
-vmsplice() a mapped page into an unread pipe: iter_to_pipe() ->
-iov_iter_get_pages2() calls get_user_pages_fast() without FOLL_LONGTERM,
-which succeeds on FS-DAX pages and keeps folio_ref_count() elevated
-indefinitely even after munmap() and close().  Because
-fuse_ext_map_dax_break_range() has no timeout or abort path and loops
-uninterruptibly on signal_pending(), dax_break_layout() waits forever,
-hanging kill_dax() under device_lock(&dev_dax->dev), fuse_dax_wq with a
-THIS_MODULE reference, and unmount in fuse_ext_map_dax_wait_revoke() and
-fuse_dax_flush_conn().
-
-[ ... ]
-
-> +		if (fie->backing =3D=3D fb)
-> +			fuse_ext_map_dax_break_range(inode, start, end - 1,
-> +						     false);
-
-[ ... ]
-
-> +	for (i =3D 0; i < fb_extmap->nr_extents; i++) {
-> +		if (fb_extmap->extents[i].backing =3D=3D fb)
-> +			has_fb =3D true;
-> +		else
-> +			all_fb =3D false;
-> +	}
-> +
-> +	if (!has_fb) {
-> +		fuse_backing_put(fb_extmap);
-> +		return;
-> +	}
-> +
-> +	if (all_fb) {
-> +		fuse_ext_map_dax_break_range(inode, 0, LLONG_MAX, true);
-> +	} else if (fb_extmap->cycle_length) {
-> +		fuse_ext_map_dax_revoke_cyclic(inode, fb_extmap, fb);
-> +	} else {
-> +		for (i =3D 0; i < fb_extmap->nr_extents; i++) {
-> +			struct fuse_iext *fie =3D &fb_extmap->extents[i];
-> +
-> +			if (fie->backing !=3D fb)
-> +				continue;
-> +			fuse_ext_map_dax_break_range(inode, fie->start,
-> +						     fie->end - 1, false);
-> +			cond_resched();
-> +		}
-> +	}
-
-[Severity: Medium]
-Can calling fuse_ext_map_dax_break_range() once per stripe trigger a TLB
-shootdown IPI storm on large cyclic striped files?
-
-Each call acquires filemap_invalidate_lock() and runs
-unmap_mapping_pages() -> unmap_mapping_range_tree(), issuing a full
-tlb_gather_mmu() / tlb_finish_mmu() shootdown IPI per VMA.  On a 100 GB
-cyclic file with 2 MB stripes across two devices, revoking one device
-performs 25,000 unbatched lock cycles and TLB shootdowns per VMA per
-inode.
-
-In the non-cyclic loop above, fuse_ext_map_dax_break_range() is also
-called for every matching extent without checking whether that range has
-populated entries in i_pages.  The classification loop above can also
-break early once has_fb && !all_fb is established.
-
-> diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-> index f2acbe44434dd..6dceaaf17dbaf 100644
-> --- a/fs/fuse/fuse_i.h
-> +++ b/fs/fuse/fuse_i.h
-
-[ ... ]
-
-> @@ -827,6 +872,16 @@ struct fuse_conn {
->  		/** @backing_64_ht: 64 bit ID lookup hash table */
->  		struct rhashtable backing_64_ht;
->  	};
-> +#if IS_ENABLED(CONFIG_FS_DAX)
-> +	/** @dax_conn_id: Monotonic connection ID for flushing DAX frees */
-> +	u64 dax_conn_id;
-> +
-> +	/** @dax_inodes_lock: Protects extmap-DAX inode tracking lists */
-> +	spinlock_t dax_inodes_lock ____cacheline_aligned_in_smp;
-> +
-> +	/** @dax_evict_waitq: Waitq for draining evicting/revoking DAX inodes */
-> +	wait_queue_head_t dax_evict_waitq ____cacheline_aligned_in_smp;
-> +#endif
-
-[Severity: Medium]
-Does a single connection-wide fc->dax_inodes_lock become a scalability
-bottleneck across independent DAX devices on multi-core hosts?
-
-Every first open of an extmap-DAX inode in
-fuse_ext_map_dax_commit_attach() and every eviction in
-fuse_ext_map_dax_inode_remove() now serializes on this lock, bouncing
-its cacheline across CPUs even for files backed by completely separate
-FUSE_BACKING_DAXDEV devices.  Moving the lock to struct fuse_dax_backing
-(or sharding the lists) would avoid cross-device contention.
-
-> diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-> index 98af2bb405d69..594de954f8406 100644
-> --- a/fs/fuse/inode.c
-> +++ b/fs/fuse/inode.c
-
-[ ... ]
-
-> @@ -2134,9 +2146,19 @@ EXPORT_SYMBOL(fuse_mount_destroy);
-> =20
->  static void fuse_kill_sb_anon(struct super_block *sb)
->  {
-> -	fuse_sb_destroy(sb);
-> +	struct fuse_mount *fm =3D get_fuse_mount_super(sb);
-> +#if IS_ENABLED(CONFIG_FUSE_PASSTHROUGH) && IS_ENABLED(CONFIG_FS_DAX)
-> +	u64 conn_id =3D fm->fc->dax_conn_id;
-> +#else
-> +	u64 conn_id =3D 0;
-> +#endif
-> +	bool last;
-> +
-> +	last =3D fuse_sb_destroy(sb);
->  	kill_anon_super(sb);
-> -	fuse_mount_destroy(get_fuse_mount_super(sb));
-> +	fuse_mount_destroy(fm);
-> +	if (last)
-> +		fuse_dax_flush_conn(conn_id);
->  }
-
-[Severity: Medium]
-Does flushing only in fuse_kill_sb_anon() / fuse_kill_sb_blk() miss the
-standard case where the FUSE daemon still holds /dev/fuse open during
-umount?
-
-When /dev/fuse is still open, fc->count is at least 2 during umount, so
-fuse_mount_destroy() does not invoke fuse_backing_files_free() and
-fuse_dax_flush_conn() is a no-op; when the daemon later closes /dev/fuse,
-fuse_dev_release() drops the final fc->count and queues fs_put_dax()
-asynchronously without flushing, so close() returns 0 while the DAX
-device holder is still occupied and immediate reuse by another consumer
-fails with -EBUSY.
-
-The same asynchronous return happens in fuse_backing_close_64() when
-closing a FUSE_BACKING_EXTMAP that drops the last reference to an
-already-closed FUSE_BACKING_DAXDEV (dax_free_id stays 0), and when
-wait_event_interruptible() returns -ERESTARTSYS and is ignored.
-
-[ ... ]
-
-> @@ -2152,9 +2174,19 @@ MODULE_ALIAS_FS("fuse");
->  #ifdef CONFIG_BLOCK
->  static void fuse_kill_sb_blk(struct super_block *sb)
->  {
-> -	fuse_sb_destroy(sb);
-> +	struct fuse_mount *fm =3D get_fuse_mount_super(sb);
-> +#if IS_ENABLED(CONFIG_FUSE_PASSTHROUGH) && IS_ENABLED(CONFIG_FS_DAX)
-> +	u64 conn_id =3D fm->fc->dax_conn_id;
-> +#else
-> +	u64 conn_id =3D 0;
-> +#endif
-> +	bool last;
-> +
-> +	last =3D fuse_sb_destroy(sb);
->  	kill_block_super(sb);
-> -	fuse_mount_destroy(get_fuse_mount_super(sb));
-> +	fuse_mount_destroy(fm);
-> +	if (last)
-> +		fuse_dax_flush_conn(conn_id);
->  }
-
-[Severity: Medium]
-Can concurrent unmount of a parent mount and a submount sharing the same
-fuse_conn skip fuse_dax_flush_conn() on both fuse_kill_sb_anon() and
-fuse_kill_sb_blk()?
-
-CPU0 (parent fm1)                 CPU1 (submount fm2)
-fuse_mount_remove(fm1) -> last=3Dfalse
-                                  fuse_mount_remove(fm2) -> last=3Dtrue
-                                  kill_anon_super(sb2)
-                                  fuse_mount_destroy(fm2) /* count 2->1 */
-                                  fuse_dax_flush_conn()   /* nothing queued=
- */
-kill_block_super(sb1)
-fuse_mount_destroy(fm1)           /* count 1->0, queues dax free work */
-if (last) /* false! */  <-- skips fuse_dax_flush_conn()
-
-Because last reflects fuse_mount_remove() order rather than which mount
-dropped the final fc->count reference, umount can return while
-fs_put_dax() and module_put(THIS_MODULE) are still pending on
-fuse_dax_wq, causing immediate DAX device reuse or rmmod to fail with
--EBUSY.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224115811.9189=
-5-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
+Regards,
+Markus
