@@ -1,94 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798235846;
-	b=wjItyM3FjWfHEavYo9r5Ytf6i+3uYYZ45xsx3YT0Rwxclgq6FORjd90l1+/Ky2VksIU+
-	 XRoudgtEse2fNzTYwxYg53I7DT6upSduBrN4LjThq/T0/q1EfcufjXrXr8Qoo2sIIowSg
-	 mERDepMempABkkdfTP/FFAQe99mn0Wrf1GMpdlZjT+kcHBc7VCWXFZZ4NTGjolE+pQTKa
-	 0E0TX/Hzii9V9tjlJgd6+cFCgJVHZWodtKDoC4YTiZ5SlUwKXCSz8x7VWUOJkPqH2k2+L
-	 qIe2WxWOolDsMXv9meWMqGPyTEqvF43UerOkeUCeioicNYG6I+zr6jKetraUqtdXUzA==
+	t=1798236247;
+	b=fM0HSHgyFI94nGZBl65+Dk6Nvjzu0AenJLHXAAWLNHdTJ+3+YkglnTZ/rOKdxiPaYS5V
+	 1rXWuniqhUVmTYX+TLE1OVniVs73SiXWkKNe/H+a+s0dbDjiWu0ls/7FvUzXuiqVV7LHp
+	 ueJBFSV69i6VsYEM+0v/xFgFH7JEyNOcG+kCo/4YIX6S5gpT0Si+9Dew9wWze5PuMFp8C
+	 c4HeFMxGzbijuJbKYoevrn/N75XfiLSWj1X/BWzl0LkA+VIsuBsjd41TMwNWnrWf92JEq
+	 zWu3y3jRJLLEtem7xrz+Y8SkmQgl03mvGyC+YIDTzNeKInp5NFkjOQWJtUKfI/S/WrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798235846;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kdyksmGyanFQK+YUvk20457h4WrRbAWFQpBaOzGYaKE=;
-	b=TKElLTYm9H7NUYo0SwVhsE9KH4o3R2WKwhW/m6nFCodNV+BfErA86LvT8U7Q8d72yuFP
-	 lHZ3PtWS0mjG/fMva2V8ocQ7CBfzxbxbkGO4zeJCupTW5NPd66Zy8BYuXRideoLgjzZFe
-	 1RrFoTRrrayLjDkhnrpZINRzwqCQhLPbeaoUpYN/usSSGDLMN3UdkjiY/gfyDFA3JMWCF
-	 bYzN25J882oxXDUXD1H79xBJ1Yo4izucOWGxDjiste8y7UqrXG1YUQ05z8FCPf3+FI3HE
-	 1p/BNCuPu9CTT59zD0X0+WJpDS4z3swxCE+MO5dXDtamr+Fvc/z+8kfAGNWN3TSdVaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798236247;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OCW9jr5reDj0tJEgutijYS1THVeQax8CEMNnkGIVJp0=;
+	b=DOvHuLRLPt25p3wW2ZO+/M7dYjzAQmWIFw+0MeG5aIgqQIb0d/qL9g4FKs7umJT5HwbV
+	 Xuy9NTezP/6RvYGdV/dbZg10KOCDOTko3rSZzcEgznMPxNq5nzC+7oRcQJ4fC7NiMqkUe
+	 OCeJZMrg7JOhVeIE3H/by6zUa5oVr6+OgVoVQ3eEe6aNRY/6gh8bAHM1LlVJy3KiT8eHT
+	 bi7hqi+9osgf+xsjgkLhhmduNYYAncKhpSYWqEzGPw6Uo2QSrO8afIfA//UgJimrQwwM+
+	 O3l8RIXxCpX7zQurBbj72hucdMuTVkdTauEQNeFUiJ9RLPqYE4IkIIJSZvPKbDK2vHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=modal.com;
-	spf=pass smtp.mailfrom=modal.com;
-	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=GkVwNch2;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQXHaXUV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853A6606A31F
-	for <nvdimm@lists.linux.dev>; Fri, 25 Dec 2026 21:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 853A6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3256606A31A
+	for <nvdimm@lists.linux.dev>; Fri, 25 Dec 2026 22:04:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=GkVwNch2
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-95157d59e0cso410100685a.2
-        for <nvdimm@lists.linux.dev>; Fri, 25 Dec 2026 13:57:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=modal.com; s=google; t=1798235845; x=1798840645; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kdyksmGyanFQK+YUvk20457h4WrRbAWFQpBaOzGYaKE=;
-        b=GkVwNch2GBrrnFF396Mx2K877C9L1fdPExxYMd1P3sK3B7czwZmEEGD/Vt61RGKwUP
-         7hcEXgbJli1cSGXfOPuyx7fi0Pr+KEiPL+VspgMMqT6AX22Odd5hxgsfwHkS9rfpqS5Z
-         e0PU92k6ZWfban5uzrUcyUivtCtM4x5vkG9QKngArClpTVSoo4J7o8evJvAMCuCXB3B1
-         ZpXpEmn07epUaHK0R11DD3fklKq+uLko5JMLYzmhoGWDgI2VfYvFEYcP1bZzFSkOosky
-         lPaao2yAl6xwG/QOh2UHZ0u3K8LVjOGscojJsctV7IqI2xv5RM+hAZJbLaX+UAJMtTJZ
-         GGYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798235845; x=1798840645;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kdyksmGyanFQK+YUvk20457h4WrRbAWFQpBaOzGYaKE=;
-        b=Tqef+gOaMGyc3KqQKzBLxyJHIXfK5vFifQ5drkDd0M3QkSmNic26jPdTYiBpjbSabT
-         2/pg9KvpmLHXGnTSR5dwbhj1RVl+8oYCk1jJZS8sMQEK+A0DL8nH20QIjZOO8Yk3mIFY
-         dHcgTE1McyZKAO10V0LejiQcAYkDkXAgAad0gLMgjr2BbS5q40MqgCowWu94dQYGJH31
-         /ePpxB0TETcZ4eu3xB0MirX4kU+CqW1A5CBrACA3KPgpnvmYluiih4piwA2GenK/nDx8
-         Vt2CK1fLOJS8vL53ybkNXIhodc5QXkrFa4onSxxcXC59VoyLzgPSHzmvJL77RRIbNT9S
-         1pFQ==
-X-Forwarded-Encrypted: i=1; AL+hErEjdBf+fAomOKphoDJiSjnLz+auOCU1N2terVc8yhMOulS/4JTr9TIS6r3TPu56p6KiHkL4nPY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFSQ+6ku9sFaKUnqYeXjysILfZcTrutsmxE0uDpdCM2jgWY/uN+
-	LHOgNGOjCQCCiSQGDFOl5bdm97R2KAuLF4BxFaZBC3ARxSQ+hx/55Yox7SPkvrKB3pk=
-X-Gm-Gg: AZFdTZfTqXz3/auP3KkyAmRj8As7B08U4kh6tTByYJM7XHDEKiyF0VpM/KyBKbsC/q3
-	H7xfbEpeAsq7F9p9fl8yxn/U4356b5eLQa24up54jqsPIdSL/bJAtmPm0q5v860Y2ELeOwY+gW/
-	NJY/ERQQYZdbApP4MK6Zbt774RuzDiG26jBX8JWA5JSKHcUhjQIXSaP3GuYigK+YnyLd+3Yc1oc
-	LLvQRkpTA/MXvkCxCHgUReiU7guD5rqxkGIfDsLnkEZUVl/mLQ+0IZfxlWaFA9Wj6fYhua+1Euu
-	PgG7eEnXExpQpGK7wF/FvXq7GN+qVvhRKeAGxvwx+NwKoM9dDchKJbCYJ3IwNVCjohjBxZ6FGxC
-	VkBI3CKOVKGQyQ2pO7XpUJc+OpVnQi+e9l5sZvKDYJPxpnFea6+q87IYz+y4ZTnR+Rhd6vAq72R
-	plaRDt+kny3EX7zMjOWoEfxldre+/gsy0/7DOElfGLvV70hDoHJQBMtaD6fCjDGAybpMvHZSZdJ
-	vzkca6IC+uPwmZK9cd9hdmY/Wy7jygDQFyQOYNzpYoW1BjDO2ugZpB4OmnDrDCNOKK0vD/Z+ono
-	Ky4c+WF4kvI1AyM2Q+GzsE8eBy0ABJwntCozMd1I7getdSlOljmbWMRiY1WV6IdCOSzSr7gmqqt
-	b0U8hRUPXEOzruvI15dtCkPcuvJR0kb2y8iShc/W3aaPcQa4A1b1fZazdqo71
-X-Received: by 2002:a05:620a:f03:b0:954:1230:ead9 with SMTP id af79cd13be357-9562b268451mr2421811285a.19.1798235845322;
-        Fri, 25 Dec 2026 13:57:25 -0800 (PST)
-Received: from devbox-amit-63ec.ec2.internal (ec2-44-214-141-241.compute-1.amazonaws.com. [44.214.141.241])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-954c98c3c34sm1192338785a.0.2026.12.25.13.57.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 13:57:25 -0800 (PST)
-From: Amit Prasad <amit@modal.com>
-To: apopple@nvidia.com
-Cc: sashiko-reviews@lists.linux.dev,
-	nvdimm@lists.linux.dev
-Subject: Re: [PATCH v2 1/2] fsdax: check the mapped length for all dax_iomap_direct_access() callers
-Date: Fri, 25 Dec 2026 21:57:18 +0000
-Message-ID: <20261225215718.997734-1-amit@modal.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ax-QkV11-bHXryqT@nvdebian.thelocal>
-References: <ax-QkV11-bHXryqT@nvdebian.thelocal>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQXHaXUV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 677DF1F000DA;
+	Fri, 25 Dec 2026 22:04:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798236246;
+	bh=OCW9jr5reDj0tJEgutijYS1THVeQax8CEMNnkGIVJp0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DQXHaXUVEXVS3S8T2w8oVuS1oohpp3AvGw2DJqSCeyHZrLB03fIlaAW4SfKWnii/v
+	 ds2d9KZ412RBWbL8esM8I0qM1+4744c04u5NG8cmnL6KNdfP/lsd4WnwmadxSHfj3E
+	 k+3FZMK9nhFHqCwI4hZASaZp0dDIlc+7S5+7h1cGhPj3xN2OsQAYpehNzkpOLBYOgh
+	 yR+pZgnQt5HD7kki5RIGz6zhbN9TmJFAlqHfUbpx6ZDEPAJZr2nLUi/obPwx7aW3Ye
+	 6vUAtolcvOhkVMbyZbcE4FvQH8H10xD6ueiylTFfYDhjy8cgDagvjPQLE11HTOMIjQ
+	 DvvOXjL7+DijA==
+Message-ID: <sashiko-outbox-288476@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] fsdax: iterate over short dax_direct_access()
+ ranges
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Amit Prasad" <amit@modal.com>
+Cc: nvdimm@lists.linux.dev
+In-Reply-To: <20261225214906.860966-3-amit@modal.com>
+References: <20261225214906.860966-1-amit@modal.com>
+ <20261225214906.860966-3-amit@modal.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
 List-Id: <nvdimm.lists.linux.dev>
 List-Post: <mailto:nvdimm@lists.linux.dev>
@@ -98,20 +61,164 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 25 Dec 2026 22:04:05 +0000
 
-On 2026-12-14 at 17:52 +1100, Alistair Popple <apopple@nvidia.com> wrote...
-> Admitedly that is also a pre-existing problem, but as you can reproduce would
-> you mind testing the below fix instead which should be more suitable for stable.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] fsdax: O(N^2) unmaps and per-chunk XFS transactions in
+  dax_unshare_iter()
+- [Medium] fsdax: per-chunk XFS extent/refcount lookups in
+  dax_range_compare_iter()
+- [Low] fsdax: dax_iomap_copy_around() doubles lock and lookup on
+  unaligned CoW
+--
 
-Tested and incorporated your fix into a v3
-(https://lore.kernel.org/nvdimm/20261225214906.860966-1-amit@modal.com/).
+commit ff7c4370ccead0a554e1727aecbc0ce6ab08d9ba
+Author: Amit Prasad <amit@modal.com>
 
-As-is, it lost stores when XFS CoWs a block that another mapping still
-has writable (e.g. a non-shared block still covered by the CoW fork).
-dax_insert_entry() used to unmap the range before the copy, so v3 now
-unmaps it first.
+fsdax: iterate over short dax_direct_access() ranges
 
-Apologies for the late reply!
+This patch adds dax_iomap_kaddr() and dax_iomap_copy_from() to handle
+short dax_direct_access() mappings iteratively in copy-on-write,
+unshare, and dedupe paths.
 
-Amit
+> diff --git a/fs/dax.c b/fs/dax.c
+> index cd8c2969d9dbc..aaa7caa581d77 100644
+> --- a/fs/dax.c
+> +++ b/fs/dax.c
+
+[ ... ]
+
+> @@ -1354,9 +1398,10 @@ static int dax_iomap_copy_around(loff_t pos, uint6=
+4_t length, size_t align_size,
+>  		if (zero_edge)
+>  			memset(daddr, 0, head_off);
+>  		else {
+> -			ret =3D copy_mc_to_kernel(daddr, saddr, head_off);
+> +			ret =3D dax_iomap_copy_from(srcmap, pos - head_off, daddr,
+> +						  head_off);
+>  			if (ret)
+> -				return -EIO;
+> +				return ret;
+>  		}
+>  	}
+> =20
+> @@ -1368,16 +1413,16 @@ static int dax_iomap_copy_around(loff_t pos, uint=
+64_t length, size_t align_size,
+>  		if (zero_edge)
+>  			memset(daddr + tail_off, 0, tail_len);
+>  		else {
+> -			ret =3D copy_mc_to_kernel(daddr + tail_off,
+> -						saddr + tail_off, tail_len);
+> +			ret =3D dax_iomap_copy_from(srcmap, end, daddr + tail_off,
+> +						  tail_len);
+>  			if (ret)
+> -				return -EIO;
+> +				return ret;
+>  		}
+>  	}
+
+[Severity: Low]
+Does splitting the head and tail copies into two dax_iomap_copy_from()
+calls double the dax_read_lock() SRCU barriers and dax_direct_access()
+lookups on unaligned CoW writes?
+
+When a sub-page unaligned CoW write or zeroing falls within a single
+page (via dax_iomap_iter() or dax_memzero()), both head_off and tail_len
+map to the same pgoff, and the caller already holds dax_read_lock().
+Reusing the caller's lock and mapping the source once when head and tail
+share a page would avoid the extra SRCU lock/unlock pair and lookup.
+
+[ ... ]
+
+> @@ -1468,21 +1514,25 @@ static int dax_unshare_iter(struct iomap_iter *it=
+er)
+>  				      (copy_pos + copy_len - 1) >> PAGE_SHIFT);
+> =20
+>  	id =3D dax_read_lock();
+> -	ret =3D dax_iomap_direct_access(iomap, copy_pos, copy_len, &daddr, NULL=
+);
+> +	ret =3D dax_iomap_kaddr(iomap, copy_pos, copy_len, &daddr);
+>  	if (ret < 0)
+>  		goto out_unlock;
+> =20
+> -	ret =3D dax_iomap_direct_access(srcmap, copy_pos, copy_len, &saddr, NUL=
+L);
+> +	/* Copy what both devices map; the iterator maps the rest. */
+> +	ret =3D dax_iomap_kaddr(srcmap, copy_pos, ret, &saddr);
+>  	if (ret < 0)
+>  		goto out_unlock;
+> =20
+> -	if (copy_mc_to_kernel(daddr, saddr, copy_len) !=3D 0)
+> +	len =3D ret;
+> +	if (copy_mc_to_kernel(daddr, saddr, len) !=3D 0)
+>  		ret =3D -EIO;
+> =20
+>  out_unlock:
+>  	dax_read_unlock(id);
+>  	if (ret < 0)
+>  		return dax_mem2blk_err(ret);
+> +	if (len < copy_len)
+> +		return iomap_iter_advance(iter, copy_pos + len - iter->pos);
+>  	return iomap_iter_advance_full(iter);
+>  }
+
+[Severity: Medium]
+Can returning to iomap_iter() on every short chunk cause O(N^2) unmaps
+and per-chunk XFS transactions during unshare on striped DAX volumes?
+
+On a dm-stripe DAX device, dm_dax_direct_access() caps each mapping to
+one stripe chunk.  Returning early on each chunk re-runs
+invalidate_inode_pages2_range() over the entire remaining extent,
+causing O(N^2) unmap_mapping_pages() walks when the mapping is non-empty.
+
+Each partial advance also invokes xfs_dax_write_iomap_end() ->
+xfs_reflink_end_cow(), committing a full XFS transaction per chunk
+instead of once per extent.  Looping over copy_len under one
+dax_read_lock() like dax_iomap_iter() would avoid both costs.
+
+[ ... ]
+
+> @@ -2213,18 +2263,17 @@ static int dax_range_compare_iter(struct iomap_it=
+er *it_src,
+>  	}
+> =20
+>  	id =3D dax_read_lock();
+> -	size1 =3D ALIGN(len + offset_in_page(pos1), PAGE_SIZE);
+> -	ret =3D dax_iomap_direct_access(smap, pos1, size1, &saddr, NULL);
+> -	if (ret < 0)
+> +	n =3D dax_iomap_kaddr(smap, pos1, len, &saddr);
+> +	if (n < 0)
+>  		goto out_unlock;
+> =20
+> -	size2 =3D ALIGN(len + offset_in_page(pos2), PAGE_SIZE);
+> -	ret =3D dax_iomap_direct_access(dmap, pos2, size2, &daddr, NULL);
+> -	if (ret < 0)
+> +	/* Compare what both devices map; the iterators map the rest. */
+> +	n =3D dax_iomap_kaddr(dmap, pos2, n, &daddr);
+> +	if (n < 0)
+>  		goto out_unlock;
+> =20
+> -	*same =3D !memcmp(saddr + offset_in_page(pos1),
+> -			daddr + offset_in_page(pos2), len);
+> +	len =3D n;
+> +	*same =3D !memcmp(saddr, daddr, len);
+>  	if (!*same)
+>  		len =3D 0;
+>  	dax_read_unlock(id);
+
+[Severity: Medium]
+Will exiting after a single dax_iomap_kaddr() chunk force redundant XFS
+extent and refcount lookups on every stripe boundary during dedupe?
+
+Because iomap_iter_continue() clears both iomaps on return, each short
+chunk makes dax_dedupe_file_range_compare() call xfs_read_iomap_begin()
+twice.  On reflinked DAX files over dm-stripe, every chunk boundary then
+re-acquires XFS_ILOCK_SHARED and queries the refcount B-tree.
+
+Looping over the overlapping (smap, dmap) range under a single
+dax_read_lock() here would avoid the repeated filesystem lookups.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225214906.8609=
+66-1-amit@modal.com?part=3D2
