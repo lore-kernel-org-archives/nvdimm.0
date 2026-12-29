@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551238;
-	b=YtiSaql3TdYTMPOGshb3fLmdtGwZhl+WpBZC2lLnVAb3MWdAx3pTRKnuG3xcmV/2Ghx1
-	 pREorVC/j7H7qGP3lTbuQDWAqZq7AQCUWlwgNUrI3UNqtWFr5Xbqw8I8T6Ex6WnBc1k76
-	 PZSaxHl7pSy/0vWNLCEV2YxIs5uyZUQn8ENtda50gq0EGfiIsgP2z3o5VpgNeitH7114P
-	 Rvg+/FDMjROWfODFMNs32ohUHyvV2Cb/qbOKw2OQQkCzpqYir1tDngoBfxNqzshtEQJHs
-	 6E02H36fI3BwUCJ+mt6bc/ZS6ohFyBxx2Vf9yNNaGMNMhdMsRwoklxqGi7TxRE6lT7g==
+	t=1798551241;
+	b=O5cpZ027V7vltsspnz0P23U1es+sl7JLdnylbSiGSc6PC9SD3XYKXyZwzA0isDmIKect
+	 gL5oVsAHbi+5mxH2Bv04pCvCJ0QXuuieKD1CvnqzTbBz9/o8s9ow3Tw3oMvDJP5ltnG50
+	 6l0JXbJuvszX4fKxDBNOpZfwQOg9swD91QZDMSa8YGrT7v4A6L+lfZRybxRZW9by76Aqo
+	 2+pkB4HrbudlkOumQHzJkYnYvB3ZHOD+Fqo4xHAHFWCE+KuycWYZo7xvBCgxwH4SbrLuC
+	 WwkGjNAs3qBgu43Fc54yP7gltautYOk5KKr8SwM//XI/l75tmA1QcuusLG5NtSpAsnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551241;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=QyZXzf4gNRQZvIxq+R5r2RKYrNmQxdq4dFJfuaXI9oc=;
-	b=ig36m4DzZ68hZhRva2P+HSkdCJw3c0W+6tVlS/MHW+TnZN21NvdnDpWDj+lErLl76koA
-	 szt2ivpCZ7hVbaXTnuata+GfpyYT8GxUSf3veRZgYCT2/FeBTL8Uv15ZyYZ9M7Lyk3vbN
-	 tMNPhOBtdQ7WqQi5IzYB0OpSqr7ObvT3iKDaxGWzb/hGWQSEGWKJnsanJxFaeS99terBb
-	 YUs6UliD+mqgqOelOlDM4lLM23/tqIthscjmL0l+FI/091mxhhRf/Kxn4bLiNizzfLAcj
-	 0hHNXcT+W1Brn4IhgZBJ2wEPtQk5+ws6nzGJt3jUZNtYBPkpziwwAMQ/b6iM1HEt9lg==
+	bh=48zNO04KhGvlAxk73KKlbyufmmOcbME8Nj9dFeB6GuE=;
+	b=Fd3O1rjWmUHsNHlSKYx7zah1EGv782xD9k/wp989M6N1VgP+5Tu8KIlKdw32AfQhpFXR
+	 sKFT2sb93Ln9Nz+Qe/9FhGRGUlCf9RAr1VBy57kTjR1fOjsA+JfFhwLqoKcAJzXcLB4IB
+	 iIRQm4Jq09ZI1Gl6o7vS7uU84XtvR6a/5I9X2olZj2QJqBy79qVeVr8yR+DOXfzsy3wCW
+	 WW7esYHkT61VaGumNmT5SEInyxO70oCMpdqMDzpKAToHuf1Qx3QiOk6JXY19HkukwiVeb
+	 hpPR/gi6vLKsdFBLVWbAAwb+rasNpZ2fk9ceurcsGkT5CsZoivHwrb+Uknaxcrou7uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209DA606A335;
-	Tue, 29 Dec 2026 13:33:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B881F000D9;
-	Tue, 29 Dec 2026 13:33:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DFF606A684;
+	Tue, 29 Dec 2026 13:34:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CE211F000DC;
+	Tue, 29 Dec 2026 13:33:58 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -38,9 +38,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Zheng Qixing <zhengqixing@huawei.com>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH 01/25] badblocks: convert sectors to block units in _badblocks_set()
-Date: Tue, 29 Dec 2026 21:33:19 +0800
-Message-ID: <20261229133343.253158-2-colyli@fygo.io>
+Subject: [PATCH 02/25] badblocks: convert sectors to block units in _badblocks_clear()
+Date: Tue, 29 Dec 2026 21:33:20 +0800
+Message-ID: <20261229133343.253158-3-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229133343.253158-1-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
@@ -55,107 +55,199 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The badblocks API takes ranges in sectors, but bb->shift defines the
-block size used by the badblocks table. When bb->shift is positive,
-each block spans 1 << bb->shift sectors. The table stores both the
-offset and the length in units of these blocks.
+_badblocks_clear() can clear the wrong block even when the request is
+block-aligned. For example, with bb->shift set to 3 and blocks 1 and
+8 marked bad, clearing sectors 8 through 15 should clear block 1.
+Instead, the clearing loop treats the request as eight blocks starting
+at block 8. It clears block 8 and leaves block 1 marked bad.
 
-_badblocks_set() treats bb->shift only as an alignment requirement.
-It calls rounddown() and roundup() but discards their results. Even
-if it used the rounded values, the offset and length would still be
-in sectors.
+The problem is that bb->shift defines the block size used by the
+badblocks table, not just an alignment requirement. _badblocks_clear()
+discards the results of roundup() and rounddown(), but even using them
+would leave the offset and length in sectors rather than blocks.
 
-For example, with bb->shift set to 3, sectors 10 through 24 touch
-blocks 1 through 3. _badblocks_set() stores offset 10 and length 15.
-Rounding alone would give offset 8 and length 24, still in sectors.
-The table needs offset 1 and length 3 in blocks. MD copies the offset
-and length directly from the table to its bad block log, so it records
-the wrong range.
+Only clear blocks fully covered by the request, since sectors outside
+the request may still be bad. Convert the sector range to block units
+by rounding the start up and the exclusive end down.
 
-Since the table can only mark whole blocks bad, include every block
-touched by the request, even if only partially covered. Shift the
-first and last sector numbers by bb->shift to get their block numbers
-and count both endpoints. Use block units throughout the insertion
-loop. With a zero shift, the offset and length are unchanged.
+When the request covers no complete block, there are two cases.
+Both examples assume bb->shift is 3.
 
-Fixes: 1726c7746783 ("badblocks: improve badblocks_set() for multiple ranges handling")
+1) bb_end < bb_start
+
+   Sectors 2 through 5 lie entirely inside block 0, giving bb_start = 1
+   and bb_end = 0. Subtracting bb_start from bb_end would wrap the
+   unsigned block count to the maximum value of sector_t. The clearing
+   loop could then clear unrelated blocks.
+
+2) bb_end == bb_start
+
+   Sectors 4 through 11 straddle blocks 0 and 1 but cover neither in
+   full. Both bb_start and bb_end are 1, so the block count is zero.
+
+Return success in both cases before computing bb_length. Otherwise,
+use the block offset and length for overlap and split decisions and
+track the remaining range in blocks throughout the clearing loop.
+
+Fixes: db448eb68629 ("badblocks: improve badblocks_clear() for multiple ranges handling")
 Cc: <stable@vger.kernel.org> # 6.7+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c | 32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ block/badblocks.c | 74 ++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 48 insertions(+), 26 deletions(-)
 
 diff --git a/block/badblocks.c b/block/badblocks.c
-index 1d7f14c1d747..943ca4f05ffb 100644
+index 943ca4f05ffb..9e09701b0a43 100644
 --- a/block/badblocks.c
 +++ b/block/badblocks.c
-@@ -841,37 +841,37 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
+@@ -1047,10 +1047,11 @@ static int front_splitting_clear(struct badblocks *bb, int prev,
+ /* Do the exact work to clear bad block range from the bad block table */
+ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
  {
- 	int len = 0, added = 0;
  	struct badblocks_context bad;
  	int prev = -1, hint = -1;
- 	unsigned long flags;
-+	sector_t bb_start, bb_length;
++	sector_t bb_start, bb_end, bb_length;
+ 	sector_t len = 0;
+ 	int cleared = 0;
  	u64 *p;
  
  	if (bb->shift < 0)
- 		/* badblocks are disabled */
- 		return false;
+@@ -1059,50 +1060,71 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
  
  	if (sectors == 0)
  		/* Invalid sectors number */
  		return false;
  
 -	if (bb->shift) {
--		/* round the start down, and the end up */
--		sector_t next = s + sectors;
--
--		rounddown(s, 1 << bb->shift);
--		roundup(next, 1 << bb->shift);
--		sectors = next - s;
+-		sector_t target;
++	/* The badblocks table can only clear whole blocks. Round the
++	 * start up and the exclusive end down when converting the
++	 * sector range to block units. Otherwise, clearing a partially
++	 * covered block could make bad sectors outside the requested
++	 * range appear good.
++	 */
++	bb_start = s ? ((s - 1) >> bb->shift) + 1 : 0;
++	bb_end = (s + sectors) >> bb->shift;
+ 
+-		/* When clearing we round the start up and the end down.
+-		 * This should not matter as the shift should align with
+-		 * the block size and no rounding should ever be needed.
+-		 * However it is better the think a block is bad when it
+-		 * isn't than to think a block is not bad when it is.
+-		 */
+-		target = s + sectors;
+-		roundup(s, 1 << bb->shift);
+-		rounddown(target, 1 << bb->shift);
+-		sectors = target - s;
 -	}
 +	/*
-+	 * Convert the requested sector range to block units according
-+	 * to the badblocks block size. Include every block touched by
-+	 * the requested range.
++	 * If the clearing range covers no complete block, the following
++	 * two cases are possible.
++	 * (Assume bb->shift is 3 in both examples)
++	 *
++	 * 1) The converted bb_end < bb_start
++	 *	Sector:     0 1 2 3 4 5 6 7 | 8 9 10 11 12 13 14 15
++	 *	Badblock:  [       0       ] [          1          ]
++	 *	Clear:         [=======]
++	 *		bb_start = ((2 - 1) >> 3) + 1 = 1;
++	 *		bb_end = (2 + 4) >> 3 = 0;
++	 * 2) The converted bb_end == bb_start
++	 *	Sector:     0 1 2 3 4 5 6 7 | 8 9 10 11 12 13 14 15
++	 *	Badblock:  [       0       ] [          1          ]
++	 *	Clear:             [==================]
++	 *		bb_start = ((4 - 1) >> 3) + 1 = 1;
++	 *		bb_end = (4 + 8) >> 3 = 1;
++	 *
++	 * In both cases there is no complete block to clear. Return
++	 * true before calculating bb_length to avoid unsigned
++	 * underflow when bb_end < bb_start.
 +	 */
-+	bb_start = s >> bb->shift;
-+	bb_length = ((s + sectors - 1) >> bb->shift) - bb_start + 1;
++	if (bb_end <= bb_start)
++		return true;
++
++	bb_length = bb_end - bb_start;
  
- 	write_seqlock_irqsave(&bb->lock, flags);
+ 	write_seqlock_irq(&bb->lock);
  
- 	bad.ack = acknowledged;
+ 	bad.ack = true;
  	p = bb->page;
  
- re_insert:
+ re_clear:
 -	bad.start = s;
 -	bad.len = sectors;
 +	bad.start = bb_start;
 +	bad.len = bb_length;
- 	len = 0;
  
- 	if (badblocks_full(bb))
- 		goto out;
+ 	if (badblocks_empty(bb)) {
+-		len = sectors;
++		len = bb_length;
+ 		cleared++;
+ 		goto update_sectors;
+ 	}
  
-@@ -917,12 +917,12 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
  
- 		if (!can_front_overwrite(bb, prev, &bad, &extra)) {
- 			if (extra > 0)
- 				goto out;
+ 	prev = prev_badblocks(bb, &bad, hint);
  
--			len = min_t(sector_t,
--				    BB_END(p[prev]) - s, sectors);
-+			len = min_t(sector_t, BB_END(p[prev]) - bb_start,
-+				    bb_length);
- 			hint = prev;
- 			goto update_sectors;
+ 	/* Start before all badblocks */
+ 	if (prev < 0) {
+ 		if (overlap_behind(bb, &bad, 0)) {
+-			len = BB_OFFSET(p[0]) - s;
++			len = BB_OFFSET(p[0]) - bb_start;
+ 			hint = 0;
+ 		} else {
+-			len = sectors;
++			len = bb_length;
  		}
+ 		/*
+ 		 * Both situations are to clear non-bad range,
+ 		 * should be treated as successful
+ 		 */
+@@ -1110,19 +1132,19 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
+ 		goto update_sectors;
+ 	}
  
- 		len = front_overwrite(bb, prev, &bad, extra);
-@@ -948,14 +948,14 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
- 	bb->count++;
- 	added++;
- 	hint = ++prev;
+ 	/* Start after all badblocks */
+ 	if ((prev + 1) >= bb->count && !overlap_front(bb, prev, &bad)) {
+-		len = sectors;
++		len = bb_length;
+ 		cleared++;
+ 		goto update_sectors;
+ 	}
+ 
+ 	/* Clear will split a bad record but the table is full */
+ 	if (badblocks_full(bb) && (BB_OFFSET(p[prev]) < bad.start) &&
+-	    (BB_END(p[prev]) > (bad.start + sectors))) {
+-		len = sectors;
++	    (BB_END(p[prev]) > (bad.start + bad.len))) {
++		len = bb_length;
+ 		goto update_sectors;
+ 	}
+ 
+ 	if (overlap_front(bb, prev, &bad)) {
+ 		if ((BB_OFFSET(p[prev]) < bad.start) &&
+@@ -1132,11 +1154,11 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
+ 				len = front_splitting_clear(bb, prev, &bad);
+ 				bb->count += 1;
+ 				cleared++;
+ 			} else {
+ 				/* No space to split, give up */
+-				len = sectors;
++				len = bb_length;
+ 			}
+ 		} else {
+ 			int deleted = 0;
+ 
+ 			len = front_clear(bb, prev, &bad, &deleted);
+@@ -1156,19 +1178,19 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
+ 		cleared++;
+ 		goto update_sectors;
+ 	}
+ 
+ 	/* Not cover any badblocks range in the table */
+-	len = sectors;
++	len = bb_length;
+ 	/* Clear non-bad range should be treated as successful */
+ 	cleared++;
  
  update_sectors:
 -	s += len;
@@ -165,24 +257,11 @@ index 1d7f14c1d747..943ca4f05ffb 100644
  
 -	if (sectors > 0)
 +	if (bb_length > 0)
- 		goto re_insert;
+ 		goto re_clear;
  
- 	/*
- 	 * Check whether the following already set range can be
- 	 * merged. (prev < 0) condition is not handled here,
-@@ -973,11 +973,11 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
- 			badblocks_update_acked(bb);
- 	}
- 
- 	write_sequnlock_irqrestore(&bb->lock, flags);
- 
--	return sectors == 0;
-+	return bb_length == 0;
- }
- 
- /*
-  * Clear the bad block range from bad block table which is front overlapped
-  * with the clearing range. The return value is how many sectors from an
+ 	if (cleared) {
+ 		badblocks_update_acked(bb);
+ 		set_changed(bb);
 -- 
 2.47.3
 
