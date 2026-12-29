@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551284;
-	b=uni8jwKej7KftY34Qc7RQeLolt+AwYF8YFs0ksN1W4wKq5FbPYtPubwzVWnNzlOyK4gR
-	 GYVpYawECUXFvdJlMTx7ne0SFqc3lwCf4++LxgyvEaUf+QJgbi0dqeK6NRfenEr7QT9UV
-	 8v6vt63yNP4k6azZTCejPH7g60+t4yMEAQ799O2K0vfk+IggfIMrstjD/7KVlaJ+j5vCk
-	 tV4fC3MENz4SAGCKyE8fjPSXbEaunvI8BLdxvH43C+wJit5MV6w4h91TGhndVX016b54w
-	 DE1RLB3EkhiS7YsWt+wDDsNAIKv7ALrhB4WTzcxN+98Bpl2HEXSRQs0vfFo4OSJpWJw==
+	t=1798551291;
+	b=i2KK0b+POCUilRRecnnniBlelMATxiLYoaHm0uJ1pGib343EuX2ah+ftoP8f2t18QpLw
+	 GsorhFNpBUXfaFVvh96cKHsYX2eW0ubrUazAitlxfBt3paLnulzxe23zqxzURjCcBJdVh
+	 6rPW8+7ahugHY2n43FF1HC9ZLSeI3NMbb2lk7q0tcULgWMa9BscresNGCT9c6NAdjJAqR
+	 Bcp6SyXgQ/gPd8zcJRtuiIChoSQi1L/jU4xVVebSV55RmagtcnjTeOlWaODxFMyjU+AY2
+	 G9AcyEB1cJE21kjFFVX0lGv4jtVkYSz0lL0UvGxU778ARF2FdVxgpv3TYdszHST7BEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551291;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=p/Fs0zQdGUji8p5/3vtxLJBb2T5cZDfBDVxiCQ03r/0=;
-	b=SwhFcINICFXuhCpDYIMxA4iQOgxfG/OVyuOqj9PJEDVnVhIaBUy76X8H8J5lthxD+jY1
-	 0A/X8igyC0Tc1DBVbAmLiT3M6Iyd2unKocwR478fD5lxIK/Zi23oP/ITprC7HYE01bINB
-	 /RjvHVCFtuO22jumJDRiq0UZz5l2Lm9Tc/Qg9b2hmfudtcmY+C6oLHyJDzjjOU4TJR8e7
-	 IEo9JIiLYs3sj/rDojcvHcsByGezpoSRsSkzAVaqAfT5LXb0dEyB5lF+w+BGU8byGMNLy
-	 6tFSD8Q86kH/XbEqndGVR9kTul5Atfz7v+JWMLZL6puMhzwKrpKJr+EGxJzn6pOpPsw==
+	bh=QzM0eJjz2hBY9K+jRCrPEEvjZUKC9jNFynhnJ+s0d2I=;
+	b=poHylPtrOoISKQ5H4wy20lWnw0jBRfdc6Tx3EcqDP1zngPKBjJeToPQ8FVoDGvaq3rk7
+	 6z6ynJuGUiOi+XTD3aZ6pnmVCBUqf1HcrzxMazrQGDGEtFuI8Y7NwNN4J/Mwf3ognC4lV
+	 nfTtSYV4yAH7X864wE57QgJe7xEFi7wTqimoPTLSqmTmvrg8TA0kb70SUGiSPhsEEh/fk
+	 13Z/phDnIQivCi4xe+u8W9aKSTY4no4OSDepnhLXGjskpI6UHyzloTUEG7obg2LAeQdVu
+	 /KAN32g64JRdRbKjVBYTlRdTwoSck2nsdpfys53A8Wuru56G4pSFKlaxBRGk6GeMQOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C7D4606A684;
-	Tue, 29 Dec 2026 13:34:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 567C31F008B4;
-	Tue, 29 Dec 2026 13:34:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD855606A68E;
+	Tue, 29 Dec 2026 13:34:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B771F000E4;
+	Tue, 29 Dec 2026 13:34:47 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -38,9 +38,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Zheng Qixing <zhengqixing@huawei.com>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH 13/25] badblocks: stop clearing unacked_exist in badblocks_show()
-Date: Tue, 29 Dec 2026 21:33:31 +0800
-Message-ID: <20261229133343.253158-14-colyli@fygo.io>
+Subject: [PATCH 15/25] badblocks: avoid setting unacked_exist for an ignored request
+Date: Tue, 29 Dec 2026 21:33:33 +0800
+Message-ID: <20261229133343.253158-16-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229133343.253158-1-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
@@ -55,72 +55,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When reading the unacknowledged_bad_blocks sysfs attribute,
-badblocks_show() clears bb->unacked_exist if no unacknowledged
-record is found in the badblocks table.
+_badblocks_set() can merge two acknowledged records covering adjacent
+ranges before processing an unacknowledged request. The merge increments
+added even if the resulting range already covers the entire request.
 
-However, a concurrent writer may insert an unacknowledged record
-and set bb->unacked_exist after badblocks_show() finishes scanning
-the table but before it clears the flag.
+In that case, _badblocks_set() ignores the request to preserve the
+existing acknowledgment. Since added is nonzero, the exit path
+still sets bb->unacked_exist even when all records are acknowledged.
 
-Although read_seqretry() detects the concurrent modification and
-causes badblocks_show() to retry, it cannot undo the modification
-to bb->unacked_exist. The sysfs output is corrected by the retry,
-but bb->unacked_exist remains incorrectly cleared.
+Only insert_at() can introduce the first unacknowledged record into
+the badblocks table. Merging records preserves their ACK state, and
+overwriting a record can only change its state from unacknowledged
+to acknowledged.
 
-As a result, ack_all_badblocks() may skip acknowledging the newly
-inserted record after the metadata update completes.
+This patch moves the flag update to insert_at(). Set bb->unacked_exist
+only when inserting an unacknowledged record and the flag is clear.
 
-The set, clear and acknowledgment paths already maintain
-bb->unacked_exist under the write seqlock. This patch removes the
-unnecessary update from badblocks_show() and corrects the obsolete
-comment in struct badblocks.
-
-Fixes: de393cdea66c ("md: make it easier to wait for bad blocks to be acknowledged.")
-Cc: <stable@vger.kernel.org> # 3.1+
+Fixes: 1726c7746783 ("badblocks: improve badblocks_set() for multiple ranges handling")
+Cc: <stable@vger.kernel.org> # 6.7+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c         | 2 --
- include/linux/badblocks.h | 6 +++---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ block/badblocks.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/block/badblocks.c b/block/badblocks.c
-index b73676da0816..5be96ed58049 100644
+index 6024b35709d3..73659ef61eb7 100644
 --- a/block/badblocks.c
 +++ b/block/badblocks.c
-@@ -1530,12 +1530,10 @@ ssize_t badblocks_show(struct badblocks *bb, char *page, int unack)
+@@ -787,8 +787,11 @@ static int insert_at(struct badblocks *bb, int at, struct badblocks_context *bad)
+ 	len = min_t(sector_t, bad->len, BB_MAX_LEN);
+ 	if (at < bb->count)
+ 		memmove(p + at + 1, p + at, (bb->count - at) * 8);
+ 	p[at] = BB_MAKE(bad->start, len, bad->ack);
  
- 		len += snprintf(page + len, PAGE_SIZE - len, "%llu %llu\n",
- 				(unsigned long long)bb_start << bb->shift,
- 				(unsigned long long)bb_length << bb->shift);
- 	}
--	if (unack && len == 0)
--		bb->unacked_exist = 0;
- 
- 	if (read_seqretry(&bb->lock, seq))
- 		goto retry;
- 
++	if (!bad->ack && !bb->unacked_exist)
++		bb->unacked_exist = 1;
++
  	return len;
-diff --git a/include/linux/badblocks.h b/include/linux/badblocks.h
-index 4f89bd5ebf2f..421fb7f9f87d 100644
---- a/include/linux/badblocks.h
-+++ b/include/linux/badblocks.h
-@@ -33,12 +33,12 @@
+ }
  
- struct badblocks {
- 	struct device *dev;	/* set by devm_init_badblocks */
- 	int count;		/* count of bad blocks */
--	int unacked_exist;	/* there probably are unacknowledged
--				 * bad blocks.  This is only cleared
--				 * when a read discovers none
-+	int unacked_exist;	/* There may be unacknowledged bad
-+				 * blocks. Updated under the write
-+				 * seqlock.
- 				 */
- 	int shift;		/* shift from sectors to block size
- 				 * a -ve shift means badblocks are
- 				 * disabled.*/
- 	u64 *page;		/* badblock list */
+@@ -985,12 +988,10 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
+ 	if (added) {
+ 		set_changed(bb);
+ 
+-		if (!acknowledged)
+-			bb->unacked_exist = 1;
+-		else
++		if (acknowledged)
+ 			badblocks_update_unacked(bb);
+ 	}
+ 
+ 	write_sequnlock_irqrestore(&bb->lock, flags);
+ 
+ 	return bb_length == 0;
 -- 
 2.47.3
 
