@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551272;
-	b=lsHMoGAWky5YhqJcJlfLDi6G6NcKli9AmMwprAYHwaJkex9dXEwDVqn8erwKtWrUZcY1
-	 NB37GAQUTFsEpE+DDiz1K/amwvW9Sl16ZhiLmbfu5Z64vRxCWGiWPAthnL00S9OK+sdaj
-	 9bFdOZ5sNYpwsFLCIQfE51Oc6xWMGIGycAwd0HQqAnzUMwgabivrVHlO3d05IshcPEfSi
-	 /R+HT7tEtQZdWe22RKETYIuqBWOVutdopcryzhBwsJkb5pKcRQ4VAiKlnez+AJRj8VLW8
-	 IsZTqtBof/jfu1FltLRkvA+BjVNV36ly+P15ZbMv0M63UoMp8D78ecaMsl6POF5qzqQ==
+	t=1798551279;
+	b=mh3az4DMI8GLRnOI7Jcs198uUvwBiVVL8KpXsTwJ8ABvuj8mbSCwD1pzhD6Sanz2Q+V6
+	 KbxYCJFGx+HLNNgOgU9K5Pw0FLTnzfUKvzkKnbIOTlzNNzlGom8KKrox80pS3KZp2ZDC8
+	 rvZNEcoAKRqL9hs8L8Z+kv/7PNvYT1foyp0E76Y+pJHdL3Gpo+7UWdAknOa8kNIYQvx9l
+	 ZW+abfWNEIqOCiJW+I0wLTZ9vnrBlyicqLQkO2VVHIkicofk2DI6p11ZXOdmhFRuiHnHt
+	 cBzmO6HPWT2eoDD1fAKHhHhS7qWaSvEuJn5BOioeWl9Lvb/2f8mpsF1XtuWATTXVNxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551279;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=+CROuz6gMb/+teo12omNnIqIIkZYjft476BerGD7DAA=;
-	b=DgSit3HYn7wguStpQESfQY+USeYNgfFz3gLg/e6E0yKnZ18Z6tAzutVyDsBayFncT7Wl
-	 TkKFSAsNe/MCLaZDOo4sJIQ6Yt2hl76VpYopwvIFkbxGV9BY8pPt3lUYd/zaU84Iv9Gy9
-	 XBthQbH8gJOWMqOVx4s5hynRrSyOTPKD+hszME7ZcnMXUNLkV0LerT8FFeaN23hxNEK8k
-	 +Z2MHh2f0VMQWQ7z+AkvENIeyGeMyTLdNPCubM+zunAifjG3w/G66aTHjryJiPapbsWGs
-	 pTwcz6CEckcEtXu+8l1CzGHJ6RUPiAh/GM/uYjrcRqHd2viWujOmKo9T5EV2uf6qwtQ==
+	bh=KhyHLCDuA/uXNIoijTZPJ2wy364YoZHrQCNeibFH6Ds=;
+	b=TRWEMQLlzwJeg0DZS3K7XT4U2WsgKSoXf/vfMiPbBCYTxvzKGiufLoMPzL04qPHu6wNM
+	 TF5c9xjryMuhFGlWSITXbJpuMiTzIzhclHsYEXVV+17dZpNx6PEPiKNFvjQYsKbKyV1wB
+	 8jyqCd+cOzpXiK6pjuRBuHOnTAz8aR8YKPusxFuoGqn88tsTlTIVcfEVLrw7yf5JQD2tz
+	 cjA3K/1OLeMxUvDrZ5EJ/CylYxw+emI3dXDhDMxf1sAwLlY8MtNdrtTi+dY+04dO1zpPb
+	 /SZnidv1HHY6mjRdjCiYz640U4iPi++wbj+TjwOYOPldSFE5vXB9Yk3N9AvWkP6Hc2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FE5606A682;
-	Tue, 29 Dec 2026 13:34:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E27681F000DC;
-	Tue, 29 Dec 2026 13:34:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9262D606A68D;
+	Tue, 29 Dec 2026 13:34:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D821F000DB;
+	Tue, 29 Dec 2026 13:34:35 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -38,9 +38,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Zheng Qixing <zhengqixing@huawei.com>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH 10/25] badblocks: clean up try_adjacent_combine()
-Date: Tue, 29 Dec 2026 21:33:28 +0800
-Message-ID: <20261229133343.253158-11-colyli@fygo.io>
+Subject: [PATCH 12/25] badblocks: rename badblocks_update_acked() to badblocks_update_unacked()
+Date: Tue, 29 Dec 2026 21:33:30 +0800
+Message-ID: <20261229133343.253158-13-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229133343.253158-1-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
@@ -55,61 +55,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This patch cleans up both the comment and the code in
-try_adjacent_combine():
+The helper badblocks_update_acked() clears bb->unacked_exist when no
+unacknowledged records remain. Its name is misleading from its behavior.
 
-1) Correct the function comment.
-
-   The old comment describes an overlap check and refers to 'bad'
-   and 'behind', but the helper takes 'bb' and 'prev'. The new
-   comment explains the merge conditions and states that the helper
-   returns true only if it merges the two records.
-
-2) Simplify the size calculation in the memmove() call.
-
-   Use bb->count - prev - 2 for the number of records to move after
-   a merge and replace the hardcoded record size of 8 bytes with
-   sizeof(*p).
+Rename it badblocks_update_unacked() to reflect the flag it updates, and
+also document that callers must hold bb->lock for writing.
 
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ block/badblocks.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/block/badblocks.c b/block/badblocks.c
-index cedcd35ee2c5..f235e8801840 100644
+index 3a7d78b32141..b73676da0816 100644
 --- a/block/badblocks.c
 +++ b/block/badblocks.c
-@@ -811,12 +811,14 @@ static void badblocks_update_acked(struct badblocks *bb)
- 	if (!unacked)
- 		bb->unacked_exist = 0;
+@@ -790,11 +790,17 @@ static int insert_at(struct badblocks *bb, int at, struct badblocks_context *bad
+ 	p[at] = BB_MAKE(bad->start, len, bad->ack);
+ 
+ 	return len;
  }
  
- /*
-- * Return 'true' if the range indicated by 'bad' is exactly backward
-- * overlapped with the bad range (from bad table) indexed by 'behind'.
-+ * Merge the records at prev and prev + 1 if their ranges are
-+ * adjacent, their acknowledgment states are the same and their
-+ * combined length does not exceed BB_MAX_LEN. Return true if
-+ * the records were merged.
-  */
- static bool try_adjacent_combine(struct badblocks *bb, int prev)
+-static void badblocks_update_acked(struct badblocks *bb)
++/*
++ * If bb->unacked_exist is set, scan the badblocks table. If no
++ * unacknowledged bad block record remains anymore, clear
++ * bb->unacked_exist. bb->lock write seqlock must be held when
++ * call this function.
++ */
++static void badblocks_update_unacked(struct badblocks *bb)
  {
+ 	bool unacked = false;
  	u64 *p = bb->page;
+ 	int i;
  
-@@ -828,11 +830,11 @@ static bool try_adjacent_combine(struct badblocks *bb, int prev)
- 				  BB_LEN(p[prev]) + BB_LEN(p[prev + 1]),
- 				  BB_ACK(p[prev]));
+@@ -978,11 +984,11 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
+ 		set_changed(bb);
  
- 		if ((prev + 2) < bb->count)
- 			memmove(p + prev + 1, p + prev + 2,
--				(bb->count -  (prev + 2)) * 8);
-+				(bb->count - prev - 2) * sizeof(*p));
- 		bb->count--;
- 		return true;
+ 		if (!acknowledged)
+ 			bb->unacked_exist = 1;
+ 		else
+-			badblocks_update_acked(bb);
++			badblocks_update_unacked(bb);
  	}
- 	return false;
- }
+ 
+ 	write_sequnlock_irqrestore(&bb->lock, flags);
+ 
+ 	return bb_length == 0;
+@@ -1204,11 +1210,11 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
+ 
+ 	if (bb_length > 0)
+ 		goto re_clear;
+ 
+ 	if (cleared) {
+-		badblocks_update_acked(bb);
++		badblocks_update_unacked(bb);
+ 		set_changed(bb);
+ 	}
+ 
+ 	write_sequnlock_irq(&bb->lock);
+ 
 -- 
 2.47.3
 
