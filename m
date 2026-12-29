@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551252;
-	b=rO8rm2mpfM/7doLBHMWproAblasZV6IMtG0mVxdoyZCrp7GM4Y0wzB4CMpcjYZQtPQtu
-	 oiOKU+/+WMw9oC8ekvNXcqN9buARPFBx1D2Ys6/MddAqXF/Fl6MykCWTu9T8vlDBMSSgO
-	 VUUfIKmo2FsDYW13CGJresHq7Q1lxFtrhVE5OL3Wnt5TPc/CXa2OBR0T8YVqnd1LjO9Zf
-	 HMNtHLLgHCH6Uyc63J4GTnLlNzrp1wwjAHX3XyiH6CBdZLGGwNS2sRr5TRsp+fNRjYcpO
-	 kK0GWMcl0jwzdWWFw/eQPREXlVjjm8ODck931F4rPP+XvRs+vp8tgW+EIfdZGvrwe2Q==
+	t=1798551264;
+	b=4fdYHbVm0/odgip5OsL1ryAnyZuzD52LOwuPhFluuGBcpWID2ySAaaSaUF/3QJNFUGnq
+	 pNnyWESm9nhlEHj3WqyaucB2KgYzhsWtYiu7q1zSQIXOC3NOBGCHEu2HKlkKrOH1AhiYv
+	 Oejd3AMB/wKbNWSJPhTtP0ayltRqwGxef8TuDw4xZjmZUnDclVplW95wTCW7GGgp0aMOn
+	 IuFUXoAVMpzl0k1yIN3qJQ53dR41wSEA4W8JRwDKvFwbrPbCQK0yy+U1yjzZhVVnORXqJ
+	 vVcKnn1hrQ7oGArkUI7iXumUdohTAh00j1JGjLrGGWtcI28624B2pjVzdXdRcl1lGuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551264;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=O7qPDiZFh+FrcPeH5pYT1Y/IioZ4gSKc6AMcHn4kByE=;
-	b=zddRuv77KZAVB7euGsekFnrbkqpme8L2E1RvNvjxvEwKVO9L+ppC5lUkXvv+eyPjL9Z1
-	 Rbv62zQ95Hv5lLgi5Clw8lRSipwdTgijrwDX3Ze8sCVgampGjJfK2zcjkdpgwhZEe+v8f
-	 ekElnpl0IHwkDGNPlX2zjbj/7Zk64KyB5T3wLcbl12YpN175IWkoXDtH365k8FaQTTYnX
-	 Pb69KF3rnmdFzXcZXLtZDgLetG3XCHplCfJtz/7Qlh1KWmxjWH6qZ6VL7Fio5YfdXF6wR
-	 yhJFMEthUvKIk7zPPT1T9Ylzc9T007xodYBQ0td8hgb/K6KRk+Fa33St6aDjeOfjjbQ==
+	bh=ZJmyVS19c/kbd6F1BW6+8OmYD+iS4OaSCZ0wMd8Vjm8=;
+	b=w7L46R41PkfdT0yu/Y432QI+QImKJiylB11HgPgo3v4oGYwoqU05dFuYZK9FcEwnj+wp
+	 1Ppq/nkN83V6qgkLSOiFfSAw3PlXNeMay7EeBxewxet3TCxZ2u2ndnSTXHs4yWnq7YgTV
+	 Dnhgk9J+nWLsMu7FCgP+Ua8dGh+38fE4ufYkApyIQfNGKqXt6VdzRf8xSeWrkKosioKT+
+	 P1+rmWKStJZwcOBDk3m8SJD1fUh0CQoYviv8NpIzw1HdIdV8AowPYjnRIApcOHh8qMJCp
+	 9KxjN6WPXAQ/VH914jyoxJlxmhXZjrdUzwP48pq9i/GZe5hSnI6EfX+4KrTR14vSE7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00AD2606A335;
-	Tue, 29 Dec 2026 13:34:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A86F51F000DA;
-	Tue, 29 Dec 2026 13:34:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED1C2606A684;
+	Tue, 29 Dec 2026 13:34:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C3F71F000DB;
+	Tue, 29 Dec 2026 13:34:19 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -38,9 +38,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Zheng Qixing <zhengqixing@huawei.com>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH 05/25] badblocks: fix sector length overflow in badblocks_show()
-Date: Tue, 29 Dec 2026 21:33:23 +0800
-Message-ID: <20261229133343.253158-6-colyli@fygo.io>
+Subject: [PATCH 08/25] badblocks: validate the shift count before converting sector ranges
+Date: Tue, 29 Dec 2026 21:33:26 +0800
+Message-ID: <20261229133343.253158-9-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229133343.253158-1-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
@@ -55,65 +55,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Each record in the badblocks table covers at most 512 blocks, but the
-number of sectors it covers depends on the block size. When bb->shift
-is positive, each block spans 1 << bb->shift sectors.
+bb->shift defines the block size used by the badblocks table. When
+bb->shift is positive, each block represents 1ULL << bb->shift
+sectors. Converting between sectors and blocks requires right or
+left shifting sector_t values by bb->shift bits.
 
-badblocks_show() converts the block offset and length to sectors for
-sysfs. It shifts the offset as a 64-bit value but shifts the length
-as an unsigned int. For example, with bb->shift set to 23, a range
-of 512 blocks spans 4294967296 sectors. The 32-bit calculation wraps
-to zero, so sysfs reports a zero-length range. A shift count of 32
-or more is undefined for an unsigned int.
+Currently the badblocks code checks whether bb->shift is negative,
+which indicates that badblocks are disabled, but does not check
+its upper bound. If bb->shift is greater than or equal to the bit
+width of sector_t, both left and right shifts result in undefined
+behavior.
 
-Such an overflow is rare in practice. Even for a 512-block record,
-the badblocks table would need a block size of at least 4 GiB for
-the sector count to exceed 32 bits.
+Although the MD driver already checks the upper bound of the shift
+count when loading badblocks metadata, the badblocks API should
+not rely on individual callers to provide a valid shift count.
 
-This patch uses sector_t for both the block offset and length,
-performs both shifts in 64 bits and prints the sector count with
-%llu to match the start sector. This also helps avoid static analysis
-warnings about shifting a 32-bit value by 32 bits or more.
+This patch introduces badblocks_shift_valid() to check whether
+bb->shift is within the valid range before converting between
+sectors and blocks in _badblocks_set(), _badblocks_clear(),
+badblocks_check() and badblocks_show(). An oversized shift is
+handled in the same way as a negative shift.
 
+Fixes: 2230dfe4ccc3 ("md: beginnings of bad block management.")
 Fixes: 16c791a5af3e ("md/bad-block-log: add sysfs interface for accessing bad-block-log.")
 Cc: <stable@vger.kernel.org> # 3.1+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ block/badblocks.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/block/badblocks.c b/block/badblocks.c
-index 5fada2621715..142c56bd4169 100644
+index e68379961e66..ec77c33837be 100644
 --- a/block/badblocks.c
 +++ b/block/badblocks.c
-@@ -1459,22 +1459,22 @@ ssize_t badblocks_show(struct badblocks *bb, char *page, int unack)
+@@ -6,10 +6,11 @@
+  *
+  * Copyright (c) 2015, Intel Corporation.
+  */
  
- 	len = 0;
- 	i = 0;
- 
- 	while (len < PAGE_SIZE && i < bb->count) {
--		sector_t s = BB_OFFSET(p[i]);
--		unsigned int length = BB_LEN(p[i]);
-+		sector_t bb_start = BB_OFFSET(p[i]);
-+		sector_t bb_length = BB_LEN(p[i]);
- 		int ack = BB_ACK(p[i]);
- 
- 		i++;
- 
- 		if (unack && ack)
- 			continue;
- 
--		len += snprintf(page+len, PAGE_SIZE-len, "%llu %u\n",
--				(unsigned long long)s << bb->shift,
--				length << bb->shift);
-+		len += snprintf(page + len, PAGE_SIZE - len, "%llu %llu\n",
-+				(unsigned long long)bb_start << bb->shift,
-+				(unsigned long long)bb_length << bb->shift);
+ #include <linux/badblocks.h>
++#include <linux/bits.h>
+ #include <linux/seqlock.h>
+ #include <linux/device.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/overflow.h>
+@@ -834,10 +835,15 @@ static bool try_adjacent_combine(struct badblocks *bb, int prev)
+ 		return true;
  	}
- 	if (unack && len == 0)
- 		bb->unacked_exist = 0;
+ 	return false;
+ }
  
- 	if (read_seqretry(&bb->lock, seq))
++static bool badblocks_shift_valid(const struct badblocks *bb)
++{
++	return (bb->shift >= 0 && bb->shift < BITS_PER_TYPE(sector_t));
++}
++
+ /* Do exact work to set bad block range into the bad block table */
+ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
+ 			   int acknowledged)
+ {
+ 	int len = 0, added = 0;
+@@ -846,12 +852,11 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
+ 	unsigned long flags;
+ 	sector_t bb_start, bb_length;
+ 	sector_t end;
+ 	u64 *p;
+ 
+-	if (bb->shift < 0)
+-		/* badblocks are disabled */
++	if (!badblocks_shift_valid(bb))
+ 		return false;
+ 
+ 	if (sectors == 0)
+ 		/* Invalid sectors number */
+ 		return false;
+@@ -1058,12 +1063,11 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
+ 	sector_t end;
+ 	sector_t len = 0;
+ 	int cleared = 0;
+ 	u64 *p;
+ 
+-	if (bb->shift < 0)
+-		/* badblocks are disabled */
++	if (!badblocks_shift_valid(bb))
+ 		return false;
+ 
+ 	if (sectors == 0)
+ 		/* Invalid sectors number */
+ 		return false;
+@@ -1336,11 +1340,11 @@ int badblocks_check(struct badblocks *bb, sector_t s, sector_t sectors,
+ 	sector_t bb_start, bb_length;
+ 	sector_t end;
+ 	unsigned int seq;
+ 	int rv;
+ 
+-	if (WARN_ON(bb->shift < 0 || sectors == 0))
++	if (WARN_ON(!badblocks_shift_valid(bb) || sectors == 0))
+ 		return 0;
+ 
+ 	if (check_add_overflow(s, sectors, &end))
+ 		return 0;
+ 
+@@ -1462,11 +1466,11 @@ ssize_t badblocks_show(struct badblocks *bb, char *page, int unack)
+ 	size_t len;
+ 	int i;
+ 	u64 *p = bb->page;
+ 	unsigned seq;
+ 
+-	if (bb->shift < 0)
++	if (!badblocks_shift_valid(bb))
+ 		return 0;
+ 
+ retry:
+ 	seq = read_seqbegin(&bb->lock);
+ 
 -- 
 2.47.3
 
