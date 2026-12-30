@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637742;
-	b=Z8kKw2d5RT8YS1bKNSd8avszLw0pmKJZrvjuOpjBf33AgREez0s7XvRw5BleIvujaWoU
-	 zj2KFm+4ORa8fSBrNrW9zvoMurAnQ3U7c4V2gVObOaO7JyzBNTxOu8TwFN7/aZWcPDQcV
-	 MjaPbxcbh9tPbQOEpdpDPRPu1UXg1Ky9bkvqGSYqd8FhsiYtq7IbITIetc/qHjCt4RCo5
-	 meKsMpVA2EyDhZGXnoEAYzjv3CofELq4Lg3Y64q4MMDhDifXKWp468zl6vQRKl/2fgSlU
-	 hthjHYbzf4mzBTOtWYNNKc+wgCAF+wYsLt9GHFXFE79agm0aRIo870KRT1Ml1EcwaWA==
+	t=1798637743;
+	b=AsFF6cs/VeEx0asjJt1mwqJJHl8BBP3Yf1fRZ+Eb4mmcNyjrc6e6atJlITwxMb6B6StH
+	 IRn1xln2VR3EBZ1CDVsH7VPhI4FpQ9i+HX46++Kt4h0SyCSGNOD0VqNs+3SDeVZjsUCpb
+	 h0sOGlrcVlS5ApVKG/f8ReuKxhIqsPTJ1uIsuVA7gCSuRKWLPBjEZZjFUdRgFPx3Dr6x8
+	 Yv6nnrAL6ubuprGqPyM6p2Sr7COUWmMoMIk2AVdQLjeWECVT55fYXQhVC9nEmgm2daZyC
+	 JTw4l+yXLC7y/PgXiKNr8hhiu0yXWuWPGyJURMgOnxgQ6QOSMOvt25jwXHbm7Xs6C4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637743;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7h0mRf2PunK+aod//PZt2DjHfL7Imd4zBikdg2npUkY=;
-	b=mke7GhUYqHvWpViUKbkMskXJB35RDQU/jHQXktGYsb9LrDArmjGkExaeEEABPW1Ahulf
-	 Cx73dauX+wpLO38MZQfWInXHgltAqbzk1FDZlep0b3CrxEIhA0j5QM7d3jootYsz17w6g
-	 c0VFyz2AaNfFp5HxtznWQHaflIoZskiPsWIRlLo9gPKsWuVFUKaTk8jT4LuF9jIZVvED7
-	 iUuxHwl5ngS1qz/ptE3MYh5bI4+nHFkMY5ULZba14oOKk5QfxYftkmdTHmNwBOlJr4nyy
-	 2UqRFNZbESyOFa0EMX4xU2Kncpe1gOtZwPAvj0ZkvbYCp8YHDKMstSNib97I+4Ecn9g==
+	bh=ojqUJzsCgj9iGkQ8lTuTaFUefvygdXQD2xsbLw8c9fA=;
+	b=RzBx5BcRn1XXQ5K5o41wyWzCsnT0+tqPRJiRoPHh7ewdVxNGQIgfRgHr2m5ifKr7Ksr3
+	 E7erxEZRK/LSQowaTJtr7u5fVUorUdQFhplH5Qj2pE2YQn6+diMkRbnOhg0Mif+Ghfqle
+	 rQJAM6qzqRhPbZRnK5bh8V5CfmAC+/n4nsW3Hg2/c/JNYg6FCv+11DbvJhnk5unwpITYJ
+	 pluZTQY5JU1M9qEJIElWYy/F6PTUKFsR0oqh1Y+bstqulpSIx55mMNdCf6w4r5jVfD/sy
+	 7x8MuvqndNUC6gpgo6B3rOjpt0F9/MFqTxnClIzWzPNj+AiwVbaLuUdhEshhJnamGMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MC5hqyqG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgdnBxjz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DA8606A683;
-	Wed, 30 Dec 2026 13:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC8F606A686;
+	Wed, 30 Dec 2026 13:35:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MC5hqyqG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78A901F000DA;
-	Wed, 30 Dec 2026 13:35:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgdnBxjz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1A61F000D9;
+	Wed, 30 Dec 2026 13:35:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798637742;
-	bh=7h0mRf2PunK+aod//PZt2DjHfL7Imd4zBikdg2npUkY=;
+	s=k20260515; t=1798637743;
+	bh=ojqUJzsCgj9iGkQ8lTuTaFUefvygdXQD2xsbLw8c9fA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MC5hqyqGbFGAsB2po+kCGQmiCVDRdAE+srtZCpJ2/0abETKdyxRiZQQ6E1AcJL8T0
-	 tNK8AJDtIeM8OhOAnbkGzJUMjEsARnK1+a/kRpdiNSsigRd9R1sgoA+LIVFBqAr7Vo
-	 RlwhQO3l33MYMiOHOfDsQRH5JpSlG13g9C2oWy6WIFwWJgkil08FCvFaYffK5AcXjm
-	 sjRDU3F2NkFaSkF65yHaggV8EQa2bkmAHNg4u6fxI/k2HGhmxccz6eZuFoAXJ0a7B3
-	 3K7VBYJDybSG5pS79GtPutNqpBNa495cFnU1wsYQlqpre/8DToKNcpfQQgJEEvhoUY
-	 JKZmb/dJpo1SQ==
-Message-ID: <sashiko-outbox-292879@kernel.org>
+	b=GgdnBxjzUjYcydJlfArwagjx7q0bcHxfReyXAVT+rBBs4RnCTF21HSHJ4vDYKmx2D
+	 cI9uooXd9oTkvF/nGmySFGO2HX1uqx+26pBqivlglj5YNFzsWyybfEgPl8cTMIzH5N
+	 XXc7gOlIObMfmTs+RrF1vZJ5mBb4mi7Lknd+sdaQL9XargScfZhCkX4wZnPGSeMWQp
+	 rMIKqjU2TlcTISnd2PokGcbI6JQFRNrArBfDG0HRSeTn1qucaCSvHBQnhrN/DVxXNn
+	 iTrljKxuriS1pcnRbBCWn1FNekaFC/6IA4NeCkR2HEIXirmD7577LzdKCDGT89+GC3
+	 RA3vPpFQgYlvw==
+Message-ID: <sashiko-outbox-292880@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 17/25] badblocks: initialize unacked_exist and changed
- in __badblocks_init()
+Subject: Re: [PATCH 18/25] badblocks: don't change lookup result parameters
+ from failed seqlock reads
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Coly Li" <colyli@fygo.io>, linux-raid@vger.kernel.org, nvdimm@lists.linux.dev
 Cc: yukuai@fygo.io
-In-Reply-To: <20261229133343.253158-18-colyli@fygo.io>
+In-Reply-To: <20261229133343.253158-19-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
- <20261229133343.253158-18-colyli@fygo.io>
+ <20261229133343.253158-19-colyli@fygo.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -65,45 +65,59 @@ Date: Wed, 30 Dec 2026 13:35:42 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] block: __badblocks_init() leaves bb->sector and bb->size
-  uninitialized
+- [Medium] badblocks: bad_blocks << bb->shift overflows to zero when
+  bb->shift >=3D 55
 --
 
-commit 90d0bdb03b4033a1318630087f37a5bf20df3078
+commit d3d47f54acceef99f602205e2e22b3fca19ff67c
 Author: Coly Li <colyli@fygo.io>
 
-badblocks: initialize unacked_exist and changed in __badblocks_init()
+badblocks: don't change lookup result parameters from failed seqlock reads
 
-This commit initializes bb->unacked_exist and bb->changed to zero in
-__badblocks_init() so callers do not have to pass a zeroed struct
-badblocks.
+This commit stores the lookup results from _badblocks_check() in local
+variables and only converts and writes them to the caller's output
+arguments after the seqlock read succeeds with a match.
 
 > diff --git a/block/badblocks.c b/block/badblocks.c
-> index 07bf45a0897e6..65ef4b34ba1c8 100644
+> index 65ef4b34ba1c8..ed69320ecd373 100644
 > --- a/block/badblocks.c
 > +++ b/block/badblocks.c
-> @@ -1586,6 +1586,8 @@ static int __badblocks_init(struct device *dev, str=
-uct badblocks *bb,
->  {
->  	bb->dev =3D dev;
->  	bb->count =3D 0;
-> +	bb->unacked_exist =3D 0;
-> +	bb->changed =3D 0;
->  	if (enable)
->  		bb->shift =3D 0;
->  	else
+[ ... ]
+> @@ -1365,13 +1366,14 @@ int badblocks_check(struct badblocks *bb, sector_=
+t s, sector_t sectors,
+> =20
+>  retry:
+>  	seq =3D read_seqbegin(&bb->lock);
+> -	rv =3D _badblocks_check(bb, bb_start, bb_length, first_bad, bad_sectors=
+);
+> +	rv =3D _badblocks_check(bb, bb_start, bb_length,
+> +			      &first_block, &bad_blocks);
+>  	if (read_seqretry(&bb->lock, seq))
+>  		goto retry;
+> =20
+>  	if (rv) {
+> -		*first_bad <<=3D bb->shift;
+> -		*bad_sectors <<=3D bb->shift;
+> +		*first_bad =3D first_block << bb->shift;
+> +		*bad_sectors =3D bad_blocks << bb->shift;
+>  	}
 
-[Severity: Low]
-Should __badblocks_init() also initialize bb->sector and bb->size?
+[Severity: Medium]
+Can bad_blocks << bb->shift overflow and wrap *bad_sectors to zero while
+badblocks_check() returns non-zero?
 
-If a caller passes an unzeroed struct badblocks or reuses one after
-badblocks_exit(), those two fields stay uninitialized or stale.  In md,
-md_update_sb() checks rdev->badblocks.size and calls md_write_metadata()
-with rdev->badblocks.sector if it is non-zero.
+badblocks_shift_valid() and super_1_load() allow bb->shift up to
+BITS_PER_TYPE(sector_t) - 1 (63 on 64-bit sector_t), while BB_LEN can be
+up to BB_MAX_LEN (512).  With an md 1.x superblock setting bblog_shift to
+55 and bad_blocks =3D=3D 512, bad_blocks << bb->shift wraps to 0.
 
-Zeroing bb->sector and bb->size (or calling memset(bb, 0, sizeof(*bb)) at
-the start of __badblocks_init()) would cover all fields.
+Callers such as raid1_write_request() assume bad_sectors > 0 and
+first_bad + bad_sectors > sector when badblocks_check() returns non-zero.
+With bad_sectors =3D=3D 0, bad_sectors -=3D (sector - first_bad) underflows=
+ when
+sector > first_bad, or passes max_sectors =3D=3D 0 to bio_submit_split_bios=
+et().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229133343.2531=
-58-1-colyli@fygo.io?part=3D17
+58-1-colyli@fygo.io?part=3D18
