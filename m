@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637743;
-	b=AsFF6cs/VeEx0asjJt1mwqJJHl8BBP3Yf1fRZ+Eb4mmcNyjrc6e6atJlITwxMb6B6StH
-	 IRn1xln2VR3EBZ1CDVsH7VPhI4FpQ9i+HX46++Kt4h0SyCSGNOD0VqNs+3SDeVZjsUCpb
-	 h0sOGlrcVlS5ApVKG/f8ReuKxhIqsPTJ1uIsuVA7gCSuRKWLPBjEZZjFUdRgFPx3Dr6x8
-	 Yv6nnrAL6ubuprGqPyM6p2Sr7COUWmMoMIk2AVdQLjeWECVT55fYXQhVC9nEmgm2daZyC
-	 JTw4l+yXLC7y/PgXiKNr8hhiu0yXWuWPGyJURMgOnxgQ6QOSMOvt25jwXHbm7Xs6C4g==
+	t=1798637744;
+	b=H9XSl+FxenhiGg2iotvkjz5O53j85VY8IHX5K8kN8RWK5LWcFhDtOuvt7v3kDBQQd91/
+	 X3efuhFFnJIOmZYcwqO5SJjzAGcIWxSnDpd5vXduzlpnv9qsz1wmI999iOE6+gn3ybBgS
+	 oG8g2hc4uGcuY54Ofn4leDZBmyGZP2HGb2vpV7GLyvP6tV7/JDVTL8LshQJ31mh3ehaAX
+	 tSxrnoAy6VkpcLToXJBQh58Puc2iARKWqJ+iRimVC3dQExW4RTpHDyTmild+1SkNubcAh
+	 ImHreDcVSV7ACA1YzEf2B3e5KmFddY2uLDLxblHfewxyGKVP9ElGx3O/O5wyRIZDQtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637744;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ojqUJzsCgj9iGkQ8lTuTaFUefvygdXQD2xsbLw8c9fA=;
-	b=RzBx5BcRn1XXQ5K5o41wyWzCsnT0+tqPRJiRoPHh7ewdVxNGQIgfRgHr2m5ifKr7Ksr3
-	 E7erxEZRK/LSQowaTJtr7u5fVUorUdQFhplH5Qj2pE2YQn6+diMkRbnOhg0Mif+Ghfqle
-	 rQJAM6qzqRhPbZRnK5bh8V5CfmAC+/n4nsW3Hg2/c/JNYg6FCv+11DbvJhnk5unwpITYJ
-	 pluZTQY5JU1M9qEJIElWYy/F6PTUKFsR0oqh1Y+bstqulpSIx55mMNdCf6w4r5jVfD/sy
-	 7x8MuvqndNUC6gpgo6B3rOjpt0F9/MFqTxnClIzWzPNj+AiwVbaLuUdhEshhJnamGMw==
+	bh=XzPdVDJPD8Q7gmRUaMgK9+IX7SP2QaejYV92EtvLlEU=;
+	b=gm+T/Fn/ztPkMuomZds7Kbc0uOvArK2XEEC+ApXov0OmxMZcOXkqUoq0HU8yKx3WTa1s
+	 OqrKd+ZzuBQOcPyyjFRwEl9MaMIOD8XkmGPFkzu9L6efKWdh0yplfVGQnJR74cDf8vREO
+	 xEDSOBDhE/Y1aUq6beoDcNF2hDKwhXOzFYO3s6dwlHl8JToiwVsVVD6GBpZtRTXtZZkof
+	 JSVyJPYHWOu0x8UBonlbaeTzpxH5oZR18suW3OYSln7HKXEZ3fYy3r6KMxZ70LnV7osb3
+	 vvj6eHwYstVysGZif25EB6d500zHmgTi3YDR/lFKohxVREXO2VJQFwoRUsxXSWCbSbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgdnBxjz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJ8yRJfC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC8F606A686;
-	Wed, 30 Dec 2026 13:35:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E887606A68D;
+	Wed, 30 Dec 2026 13:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgdnBxjz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1A61F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJ8yRJfC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62741F000DA;
 	Wed, 30 Dec 2026 13:35:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798637743;
-	bh=ojqUJzsCgj9iGkQ8lTuTaFUefvygdXQD2xsbLw8c9fA=;
+	bh=XzPdVDJPD8Q7gmRUaMgK9+IX7SP2QaejYV92EtvLlEU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GgdnBxjzUjYcydJlfArwagjx7q0bcHxfReyXAVT+rBBs4RnCTF21HSHJ4vDYKmx2D
-	 cI9uooXd9oTkvF/nGmySFGO2HX1uqx+26pBqivlglj5YNFzsWyybfEgPl8cTMIzH5N
-	 XXc7gOlIObMfmTs+RrF1vZJ5mBb4mi7Lknd+sdaQL9XargScfZhCkX4wZnPGSeMWQp
-	 rMIKqjU2TlcTISnd2PokGcbI6JQFRNrArBfDG0HRSeTn1qucaCSvHBQnhrN/DVxXNn
-	 iTrljKxuriS1pcnRbBCWn1FNekaFC/6IA4NeCkR2HEIXirmD7577LzdKCDGT89+GC3
-	 RA3vPpFQgYlvw==
-Message-ID: <sashiko-outbox-292880@kernel.org>
+	b=bJ8yRJfCddeJg+WA6jLjeG/Tud9h5/42zpqOoHdfKxk5Vs7VQoBp/8QkgfGbaSDM2
+	 an4n5EuhxvK8DrRsvukff2XHOs9zls1UFiRkHF3sDCfe7y+XmSsbier+zgIgtsIxQv
+	 5A7+a749YIA3fBGTjI9FDO7hFVP5MgalXpThDFXirG6LNm9Yf2K6ma0mnEvVVSNs14
+	 ilpID6dN8nYI6cQg5rf5uHaTu29Ez1CIU6XtBUog46mr3yLCexIUuE0Wbe1kfMoYgy
+	 lxvj0otZ7QLxDrcYghGG9wkxCVO4VLYSMNBo7L+jfTEtmrhJCR9NSbpukPUzKYVTng
+	 4gLSPo+wzngng==
+Message-ID: <sashiko-outbox-292886@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 18/25] badblocks: don't change lookup result parameters
- from failed seqlock reads
+Subject: Re: [PATCH 24/25] badblocks: update copyright and authorship
+ information
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Coly Li" <colyli@fygo.io>, linux-raid@vger.kernel.org, nvdimm@lists.linux.dev
 Cc: yukuai@fygo.io
-In-Reply-To: <20261229133343.253158-19-colyli@fygo.io>
+In-Reply-To: <20261229133343.253158-25-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
- <20261229133343.253158-19-colyli@fygo.io>
+ <20261229133343.253158-25-colyli@fygo.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -61,63 +61,53 @@ List-Unsubscribe: <mailto:nvdimm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nvdimm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 13:35:42 +0000
+Date: Wed, 30 Dec 2026 13:35:43 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] badblocks: bad_blocks << bb->shift overflows to zero when
-  bb->shift >=3D 55
+- [Low] badblocks: retroactive copyright conflicts with 2023 SUSE
+  authorship
 --
 
-commit d3d47f54acceef99f602205e2e22b3fca19ff67c
+commit a9e2d7d11f60ece51fd86b96c4f07500696d3efb
 Author: Coly Li <colyli@fygo.io>
 
-badblocks: don't change lookup result parameters from failed seqlock reads
+badblocks: update copyright and authorship information
 
-This commit stores the lookup results from _badblocks_check() in local
-variables and only converts and writes them to the caller's output
-arguments after the seqlock read succeeds with a match.
+This commit adds a 2023-2026 copyright notice for Coly Li and updates the
+authorship history in the block/badblocks.c file header.
 
 > diff --git a/block/badblocks.c b/block/badblocks.c
-> index 65ef4b34ba1c8..ed69320ecd373 100644
+> index 56cb87e61db0c..7a9ac6a9e4103 100644
 > --- a/block/badblocks.c
 > +++ b/block/badblocks.c
-[ ... ]
-> @@ -1365,13 +1366,14 @@ int badblocks_check(struct badblocks *bb, sector_=
-t s, sector_t sectors,
-> =20
->  retry:
->  	seq =3D read_seqbegin(&bb->lock);
-> -	rv =3D _badblocks_check(bb, bb_start, bb_length, first_bad, bad_sectors=
-);
-> +	rv =3D _badblocks_check(bb, bb_start, bb_length,
-> +			      &first_block, &bad_blocks);
->  	if (read_seqretry(&bb->lock, seq))
->  		goto retry;
-> =20
->  	if (rv) {
-> -		*first_bad <<=3D bb->shift;
-> -		*bad_sectors <<=3D bb->shift;
-> +		*first_bad =3D first_block << bb->shift;
-> +		*bad_sectors =3D bad_blocks << bb->shift;
->  	}
+> @@ -2,9 +2,14 @@
+>  /*
+>   * Bad block management
+>   *
+> - * - Heavily based on MD badblocks code from Neil Brown
+> - *
+>   * Copyright (c) 2015, Intel Corporation.
+> + * Copyright (c) 2023-2026, Coly Li <colyli@fygo.io>
 
-[Severity: Medium]
-Can bad_blocks << bb->shift overflow and wrap *bad_sectors to zero while
-badblocks_check() returns non-zero?
+[Severity: Low]
+Does this 2023-2026 personal copyright notice conflict with the ownership
+of the 2023 rewrite?
 
-badblocks_shift_valid() and super_1_load() allow bb->shift up to
-BITS_PER_TYPE(sector_t) - 1 (63 on 64-bit sector_t), while BB_LEN can be
-up to BB_MAX_LEN (512).  With an md 1.x superblock setting bblog_shift to
-55 and bad_blocks =3D=3D 512, bad_blocks << bb->shift wraps to 0.
+The 2023 rewrite commits, from c3c6a86e9efc ("badblocks: add helper
+routines for badblock ranges handling") through aa511ff8218b ("badblocks:
+switch to the improved badblock handling code"), were authored under
+colyli@suse.de.  Coly Li also authored no commits to this file in 2024.
 
-Callers such as raid1_write_request() assume bad_sectors > 0 and
-first_bad + bad_sectors > sector when badblocks_check() returns non-zero.
-With bad_sectors =3D=3D 0, bad_sectors -=3D (sector - first_bad) underflows=
- when
-sector > first_bad, or passes max_sectors =3D=3D 0 to bio_submit_split_bios=
-et().
+Contributions made under an employer address typically vest copyright in
+the employer unless personally retained or assigned, and
+Documentation/process/1.Intro.rst notes that merged kernel code retains
+its original ownership.
+
+Unless personal ownership for the 2023 work is confirmed, should this
+notice cover only the verified years (for example, 2026), or attribute the
+2023 work separately?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229133343.2531=
-58-1-colyli@fygo.io?part=3D18
+58-1-colyli@fygo.io?part=3D24
