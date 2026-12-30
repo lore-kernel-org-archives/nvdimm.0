@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637740;
-	b=gCOAF8sirnLYG7JsmWN2UrHa0Yn7Q3wYOXgQQnIWyrUuMjFuHE6e1okUA6I1tVXbi1Uy
-	 Gzktm87Dyh/HHP1BnGYlI0CVgeImLtY4r4J1Z08nMTcFB/SWxE5ZLGz2nmGXz/k0jnjY1
-	 k/1qQhHE12xlsBbY1tkPj8itbmvVuKZBKgX1KPd8eBMbdL2/KYptz0RMUW7OJtE8rDQv/
-	 S3WxsF1WdQhnIhtbCAckv8vU86dahM+tfFaLCIlpK40OqKO8XPjJUQEuUimhqfNk1o2w7
-	 1LhEU483GAN1gA35gLNYQxBuYwxaqddIlQ3SVoDoPbvu/3LX4fZ3mhfHrGtAF320Kpg==
+	t=1798637741;
+	b=4vdpVAVGU199WYVuERUkbfECmLp75OMcift4f2vft08mmJgA0SFufkBVF3ITFpUT7Vv6
+	 r9dV+POULLXsONE3Ha8WxharuTt273uppYELBN2JYl9Vln037dFlmKoqZcof5McJ0q5RP
+	 gwmx6ircWG0wmYr1V0fcva0xlducfoPEeafa942tslUPjLQYJvA7fcbBHV7J+YWKEobqO
+	 sWdmgr3HQaUwhkrTxl8uasARpp1/cF8fcyBt+KjCHiFVTZoEJ4ytd3Zp2LwhwPBZpW919
+	 IBbC9iMkZzmh7CeN+N86LFsJWnWtIQ8PQhM36qdHA6eiChesiFA/ipOo5qLegwbOG+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637741;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WSadd5IYp3z8RXQQEzQJk4TMHVI1tY6u9kVE4SUhXwE=;
-	b=PYxOQ7xm6PfHgdCEalvSj9i+nOsTjuJFou4UEpehiPaPx9XyOgSDw2181Dy9+UbsoiPd
-	 IHGg0LNs0RoxYUGIxfK7+Il7OQP63L5KjvH6aqTZvTP1g9kFPWX6DZq4MEo0+ZyRSizbc
-	 EHLNXcwIOQkqDHUky2/IsXj0CHSYGgWI04U5cYCswQjj6ahqgYIexz69aWeVg+Xh9WJOt
-	 ynchDETTCc5mkOo8swKYRPCaSkPIkusO1FsQYn+HTh6rRbA8NMrzMIog4TPevmGpRmoTl
-	 j8/sztGdUe+mDTzDwICWC0cqlWRPBHgHNHMJ+8X0thzFg+1Ra7DYqWBjET5MnBD4kyg==
+	bh=+CJFzhYZ+VFuY7m0IZqVl8LQ7mtTanWIo7NwopCqPT8=;
+	b=DDRqMQPKtaDBZOUCTj0SUUGBlz5/kjmHB1n1OSfDyuEQwLPsh7M/+EFg/1vXWNs/nRrC
+	 1I4qXZ6kcGW75KodH6EcOe/74HMd6lzhAMNp1cnPHIIRDRP4Kz6DYkm6Wnk/6DJ2SsENJ
+	 0xGCrrIRJXZVoVs484Mt1IsfwcAuZVcouZq1RL9I6Ffla05VBEAIreAqkXZTfxzkePgaz
+	 RrBjTDKtxq2MyBJxkgLLL2ik1N4K1exWNdYpRlUc6adQZiyqnyR2idiFFPpM2zIyChUPq
+	 PJAR98IHEreHqQ93LuDqoDU1zqmcvApn5XL3zkawKq8yfKoSQudFNNTVgX+z9qy/joQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d96dK8oB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgNUGGJ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7AE6606A685;
-	Wed, 30 Dec 2026 13:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE776606A68F;
+	Wed, 30 Dec 2026 13:35:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d96dK8oB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A94F1F000DB;
-	Wed, 30 Dec 2026 13:35:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgNUGGJ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36E1E1F000DA;
+	Wed, 30 Dec 2026 13:35:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798637740;
-	bh=WSadd5IYp3z8RXQQEzQJk4TMHVI1tY6u9kVE4SUhXwE=;
+	s=k20260515; t=1798637741;
+	bh=+CJFzhYZ+VFuY7m0IZqVl8LQ7mtTanWIo7NwopCqPT8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d96dK8oBONhqWcsQ+Dz7dP7RFEr0BF122UNT9LBbh5X8nl9reuMkY9vr42P81CoaP
-	 iBaPCcGhIrf5EF8QyWtn+HccLDB8ykIa/G9lAI4eRFomiLcbvG2gzXIe99LBLBW9Jv
-	 oDM6yaTGY4MAyL8Hdtw1UqAdRdC8Zh6rrtQwRKztsTx5023FqHRXVx4T1B+gEbUjlN
-	 o5iPqlvZD4TrJh/UmJ3jgLL7hTlhTChh5U6vqHcAttmWg5bJf30+JeaADolccis6m0
-	 iF/0GeyDH1Qg8P/sBVxXd/af3lzYxrpF4yJkO55AZPj4PLCV6nRdVJhe3y/uztYSi8
-	 slsQhlLIDCSgA==
-Message-ID: <sashiko-outbox-292865@kernel.org>
+	b=WgNUGGJ5Hs6vXhlUz4rLB5bOFRGyY8iGEoJnf4gzZFIMRpAKhacuJ7lUtgFodjioo
+	 VkCoYddM1BfRIS31S/h3DTn79l0O0pq5sSdX96RGgSMIp1O2JMOKYnl8Q4JAGlLn1M
+	 GrjXqlXQ0lPvtLCiZu57r8qYBtUiZI75P94EaSI6UtcpQtydEqa0zFuO+JPkyXogAg
+	 6/P5o5jP1rT1antqXn/MPo2+lWUKAjK3dbTupCrEKxoN/YP1NPcFvBz8MYktcj9eov
+	 SA4QTDqYwM1LnKwh//onltKdHczDTRCpXCt/MJ5a3YanF9EquWpRXKB9CHqfrG8pRh
+	 hdxasqTCWh0jA==
+Message-ID: <sashiko-outbox-292869@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/25] badblocks: convert sectors to block units in
- badblocks_check()
+Subject: Re: [PATCH 07/25] badblocks: check for sector range overflow before
+ block conversion
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Coly Li" <colyli@fygo.io>, linux-raid@vger.kernel.org, nvdimm@lists.linux.dev
 Cc: yukuai@fygo.io
-In-Reply-To: <20261229133343.253158-4-colyli@fygo.io>
+In-Reply-To: <20261229133343.253158-8-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
- <20261229133343.253158-4-colyli@fygo.io>
+ <20261229133343.253158-8-colyli@fygo.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nvdimm@lists.linux.dev
@@ -63,146 +63,107 @@ Precedence: list
 MIME-Version: 1.0
 Date: Wed, 30 Dec 2026 13:35:40 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] md: unsigned underflow in is_badblock() when first_bad <
-  rdev->data_offset
-- [Medium] block: badblocks_check() overflows sector_t when shifting
-  bad_sectors
-- [Medium] badblocks: unordered bb->shift load before seqlock in
-  badblocks_check()
+- [Medium] block/badblocks: left-shift overflow in badblocks_check() for
+  large shift
+- [Low] block/badblocks: badblocks_store() returns -ENOSPC on range
+  overflow
 --
 
-commit df7f563df13a1c482244ebfc8cf96932ca06a06e
+commit f08c1b5b4386ad4eb57b5122bc430136a22d07bb
 Author: Coly Li <colyli@fygo.io>
 
-badblocks: convert sectors to block units in badblocks_check()
+badblocks: check for sector range overflow before block conversion
 
-This commit converts the sector range passed to badblocks_check() into
-badblock units using bb->shift before searching in _badblocks_check(), and
-shifts the returned first_bad and bad_sectors back to sectors.
+This commit adds check_add_overflow() checks to _badblocks_set(),
+_badblocks_clear(), and badblocks_check() so that overflowing sector
+ranges are rejected before converting to block units.
 
 > diff --git a/block/badblocks.c b/block/badblocks.c
-> index 9e09701b0a434..7c6956be8dcc4 100644
+> index d30202ee5c441..e68379961e660 100644
 > --- a/block/badblocks.c
 > +++ b/block/badblocks.c
 
 [ ... ]
 
-> @@ -1322,26 +1325,32 @@ static int _badblocks_check(struct badblocks *bb,=
- sector_t s, sector_t sectors,
->  int badblocks_check(struct badblocks *bb, sector_t s, sector_t sectors,
+> @@ -854,13 +856,16 @@ static bool _badblocks_set(struct badblocks *bb, se=
+ctor_t s, sector_t sectors,
+>  		/* Invalid sectors number */
+>  		return false;
+> =20
+> +	if (check_add_overflow(s, sectors, &end))
+> +		return false;
+> +
+>  	/*
+>  	 * Convert the requested sector range to block units according
+>  	 * to the badblocks block size. Include every block touched by
+>  	 * the requested range.
+>  	 */
+>  	bb_start =3D s >> bb->shift;
+> -	bb_length =3D ((s + sectors - 1) >> bb->shift) - bb_start + 1;
+> +	bb_length =3D ((end - 1) >> bb->shift) - bb_start + 1;
+
+[Severity: Low]
+Should badblocks_store() also check for sector + length overflow so
+invalid sysfs input returns -EINVAL instead of -ENOSPC?
+
+badblocks_store() maps every false return from badblocks_set() to
+-ENOSPC, so writing an overflowing range such as
+"18446744073709551615 1" to sysfs now fails with -ENOSPC even when the
+badblocks table is empty.
+
+[ ... ]
+
+> @@ -1326,12 +1335,16 @@ int badblocks_check(struct badblocks *bb, sector_=
+t s, sector_t sectors,
 >  			sector_t *first_bad, sector_t *bad_sectors)
 >  {
-> +	sector_t bb_start, bb_length;
+>  	sector_t bb_start, bb_length;
+> +	sector_t end;
 >  	unsigned int seq;
 >  	int rv;
 > =20
->  	WARN_ON(bb->shift < 0 || sectors =3D=3D 0);
+>  	if (WARN_ON(bb->shift < 0 || sectors =3D=3D 0))
+>  		return 0;
 > =20
-> -	if (bb->shift > 0) {
-> -		/* round the start down, and the end up */
-> -		sector_t target =3D s + sectors;
-> -
-> -		rounddown(s, 1 << bb->shift);
-> -		roundup(target, 1 << bb->shift);
-> -		sectors =3D target - s;
-> -	}
-> +	/*
-> +	 * Convert the sector range to badblock block size units.
-> +	 * Round the start down to the first badblock block size boundary
-> +	 * and round the length from that boundary up to include every
-> +	 * badblock block touched by the original sector range.
-> +	 */
-> +	bb_start =3D s >> bb->shift;
-> +	bb_length =3D ((s + sectors - 1) >> bb->shift) - bb_start + 1;
-> =20
->  retry:
->  	seq =3D read_seqbegin(&bb->lock);
+> +	if (check_add_overflow(s, sectors, &end))
+> +		return 0;
+> +
+>  	/*
+>  	 * Convert the sector range to badblock block size units.
+>  	 * Round the start down to the first badblock block size boundary
+> @@ -1339,7 +1352,7 @@ int badblocks_check(struct badblocks *bb, sector_t =
+s, sector_t sectors,
+>  	 * badblock block touched by the original sector range.
+>  	 */
+>  	bb_start =3D s >> bb->shift;
+> -	bb_length =3D ((s + sectors - 1) >> bb->shift) - bb_start + 1;
+> +	bb_length =3D ((end - 1) >> bb->shift) - bb_start + 1;
 
 [Severity: Medium]
-Can bb->shift be read as -1 here before read_seqbegin(&bb->lock)?
+Can *bad_sectors <<=3D bb->shift in badblocks_check() still overflow to 0
+when bb->shift >=3D 55?
 
-On an external-metadata md array, rdev->badblocks.shift starts at -1 and
-state_store() sets it to 0 without suspending active I/O when userspace
-writes external_bbl.  On weakly-ordered architectures (arm64, powerpc,
-riscv), the plain load of rdev->badblocks.count in is_badblock() provides
-only a control dependency and does not order the subsequent plain load of
-bb->shift before read_seqbegin(&bb->lock):
+drivers/md/md.c:super_1_load() allows bb->shift up to 63.  With
+bb->shift =3D=3D 55, s =3D 0, and sectors =3D U64_MAX, check_add_overflow()
+succeeds and _badblocks_set() stores a 512-block record (BB_MAX_LEN).
+When badblocks_check() later matches it:
 
-CPU0 (sysfs)                      CPU1 (raid I/O)
-state_store() [external_bbl]
-  rdev->badblocks.shift =3D 0;
-badblocks_set()
-  write_seqlock_irqsave(&bb->lock)
-  bb->count =3D 1;
-  write_sequnlock_irqrestore(...)
-                                  is_badblock()
-                                    if (rdev->badblocks.count) /* 1 */
-                                      badblocks_check()
-                                        s >> bb->shift;  <-- stale -1
-                                        read_seqbegin(&bb->lock)
-
-Previously the shift arithmetic was guarded by if (bb->shift > 0), whereas
-now observing stale bb->shift =3D=3D -1 triggers a spurious WARN_ON() and
-performs a negative-count bit shift (undefined behavior).  Reading
-bb->shift with READ_ONCE() inside the seqlock retry loop after
-read_seqbegin(&bb->lock) would order it against bb->count.
-
-> -	rv =3D _badblocks_check(bb, s, sectors, first_bad, bad_sectors);
-> +	rv =3D _badblocks_check(bb, bb_start, bb_length, first_bad, bad_sectors=
-);
->  	if (read_seqretry(&bb->lock, seq))
->  		goto retry;
-> =20
-> +	if (rv) {
-> +		*first_bad <<=3D bb->shift;
-
-[Severity: Medium]
-Does returning a block-aligned *first_bad cause an unsigned underflow in
-md's is_badblock()?
-
-super_1_load() accepts sb->bblog_shift without checking that
-rdev->data_offset is aligned to 1 << sb->bblog_shift.  When data_offset is
-unaligned (for example, bblog_shift =3D 3 and data_offset =3D 2052) and a b=
-ad
-block is recorded at array sector 0, badblocks_check() now returns
-*first_bad =3D 2048, which is smaller than rdev->data_offset:
-
-drivers/md/md.h:is_badblock() {
-	...
-	int rv =3D badblocks_check(&rdev->badblocks, rdev->data_offset + s,
-				sectors, first_bad, bad_sectors);
-	if (rv)
-		*first_bad -=3D rdev->data_offset;
-	...
+block/badblocks.c:badblocks_check() {
+    ...
+	if (rv) {
+		*first_bad <<=3D bb->shift;
+		*bad_sectors <<=3D bb->shift;
+	}
+    ...
 }
 
-*first_bad then wraps around to a value near the maximum sector_t.
-Callers such as raid1_write_request() fail the first_bad <=3D sector check,
-compute a negative max_sectors =3D first_bad - sector, bypass the unsigned
-max_sectors < bio_sectors(bio) split check, and write directly to the bad
-rdev.  Clamping *first_bad and trimming *bad_sectors in is_badblock() when
-*first_bad < rdev->data_offset (or requiring aligned data_offset) would
-prevent the underflow.
-
-> +		*bad_sectors <<=3D bb->shift;
-> +	}
-
-[Severity: Medium]
-Can shifting *bad_sectors left by bb->shift overflow sector_t to 0?
-
-super_1_load() only rejects sb->bblog_shift >=3D BITS_PER_TYPE(sector_t),
-allowing shift values in 55..63.  Since BB_LEN can be up to 512, merging
-adjacent blocks (for example via bb_store() in sysfs with bb->shift =3D 63
-and BB_LEN =3D 2) makes *bad_sectors <<=3D bb->shift wrap to 0 while
-badblocks_check() still returns non-zero.
-
-Callers such as raid1_write_request() assume bad_sectors > 0 on a match;
-when bad_sectors =3D=3D 0, they either pass 0 sectors to
-bio_submit_split_bioset() or underflow bad_sectors -=3D (sector - first_bad=
-).
+512ULL << 55 wraps to 0 in 64-bit sector_t, so badblocks_check() returns
+non-zero with *bad_sectors =3D=3D 0, which can confuse callers or stall I/O
+progress loops.  badblocks_show() similarly prints 0 for the sector
+length.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229133343.2531=
-58-1-colyli@fygo.io?part=3D3
+58-1-colyli@fygo.io?part=3D7
