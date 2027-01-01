@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827173;
-	b=204HzXTWzw629HMjPqlcu5/Qomc0PtceFa0Uk5Ytp0iKOCyDe+v39g92ckl3GqyNO5l9
-	 zttndQwPsi6SeaRFuL4Lub2q3MTocc1NYyeoJgIfnIJNF3BYKhQjjUoSKhYyv5x8rQjYo
-	 KxMYLm3zQAT13OZlqcG87fDZikTfr/45J5gpxVPV1u+eoOv0VcMraX7d1uwkLx6uUqsah
-	 WcyEVzzXB6iZEkpIx+j5ctecylr+Rhavp5DBC1ARk6gkA7CxTkuplRgqUL9c/UwnGhHOe
-	 Bvah2vRrts7QU5A2BZc6NMIEqNR1zqTcUd7wbHlXmvIRcgUhJ5rVIWMOkrF6bzObfDg==
+	t=1798827176;
+	b=3B9rJugDaGKxThuaYPq9n2S5O4rx5FajM5Zvh5RBxODnvTman84hycQMH+eRfcrEqExQ
+	 D1UxIrLiNrP37YGmT+Jjy60nFQNawzczW3AlTDhiZTcq6NQn2cosV8aQVHR6si/oyd/TM
+	 KuK0jT1yzu3wUUsN9wqk4Kh7Z694CtiU5ZCrVA8j3pV9hae7+yjtR/or0Crgu1KxfzBCN
+	 LJIvqT3bqOpey2m3wFusmRWA6zuyRhfXFpHZ+9YZpWPYqaUmkP35IvkjPByYy0XMXCUH5
+	 T5ASvHkGF+ZWCljh5tvxxWDiNnV4VZC6a6mtg/+xU6Td3pufhDxNMHYMxLi1+aoYQ7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827176;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=VtWCLpLS0c/Y26RJOJVtexgONrWDrEzkMUhXw5fhJ6A=;
-	b=GACHIUgb1L9a8O3Mdaf7bTy4fX+Jl9f7Qd2efmxSR9K/NUpu1gUJ0Qakis1UXyFoIQYH
-	 yLY2MQSziMwVhMGGfDWI5d0RxLh4Yx715lvS86DGD3tGCjkJ7luTIJnjlgF095lRkIllo
-	 9hRrl4u4aL6Ov+gQk67XLFGQZowsdsXbdZAMK56FK7gZ9ARz8NPC+PIS092cFdXqeZbbY
-	 6b8eX3SeaN1skh3vF2augo0AsPyOlrjp/y9AKgFvl9n5IfE5hdHA81xybMhrdO7uByjEE
-	 iR+3JnVqpYTcJDlWjqPMfzRt4xNTYlyyRECyB3AQgaPdBk7BuR25h7PM93jfCNtkyAA==
+	bh=Vq2L6OnfHOymgKm5vMwnvEMRaakRcrgdIb4csHmB0IQ=;
+	b=KycmQ5UCYkx+olpbKJztEVKdz/sf6gPg+PScc9VmPeIJD4FBjaU9v5dL7LMZXMntCWQq
+	 f6xuGGPtiRA8t6y5RPVCMK+W6NF6LE3I0fWw0SiRhNZ7ZlM0kWdv3Lu5vdgBBszUdPCWQ
+	 0Mo2r1GWPfeyTxqny/ovk1sbG6PtZAjnCO1/4K/cQgdZsU7jPWdMFcVOXSgj3ATTfQ3Q0
+	 GkNrX325on0zl+vMAeusjS+H0uI6PeniCNu1HoYx7qnBOYIWg6JwxF2X6Kc/oDfttVRRt
+	 x7P2TKBBgNSG+tsA0FDFaLCkMLMm4Vm7Pc7jnIZVaiW5lLlv6cVyq/HF01S88Y531Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D85606A690;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BAE8606A69C;
+	Fri,  1 Jan 2027 18:12:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9305A1F000C4;
 	Fri,  1 Jan 2027 18:12:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63AC31F000CA;
-	Fri,  1 Jan 2027 18:12:50 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -39,9 +39,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
 	Hannes Reinecke <hare@kernel.org>
-Subject: [PATCH v2 21/32] badblocks: stop clearing unacked_exist in badblocks_show()
-Date: Sat,  2 Jan 2027 02:11:30 +0800
-Message-ID: <20270101181141.463524-22-colyli@fygo.io>
+Subject: [PATCH v2 22/32] badblocks: avoid marking the table changed on a no-op clear
+Date: Sat,  2 Jan 2027 02:11:31 +0800
+Message-ID: <20270101181141.463524-23-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270101181141.463524-1-colyli@fygo.io>
 References: <20270101181141.463524-1-colyli@fygo.io>
@@ -56,73 +56,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When reading the unacknowledged_bad_blocks sysfs attribute,
-badblocks_show() clears bb->unacked_exist if no unacknowledged
-record is found in the badblocks table.
+In _badblocks_clear(), clearing a range that contains no bad blocks
+is considered successful. Therefore, cleared is incremented even
+when no record in the badblocks table is modified.
 
-However, a concurrent writer may insert an unacknowledged record
-and set bb->unacked_exist after badblocks_show() finishes scanning
-the table but before it clears the flag.
+Currently _badblocks_clear() also uses cleared to determine whether
+to set bb->changed. As a result, a successful clearing request may
+mark an unchanged badblocks table as dirty. For a nonempty table,
+this may cause MD to unnecessarily rewrite the bad block log during
+a subsequent metadata update.
 
-Although read_seqretry() detects the concurrent modification and
-causes badblocks_show() to retry, it cannot undo the modification
-to bb->unacked_exist. The sysfs output is corrected by the retry,
-but bb->unacked_exist remains incorrectly cleared.
+A successful clearing request does not necessarily mean that the
+badblocks table has been modified.
 
-As a result, ack_all_badblocks() may skip acknowledging the newly
-inserted record after the metadata update completes.
+This patch moves set_changed() to the locations where an existing
+badblocks record is shortened, removed or split. The return value
+of _badblocks_clear() and the handling of bb->unacked_exist remain
+unchanged.
 
-The set, clear and acknowledgment paths already maintain
-bb->unacked_exist under the write seqlock. This patch removes the
-unnecessary update from badblocks_show() and corrects the obsolete
-comment in struct badblocks.
-
-Fixes: de393cdea66c ("md: make it easier to wait for bad blocks to be acknowledged.")
+Fixes: 2230dfe4ccc3 ("md: beginnings of bad block management.")
 Cc: <stable@vger.kernel.org> # 3.1+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c         | 2 --
- include/linux/badblocks.h | 6 +++---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ block/badblocks.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/block/badblocks.c b/block/badblocks.c
-index 8bc48e02a574..e64caeea6f61 100644
+index e64caeea6f61..ec96f0f4baa0 100644
 --- a/block/badblocks.c
 +++ b/block/badblocks.c
-@@ -1613,12 +1613,10 @@ ssize_t badblocks_show(struct badblocks *bb, char *page, int unack)
+@@ -1200,20 +1200,22 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
+ 		    (BB_END(p[prev]) > (bad.start + bad.len))) {
+ 			/* Splitting */
+ 			if ((bb->count + 1) <= MAX_BADBLOCKS) {
+ 				len = front_splitting_clear(bb, prev, &bad);
+ 				bb->count += 1;
++				set_changed(bb);
+ 				cleared++;
+ 			} else {
+ 				/* No space to split, give up */
+ 				len = bb_length;
+ 			}
+ 		} else {
+ 			int deleted = 0;
  
- 		len += snprintf(page + len, PAGE_SIZE - len, "%llu %llu\n",
- 				(unsigned long long)start_sect,
- 				(unsigned long long)len_sect);
- 	}
--	if (unack && len == 0)
--		bb->unacked_exist = 0;
+ 			len = front_clear(bb, prev, &bad, &deleted);
+ 			bb->count -= deleted;
++			set_changed(bb);
+ 			cleared++;
+ 			hint = prev;
+ 		}
  
- 	if (read_seqretry(&bb->lock, seq))
- 		goto retry;
+ 		goto update_sectors;
+@@ -1238,14 +1240,12 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
+ 	bb_length -= len;
  
- 	return len;
-diff --git a/include/linux/badblocks.h b/include/linux/badblocks.h
-index 5a143598d821..8ef2a808e451 100644
---- a/include/linux/badblocks.h
-+++ b/include/linux/badblocks.h
-@@ -37,13 +37,13 @@
- #define MAX_BADBLOCKS	(PAGE_SIZE/8)
+ 	if (bb_length > 0)
+ 		goto re_clear;
  
- struct badblocks {
- 	struct device *dev;	/* set by devm_init_badblocks */
- 	int count;		/* count of bad blocks */
--	int unacked_exist;	/* there probably are unacknowledged
--				 * bad blocks.  This is only cleared
--				 * when a read discovers none
-+	int unacked_exist;	/* There may be unacknowledged bad
-+				 * blocks. Updated under the write
-+				 * seqlock.
- 				 */
- 	int shift;		/* shift from sectors to block size
- 				 * a -ve shift means badblocks are
- 				 * disabled.*/
- 	u64 *page;		/* badblock list */
+-	if (cleared) {
++	if (cleared)
+ 		badblocks_update_unacked(bb);
+-		set_changed(bb);
+-	}
+ 
+ 	write_sequnlock_irq(&bb->lock);
+ 
+ 	if (!cleared)
+ 		return false;
 -- 
 2.47.3
 
