@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827122;
-	b=eL+wA3Mq5dSU2Txl4INORrMqWcE79M4M4gekPQXfobLpWyvSTJ4cuw1sg+RJRedfAxQk
-	 8qunCprYVR5Qh1cLBHC2naO65ZGlGFabkK3tGhGCxBs41QuYuUWW1AARakHnuzfNh4l6b
-	 Qvt0mbSC1TGiiYXYFm47YsRILIYh2tBjMZQBB1TnwhEAhPmKOyrB6wH8McnFONoLzWQ8g
-	 +mx95g5xmUVNCuSPm6Rz3EV5ey1iddQYVVFOXLgUzlxG3Xt2kjqtK7Y9iYDEBTueS/V3w
-	 4OE0tY5+NjC9/U4tL5llbdAB+j3lpR6+NbqlPEOffXy+4wczUFeBGiSOMtx3dTfSm9Q==
+	t=1798827128;
+	b=o7drI5rwsgunklrLWe7sYYl/O7wrte8BCKlRpErGnu679PV1DOHXw/1pczOKTRbkwqk2
+	 F3oO+eggyZ9/YxwZTnLM0XX0cxTEenzji/sjnqv+T7pU2cN+hRpyLDFba/EWSCKdYKPjy
+	 MHxun697+GWEfps2kMOUa6EuY1wZFXHlr2LNr6eTvn0yEZ9499eHCgaLZbgbB+tYHLuY0
+	 cJLrVC9QwiTrxrxkM5hq2qHwh7HnXdKSg/x3AZUEIf7fRQUu8zeFfXc5ukJ7ijg7vmrt2
+	 MRTSRY2fAUrcQlgxacXlfp84NhAEgArJfe4LmspS2OZ8yP4ZIkIhJhYVMo8ITtd01Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827128;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=wht6GaLUwJcZPnlW2Sub3fjc4VocXUGf6DbSp+DMmKM=;
-	b=Z5zRZxUXNy75rVcYKlNYZ4/HFmqXUJQtVJhWY4Qwi3SDYRUV3W9RUfNVK2bS3WNLdHQ3
-	 43eIILp7KFx4LfwQucjkOfqbNzYpYVXlXPHW0CdtNG7bsBr8mQNypwB+W5dlRIXQAxyzT
-	 u3OVG3KlYRSbBOHx00yOIBNlKMTdSIS2vdDli+G8jcGII/GQsQynZ5y9VrXJ7kGjGEj5X
-	 AOUKU27iqeu1lpHP5HkHP/JbYl4BHDHk9e3cPq64/rrsYvGcbpcUF9BS71rmLOOzzfOTC
-	 z4AWfPGBkxf64C+uMXuSjTk3UUF9SI0MNGph74z4SNgy6rKuGRYxbk8Z1ZR/y9/FcSQ==
+	bh=StR+gPbOzivzj+m9fdN1i6w5WEI7KwLIv3P/+7YfXHc=;
+	b=smPGxw3eBMCatq54+hRf+rc948ejdnFlM4FA+AomIklbVMrbR6iCxEB1gxv1q1vLg+Vz
+	 4U002twHxqyRihKEc5jaHP0uaBYOtShsoTdX2GkDP3m3fq7ePFLVnh9s3zAdTfRWufgy/
+	 YNZzN7DD40mnLZ+fKCP+RJ71jenhZmAdaGzRX/iYscJYihDpZ4dQkUFWd+2fTIXBkw9FU
+	 JyRUTPzUbksoACP6ZeTxFTw/wyZofSSWv/Y/ZqCC1gS/I1WeXNn1bDoEIknzfq6qVeiZR
+	 siNJeeCycwYSERVYBtA48Muf5ukYarqY1L1zPzKJg7xsP1ek86wBS7WzYxOWjB+owbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39600606A31F;
-	Fri,  1 Jan 2027 18:12:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 606361F000D1;
-	Fri,  1 Jan 2027 18:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94819606A31F;
+	Fri,  1 Jan 2027 18:12:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD0E81F000C4;
+	Fri,  1 Jan 2027 18:12:05 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -39,9 +39,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
 	Hannes Reinecke <hare@kernel.org>
-Subject: [PATCH v2 05/32] md: clamp badblock ranges that start before data_offset
-Date: Sat,  2 Jan 2027 02:11:14 +0800
-Message-ID: <20270101181141.463524-6-colyli@fygo.io>
+Subject: [PATCH v2 07/32] badblocks: fix sector length truncation in badblocks_store()
+Date: Sat,  2 Jan 2027 02:11:16 +0800
+Message-ID: <20270101181141.463524-8-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270101181141.463524-1-colyli@fygo.io>
 References: <20270101181141.463524-1-colyli@fygo.io>
@@ -56,63 +56,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-badblocks_check() returns the entire first overlapping bad range in
-device sectors. When bb->shift is positive, that range is rounded to
-badblock units and can start before rdev->data_offset if data_offset
-is not aligned to the badblocks block size.
+badblocks_store() parses the starting sector as an unsigned long long
+but the sector count as a signed int. Although a single record in the
+badblocks table covers at most 512 blocks, the corresponding sector
+count can exceed INT_MAX depending on the block size.
 
-is_badblock() then subtracts data_offset from first_bad. If first_bad
-is smaller than data_offset, the unsigned subtraction wraps. Callers
-such as raid1_write_request() treat the wrapped value as a far-away
-bad sector, skip the intended split, and may write through the bad
-range.
+For example, with bb->shift set to 23, a range of 512 blocks covers
+4294967296 sectors. Parsing this count as a signed int truncates it
+to zero, so badblocks_store() rejects the request with -EINVAL.
+Other counts can be silently truncated. Writing "2055 4294967299"
+to bad_blocks passes a length of only 3 sectors to badblocks_set().
 
-Clamp first_bad up to data_offset and trim bad_sectors by the same
-amount before converting to array-relative sectors.
+This is unlikely to affect typical systems, since a single request
+would have to cover at least 1 TiB to exceed INT_MAX sectors.
 
-Fixes: 2230dfe4ccc3 ("md: beginnings of bad block management.")
+This patch uses sector_t for the sector count and parses it with
+%llu so that badblocks_store() can read back the full sector counts
+reported by badblocks_show(). This also helps avoid static analysis
+warnings about integer truncation.
+
+Limit the sector count to the range 1 through ULLONG_MAX - 1.
+The kernel's sscanf() stores ULLONG_MAX for an overflowing %llu
+field. When the starting sector is zero, adding that count does
+not overflow, so a range check alone would miss the invalid input.
+
+When backporting this patch to kernels where sscanf() wraps on
+%llu overflow, first backport commit 6e30111dbb40 ("lib: fix
+_parse_integer_limit() to handle overflow").
+
+When backporting this patch to kernels earlier than v6.15,
+also backport commit d301f164c3fb ("badblocks: use sector_t
+instead of int to avoid truncation of badblocks length") if
+it is not already present.
+
+Fixes: 16c791a5af3e ("md/bad-block-log: add sysfs interface for accessing bad-block-log.")
 Cc: <stable@vger.kernel.org> # 3.1+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- drivers/md/md.h | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ block/badblocks.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index 6440da292105..189d3d9bafba 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -301,12 +301,30 @@ static inline int is_badblock(struct md_rdev *rdev, sector_t s, sector_t sectors
+diff --git a/block/badblocks.c b/block/badblocks.c
+index 8203303d3132..9be5d51a27f2 100644
+--- a/block/badblocks.c
++++ b/block/badblocks.c
+@@ -1546,20 +1546,27 @@ EXPORT_SYMBOL_GPL(badblocks_show);
+  */
+ ssize_t badblocks_store(struct badblocks *bb, const char *page, size_t len,
+ 			int unack)
  {
- 	if (unlikely(rdev->badblocks.count)) {
- 		int rv = badblocks_check(&rdev->badblocks, rdev->data_offset + s,
- 					sectors,
- 					first_bad, bad_sectors);
--		if (rv)
-+		if (rv) {
-+			/*
-+			 * badblocks_check() reports the entire overlapping
-+			 * bad range in device sectors. With a positive
-+			 * badblocks shift that range can start before
-+			 * data_offset when data_offset is not block-aligned.
-+			 * Clamp to the device data area before converting
-+			 * to array-relative sectors.
-+			 */
-+			if (*first_bad < rdev->data_offset) {
-+				sector_t delta = rdev->data_offset - *first_bad;
-+
-+				*first_bad = rdev->data_offset;
-+				if (*bad_sectors > delta)
-+					*bad_sectors -= delta;
-+				else
-+					*bad_sectors = 0;
-+			}
- 			*first_bad -= rdev->data_offset;
-+		}
- 		return rv;
- 	}
- 	return 0;
- }
+ 	unsigned long long sector;
+-	int length;
++	sector_t length;
+ 	char newline;
++	int fields;
  
+-	switch (sscanf(page, "%llu %d%c", &sector, &length, &newline)) {
++	fields = sscanf(page, "%llu %llu%c", &sector, &length, &newline);
++	switch (fields) {
+ 	case 3:
+ 		if (newline != '\n')
+ 			return -EINVAL;
+ 		fallthrough;
+ 	case 2:
+-		if (length <= 0)
++		/*
++		 * sscanf() stores ULLONG_MAX when %llu overflows.
++		 * Reject it here because adding it to a starting
++		 * sector of zero does not overflow.
++		 */
++		if (length == 0 || length > (ULLONG_MAX - 1))
+ 			return -EINVAL;
+ 		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
 -- 
 2.47.3
 
