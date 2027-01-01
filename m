@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827195;
-	b=p0YehOUE2ZwaSbsuLC8Hxb4T6BIbIWh4tSFGDenMylWqC9HfYHdIF8xuKXUkdEV2CwS/
-	 l4jlgAdE66b2lnuT0GPlciZroNEnbRfN4IBoHxhnWiNVaLP9rRZnsH+g10btfZ+toIWdx
-	 OVYJR7ShHLoAC+R9xBvhl3nL4xbCEcC7/O0uJIZC2G9lGGi0nAvqqJwlDa6k+6am0wIsz
-	 yKsLdS4i1n2/bh7Cy9L7oRQYr/kdXBkpPlM0oafYMDtxVHzQ1g7ShhRLYwGYRnzNSmLPH
-	 Nb9NdaBMYo378PQ0l+9VbCo5qE7wb0V64abOZi9gzRb9WR/IZhl5r0HW9Lt0uanW2Ew==
+	t=1798827198;
+	b=PoA9p5eqM2e0MoH2Noa8C23qBoXjwQoILp6gt4R4OCqVgaHSRBLFdkd3SLezTm3nEss9
+	 day82dfSclsUzBJNqwW5T+w5fsr7rUo+84YCDBAHDRg+fJAJLGs3qzasFBRvExYfWd2nM
+	 g+18x3B/4y76EyVniArHN54Kjy+UA0DfAbXYrbfENPW9wzUBmt9XncuWt61jZGuqgIHvE
+	 whyZzx7CTSGptMeLPy1AWMZpXzIp0AVlVQDVGm/Yh7qJhroecGIJ0lplCqyrHYEcH0I6T
+	 D+MC67ZDttj9got7GpVD+Y3R5lbw4quYJXp430khsthQ5xRrKnIWGRHGqtC3uNvrszg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827198;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=1FSRuMFNtHFc4Y2ZfitSN9DuU7VuSAYBpCVAjQD/KHs=;
-	b=Svs9cSR4Hu737jj7lAHqiABdxyjxBTIFF1Fj5qia14rGcnEJitOyQiKPnsFySDrfzzi/
-	 2/TwUMxrWXl8dtrZHG0JbOW7YOZnmwz3yDq8+lobFumjLP+h6wweqY92S4FSUorJUVZAa
-	 LqHLz0fq14SWgWTU2EyaurQZM5/aDFZnW3eHyuNUEW+d05lV4S28USdbjUv1DLI8D4Yym
-	 qojNu2ktJwxkJMYrMaJyU0Cs0fMfSkPTTlwRhm4OzuwdXC0EyDZI4dDkjt8enrIpIiHEo
-	 qB/ZDfoWPZj8vUVi16avEr8g5c1FWVoD6ICxHUZM78jYf4UsRvpT1c60+/8SGuIxwog==
+	bh=OQyyMKpULz3o0YwvlRnsgyZPoFn8Ltokimy8izIvyt8=;
+	b=DvtVePt6BPTeqxX5o+NeyEQ4l2KbOR3yEbK+BV5ye26l2VlobJnSRzmHXsiXysz5FP3t
+	 zkXfs6xYD8aXrf+GSmLFAEKn0Kd+pzjaAHjtE4740YmanL3eKr+m+bQ3lh0nQ6FO7csYK
+	 D9uZw6BxaeDfR1coOH1xu8GteVX9uKMpSyFWiQDFc+YYOwZSZIgIwopF00TY5wTi1r1qL
+	 QqIH54z9SkdFF51JzzCObihLnJD0QXG9otABi1nKFc3293C+8NFz4L2DaMJizA+Vw6/yH
+	 HgEPfWPLM1o+KIFrPakbRaRUNIQpL5JMmLMJIqzFnk6fCZxKGaENAtYWhKVZawOcoUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2917606A689;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B301060A2604;
+	Fri,  1 Jan 2027 18:13:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA93F1F000D1;
 	Fri,  1 Jan 2027 18:13:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD5F71F000C4;
-	Fri,  1 Jan 2027 18:13:12 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -39,9 +39,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
 	Hannes Reinecke <hare@kernel.org>
-Subject: [PATCH v2 28/32] badblocks: avoid marking the table changed for a no-op front merge
-Date: Sat,  2 Jan 2027 02:11:37 +0800
-Message-ID: <20270101181141.463524-29-colyli@fygo.io>
+Subject: [PATCH v2 29/32] null_blk: avoid spurious -EIO when reading badblocks via configfs
+Date: Sat,  2 Jan 2027 02:11:38 +0800
+Message-ID: <20270101181141.463524-30-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270101181141.463524-1-colyli@fygo.io>
 References: <20270101181141.463524-1-colyli@fygo.io>
@@ -56,73 +56,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-_badblocks_set() increments added in two cases where neither the
-recorded bad ranges nor their acknowledgment states change:
+The null_blk badblocks attribute is a normal (text) configfs
+attribute. Normal attributes have a fixed read limit of 4096
+bytes (SIMPLE_ATTR_SIZE).
 
-1) front_combine() merges two existing records covering adjacent
-   ranges with the same ACK state without processing the request.
-2) front_merge() returns the number of overlapping blocks without
-   modifying the record when the request starts within its range
-   and has the same ACK state.
+On systems with pages larger than 4 KiB, badblocks_show() can write
+more than 4096 bytes of text into the PAGE_SIZE buffer supplied by
+configfs without overflowing it. When nullb_device_badblocks_show()
+returns that byte count, configfs warns and returns -EIO because
+the count exceeds the 4096-byte limit for normal attributes.
 
-If the entire request is already covered, setting bb->changed in
-these cases can cause MD to rewrite the bad block log unnecessarily.
+This patch limits the length returned by nullb_device_badblocks_show()
+to SZ_4K so userspace can read the first 4096 bytes of a longer
+list instead of getting -EIO. Truncation at this boundary is
+expected and may leave the last output line incomplete.
 
-This patch removes the increment after front_combine() and increments
-added only if front_merge() changes the record. The returned length
-still advances the request past the overlap.
-
-Fixes: 2230dfe4ccc3 ("md: beginnings of bad block management.")
-Cc: <stable@vger.kernel.org> # 3.1+
+Fixes: 2f54a613c942 ("nullb: badbblocks support")
+Cc: <stable@vger.kernel.org> # 4.14+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ drivers/block/null_blk/main.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/block/badblocks.c b/block/badblocks.c
-index 90f5b55ec880..a9b2d2c7b70a 100644
---- a/block/badblocks.c
-+++ b/block/badblocks.c
-@@ -938,22 +938,36 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
- 		added++;
- 		hint = ++prev;
- 		goto update_sectors;
- 	}
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index d3eef8d3bc46..f1444bc9f18e 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -531,12 +531,14 @@ static ssize_t nullb_device_power_store(struct config_item *item,
+ CONFIGFS_ATTR(nullb_device_, power);
  
--	/* in case p[prev-1] can be merged with p[prev] */
-+	/*
-+	 * Increment 'added' only when the recorded bad ranges or
-+	 * their acknowledgment states change. Merging existing
-+	 * records alone does not change the recorded bad ranges.
-+	 */
- 	if (can_combine_front(bb, prev, &bad)) {
- 		front_combine(bb, prev);
- 		bb->count--;
--		added++;
- 		hint = prev;
- 		goto update_sectors;
- 	}
+ static ssize_t nullb_device_badblocks_show(struct config_item *item, char *page)
+ {
+ 	struct nullb_device *t_dev = to_nullb_device(item);
++	ssize_t len;
  
- 	if (can_merge_front(bb, prev, &bad)) {
-+		u64 old = p[prev];
-+
- 		len = front_merge(bb, prev, &bad);
--		added++;
-+		/*
-+		 * If the request starts in p[prev] and has the same ACK
-+		 * state, front_merge() returns the number of overlapping
-+		 * blocks without modifying p[prev]. In this case, avoid
-+		 * incrementing 'added'. Otherwise, bb->changed may be
-+		 * unnecessarily set even when the entire request is
-+		 * already covered by existing bad block records.
-+		 */
-+		if (p[prev] != old)
-+			added++;
- 		hint = prev;
- 		goto update_sectors;
- 	}
+-	return badblocks_show(&t_dev->badblocks, page, 0);
++	len = badblocks_show(&t_dev->badblocks, page, 0);
++	return min_t(ssize_t, len, SZ_4K);
+ }
  
- 	if (overlap_front(bb, prev, &bad)) {
+ static ssize_t nullb_device_badblocks_store(struct config_item *item,
+ 				     const char *page, size_t count)
+ {
 -- 
 2.47.3
 
